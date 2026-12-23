@@ -218,9 +218,15 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
     - For other boards: run GPT-6.3 Astra first, and add Kimi K3.1 Pro or Grok 4.7 if the budget allows.
     - Run two at a time, and check the remaining credits before starting. `/usage` shows the plan's credits only. **The budget on GitHub's page is not
       the only limit:** GitHub has its own, undisclosed one on unpaid additional usage. Three runs stopped at $120.77 of a $500 budget with "You've reached your
-      additional usage limit"; the owner pays what has accrued to go on, or upgrades. A stopped run goes on with `copilot --resume` (three boards, 2026-12-23). When several boards'
+      additional usage limit"; the owner pays what has accrued to go on, or upgrades.
+      Work out the upgrade first: usage so far counts within the larger plan's allowance (Max: 20,000 credits for $100, Pro+: 7,000 for $39), so $61 would
+      have covered the $120.77. A stopped run goes on with `copilot --resume` (three boards, 2026-12-23). When several boards'
       sessions review in the same days they spend one account: agree on a total and a cap for each run first (three boards, 2026-12-23).
     - The brief tells each reviewer to write every finding into its report as soon as it is verified.
+    - **Copilot bills the makers' list prices, to the cent** (five runs recomputed from their usage files, 2026-12-23), so an API key elsewhere at list
+      price saves nothing. A plan can: ChatGPT Plus or Pro with the Codex CLI for Astra (not tried yet). So can a cheaper host for Kimi, whose weights are
+      open: four fifths of its $85 run was cached input, so compare hosts by that price ($0.05 to $0.50 per million on OpenRouter). Copilot's CLI takes
+      another provider's key (`copilot help providers-env`), which would keep the launcher and the sandbox (not tried yet).
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
     - **Install (Jason approved it):** Node from nodejs.org's Linux tarball, unpacked in
