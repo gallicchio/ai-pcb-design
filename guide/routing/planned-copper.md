@@ -274,3 +274,8 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   nothing unconnected: when two tools disagree about whether a net is whole, find out why before believing either.
   The check (`tools/thin_joins.py`): put each net together again counting only joins at least 0.05 mm deep; weld
   the ones a net depends on with a track across them. (CostasLink-FMC, 2026-11-27)
+- **A pour copied from a reference design needs that design's land patterns as well.** Raspberry Pi's switching-node pour
+  for the RP2350 passes between the pads of two 0402 capacitors whose lands are wider apart than the usual ones. With
+  the library's own 0402 the gap was too narrow, KiCad filled the pour in two pieces, and the router joined them with
+  0.15 mm tracks and two vias: no unconnected item, and the regulator's worst layout. For every copied pour check that
+  its fill alone, without tracks and vias, joins the pads it is for. (BenchPower, layout review, 2026-12-23)

@@ -182,6 +182,10 @@ standards and app notes, with the arithmetic checked.
     is unrouted when the switch and its input capacitors, 1.5 mm apart, meet only through vias and an inner plane.
     BenchPower's four 60 W converters were so until the author looked at the front copper alone; a small pour closed them,
     and `tools/check_board.py` (loops) now asks it of both ends of every converter's input. (2026-12-23)
+  - **Count the ground side's vias as carefully as the input's.** "Every pad of a plane's net gets a via" gave a 10 A
+    converter's ground pad two 0.2 mm vias, 2 A each, on a 2.8 mm2 island; four 60 W converters had one. The pad that
+    carries the whole load current back is the one whose net name draws no attention. Draw the data sheet's row of vias
+    by hand, in the chip's coordinates. (BenchPower, layout review, 2026-12-23)
 - **Current sensing:** a Kelvin (four-terminal) connection to the shunt, the two sense
   lines routed as a pair, an RC filter at the amplifier or ADC. A low-side shunt lifts
   the load's ground; a high-side one needs an amplifier with the common-mode range.

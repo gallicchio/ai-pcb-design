@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 30 | 23 KB (~6k tokens) | 2026-12-23 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 31 | 24 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -39,7 +39,7 @@ the evidence and how to check it.
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
-**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (9 rules, newest 2026-12-23)
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (10 rules, newest 2026-12-23)
 
 - Check footprints at 1:1
 - A square pin needs a hole for its diagonal
@@ -48,6 +48,7 @@ the evidence and how to check it.
 - Flush at the edge, or a little past it
 - An end-launch connector clamps the board's edge, so its slot is a board-thickness requirement
 - Read the maker's drawing of every connector, whatever library its land pattern came from
+- No track of another net under a connector's metal shell, on the side it sits on
 - Read the drawing for the board it assumes, too
 - Take a mezzanine connector's orientation on the back from a board a fab has built
 
@@ -62,7 +63,7 @@ the evidence and how to check it.
 - SMA jacks are spaced for a torque wrench, not for fingers
 - A jack used in service is an SMA even when it is not an antenna
 
-**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (5 rules, newest 2026-12-09)
+**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (5 rules, newest 2026-12-23)
 
 - Cables: Leave room for fat plugs beside each other: USB next to HDMI next to RJ45 (ECP5 P14)
 - Holes: M3 mounting holes in the corners, clear of headers (GPSDO P4: a hole through the 2x20 header)

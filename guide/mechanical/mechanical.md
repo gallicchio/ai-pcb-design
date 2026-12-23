@@ -34,6 +34,14 @@
   A slot in EasyEDA's SVG is a `polyline` with `c_padhole="1"` (its stroke the width, its two points the centre line). (GPiBridge rev B, 2026-11-21)
   KiCad's own library can be behind the maker as well: its XT60PW-M has 2.7 mm holes and 0.6 mm slots, where Amass's
   2025 drawing asks for 2.9 (+0.1) and 0.8 x 1.9: a 20 A connector that might not have gone in. (BenchPower, 2026-12-23)
+  **And the body, not only the holes:** a footprint copied from an earlier board drew the barrel jack's outline 2.35 mm
+  from where XKB's drawing has the body. Its courtyard was wrong with it, so no check saw that each jack stood 0.7 mm
+  into the next terminal's place. Giving every connector a plain 3D body made from the drawing's numbers, and looking
+  at the render, found it in a minute. (BenchPower, 2026-12-23)
+- **No track of another net under a connector's metal shell, on the side it sits on.** A USB-C socket's grounded shell
+  lies on solder mask, and mask is paint: an all-off line and two status lines ran under four of them, where one
+  scratch would have held the whole unit off. Give the router a keep-out there and check it with a script.
+  (BenchPower, layout review, 2026-12-23)
 - **Read the drawing for the board it assumes, too.** The same drawing is for a 0.8 mm board: on 1.6 mm the legs end
   inside the slots and are soldered from the top only, and a 6.4 mm tall receptacle then wants the housing to take
   the cable's leverage. (GPiBridge rev B, 2026-11-21)
@@ -227,7 +235,9 @@
   DRC rule ("clearance min 0.9 mm from the 4.6 mm pad, layer outer", matched by memberOfFootprint('H*')) checks it,
   and the router must stamp the same clearance on that pad. Any exact-geometry helper that adds copper outside the
   router's grid must honour an item's own clearance too, not only the nets' classes: one planned via came out
-  3.12 mm from the centre that way. (CostasLink-FMC rev B, 2026-12-09)
+  3.12 mm from the centre that way. (CostasLink-FMC rev B, 2026-12-09) The next board broke this rule although it stood
+  here: a 480 Mbit/s pair ran 1.8 mm from the centre screw's hole. A rule that only a reader applies is not applied:
+  put the keep-out into the router's input and the check into the build when the holes are placed. (BenchPower, 2026-12-23)
 
 ## Housings and collision checks
 

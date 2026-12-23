@@ -318,6 +318,11 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
     worst-case voltage across it, with margin.
   - **Coupled windings:** transformer and coupled-inductor dots, and common-mode chokes
     wired common-mode.
+  - **A single coil can have a direction too.** The RP2350's core regulator misbehaves with its coil the wrong way
+    round (hardware design guide, "inductor"): the dot goes to the 1.1 V end. A two-pin part with a dot is a polarized
+    part: make its direction a check on the netlist. All three on one board were turned, after the pad numbers had been
+    copied and the drawing had not. When the turn is put right, look at the copper again: the pour that led to the old
+    pad now ends on the other one. (BenchPower, layout review, 2026-12-23)
   - **No floating inputs:** unused logic inputs, op-amp sections (wired as grounded
     followers) and ADC channels go to a defined level.
   - **Values.** "10" typed for "10k" is a classic. Assert each design equation against
