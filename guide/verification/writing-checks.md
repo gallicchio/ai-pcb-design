@@ -109,6 +109,11 @@
   matches. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **Mutation-test the checkers.** Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a
   path, route a path through a DNP part. A walker that misses them passes boards that are wrong. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+  - **Plant wrong pull-ups, straps and setting resistors too.** A pin audit that reads supply pins and signal pairs passed 10 of 12: an
+    output-enable pull-up moved to ground, a detector's TADJ on its supply, two converters at one address. A table of "this pin,
+    through a resistor, to this net" caught all ten in a second. (BenchRF design review, `tools/straps_check.py`, 2026-12-23)
+  - **Read the planted copy back, and run an untouched copy as the control.** Twice the planting was wrong and the result looked
+    right: a moved settings file made every case "caught", and a careless edit dropped pins instead of moving them. (the same review)
 - **"Every jack can reach every jack" does not check a switch matrix: compare every throw with the firmware's table.** Two trunk lines swapped at one
   switch left all 32 routes possible, each through the other's throw, and the path walk passed it. Walking the board file and holding each of
   the 208 throws and 104 control lines against the table the firmware is built with caught it. Plant such a swap in a copy of the board before
