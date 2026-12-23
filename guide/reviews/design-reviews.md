@@ -181,6 +181,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - It failed again on a later board, in four ways no build of the author's could show: a git-ignored folder that the recipe's links needed, a pin table
         inside that folder, a table that only a simulation wrote, and two builds hanging on one `TMPDIR` (KiCad's AppImage, `guide/kicad/kicad.md`).
         Run every command of the brief in the clone, on both boards at once, to the end. (a private radar receiver board, 2026-12-23)
+      - And run each build **twice, in both orders** (one stage alone, then everything). A Pico SDK linked into the clone configures once; the second `cmake`
+        in the same build directory fails with "add_subdirectory not given a binary directory", since the SDK then knows itself by its real path. Give
+        `PICO_SDK_PATH` the real path (`get_filename_component(... REALPATH)`). The author's single whole build in a clone had passed. (BenchPower, 2026-12-23)
     - **Describe the machine.**
       - Give each tool with its version and how to call it, and say which interpreter has
         which packages.
