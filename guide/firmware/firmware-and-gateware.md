@@ -6,6 +6,10 @@
   firmware written and building before the board is ordered. That shakes out pin and
   clock choices: the GPSDO's I²C driver could not *read* until bring-up (GPSDO r30
   #28).
+- **A reset must clear every valid bit of a pipeline, and a test must try it at every clock.** A radar's reply engine cleared its state on
+  reset but not two flags already on their way: they set the key a clock later, with the engine idle, and the transmitter stayed on for good.
+  44 of 254 reset times did it. The test loops the time of a one-clock reset, and of the real reset's length, over a whole event and its answer, and wants everything
+  silent two clocks later; it takes 2 s. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
 - **Write the experiment's gateware before ordering too, and read its reset state against the
   board** (CostasLink Response 15). Writing the safe state (`safe()`: TX muted, loop held,
   receive) is what found that the board's own idle was not safe (`guide/fast-digital/`, "rests where an

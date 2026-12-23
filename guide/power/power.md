@@ -433,9 +433,12 @@ standards and app notes, with the arithmetic checked.
   threshold, and give the rail a bleed. (a private radar receiver board, 2026-12-23)
 
 - **A USB device with its own supply must know whether the host's port is on.** With the board powered from its input and the
-  PC off, an FT2232H still pulls D+ up to 3.3 V, into a dead port. FTDI's self-powered circuit holds RESET# low
-  through a divider from VBUS (4.7 k over 10 k gives 3.4 V). Do the same for any self-powered USB chip, and check that
-  the divider hangs from VBUS and not from the board's own 3.3 V. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+  PC off, an FT2232H still pulls D+ up to 3.3 V, into a dead port. How to tell it differs from chip to chip, so read that
+  chip's own self-powered circuit: the FT232R's takes a divider from VBUS to RESET#; the FT2232H's takes VBUS to PWRSAV#
+  (pin 59, 5 V tolerant) with the self-powered option set in its EEPROM. A divider on the FT2232H's RESET# also works, but
+  that pin stands only VCCIO + 0.5 V, and VBUS is there milliseconds before VCCIO: add a Schottky diode from the pin to
+  VCCIO. (a private radar receiver board; the first fix had the divider without the diode, and the second half of the same
+  review caught it, 2026-12-23)
 - **Work out what a P-FET on the USB path does at plug-in.** With its gate simply pulled to ground it put 66 uF on the port at
   once: 5.8 A in simulation. USB 2.0 allows 10 uF. 100 nF from gate to source, against the pull-down that is there, makes it
   0.54 A over about 3 ms. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)

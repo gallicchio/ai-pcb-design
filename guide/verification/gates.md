@@ -131,10 +131,13 @@ numbers: they follow under "Gates added on DroneChirp".
     writes each net's class into it).  CostasLink's `/^RF_/` and `/^LO_/` matched none of
     `Net-(U101-RF_IN)` or `/Receiver and Costas loop/LO_RX_P`, and its CPWG gap fell to the
     pour's 0.2 mm without a warning.  Bind generated designs' classes by exact name from the
-    generator's own list of the nets.
+    generator's own list of the nets.  Again on a private radar receiver board (2026-12-23): `USB_DP` where
+    KiCad had `Net-(U502-DP)`; the skew rule passed for having nothing to judge.
 21. **Every exposed pad's and tab's via count against its datasheet's land pattern**, the
     small ones too (CostasLink build 17: 2 × 2 where the ADL5380 draws 3 × 3, none in the
-    LNA's paddle or the SOT-89 tabs).
+    LNA's paddle or the SOT-89 tabs).  Again on a private radar receiver board (2026-12-23), six
+    chips: a SOT-89's tab is in KiCad a primitive of a custom pad, and a paddle can be 0.7 mm wide.
+    Name the chips and the least count in the check; a rule "every pad over 0.9 mm" missed them.
 22. **Every RF launch measured in the plotted gerbers** (`guide/rf/`, "The stock SMA footprint"): at
     each through-hole RF pin, no pad flash on the inner layers, the planes the solved antipad
     off the barrel on every inner and back layer, the top pour the solved clearance off the

@@ -222,3 +222,6 @@
   2.5 V rail 53 mV at its current) passed the gate on every board until then. Make each filled polygon (each island)
   its own node, and join the tracks that end in or cross an island. Each island is still one point, so the figure
   stays a lower bound. Test a resistance tool on a rail you know is broken in pieces before trusting its passes. (CostasLink-FMC D+2, 2026-12-16)
+- **DRC's `connection_width` says a neck is thin, not whether anything needs it.** Shrink every filled polygon by half the limit and count each net's pieces again: the
+  same count means every neck was spare copper. Call `Unfracture()` first: a filled polygon's holes are joined to its edge by slits, and shrinking opens them into false
+  cuts. (KiCad 10.0.7, a private radar receiver board, 2026-12-23)

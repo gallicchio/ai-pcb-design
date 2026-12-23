@@ -214,6 +214,11 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
 - **Judge a stimulus by what it was made into, and print the limit beside the error.** Recorded pulses cut from 680 ns to 50
   were looked up under 680, so the score had no right limit, and a README said "just inside". With the right limit, and two
   stronger levels, 62 to 87 % of them missed. State the range of levels with every such claim. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **Build the model from the finished netlist, or compare the two before quoting a result.** One receiver's accuracy was claimed from a limiter with four
+  inductors where the board has one, an ideal elliptic filter where it has five fitted parts, one gain for two bands whose gains differ by 4 dB, and an offset
+  tracker set four times faster than the one built. Each had been right when the study was made. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **Run down the single wild result in thousands.** One pulse in 3300 was answered 26 MHz off, all others within 0.5 MHz. It was no noise: a hole in the
+  pulse's leading skirt was taken for its end, at one level and one gain. One added condition cured it, and nothing else moved. (a private radar receiver board, simulated, 2026-12-23)
 
 ## Power integrity and DC drop models
 

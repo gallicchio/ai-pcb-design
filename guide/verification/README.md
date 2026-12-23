@@ -38,8 +38,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 53 | 20 KB (~5k tokens) | 2026-12-22 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 41 | 22 KB (~6k tokens) | 2026-12-23 |
+| [gates.md](gates.md) | The gates every build runs | 53 | 20 KB (~5k tokens) | 2026-12-23 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 42 | 23 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -58,7 +58,7 @@ the evidence and how to check it.
 - Tool: `tools/pin_audit/pin_audit.py` does this
 - DRC: At least as strict as JLCPCB's rules for the chosen stackup, at every severity, 0 errors, with schematic parity
 
-**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (33 rules, newest 2026-12-22)
+**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (33 rules, newest 2026-12-23)
 
 - ERC clean (the warnings understood), with the netlist exported
 - Every symbol pin checked against the datasheet figure, and these two checks run as scripts that fail the build ("Checks no board s
@@ -166,8 +166,9 @@ the evidence and how to check it.
 - A split-supply part's ranges are across two pins
 - Outputs that share a line with their own selects are not two drivers
 
-**[Rail resistance tool](writing-checks.md#rail-resistance-tool)** (2 rules, newest 2026-12-16)
+**[Rail resistance tool](writing-checks.md#rail-resistance-tool)** (3 rules, newest 2026-12-23)
 
 - A copper graph's T-junction test: the copper's overlap, not the end point inside the other track
 - A rail resistance tool that makes one node of a net's whole pour on a layer shorts its islands together
+- DRC's `connection_width` says a neck is thin, not whether anything needs it
 <!-- index:end -->
