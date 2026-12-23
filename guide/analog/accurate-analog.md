@@ -1,0 +1,87 @@
+# Accurate analog
+
+## Accurate analog signals
+
+What counts as accurate analog:
+- ADC inputs and DAC outputs;
+- references and the thresholds set from them;
+- a VCXO's or VCO's tuning voltage, and loop filters;
+- high-impedance nodes, summing junctions and high-gain stages;
+- anything whose microvolts or picoamps matter.
+
+Name these nets in the design notes, so the rules and gate 33 know which they are.
+
+- **Ground, not a supply plane, under every accurate analog signal** (Jason, 2026-11-04; the same rule as the first under "Ground, supplies and isolation" in `guide/rf/`).
+  - **Under what:** each such trace and part, its feedback network, its filter capacitors and its reference.
+  - **Which ground:** the plane the ADC, DAC or amplifier measures against.
+  - **On a 4-layer board:** route them on L1 over L2. One that must run on L4 gets ground fill on L3 under it, not a supply island (the stack-up in `guide/routing/` puts supplies there).
+  - **Supplies:** feed these parts as short patches from their regulator (`guide/routing/`), beside the signal, not under it.
+  - **Why, in numbers** (estimates for JLC04161H-7628): a trace couples, through its capacitance, whatever the plane under it carries.
+    - 20 mm of 0.2 mm track 0.21 mm over its plane is about 1.6 pF: 100 kΩ at 1 MHz, 1 kΩ at 100 MHz.
+    - Over a supply, a 10 kΩ node carries about a tenth of the plane's 1 MHz ripple, and a 100 kΩ node about 70 %.
+    - At 100 MHz, a switching converter's edges reach either node almost whole.
+    - Over ground, the same capacitance only loads the node; it couples nothing in.
+  - **And the return:** the signal's return current runs in the plane under it (`guide/fast-digital/`). Over a supply, it reaches the measuring chip's ground only through the supply's decoupling capacitors, and the supply's noise lies between the signal and its reference.
+- **Every amplifier in a converter's path must slew its full swing across the band it is sold for** (ECP5-2ADC-2DAC
+  board A, 2026-11-16, REVB 21).  Full-power bandwidth is SR / (2 pi V_peak): the ADC front end's OPA1612 (27 V/us;
+  its data sheet's full-power bandwidth 4 MHz at 1 V pk-pk) feeds a 65 MS/s ADC's 32 MHz band.  On the board its step response
+  compressed above 150 mV (33 V/us at a 1 V step, measured at 0.25 ns by equivalent-time sampling) and the harmonics
+  climbed from -45 dBc at 6 MHz to -26 dBc at 11 MHz.  Check SR against the largest signal at the Nyquist frequency
+  for every stage, the low-noise one included; where low noise matters more, say in the design notes what band is
+  clean at full scale.
+- **The rest, from elsewhere in this guide:**
+  - the analog rails as planes or patches, measured in milliohms, not traces (`guide/routing/`, ECP5 P30);
+  - analog apart from digital and switch nodes; aggressors and victims: distance first, then a can (`guide/placement/`);
+  - the critical analog lines routed second, right after the ground pour, short, with ground on both sides (the layout order in `guide/routing/`);
+  - metal-film resistors for low excess noise and distortion (`guide/parts/`);
+  - a Kelvin connection to every current shunt (`guide/power/`);
+  - hop a low-impedance or slow net to the other layer, never a high-impedance node (`guide/routing/`, "Threading tracks between pads");
+  - never a high-impedance node, a loop filter or a fast node on a monitor mux (`guide/bringup/`).
+
+## Op-amps and stability
+
+- **Every op amp's supply range and input common-mode range against the rail it is on**
+  (CostasLink, 2026-10-09, Response 9's self-review).  The Costas loop's PI filter and VC stage
+  were an OPA2187 on 3.3 V with both inputs at 1.65 V: the part's recommended supply starts at
+  4.5 V and its inputs stop 2 V below the rail.  Every number of the loop had been computed and
+  asserted; the op amp's own operating conditions had not been read.  The schematic generator
+  must assert, for each op amp, rail >= minimum supply and every input's quiescent voltage inside
+  the common-mode range, from numbers typed from the datasheet beside the part.
+- **A class-B output stage needs diodes in its current limiter** (op-amp board, found in
+  simulation before the board was drawn). The 741's limiter (a sense resistor in each emitter and a
+  transistor across it that steals the drive) assumes a class-AB stage whose two bases sit a volt
+  apart. With the book's bare class-B pair the bases are tied, so while one half conducts the idle
+  sense transistor's base sits a Vbe above its collector: the junction conducts, dumps current into
+  the drive node that the 12 k pull-down cannot sink, and the negative swing collapsed from -14 V to
+  -9 V. A 1N4148 in series with each sense transistor's collector (anode toward the drive node)
+  blocks it and costs nothing at the limit, which sits 1.25 V away from OUT. Simulate the limiter
+  shorted and swinging, not just at rest; and when a protection circuit is added to a textbook
+  circuit, give it its own box on the board and say in it that it is a safety feature.
+- **A lesson about budgets**: adding six parts to a finished 100 x 100 mm layout cost a whole
+  re-plan of the right-hand third (feed, return, switch, divider, loops) and raised the hop count
+  from three to nine. Decide the protection before the floorplan. (op-amp board)
+- **Look for instability at more than one DC level.** A class-B output's loop gain is lowest inside its dead band. In
+  the model the uncompensated amplifier is quiet with the output at 0 V and oscillates at 10 V p-p with it at 3 V. A
+  stability test at rest, or a handbook exercise that says "watch it ring" without saying where the output sits, sees
+  half of it. (op-amp board bring-up plan, 2026-11-15)
+
+## Comparators, level shifting and dividers
+
+- **A comparator has a floor; put it in the budget** (CostasLink, 2026-10-09, Response 6).  A fast
+  comparator decides nothing below about twice its offset plus hysteresis (20 mV for a TLV3601).  Refer
+  that to the antenna through the chain's gain and compare it with the noise-limited threshold: the
+  CostasLink receiver as first drawn was deaf 17 dB above its noise.  Balance the two with RF gain (a
+  second gain block is 0.3 ns) and give a sensitive path its own baseband gain; then every range table
+  takes the shorter of the noise limit and the floor.
+- **A divider to the negative rail is a level shift.**  A current amplifier's output centred on 1.65 V reaches 0 V
+  through R1 from the output and R2 to -5 V with R2 x 1.65 = R1 x 5 (3.3 k and 10 k): gain 0.75, a 2.5 k source, read at
+  an ADC's or a scope's high impedance.  It fitted where a difference amplifier did not. (AMOD-C, AMOD-M and AMOD-B, 2026-10-28)
+- **An ADC ID divider referenced to the ADC's own supply is ratiometric:** choose values so every 1% corner stays at
+  least 0.01 inside its window, and reserve future values (and the mirrors for a second family) at once. (GPiBridge rev B, 2026-11-21)
+- **Why a differential amplifier stays ahead of single-ended window comparators**: each window compares one leg with
+  a DAC's voltage, so the leg's common mode is a threshold error; the amplifier's common-mode loop pins it, where a
+  demodulator's own output common mode is loosely specified and drifts. (CostasLink-FMC, 2026-11-26)
+- **An AC-coupled Schmitt squarer and a logic source**: 3.3 V logic from a 50 ohm source into a 50 ohm termination is
+  1.65 V peak to peak, 0.825 V either side of the bias; against the worst-case window of a 3.3 V Schmitt buffer that
+  left 0.10 V. Work the margin at each supply corner with the bias moving with the supply, not all the worst cases at
+  once (which gave 0.055 V and is not a real corner). (CostasLink-FMC, 2026-11-26)

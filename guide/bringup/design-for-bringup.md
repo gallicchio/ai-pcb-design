@@ -1,0 +1,290 @@
+# Designing a board to be brought up
+
+## Design for test and remote control
+
+- **Remote first: anything a jumper, a DNP option or a re-cabling would set, set it from software instead** (Jason,
+  2026-10-29: "I spend more time away from the bench than at it, and having remote control of these things is generally
+  better than requiring me to come in").  CostasLink rev A's loop sign needed two jumpers moved by hand, and every test of
+  its night needed a cable moved (its REVB "Quality of life" rows are the worked list).
+  - **Pins are not the obstacle.** Static settings go on an I2C GPIO expander (8 outputs for under $1, no host pins) on a
+    bus the board already has. Fast signals stay on the host's pins.
+  - **Defaults:** an expander's outputs come up as inputs, so pull resistors give the safe or usual setting at power-up.
+    The board then works with no firmware, as with a jumper.
+  - **Read it back:** read the state back (the expander's input register) and log it with every measurement.
+  - **Use the right switch for each kind of signal:**
+    - a logic choice (a sign, a source select): a logic gate (XOR, 2:1 mux), with no resistance question at all;
+    - DC and up to some 100 MHz (terminations, gain and bias resistors, a reference clock): an analog switch (1-5 ohm,
+      a few pF);
+    - RF (loopbacks, terminations, monitor routing): an RF switch, at 0.5-1 dB and 30-50 dB of isolation.
+  - **Where a switch is a bad idea:** a jumper stays where a switch would cost what matters. For example: ahead of an LNA,
+    where its loss is noise figure; in a precision reference; in a power path or a safety choice. Write the reason beside
+    it.
+  - **DC levels too: a monitor mux to a DVM jack** (Jason, 2026-10-29: "if it's a few dollars to analog MUX every interesting
+    signal down to a few connectors for DVMs, if we don't need to monitor things simultaneously, that would have made finding
+    the high resistance path into the USB plug much faster").  CostasLink rev A's 5 V input path lost 192 mohm from VBUS to
+    +5V_RF (its REVB row 2), and finding which part took it meant probing by hand.
+    - **What to route:** every interesting DC node.
+      - each rail at its source and at its far load;
+      - both sides of each part in a high-current path (fuse, FET, ferrite, connector), as Kelvin taps;
+      - each bias and reference (V_MID, the DACs' outputs, the FDAs' Vocm, the comparators' thresholds);
+      - each regulator's input and output.
+    - **The mux:** a dual 16:1 analog mux, ideally one on I2C. For example the MAX14661 takes +-5.5 V signals on a single
+      supply; check its stock at design time. A dual mux puts any two of the 16 nodes across the meter, so a drop is read
+      differentially, with no ground error.
+    - **Where it goes:** to a two-terminal DVM jack (banana or a 2-pin header), and to a spare channel of the board's own ADC
+      for unattended logging.
+    - **Why the mux's resistance doesn't matter:** a 10 Mohm meter makes its 10-100 ohm irrelevant. Its nA of leakage is also
+      nothing on a low-impedance node.
+    - **Nodes over the mux's range:** a precision divider ahead.
+    - **Never mux a node whose leakage or capacitance matters:** a high-impedance node, a loop filter, a fast or RF node.
+      Buffer it first, or leave it out.
+  - **Currents too:** a current monitor on each rail that feeds a separate section, on I2C (INA226 class, a few mohm shunt). The
+    bench supply's one number cannot say which section draws what, or which part is hot.
+  - **For RF boards, give the board ways to test itself without hands:**
+    - an internal loopback through a fixed pad, with a 50 ohm load on each port, so calibration and leak tests run any
+      time;
+    - each amplifier's enable on a control line;
+    - a selector that routes the monitor taps to one analyzer jack and one or two scope jacks.
+- **Rails at a glance.** An LED per rail, and an "in range" indication where it matters
+  (GPSDO P40, REVB #6). Drive the LEDs so that they do not load a quiet rail.
+- **Give the board a way to see itself.** A spare core sampling its own pins into a VCD
+  is a logic analyser with no wires, and it answers "how do I probe this?" for most
+  problems.
+- **Let the firmware read its own rails** (GPiBridge rev A, `bringup/REVB.md` 1.2). An MCU's
+  spare ADC pins cost a divider each; left unconnected, the only way to a rail is a hand on a
+  probe. Route VBUS, each switched rail and the core supply to ADC pins and report them in the
+  status command. Until then the chip's temperature sensor, read against the ADC's reference,
+  gives the 3.3 V rail to about 5 % with no pin at all (RP2350: 0.706 V at 27 C over the rail).
+- **Two of your own boards are each other's test fixture: give the firmware a raw mode**
+  (GPiBridge `++t raw`, `bringup/run.py pair`). One board asserts each line alone, the other
+  must read exactly that line, then the other way, in every driver mode. That walks every
+  driver, receiver and connector joint of both, and names an open joint, a bridge or a
+  connector turned round by contact number. A lone board's self-test sees its own receive
+  paths and shorts; it cannot see the far side of its connector's joints.
+- **Count the visits at design time, and design them away.** With two generator channels and four scope channels a
+  twelve-tile board is four to six unattended visits; every switch a test must flip is a sitting; every output that
+  ends on a terminal needs a part before it can be judged. What these boards would have saved (their `REVB.md`,
+  section 2) (AMOD and RF-MOD bring-up plan, 2026-11-15):
+  - a bench power header, and a way to read one tile's current (here: a hand-made USB-C lead, and a "walk" of the
+    slide switches with a person present);
+  - rail access on every powered board (three of the seven have none);
+  - one line that turns every tile on, beside the students' slide switches;
+  - a divided monitor jack on every driven output (bridges, the class-D amplifier, the phases);
+  - a looped pair of host lines and a row of pads by the plug.
+- **A board with converters should test itself through a few cables, and in the next revision through none.** (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
+  - Three short SMA cables (DAC 1 OUT to ADC A IN, DAC 2 OUT to ADC B IN, CLK OUT to CLK IN) turned everything except
+    absolute calibration into a visit that needs a supply and two USB cables: transfer line, noise, spurs, capture
+    timing, cross-talk, every clock through the output buffer and the input comparator.
+  - **Design for it:** an output's full scale equal to an input's (here +-1 V into 50 ohm both ways), the jacks side by
+    side on one edge, a frequency counter in the FPGA on every clock input, a multiplexer that puts any clock on the
+    clock output, a PHY whose loopback returns the MAC's frames.
+  - **What a loop cannot say:** which half an error belongs to, and the volts. Keep one visit with a generator and a
+    scope for that, and plan it after the loop has run.
+  - **In the next revision the loops are switches on the board** (off at power-up), so the self-test runs in the
+    enclosure with nothing plugged in.
+- **A board that its USB cable also powers cannot be power-cycled from the PC.** Here the bench input and USB are
+  joined by a P-FET: switch the supply off and USB takes over without a blink, and the PC's hub keeps its 5 V on. So
+  the cold-boot test and the power-on scope shot need the cables pulled by hand. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
+  - **Design:** a load switch after the two inputs join, on a spare pin of the USB bridge, held on by a pull-up.
+  - **Until then:** with USB out the supply's current is the witness: a board that configured itself from its flash
+    draws more than a blank one.
+- **For the meter, give a series resistor whose drop is a lesson a loop at each end.** The bias current is 2 mV
+  across the 1 k input resistor; rev A has a loop on the base side only, and the other end is a screw head. (op-amp board bring-up plan, 2026-11-15)
+- **A board can measure its own analog chain, and found the slewing stage that way** (2026-11-16 night, the tutorial's
+  `ets.sv`).  Every sample clock is an FPGA output, so the PLL's dynamic phase shift (0.25 ns steps at a 500 MHz VCO)
+  moves the ADCs' sampling instant against a repeating DAC waveform: DAC -> cable -> ADC at an effective 4 GS/s, both
+  channels at once (0.02 ns apart), with no scope.  The same night a lock box through the cable measured the loop's
+  delay (14.2 samples) from its oscillation and matched 1/|1+L| within 0.1 dB.  Keep sample clocks on FPGA outputs
+  that a PLL can drive, and plan bring-up tests that use the board on itself before the bench instruments. (ECP5-2ADC-2DAC board A)
+
+## Test points and monitor taps
+
+- **Plug in; don't solder or hold.** Jason does not want to solder wires or hold probes
+  to debug. Provide labelled test points with ground clips nearby, U.FL monitor taps for
+  signals worth scoping, and headers that take standard probes (ECP5 R17, GPSDO P2).
+  He has many USB scopes, and wants to plug one in and walk away. So: **lots** of taps,
+  on every analog node worth a look (GPSDO r45, REVB #19). And since 2026-11-07, every
+  test point is a jack (next bullet but one).
+- **A monitor tap's series resistor is its divider and its load** (GPSDO r45).
+  - 450 Ω is a 10× probe into a 50 Ω scope, and loads the node with 500 Ω.
+  - 1 kΩ is ÷21, and loads it with 1 kΩ.
+  - A series capacitor keeps a biased node's DC (and keeps a 50 Ω scope from
+    pulling current out of a rail).
+  - **Never tap a node whose amplitude sets a timing**, such as a comparator's or
+    squarer's input behind a series resistor. Plugging the scope in would move the
+    thing measured. Tap the low-impedance side.
+  - **Follow a tap's DC path into the scope.** A 50 Ω input, and the ADALM2000's 1 MΩ,
+    are DC-coupled. GPSDO rev B first tapped each channel on the GATE side of its 10 nF
+    coupling cap, where the only DC is a 1 MΩ replica bias: plugged in, the scope pulled
+    the gate's bias from 1.5 V to 2 mV (50 Ω) or 0.75 V (1 MΩ) and the channel stopped
+    squaring. Found while writing the bring-up on order day; moved to the SOURCE side of
+    the cap, where at 10 MHz the waveform is the same and the DC lands on the 51 Ω and
+    2.2 kΩ. A tap on any node whose DC is set through a high resistance needs the
+    coupling cap between it and the node, or a series cap of its own.
+  - U.FL is rated for 30 matings, MMCX for about 500.
+- **Every test point is an MMCX jack; U.FL only where there really is no room for
+  MMCX** (Jason, 2026-11-07, after the OWLternating Current rev A bench: "I hate
+  soldering little wires and clipping a ground clip to one little wire and a probe clip
+  to the other little wires. This is annoying, time consuming, and they keep falling
+  off when unattended."). Rev A had six rail test points as pads; one had a wire soldered
+  on, the hooks slid off twice, one landed on the wrong pad, and two ramps aborted on
+  readings that were the hook, not the rail (`bringup/REVB.md` 1.1 there). A jack carries
+  its own ground, so a probe adapter or a coax to the scope plugs in and stays. Label
+  each with the net name in silk. **In the production run leave the jacks unpopulated**;
+  the bare footprint is then an ordinary test pad. This supersedes the 2026-10-10 rule
+  ("If they are there for brief, one off probing, they can stay as pads. If I would have
+  to hold something for more than a few seconds, make them U.FL."): the hold-time test
+  now only decides MMCX against U.FL where space is tight, never jack against pad.
+  - And anything a computer-controlled instrument will log is a jack even when a meter
+    would do (CostasLink Prompt 35: the lock detects, the switch control, the log amp and
+    the seven rails went from pads to U.FL / MMCX, the rails' pads kept "at least in
+    addition").  A jack drawn late on its sheet gets explicit references, so no hand
+    anchor moves.
+- **Tap the node nothing else reaches.** GPSDO rev B's first tap per channel was on the
+  input, which a tee at the channel's own SMA already shows for as long as you like. The
+  edge the sampler actually takes, the squarer's output, had no access at all; the
+  handbook said "The squared signal has no test point". Rev B taps it: 1 kΩ with its pad
+  on the track, the U.FL 2.5 mm from the helper clock and 6 mm from the squarer's input.
+
+## Bring-up plans and documents
+
+- **A picture beside every place a bring-up step names** (Jason, 2026-10-10: "include a
+  thumbnail around the 3D render so that I can easily find the reference on a crowded
+  board, which sits on a crowded desk. Double check that the reference is actually next
+  to the component or probe point you want me to probe.") Cut each from the board's own
+  3D render (`kicad-cli pcb render --side top --quality high`; the opaque area, alpha
+  over 128, is exactly the board, so board mm map straight to pixels): a small whole
+  board with a red box, the zoom beside it, the part or pin circled and the words the
+  board prints for it boxed, drawn the way the board sits on the bench. Generate them in
+  the build from a list of (designator, pad, printed words), and fail the build unless
+  each spot's words are beside it AND nearer it, from the words' centre, than any other
+  part of its kind (another test point, U.FL, jack, pin of the same header). GPSDO's
+  `gen/handbook_figs.py`: the first run found a test point whose letter had silently
+  stopped printing when its net was renamed.
+- **Read the DNP flag before saying what is fitted.**
+  - A part drawn on the schematic is not a part on the board.
+  - GPSDO's pps jacks draw a 51 Ω terminator, marked DNP. Round 44 called the
+    inputs terminated and dropped a test that works.
+  - `excluded_from_assembly.csv` answers the question in one grep (GPSDO r45).
+- **Bring-up order** in a `HANDBOOK.md`: current-limited bench supply first, then each
+  rail, then the programmer, then the first firmware, then the interfaces (ECP5 §4, GPSDO
+  P39).
+- **Say exactly what to buy and what plugs where** (GPiBridge `BRINGUP.md`). Name the
+  probe and its cables, give each stage's connections and what the agent does then, and
+  start with a partner both ends of which are scriptable: a Prologix in device mode for a
+  GPIB board. Jason asked "what do I buy, and how do I connect it" before anything was
+  built.
+- **A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk**
+  (CostasLink `BRINGUP.md`, 2026-10-09): stages in order, each with its connections, measurement,
+  pass condition and what to do if it fails, and a last table that says which stage answers which DOA
+  item and what the fallback is.  An accessory from AliExpress has a spec table on its page or none
+  at all (the 5.8 GHz "SAW + LNA" module had none): write the assumed numbers into the budget as
+  assumptions, and make measuring them a step of the plan.  An external PA with 40 dB of gain wants a
+  pad on its input: the board's +10 dBm would drive it 17 dB into compression.
+  - **And measure them on a VNA before the board arrives, if one is within reach** (CostasLink Prompt 42,
+    2026-10-24, the boards in transit): the "SAW + LNA" module assumed at 15 dB measured 29, the "40 dB" PA 46,
+    the 10 m cables 10 dB each at 5.8 GHz where the budget had 5 dB of LMR-200, and two of four grid antennas had
+    their feeds turned against their bars.  Each changed a step of the plan (the PA's pad, the frequency plan,
+    where the amplifiers sit).  Two antennas measured as a pair give the board a link whose loss and delay are
+    known to a dB and 0.1 ns before it is powered: calibrate the receiver's level scale against that, not a
+    generator.  Measure the fixture (the pad chain with no device) before every de-embedded campaign, check a
+    recalled calibration on a thru after a power cycle (S21 against S12), and let the plan quote the `.s2p`
+    files by name: the pads' values are files too.
+
+## The table of tests
+
+- **One table of tests, read by everything** (`guide/build-system/`'s one source of truth, at the bench). Each test names its
+  jacks, its stimulus, its model and its limits; the cards, the measuring tool, the pictures and the rehearsal are all
+  made from it. A jack that does not exist, or a visit that needs more channels than the bench has, fails a test on the
+  PC instead of confusing a person at the bench (three cross-tile jack names were wrong in the first draft). (AMOD and RF-MOD bring-up plan, 2026-11-15)
+- **Working each block's expected numbers out of its netlist is a design review; do it before the order.** (AMOD and RF-MOD bring-up plan, 2026-11-15)
+  - Writing the 555 tile's test found that its CV jack, DC-coupled to the control pin through 2.2 k with a 51 ohm
+    termination to ground, drags the thresholds down: the tile will not run at the frequency its silkscreen prints.
+    The oscillator tile's "at 0 V" turned out to mean "with a source holding the jack at 0 V". Both were found three
+    weeks after the boards were ordered.
+  - **So: the bench's test table is an order gate**, as the first firmware is (`guide/firmware/`, "Firmware before ordering"). For each block: what goes
+    in, what comes out, from which parts, within what limits.
+  - **A terminated control input is a load on what it controls.** For every DC-coupled input, work out the node with
+    the jack open, with a 50 ohm source at 0 V, and with a high-impedance source.
+  - **Print each input's resistance beside its jack.** A generator set "into 50 ohm" puts twice its setting on a jack
+    that is not terminated.
+- **Every connector gets a test before the order, not a line saying "later gateware".** This board's first plan left
+  HDMI, the second USB port, the microSD socket and the Ethernet data lines untested. Writing those tests took an
+  evening and found two things the order could have used: the generated constraints pull the USB lines up inside the FPGA,
+  and no one had checked which pins take a DDR register (the one bank that does not was found by the first gateware,
+  after the order). (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
+  - **Small tests are enough:** a card answers in SPI mode over four of its lines; a USB port is proven electrically by
+    asserting the pull-up and watching the host's reset and packets on both lines, with no USB core; a monitor's
+    EDID reads over two bit-banged pins; frames written by the PC go out and come back through the PHY's loopback
+    with their CRC checked in hardware.
+- **A test runs where its part is in specification, and the plan names the supply it runs from.** A pin audit found
+  three motor and coil drivers below their minimum supply on USB alone (a Schottky's drop from 5 V). The bring-up's
+  tests of those tiles had been written for USB alone too, so a pass or a fail would have said nothing. Write each
+  test's supply into the test (here a second supply output on the barrel jack, set by the tool only for that test and
+  returned to 0 V), and read the rails again with every tile on, where a shared inverter is loaded hardest. (2026-11-16)
+
+## The simulated bench
+
+- **Bring the board up on a PC before it has power** (GPiBridge Prompt 12, 2026-11-15: "If there is
+  any firmware for this project, write it and simulate it as best you can before connecting any
+  hardware. This includes one-off things just for the bringup process."). The evening before the
+  first board was plugged in found seven firmware faults, none of which the existing host tests
+  could see (GPiBridge `bringup/REVB.md` section 2). What found them:
+  - **Put the firmware behind a pseudo-terminal** (`firmware/test/sim_board.c`): everything above
+    the vendor SDK, on a model of the chips at its pins, answering on a pty that stands for its
+    USB serial port. Then the real host software runs against the real protocol code:
+    lab-instrument-control's `Link` and its HP 33120A driver found that a data line over 8192
+    bytes was dropped (a 16,000-point waveform is 32 kB). Test the longest message the host
+    library really sends, not the longest the test author thought of.
+  - **Run each bring-up step against it, with faults planted** (`pytest bringup/`): a good board
+    must pass and each fault (no 5 V, a switch stuck on, an open joint, a bridge, a connector
+    turned round) must fail the step that is there to catch it, by name. A step that has never
+    failed in simulation will not be believed when it fails at the bench.
+  - **Several simulated boards on one simulated cable, counting bus fights.** Two adapters,
+    both started by USB, drove IFC against each other before the test had begun: the firmware
+    now looks for another controller before it takes the bus. Count every moment two drivers
+    oppose on a line, and require zero.
+  - **Assert "nothing was touched" as well as "the right thing happened".** The check "this
+    board asserted no line while it looked" found that the pads' pull-downs made a listening
+    SN75161B assert NRFD, NDAC and SRQ for the moment its 5 V came up. Order pulls and power
+    switches so that a powered receiver never sees a floating or wrong-way input.
+  - **Read every early-return path of a function that drives pins.** `gpib_serial_poll()`
+    skipped its transfer with the bus off, then ran the lines that end one, into unpowered
+    chips. Plant the bug back to prove the new test sees it (376 breaches).
+- **The first bugs a board finds are in the code no simulator runs** (GPiBridge A1, 2026-11-16). Every
+  protocol, pin and bring-up step had run against the firmware on a PC; the board's first morning
+  found two bugs, both in `main.c`'s start-up, watchdog and flash code, which the simulator stubbed.
+  List the unsimulated code in the firmware's README, and give each of its paths a bench check that
+  runs on day one: a setting written and read back across a reboot **from a fresh power-up**, three
+  deliberate reboots in a row, and the crash failsafe made to fire on purpose (`++t crash`).
+- **Rehearse the whole bring-up on a simulated bench before a board is touched.** (AMOD and RF-MOD bring-up plan, 2026-11-15)
+  - Each tile is its own model; the simulated scope has eight bits, clips and has noise, so the autoranging and the
+    fits are exercised too. A good board must pass everything, and boards broken on purpose (a dead tile, half the
+    gain, a shifted resonance, two cables swapped, a silent host) must fail the right tests.
+  - What it found here: an edge detector that counted a noisy edge several times (use hysteresis), a delay estimate
+    that failed on a ringing step (correlate the waveforms instead of timing one crossing), and a planted fault that
+    could not show (swapping two channels that carry the same signal).
+  - It cannot show that the models are right. Say so in the plan.
+- **Run the bench procedures against the RTL, live.** The driver that will talk to the board talks to the simulator
+  through two named pipes (`guide/bringup/`), and the procedures run on top of it, branching on what they read. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
+  - **The transport owns time:** its `sleep()` shortens every wait by one factor and its `time()` runs that much
+    faster, so timeouts keep their meaning; the counters' gate is a parameter.
+  - **The bench is knobs:** which source each input's cable comes from, the jumpers, a card, a host, a monitor, a
+    link. Models of what sits on each connector need only the behaviour the test relies on, but that part true (a card's
+    CRC-16, a host that resets the bus, a PHY on its own clock).
+  - **What the first run found:** a frequency counter's first gate after a clock is switched straddles the switch
+    (read the second); a detached USB port with a host's pull-downs is "both lines low" too (zero the reset timer after
+    attaching); resynchronising a serial protocol means discarding what the board already sent.
+- **Play the plan's own calls through the driver into the RTL.** The bring-up's test table lists every call it will
+  make on the host. A test makes each of them, in order, through the real driver into the simulated FPGA with a model
+  of that board's tile plugged in. It proves the plan, the driver and the gateware agree before a board is there; it
+  took two minutes to run and an hour to have. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
+- **Tooling:** (op-amp board bring-up plan, 2026-11-15)
+  - A Python signal handler that raises does nothing while a ctypes library (ngspice) holds the thread, and the
+    exception is swallowed if it lands in one of the library's callbacks: `timeout` did not stop a stuck simulated
+    run. Use `timeout -s KILL` on rehearsals, and install the "supply off on SIGTERM" handler for real benches only.
+  - A slow scope sweep of a circuit that rings at megahertz costs a transient simulation millions of steps. The
+    simulated scope simulates 100 us finely and samples that repeatedly; the real scope aliases it anyway.
+  - A scope trace that is flat must not be zoomed into its own noise by an autoranging loop, and a DC level can be
+    cancelled by the scope's offset only as far as that volts/div allows (SDS2104X Plus: +-2 V up to 100 mV/div,
+    +-20 V up to 1 V/div). Read DC levels in two looks, coarse then offset, and stop zooming at a floor.

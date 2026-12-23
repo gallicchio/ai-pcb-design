@@ -1,0 +1,92 @@
+# Firmware and gateware
+
+Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Firmware is part of the design](firmware-and-gateware.md#firmware-before-ordering)
+- [Vivado drops the tristates inside an IP Integrator module reference](firmware-and-gateware.md#fpga-tools-and-constraints)
+- [An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks](firmware-and-gateware.md#bring-up-gateware)
+- [A safety check that runs only between transfers is not one](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)
+- [Generate FPGA constraints for differential inputs from the pin plan](firmware-and-gateware.md#fpga-tools-and-constraints)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Run-time code gets the board's numbers from a generated module: [build-system/generators-and-build.md](../build-system/generators-and-build.md#one-source-of-truth-per-fact)
+- Bring the board up on a PC before it has power: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#the-simulated-bench)
+- Never loosen a firmware test's bound to make it pass: [verification/gates.md](../verification/gates.md#gates-added-on-dronechirp)
+- Every line that turns power on needs a resistor that holds it off with its driver blank: [power/power.md](../power/power.md#fail-safe-enables-and-cut-offs)
+- An ADC ID divider referenced to the ADC's own supply is ratiometric: [analog/accurate-analog.md](../analog/accurate-analog.md#comparators-level-shifting-and-dividers)
+- Never route flight-critical wiring through a payload board: [planning/before-the-schematic.md](../planning/before-the-schematic.md#payload-safety-and-radio-silence)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 29 | 16 KB (~4k tokens) | 2026-12-01 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Firmware and gateware](firmware-and-gateware.md)
+
+**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (2 rules)
+
+- Firmware is part of the design
+- Write the experiment's gateware before ordering too, and read its reset state against the board
+
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (5 rules, newest 2026-12-01)
+
+- Run the host's driver against the RTL
+- Test the pin layer against the datasheets on a PC
+- Check the protocol with somebody else's decoder
+- When a netlist puts a new output on a pin that was unused, grep the init code for that pin
+- Read what a vendor library writes to a flash's status registers before trusting its block protection
+
+**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (3 rules, newest 2026-11-19)
+
+- A bus adapter's write must wait as long as a busy instrument does
+- A host tool must set every option of a shared adapter it relies on
+- A protocol copied from another product copies its dead ends
+
+**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (3 rules, newest 2026-11-19)
+
+- RP2350 and the Pico SDK (2.1.1), two traps found on the bench
+- Test every way in that the documents name, on the board as it runs
+- Open-drain on an RP2350
+
+**[FPGA tools and constraints](firmware-and-gateware.md#fpga-tools-and-constraints)** (6 rules, newest 2026-11-25)
+
+- FPGA tool facts that cost hours
+- The bench PC's `PATH` hides the system's tools behind a vendor's
+- Vivado drops the tristates inside an IP Integrator module reference
+- FPGA tool facts (`guide/firmware/` has the earlier ones) (ECP5-2ADC-2DAC bring-up plan, 2026-11-15): - `ecppll` fits only its first output exactly
+- Read a generated constraint file against each pin's job
+- Generate FPGA constraints for differential inputs from the pin plan
+
+**[Bring-up gateware](firmware-and-gateware.md#bring-up-gateware)** (2 rules, newest 2026-11-16)
+
+- Gateware written for a bring-up should need the least of its host
+- An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks
+
+**[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (5 rules, newest 2026-11-22)
+
+- Tell an open pin from a divider with the pad's pulls
+- A board that can see a switched supply checks it before driving the chips it feeds
+- Let firmware act on sense pins only for IDs it knows,
+- A safety check that runs only between transfers is not one
+- A rail-good gate must use readings taken after the rail came back
+
+**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (3 rules, newest 2026-11-26)
+
+- An expander can't update a 10-bit word in one write,
+- Leave the expander's pins as inputs at power-up (0xFF),
+- Test the write order in a host model
+<!-- index:end -->

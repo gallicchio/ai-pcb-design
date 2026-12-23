@@ -1,0 +1,347 @@
+# The JLCPCB package and the order
+
+What the fab can make, the BOM and its cost, the order form, the release folder and the fab's review.
+
+## JLCPCB capabilities and limits
+
+- **JLCPCB options that constrain a design** (read on their capability and help pages,
+  2026-10-07, for the Halloween board; re-check, they change):
+  - **Colour decides the assembly service.** Economic PCBA does 4-layer boards in green
+    only; purple, black or any other colour on 4 layers means Standard PCBA, whose
+    smallest single board is 70 × 70 mm. Smaller boards go on a panel, or ride as
+    break-away tabs on a bigger one.
+  - **An assembled panel stays inside 250 × 250 mm.** JLCPCB accepts bigger "at the
+    customer's risk": it warps through two reflows, and an engineering question follows.
+    Plan a multi-design panel inside it from the start; turn a tall board 90° if that
+    is what fits (OWLternating Current: 323.6 × 154.2 mm became 245.2 × 223.2 mm).
+  - **Standard PCBA loads a feeder for every Extended code** ($2.70 each on ECP5's real
+    cart, 2026-10-08: 49 codes, $132.33; see "Itemise it as JLCPCB's cart does, and
+    calibrate every line on a real order"). Corrected by that cart: the help pages of
+    2026-10-07 had been read as $1.53 for every distinct part, Basic or Extended alike,
+    the Extended-only fee being Economic PCBA's. Every Extended code merged saves it.
+  - **Locating posts.** JLCPCB's own drawing of a part can put its posts somewhere other
+    than the maker's land pattern does (the MSK12C02 slide switch: 0.30 mm further from
+    the pins). Make each hole take both, and check every NPTH post against their drawing.
+  - **2 oz outer copper** on multilayer boards: the solder-mask dam needs 0.20 mm
+    between pads (0.10 mm at 1 oz), and the minimum track and gap is 0.15-0.16 mm (design
+    to 0.2 mm). Inner copper is 0.5 oz unless ordered; 2 oz inner has been tied to the
+    JLC3313 stack-up, which changes every impedance.
+  - **Measure the mask dam between an RF pad and a ground land on the plotted gerbers**
+    (DroneChirp-TXR's B8666 SAW, 2026-12-09). Since the June 2025 LDI upgrade JLCPCB opens the
+    mask 1:1 with the pads, and the bridge minimum is 0.10 mm (green, 1 oz; 0.13 black or white).
+    A small RF part whose maker's land leaves 0.06-0.10 mm between a signal pad and a ground bar
+    has no dam, or one a few microns over the rule, and one solder bridge shorts the filter. Read
+    the F.Mask and F.Paste flashes back, find the narrowest signal-to-ground dam, and if it is
+    within about 0.02 mm of the minimum make the lands solder-mask-defined (a negative pad mask
+    margin, the paste margin to match) down to the part's own terminal size. That leaves the
+    copper, and any EM-verified line into it, unchanged. The B8666 went from 0.1025 to 0.125 mm.
+  - **Lead time:** a 4-layer board takes 2-5 days, Standard PCBA at least 4 more, and
+    parts not in stock 9-15 days of global sourcing. To the US, DHL and FedEx Express
+    are for corporate accounts; individuals get UPS Express Saver (DDP, 4-5 business
+    days). Plan on about two weeks from order to door.
+  - **Duty:** DDP pre-collects a flat 35 % on PCBs and assembly, 40 % on 3D prints.
+    JLCPCB's own table (news page, March 2026; tariff FAQ updated September 2026): PCB 35 %,
+    SMT 35 %, a stencil ordered on its own 90 %, CNC and sheet metal 40-90 % by material.
+    They set the rate "based on the product type and material", not on the usage Jason
+    picks at checkout, and "reserve the right to replace the HS code to match the actual
+    product". The field is the form's **Product Type**: Industrial/Consumer electronics,
+    Aerospace or Medical; every board of Jason's so far is Industrial/Consumer electronics.
+    So the usage choice is a truthful description for the declaration, and
+    no truthful choice is cheaper than another: pick the board's real primary use (Jason's
+    boards are all research, teaching or hobby; the Halloween board is a child's
+    decoration), never a category picked for an exemption (ECP5 P38, 2026-10-08).
+  - **JLC3DP** prints SLA, MJF, SLS and FDM (8001 resin is clear or translucent) but
+    nothing glow-in-the-dark; JLCCNC mills acrylic (polished edges on request) but
+    nobody in the group laser-cuts it.
+
+## Holes and slots
+
+- **A hole under another part's body: tent its ring on that side.** The USB-C's slots and peg hole lie under the
+  GPIB plug's standoff plate, which rests on the back. With the back ring under mask, solder that runs down the slot
+  cannot stand proud and tilt the plug. (GPiBridge rev B, 2026-11-21)
+- **JLCPCB's slot rules:** no unplated slot under 1.0 mm wide, and a plated slot should be at least twice as long as
+  it is wide. A connector peg's slot drawn by its maker can fall under both: use a round hole the peg fits. (GPiBridge rev B, 2026-11-21)
+
+## Paste layer
+
+- **Paste:** check the paste layer. Every pad that needs solder has an opening; test
+  pads, fiducials and edge contacts usually do not; a large exposed pad gets a
+  window-pane pattern (about 50-70 % coverage) so the part does not float (Rosenberg).
+- **A library footprint can be right in copper and wrong in paste.** KiCad's Samtec FMC footprint matches the
+  drawing but has pad-sized paste apertures; Samtec asks for larger ones so the solder charge touches paste.
+  Check the paste layer of every connector with solder charges or balls against the maker's stencil drawing. (CostasLink-FMC, 2026-11-25)
+
+## Panels and two-sided assembly
+
+- **Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm.** A small board with parts
+  on the back goes on a panel ("Panel by JLCPCB" switches to Standard PCBA). V-cut wants copper 0.4 mm from the cut:
+  with 0.3 mm edge clearance, ask for mouse bites, and say where tabs must not go (connector mouths, a peg near the
+  edge). (GPiBridge rev B, 2026-11-21)
+- **JLCPCB counts panels, not boards:** with "Panel by JLCPCB" the quantities on the form are panels, and so is the
+  assembly minimum. A 2 x 3 panel of a small two-sided board makes the smallest order 30 boards, 12 of them
+  assembled, and every stock and cost line must count boards from panels. (GPiBridge rev B, 2026-11-21)
+
+## Through-hole and hand-soldered parts
+
+- **Nothing hand-soldered, except a host socket that costs more than a few dollars to
+  have fitted.** Every part is assembled by JLCPCB, through-hole included (SMAs, RJ45, DIP
+  switch, 2.54 mm headers at their own lengths, Pmod sockets) (ECP5 P26: "I don't want to
+  hand solder anything"). The exception (GPSDO rev B's J4001; CostasLink Prompt 15, Jason:
+  "if it costs more than a few dollars to have JLCPCB solder the raspberry pi connectors,
+  I'll do that myself. I'd like them to do SMAs and small-pin headers"): a 2x20 socket on
+  the BACK, alone there, makes the order two-sided (a second setup, a second stencil, its
+  feeder: about $38 before duty, $51 with it), so it goes in `hand_solder_bom.csv` with its
+  LCSC code to order loose, and the order is one-sided. Price it every time; when nothing
+  else is on the back and the saving is more than a few dollars, Jason solders it. The
+  same list carries what ships loose (jumper shunts, with each jumper's position).
+- **Through-hole parts: have JLCPCB fit them** (Jason, 2026-10-06, ECP5: "even if it costs
+  extra"; the one exception is the back-side host socket of "Nothing hand-soldered, except a
+  host socket that costs more than a few dollars to have fitted"). JLCPCB's THT labour is a
+  per-order fee (about $3.58, Icepi jlcbuild J1) plus a
+  per-joint rate, and every USB-C's soldered shell legs already put the per-order fee on the
+  order, so after that each through-hole part costs only its joints and its code. The SMAs, the
+  RJ45, the DIP switch, the 2.54 mm headers and the Pmod sockets go in the BOM and CPL like
+  everything else, and the cost estimate counts their joints (ECP5 `mfg/make_fab.py`).
+  - **Order each header at its own length, not as a strip to snap** (Jason, 2026-10-08, ECP5
+    build 33's preview). A 1x40 / 2x40 strip (C2337, C29952) is what JLCPCB stocks and draws,
+    so the preview showed every jumper as a 100 mm bar centred on its pin 1, running across
+    the board and off its edges, and nobody can check a placement in that. GPSDO was built
+    from strips, but the exact parts are stocked, cheaper per header (about $0.02 against
+    $0.13), and fit the footprint by pin number like any other part: XFCN PZ254V-11-02P
+    C492401, -03P C2937625, -04P C2691448, -06P C492405 (one row), PZ254V-12-16P C492425,
+    -18P C492426 (two rows). Their drawings' origin is the middle of the pins, so the
+    release's datum shift moves the CPL point there from KiCad's pin 1.
+  - A header's "value" is the jumper's name (TERM, RAILS): check its code for the pitch, not
+    the name.
+  - Say which through-hole parts are keyed (SMA, RJ45, DIP) and which the preview must show
+    pointing the right way (SMA barrels off the edge, Pmod openings off the edge).
+
+## BOM and cost
+
+- **BOM.** One line per LCSC code. "51R1%" and "51R" mapped to one part produced
+  JLCPCB's "multiple lines matched to the same part" (GPSDO P32).
+- **Annotated BOM.** Price per item and for N boards, stock with the time of the query,
+  Basic/Extended/consigned, and a note for anything to look at (GPSDO P23).
+- **Landed cost.** The US has no de minimis exemption any more. JLCPCB pre-collects duty
+  under DDP, which they band at 35-90% of the goods' value. Price boards with shipping
+  and duty.
+- **Cost estimate:** board, parts, setup, stencil, Extended fees, SMT and THT joints,
+  shipping and duty, for 1, 2, 5 and 20 boards. Note the quantity break where
+  panelising pays (Icepi P31).
+  - **Itemise it as JLCPCB's cart does, and calibrate every line on a real order** (ECP5,
+    2026-10-08: 5 PCBs, 2 assembled, $616.06 in the cart; 2026-10-09 with every option set:
+    $727.90, PCB $159.17, PCBA $566.41, depanel $2.32; the model gives $615.97 and $727.89).
+    JLCPCB's components line runs 0.66 % above the API's price breaks for the same
+    quantities, on both carts; no per-line rule explains it (attrition stacked on the
+    feeder minimum overshoots, rounding each line to the cent recovers a fifth), so it is a
+    calibrated markup (`PARTS_MARKUP`) until JLCPCB's per-line BOM page shows the cause. Fixed per
+    order: 6-layer engineering $33, confirm production file $1.05, Standard PCBA setup $51.50
+    and stencil $16.54 (both sides), hand-soldering labour $3.61, PCB assembly fixture
+    $16.54, packaging $0.51, special components $0.12, depanel $2.32. Scaled: the 158 x 119
+    6-layer ENIG board $2.64 a PCB; feeder loading $2.70 per Extended code (49: $132.33);
+    SMT $0.0017 per pad plus $1.50 a board; through-hole $0.0157 per joint; X-ray $1.65 a
+    board. Components: JLCPCB buys the parts needed plus each line's attrition (the API's
+    `lossNumber`, 10 extra 0402s) and at least a feeder's minimum (`leastPatchNumber`), at
+    that quantity's price break. Ask Jason how many will be assembled: he orders 5 PCBs and
+    assembles 2.
+  - Calibrate against JLCPCB's cart. GPiBridge (5 boards, 2 assembled, 4 layers, ENIG,
+    60 x 25.5 mm): $24.80 PCBs + $60.56 assembly; GPiBridge Lite $25.85 + $40.18
+    (2026-10-06). The estimate was about $5 low on each: it left out the through-hole
+    labour that the USB-C's soldered shell legs bring. ENIG is most of the PCB price at
+    this size.
+  - **Three buckets, from the generator** (CostasLink, 2026-10-09, `mfg/cost_estimate.py`): JLCPCB (the
+    boards, the assembly fees as the ECP5 cart calibrated them, their parts with attrition, 35 % duty,
+    shipping), Digi-Key (the consigned lines plus tax, shipping and the shipment on to Shenzhen) and
+    "other" (the bench and the field: attenuators, pigtails, antennas, power banks).  Say which lines
+    are the cart's, which the API's and which a model with a range, and where the money could move
+    (an Extended code merged, a consignment avoided) before Jason asks.
+- **What an 8-layer, impedance-controlled order costs at JLCPCB (a real quote, DroneChirp-ECP5, 2026-12-01).** Read
+  by Jason from JLCPCB's form. Screenshot: `DroneChirp-ECP5/docs/images/jlc/jlc_8layer_price_quote_2026-12-01.png`;
+  the stack-up dialogs are beside it.
+  - **The order:** 5 bare boards, 80 x 235.5 mm, 8 layers, 1.6 mm, FR4 TG170, ENIG 1 U", 1 oz outer / 0.5 oz inner,
+    stack-up JLC08161H-7628, impedance control +-10 %, Epoxy Filled & Capped vias, smallest via 0.15 mm hole on a
+    0.25/0.3 mm pad, Confirm Production file, flying-probe test.
+  - **The price:** **$277.57** (desktop price from $272.57), built in 7-8 days, plus UPS DDP $30.40 for 0.51 kg.
+  - **The line items:**
+
+    | Item | Cost |
+    |---|---|
+    | Engineering fee | $99.00 |
+    | Stack-up fee | $50.40 |
+    | Min via hole size | $37.76 |
+    | Impedance control | $33.08 |
+    | Surface finish | $18.80 |
+    | 4-wire Kelvin test | $17.79 |
+    | Board | $15.60 |
+    | Material (TG170) | $4.09 |
+    | Confirm Production file | $1.05 |
+    | Via covering (filled and capped) | $0.00 |
+
+  - **The levers:**
+    - The 0.15 mm hole costs $37.76, and it forces the 4-wire Kelvin test ($17.79): about $55 an order. Holes of
+      0.2 mm or more avoid both, so use 0.15 mm only where a 0.8 mm-pitch BGA's fan-out needs it.
+    - The board area itself is cheap; the fixed fees dominate at 5 pieces.
+  - **Two more things the form says:**
+    - JLC08161H-7628 and -3313 are "special" stack-ups that don't allow economic PCBA (Standard PCBA only);
+    - filled-and-capped vias are free on 8 layers, as on 6.
+  - Assembly (PCBA) is on top of this.
+- **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the
+  BOM and CPL with JLCPCB's code where one exists (even at stock 0) and a consignment CSV beside them. List hand-fitted
+  mechanical parts separately (mfg/make_release.py). (DroneChirp-TXR rev B, 2026-11-23)
+
+## Order-form options
+
+- **The order form, spelled out in the form's own order** (Jason, 2026-10-09: "To minimize
+  error when I upload (over and over as we make changes)"). `FABRICATION_NOTES.txt` opens
+  with JLCPCB's order form as a list, field by field in the order the web form shows them,
+  each with the value to pick and, where it is not the default, why. Values that come from
+  the board are computed (dimensions, layers, the smallest via's option, the sides that
+  carry parts, the assembled quantity), never typed. JLCPCB's form as of 2026-10-09 (ECP5
+  `mfg/make_fab.JLC_PCB_FORM`, `JLC_PCBA_FORM`):
+  - **PCB:** Base Material, Layers (High Precision PCB 6, 8...), Dimensions, PCB Qty,
+    Product Type (Industrial/Consumer electronics, Aerospace, Medical).
+  - **PCB Specifications:** Different Design, Delivery Format, PCB Thickness, PCB Color,
+    Silkscreen, Material Type (FR4 TG135 default, TG155 and others), Surface Finish (OSP
+    new and default, ENIG; ENIG adds Gold Thickness 1 U" / 2 U").
+  - **High-spec Options:** Outer Copper Weight, Inner Copper Weight, Specify Layer Sequence,
+    Specify Stackup, Impedance Control (shown once a stack-up is chosen: No requirement /
+    +-10%), Via Covering (Tented, which the form may upgrade to Via Plugged for free: say
+    "Tented or Plugged" in the order notes when either is fine, as it is unless a via must
+    stay open; CostasLink rev A, 2026-10-17), Min via hole size/diameter (0.3/(0.4/0.45) default down to
+    0.1/(0.2/0.25)), Board Outline Tolerance, Confirm Production file, Mark on PCB (Remove
+    Mark / 2D barcode), Electrical Test, Gold Fingers, Castellated Holes, Press-Fit Hole, Edge
+    Plating, Blind Slots, UL Marking, Backdrill, Humidity Indicator Card.
+  - **PCB Assembly:** PCBA Type (Economic / Standard), Assembly Side, PCBA Qty, Edge
+    Rails/Fiducials (Added by JLCPCB: two 5 mm rails, 158 x 119 becomes 158 x 129),
+    Confirm Parts Placement, Stencil Storage, Fixture Storage, Parts Selection; Advanced
+    Options in rows: Bake Components, Photo Confirmation, Board Cleaning, Conformal Coating,
+    Special stencil, Packaging, Depanel boards & edge rail before delivery, Solder Paste,
+    Flying Probe Test, Nitrogen reflow soldering, Function test, Assembly remark. Then Stencil.
+  - **Every dialog the form raises gets its own line in the table**, with the answer and why
+    (Jason, 2026-10-09). JLC06161H-7628 raises a Reminder: "The actual thickness of this
+    stackup is 1.5544mm (tolerance +-10%), not 1.6mm ... Do you still want to select this
+    stackup?" The answer on ECP5 is Yes: no connector clamps the board edge, the
+    extrusion's slots take it, and the impedances depend on the outer prepregs only. A board
+    with an edge-clamp connector (an edge-launch SMA that straddles the board, a card-edge
+    finger) must check that connector's thickness range before answering.
+  - **Impedance Control is its own field** (2026-10-09), separate from Specify Stackup.
+    +-10% binds JLCPCB to the impedance and obliges an impedance table or diagram in the zip
+    (which net, layer, width, target); without the table the order waits on an engineering
+    question. "No requirement" still holds width and spacing to +-20%, and a specified
+    stack-up fixes the dielectric. Choose +-10% only for a line long against its edges, and
+    then generate the table from the router's widths. ECP5: No requirement (SMA feeds 8 mm,
+    MDI 20 mm; the 70 mm HDMI pairs are 0.1-0.127 mm, not drawn to an impedance).
+  - **A 0.15 mm via hole costs about $56 on 5 boards of 158 x 119 mm** (2026-10-09): the
+    0.15mm/(0.25/0.3mm) option $38.14, plus the 4-Wire Kelvin Test ($17.89) and FR4 TG155
+    ($3.81) that JLCPCB then selects by itself. Use it only where the BGA's fan-out needs it.
+    The rest of that PCB page: engineering $33, board $13.20, ENIG 1 U" $19.00, stack-up
+    JLC06161H-7628 $33.08, confirm production file $1.05: $159.17 for 5.
+  - **JLC06161H-7628 as JLCPCB's Layer Stackup dialog lists it** (2026-10-09): 1 oz outer,
+    0.5 oz inner; 0.035 / 7628 0.2104 / 0.0152 / core 0.4 / 0.0152 / 7628 0.2028 / 0.0152 /
+    core 0.4 / 0.0152 / 7628 0.2104 / 0.035 = 1.5544 mm. It is a "special stackup" that
+    Economic PCBA does not support. The other 6-layer 1.6 mm choices: -3313, -7628D, -1080,
+    -2116A, -1080A, -3313C, -1080B, -3313E, -1080C, -2116B, -2116, -7628B, -3313D, -2116C,
+    -7628A, or No requirement. Copy the dialog's layers into the board's stack-up
+    (ECP5 `pcb/board.py` had the middle prepreg 0.0076 mm thick until build 35).
+  - **Mark every value that differs from JLCPCB's default** (Jason, 2026-10-09: "so that I
+    don't accidentally pick up on the Default setting in a late-night or
+    office-hours-is-about-to-start rush"). In the notes (plain text) such a line starts with
+    `>>` and names the default to avoid; in any Markdown table that shows a default beside
+    the value to set, the value to set is **bold** and the default plain. Keep the value
+    exactly as the form spells it.
+  - The defaults are not the board's: OSP finish and a 0.3 mm minimum via on ECP5, whose
+    vias are 0.3 mm across with 0.15 mm drills, would both have been wrong. The form changes;
+    when Jason sends a screenshot, update the lists and the date.
+- **Keep the order notes in the form's exact order, and re-read the form each time Jason sends a screenshot** (Jason,
+  2026-12-01: "present the ordering options in exactly the order that JLCPCB presents them here. This will minimize
+  error").
+  - The 8-layer (High Precision) form of 2026-12-01 runs: Base Material, Layers, Dimensions, PCB Qty, Product Type;
+    then PCB Specifications (Different Design, Delivery Format, PCB Thickness, PCB Color, Silkscreen, Material Type,
+    Surface Finish, Gold Thickness); then High-spec Options (Outer and Inner Copper Weight, Specify Stackup, Layer
+    Stackup, Impedance Control, Impedance Test Report, Via Covering, Min via hole size/diameter, Board Outline
+    Tolerance, Confirm Production file, Mark on PCB, Electrical Test, Gold Fingers, Castellated Holes, Press-Fit Hole,
+    Edge Plating, Blind Slots, UL Marking, Backdrill, Humidity Indicator Card).
+  - It has no "Specify Layer Sequence" row. Choosing a 0.15 mm via raises a notice and selects the 4-Wire Kelvin Test
+    by itself.
+  - Material Type there offers FR4 TG155, FR4 TG170 and Shengyi S1000-2M TG170; no TG135.
+  - DroneChirp's `mfg/fab_notes.py` FORM table holds this order; update it, and its FORM_ORDER_DATE, from each new
+    screenshot.
+- **Surface finish: ENIG, 1 U" gold**, for any board with a BGA or fine-pitch parts, parts on
+  both sides or through-hole parts: OSP is flat too, but each reflow and the wave or hand
+  soldering consume it, it keeps months rather than years, and test pads under it do not
+  probe well. 2 U" gold is for gold fingers and other wearing contacts.
+- **Order number.** (Superseded: since May 2026 JLCPCB prints none by default and asks
+  for no `JLCJLCJLCJLC`; choose "Remove Mark", see "No order number".) Before then,
+  JLCPCB printed its order number on the silkscreen wherever it liked
+  unless the board carried the text `JLCJLCJLCJLC` and the order form said "Remove order
+  number: Specify a location"; then it landed there. The marker then went on the back, in a
+  band the enclosure hides (ECP5 build 31: the top slot band on B.SilkS), and the
+  fabrication notes Jason pastes said so.
+- **No order number.** Since May 2026 JLCPCB adds none by default and asks that
+  "JLCJLCJLCJLC" not be put on the silkscreen: choose "Remove Mark".
+- **JLCPCB's order page: "Specify Stackup: No" is the JLC04161H-7628 construction.** (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
+  - The impedance page lists "No requirement" for 4-layer 1.6 mm as the same layers: 0.2104 mm of 7628 prepreg and a
+    1.065 mm core.
+  - So a board drawn for JLC04161H-7628 needs no choice there. Jason could not pick one on the RF-MOD quote.
+  - Set "Min via hole size" to the board's smallest via (0.25 mm holes: 0.25mm/(0.35/0.4mm)).
+  - "Via covering" now offers Plugged by default, and Tented is greyed out. Plugged suits a design drawn for tented
+    vias that has no via hole in a pad; one that has is ordered as in
+    "A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged".
+- **A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged** (DroneChirp-TXR RC2.1, 2026-12-01: 12 via
+  holes cut ordinary pads and 146 sat in exposed pads; the release first said Plugged).
+  - JLCPCB's Plugged is solder mask in the hole, and its own rule keeps a plugged via 0.35 mm from any mask opening, so
+    a plugged hole in a pad is outside its process. Open or tented, the hole wicks the pad's solder.
+  - Filled and capped (epoxy, then plated over) leaves the pad flat copper. It is the form's default on six layers and
+    more, and free on 6-20 layers (JLCPCB's news, 2026-11-30); four layers pay for it.
+  - Count the holes in pads from the board file (each pad's own shape against the drilled hole, either face, any net)
+    before choosing the covering: DroneChirp's mfg/fab_notes.py via_covering() does it.
+- **A part that overhangs the outline needs a panel request in the order** (DroneChirp-TXR RC2.1: six SMAs 4.6-6.2 mm
+  past three edges of a T; "Edge Rails: Added by JLCPCB" alone would have let a rail or a tab land on a jack). (DroneChirp-TXR RC2.1, 2026-12-01)
+  - Put the rails on the pair of opposite edges that needs the smaller routed gap. The gap is the overhang plus 1 mm
+    along any edge a part overhangs, and 2 mm elsewhere.
+  - Tabs (at least 4 mm wide) go only where nothing overhangs within 1 mm, and never on a narrow bridge beside a slot.
+  - Send it three ways: one paragraph in the Assembly remark, the text in the Gerber zip, and a drawing. Then check the
+    production file's panel against the drawing before confirming. DroneChirp's mfg/fab_notes.py panel_plan() computes
+    it from the courtyards.
+
+## Release folder and upload files
+
+- **Fill zones in the file you ship.** GPSDO's committed board had **no pours**: zones
+  were filled into a copy for DRC, and the original went to the gerbers (GPSDO r29 #18).
+  Count `filled_polygon` in the shipped `.kicad_pcb` and fail on zero.
+- **Upload files:** gerbers zip, BOM (one line per LCSC code), CPL (KiCad native), CPL
+  JLC-corrected, assembly notes to paste, and a cost estimate. Write `release/` so that
+  Jason uploads exactly that folder.
+  - **CPL file names** (Jason, 2026-10-08): `<board>_cpl_jlcpcb_upload.csv` is the one he
+    uploads, with JLCPCB's rotations and positions; `<board>_cpl_kicad_native.csv` is
+    KiCad's own numbers, for reference. The names say which file goes to JLCPCB, which
+    `_cpl.csv` beside `_cpl_jlc_corrected.csv` (GPSDO, Icepi) or `_cpl_native.csv` (ECP5)
+    did not. Every board in OpticsPCBs was renamed to it; a plugin's `CPL-<board>.csv`
+    (SyzygyRadioDrivers) is renamed after each run.
+
+## Fab review
+
+- **Fab review.** JLCPCB may return a "gerbers_Y11" set to confirm. Compare it with what
+  was sent: hole counts, NPTH, outline (Lorenz P11).
+- **A pad that runs to the board's edge** (an end-launch SMA's centre pad, CostasLink-FMC 2026-11-26) breaks the
+  copper-to-edge rule on purpose. Give DRC a rule for that footprint's pads alone, never a relaxed board-wide
+  clearance; say in the order's notes that the pad meets the routed edge by design; and look at it, with the part's
+  pads on the other face, in JLCPCB's preview before paying. State the board thickness the connector's slot needs (`guide/mechanical/`).
+- **Reading JLCPCB's "Confirm Production file" zip** (CostasLink, 2026-10-17, the full
+  worked case in `CostasLink-PYNQ-Z2/mfg/PRODUCTION_FILE_CHECK.md`).  The zip
+  (`<name>_Y21.zip`, about 17 MB) holds `ok/`: their CAM layers named `tl bl l2 l3`
+  (copper), `ts bs` (mask), `to bo` (silk), `drl`, `ko` (outline with rails), `vcut`, `sk`
+  (the tented vias), `qrt qrb` (QR places), all RS-274X in inches 2.6; `YG/`: the upload
+  echoed back (check it is byte-identical to the release zip); and `YG/4te.json`, the order
+  record in GBK (`iconv -f GBK`: layers, thickness, copper, finish 沉金 = ENIG, 过孔塞油 =
+  tented vias, 不加客编 = no order number, the rails remark).  Check it by rendering, not by
+  reading: `pip install --target <scratch> gerbonara`, `GerberFile.open(...).to_svg(force_bounds=
+  panel frame)` for theirs and ours (ours offset so the outline sits at the panel's board
+  position), inkscape to PNG at 20 px/mm, threshold, numpy diff, erode 2 px to drop the
+  polygon-conversion slivers, label what survives and match it to pads with pcbnew.  Expect
+  exactly: non-functional pad removal on the inner layers (through-hole pins with no
+  connection on that layer lose the annulus; connected ones keep it), the rails with their
+  V-cuts, tooling holes, fiducials and QR places outside the outline, plated drills 0.13-0.15
+  mm over finished size, vias unchanged.  Anything else on the board itself is a question for
+  them before confirming.  The record carries no stack-up field; that is read off the order
+  page.  Do not commit the zip (`*_gerbers_Y*.zip` is ignored); commit the check.

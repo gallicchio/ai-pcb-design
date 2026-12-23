@@ -1,0 +1,166 @@
+# Simulation
+
+Read before simulating anything, and before believing a simulation.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Do it for every path that carries a frequency where a millimetre matters](circuit-and-system.md#simulate-the-circuit-the-copper-makes)
+- [Never fill a missing part file with a self-resonance from memory](field-solves.md#part-files-and-extraction-traps)
+- [Take a thermal model's copper from the routed board, not from fixed tables](circuit-and-system.md#thermal-models)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Check the heatsink on the board as built, in the build: [power/power.md](../power/power.md#linear-drivers-loops-and-heaters)
+- Model the cover's heat transfer per case, not as one number: [power/power.md](../power/power.md#heated-zones-and-board-temperature)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 58 | 23 KB (~6k tokens) | 2026-12-11 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 36 | 16 KB (~4k tokens) | 2026-12-15 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Circuit and system simulation](circuit-and-system.md)
+
+**[Simulate the circuit the copper makes](circuit-and-system.md#simulate-the-circuit-the-copper-makes)** (29 rules, newest 2026-12-10)
+
+- Model an LM358-class output 2 V from each rail
+- 0.29 mm CPWG; - the 0.25 mm gap held along every millimetre
+- the 0.25 mm gap held along every millimetre
+- solid ground under all of it
+- a via fence.  It still lost about 30 dB at 5.8 GHz (bench, 2026-10-29)
+- the parts on the lines were not where the vendor's circuit puts them
+- the bias chokes fed a supply plane that both chains share
+- DRC and ERC; - the net check and the detour check
+- the net check and the detour check
+- the field-solved launches and the gerber parser
+- five design reviews.  A rough simulation of the as-laid circuit shows both faults in an afternoon
+- Cut the paths at their ports
+- Extract from the written board, not the schematic
+- Model every element: Lines: transmission lines, with Z0 and εeff from the stack's formula for each width and gap (`sim/rf_lines.py`)
+- Simulate the reference beside it
+- Sweep what is uncertain
+- Pass criteria, across the band and 20 % either side: - the as-laid path within 1 dB of the reference; - no dip or peak of 3 dB that the reference
+- Run the same simulation on the power and ground paths
+- Tools: The circuit: plain ABCD cascades in numpy (`bringup/layout/lna_input_model.py`, 80 lines), or scikit-rf with the Touchstone files
+- The as-laid simulation's own lessons
+- A rough model early beats an exact one late
+- Simulate the baseband as well as the RF
+- Bound a supply-spur path before modelling it
+- A simulation fed a measurement by hand goes stale at the next route
+- Solve the coupling you would otherwise assume
+- Rerun every simulation after a route, diff its output, and read what each one reads
+- Search the simulations for a board's name
+- Model vias as the gerbers make them
+- Footprints repeat pad numbers
+
+**[ngspice through the netlist](circuit-and-system.md#ngspice-through-the-netlist)** (11 rules, newest 2026-11-25)
+
+- Simulate the exported netlist, not a hand-typed deck
+- Take a transistor's dissipation from its own pins
+- Report a step's peak, its swing back and where it comes to rest separately
+- Make the netlist-to-SPICE step refuse a value it has no model for
+- `limit(x, lo, hi)` in ngspice is a random (Monte-Carlo) function
+- "+15V" and "-15V" sanitise to the same node name
+- An integrator starts railed
+- Friction that lets the slider creep is wrong
+- Measure the natural frequency from the ringing, not from all the crossings
+- Score a refit on the worst Monte Carlo board, not the mean
+- Re-derive pad parasitics from EM
+
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (4 rules, newest 2026-11-22)
+
+- Simulate a feedback loop with its sensor's noise and quantisation before trusting its gains
+- Put the bench on the model before quoting a number in a handbook
+- Enumerate every switch setting in the model; it takes a tenth of a second
+- Every Monte Carlo varies the board as well as the parts
+
+**[Power integrity and DC drop models](circuit-and-system.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)
+
+- A PDN model that finds each pad's ground via by distance hides island ground pads
+- Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net
+
+**[Thermal models](circuit-and-system.md#thermal-models)** (1 rule, newest 2026-11-22)
+
+- Take a thermal model's copper from the routed board, not from fixed tables
+
+**[Second-opinion SI/PI checker: kisi (not yet tried)](circuit-and-system.md#second-opinion-sipi-checker-kisi-not-yet-tried)** (11 rules, newest 2026-12-01)
+
+- every track's impedance against a target taken from the net class name (50Z, 90Z_Diff), with a 2D field solver
+- per net: loss, return loss, TDR, via models, crosstalk, pair skew and a linear eye against interface profiles (PCIe, USB, DDR, LVDS, Ethernet)
+- power: the regulator chain, DC drop per rail and in the ground return, PDN impedance per IC with its decouplers ranked by loop ind
+- Command line, with JSON out, for scripts and agents: `curl -fsSLO https://github.com/riehlies/kisi/releases/latest/download/kisi.mjs`, then `nod
+- The browser page, which runs offline; nothing is uploaded
+- A KiCad plugin: Claude Code skills: `/plugin marketplace add riehlies/kisi` gives kisi-prepare and kisi-si-pi-review
+- Claude Code skills: `/plugin marketplace add riehlies/kisi` gives kisi-prepare and kisi-si-pi-review
+- Impedance and vias: em_lib's xsec solves and the openEMS via models
+- Pairs: `pair_skew.py`. - Power: dc.py's IR drop, the pdn and cavity checks, the thermal plate model
+- Power: dc.py's IR drop, the pdn and cavity checks, the thermal plate model
+- A tool to try as a second witness: kisi
+
+### [3D field solves and S-parameter cascades](field-solves.md)
+
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (9 rules, newest 2026-11-26)
+
+- Check in the first minutes that the port is driven
+- Trace every "Unused primitive" warning to its primitive
+- A solve's result goes into the simulation record the day it lands
+- The smallest cell sets the time step for the whole solve
+- An energy that stalls (−32 dB for an hour) is a resonance that is not draining
+- Test a suspected cause with a coarse A/B pair before redesigning
+- When EM and circuit disagree, first change the circuit, then the EM
+- Each solved element becomes a library entry
+- Each solve takes 3-5 hours at 5 threads, so queue them
+
+**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (6 rules, newest 2026-12-15)
+
+- The recipe that decayed monotonically to -90 dB
+- openEMS late-time growth, the usual causes
+- openEMS: keep small metal out of the boundaries
+- Use `dc_free=True` for every run, and never read a DC-free run at low frequency
+- openEMS takes every core unless told
+- Two mesh lines a millimetre apart cost a factor of 3-16 in run time
+
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (5 rules, newest 2026-11-26)
+
+- Keep a port's plane off the absorbing boundary
+- Keep it off every pad
+- Terminate each undriven port in its own impedance,
+- Check every result for passivity
+- Lines extruded side by side out of the model window become a semi-infinite coupled pair
+
+**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (5 rules, newest 2026-11-26)
+
+- Model a coupled pair by its coupled impedance, not as two single lines
+- A constant-conductivity dielectric has the right loss at one frequency only
+- A nearly lossless lumped inductor can make an FDTD run unstable
+- A shield can's walls drawn as zero-thickness sheets between mesh lines are silently dropped
+- Model the copper as the CAD will build it
+
+**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (7 rules, newest 2026-11-27)
+
+- A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
+- Clip the solved region out of the extraction
+- De-embed a vendor amplifier file's test-board shunts when the board has its own
+- Gate a whole chain on absolute gain, not on a difference of ripples
+- A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts
+- The 50 Ω copper is laid first and never moved, so check it before the routing finishes
+- The as-laid chain's shortfall, localised by sections
+
+**[Part files and extraction traps](field-solves.md#part-files-and-extraction-traps)** (4 rules, newest 2026-11-26)
+
+- Use the makers' measured passive files, and look at them before using them
+- Coilcraft's files end just above each part's self-resonance; its SPICE note says how to go on
+- Never fill a missing part file with a self-resonance from memory
+- Two extraction traps: A line that stops 0.1 mm short of a neck touches it through their round ends, and KiCad calls that joined; an extractor that joins
+<!-- index:end -->

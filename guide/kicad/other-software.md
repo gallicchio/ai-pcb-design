@@ -1,0 +1,48 @@
+# Other software
+
+Quirks of tools that are neither KiCad nor a simulator: fetching from the web, PDF and image tools, FreeCAD, Wine.
+
+## Fetching from the web
+
+- **Datasheet fetching** (2026-10-09): ADI's direct PDF links want a browser `User-Agent` (a bare
+  `curl` times out); Skyworks' `/-/media/` links need the exact revision in the file name (the
+  product page returns HTML for a guessed name); JLCPCB's file endpoint (`tools/jlc_datasheet.py
+  <code>`) serves the LCSC copy of oscillator and connector sheets. Digi-Key returns 403 to
+  scripts and the aggregators (findchips, octopart) omit it or 403 too: ask Jason to read
+  Digi-Key/Mouser stock in a browser; quote the aggregator snapshot as such.
+- **Test a changed User-Agent against every host the tool talks to, before release day.** On DroneChirp RC3 a
+  generic "kicad-release-tooling/1.0 (Python-urllib)" was tried on jlcpcb.com only. easyeda.com answers the
+  "Python-urllib" token with 403, so the release build stopped at its first land-pattern fetch. The plain
+  "kicad-release-tooling/1.0" gets 200. Keep the string plain: no library token, no browser's identity, no project
+  or person.
+- **TDK's site refuses scripted downloads** (Akamai "Access Denied", same day), and the bead's sheet on LCSC and
+  JLCPCB is a placeholder. Ask Jason to fetch TDK's curves (Z, R, X vs frequency; the .s2p) into datasheets/. (CostasLink-FMC rev B, 2026-12-09)
+
+## PDF and image tools
+
+- **Read a chart's curves from the PDF's vector paths**, not by eye: `pdftocairo -svg -f N -l N`
+  and parse the `<path d=...>` points with their `transform`; the grid lines give the axes.
+  Eyeballing a rendered chart put the same curve's ends 5 % apart on two tries. (PID motor board, 2026-10-24/26)
+- **Inkscape 1.x** hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus. Run it with
+  those unset and `DBUS_SESSION_BUS_ADDRESS=/dev/null`.
+- **Ghostscript's PDFs differ every run** (a document ID, dates, an XMP packet). Pass `-dOmitID -dOmitInfoDate -dOmitXMP` (Ghostscript 9.55 and later), or `fit_pdf.py`'s output churns in git. motor-pid's copy of it does. (motor-pid rev A, 2026-10-29)
+
+## FreeCAD
+
+- **FreeCAD 1.1's `transformGeometry` fails on NorComp's STEP** (`Geom_RectangularTrimmedSurface::U1==U2`): use
+  `transformShape` for a rigid move. (GPiBridge rev B, 2026-11-21)
+
+## Wine and serial ports
+
+- **Wine maps every host serial device to a COM port by itself.** Registry entries stop it up to COM255 only (COM256
+  still goes to `/dev/ttyS0`). Run Windows programs in a sandbox (bubblewrap over `/dev/tty*`) and refuse to start
+  if any COM port reaches a real device, before letting a port-scanning program near bench hardware. (GPiBridge rev B, 2026-11-21)
+  - **To reach real hardware under Wine, keep the sandbox and relay instead.** A tap outside the sandbox opens the
+    one adapter by its `/dev/serial/by-id/` name, which carries its serial number, and offers Wine a
+    pseudo-terminal. Wine never sees a device, and the other boards on the bench stay out of reach.
+  - **Wine makes its COM links when its mount manager starts**, from the Ports key as it is then. A key written
+    after the first program has run takes effect only at the next server start. Write the key, then restart the
+    server with stale links removed.
+  - **Windows's embeddable Python has a `._pth` file, which leaves the script's own folder off `sys.path`**, so a
+    script's `import` of its neighbour fails where an installed Python would find it. Run such scripts through a
+    small runner.

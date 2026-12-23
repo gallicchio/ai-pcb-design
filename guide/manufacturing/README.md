@@ -1,0 +1,131 @@
+# Manufacturing
+
+Read before making the JLCPCB package, and again before the order is placed.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Fill zones in the file you ship](fab-package-and-order.md#release-folder-and-upload-files)
+- [A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged](fab-package-and-order.md#order-form-options)
+- [Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm](fab-package-and-order.md#panels-and-two-sided-assembly)
+- [Check a CPL rotation by overlaying their drawing on your pads, posts included](cpl-rotations-and-preview.md#cpl-rotations)
+- [Fit JLCPCB's drawing to every footprint before trusting a rotation table](cpl-rotations-and-preview.md#cpl-rotations)
+- [A footprint's rotation reading is not a part's: simulate every part with JLCPCB's own drawing](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
+- [Jason: check the BACK in JLCPCB's preview too](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
+- [Compute the preview before Jason sees it](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
+- [A generated board may store its bottom side the other way round](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
+- [Part positions: JLCPCB places THEIR origin](cpl-rotations-and-preview.md#cpl-rotations)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Basic parts where good enough: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#jlcpcb-stock-and-search)
+- The upload-readiness pass (ECP5 P31: "is there anything that might block a successful run if I uploaded the board now?"), read from the release, not from me: [verification/gates.md](../verification/gates.md#the-numbered-gates-1-to-33)
+- 2 oz copper changes the rules: [power/power.md](../power/power.md#current-in-copper-vias-and-connectors)
+- A long part between diagonal jacks stands at 45 degrees: [teaching/teaching-boards.md](../teaching/teaching-boards.md#lab-module-tiles)
+- "In stock" is not "free to order": [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#jlcpcb-stock-and-search)
+- KiCad's solder-mask bridge check finds only openings that overlap: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
+- Aluminium bolted to a pad outdoors wants a tin finish: [mechanical/mechanical.md](../mechanical/mechanical.md#outdoor-corrosion-and-wind-loads)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 28 KB (~7k tokens) | 2026-12-08 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 28 | 27 KB (~7k tokens) | 2026-12-09 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [CPL rotations and the placement preview](cpl-rotations-and-preview.md)
+
+**[CPL rotations](cpl-rotations-and-preview.md#cpl-rotations)** (19 rules, newest 2026-11-21)
+
+- JLCPCB's engineers ask about polarity before production
+- Check a CPL rotation by overlaying their drawing on your pads, posts included
+- A pad fit cannot see the body: draw a through-hole part's body from the maker's drawing, and compare the centre of JLCPCB's whole drawing with your courtyard's
+- CPL rotations: KiCad's zero and JLCPCB's zero differ by a property of their drawing of each LCSC part
+- Part positions: JLCPCB places THEIR origin
+- Parts rotations and datums need the same table
+- Fit JLCPCB's drawing to every footprint before trusting a rotation table
+- Fit a datum on single pads, and drop a pad that is drawn differently
+- A pin-number fit cannot see which way a symmetric part faces
+- Check the upload itself, not only the table
+- "Capacitor_SMD:" does not mean "not polarised."
+- Read the maker's land pattern, not only JLCPCB's
+- The preview's bodies, read back
+- When JLCPCB's symbol leaves a polarised part's pins unnamed, read its drawing's silkscreen
+- A wrong package with the right pin order passes a pin-number fit; JLCPCB's preview showed it
+- The MSK12C02 datum depends on the footprint
+- A renamed copy of a footprint loses every rotation reading keyed on its name
+- JLCPCB's LED drawings: the polarity mark decides, never the pad numbers
+- Rotation corrections read on top do not cover the back
+
+**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (3 rules, newest 2026-12-08)
+
+- Predict the corrections from JLCPCB's own drawings
+- Preview checkerboards: JLCPCB's preview shows an "unknown part" checkerboard where their library has no drawing, so those rotations cannot be read there
+- A footprint's rotation reading is not a part's: simulate every part with JLCPCB's own drawing
+
+### [The JLCPCB package and the order](fab-package-and-order.md)
+
+**[JLCPCB capabilities and limits](fab-package-and-order.md#jlcpcb-capabilities-and-limits)** (1 rule, newest 2026-12-09)
+
+- JLCPCB options that constrain a design
+
+**[Holes and slots](fab-package-and-order.md#holes-and-slots)** (2 rules, newest 2026-11-21)
+
+- A hole under another part's body: tent its ring on that side
+- JLCPCB's slot rules: no unplated slot under 1.0 mm wide, and a plated slot should be at least twice as long as it is wide
+
+**[Paste layer](fab-package-and-order.md#paste-layer)** (2 rules, newest 2026-11-25)
+
+- Paste: check the paste layer
+- A library footprint can be right in copper and wrong in paste
+
+**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (2 rules, newest 2026-11-21)
+
+- Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm
+- JLCPCB counts panels, not boards
+
+**[Through-hole and hand-soldered parts](fab-package-and-order.md#through-hole-and-hand-soldered-parts)** (2 rules, newest 2026-10-08)
+
+- Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
+- Through-hole parts: have JLCPCB fit them
+
+**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (6 rules, newest 2026-12-01)
+
+- BOM: One line per LCSC code
+- Annotated BOM: Price per item and for N boards, stock with the time of the query, Basic/Extended/consigned, and a note for anything to look at (GPSDO P23)
+- Landed cost: The US has no de minimis exemption any more
+- Cost estimate: board, parts, setup, stencil, Extended fees, SMT and THT joints, shipping and duty, for 1, 2, 5 and 20 boards
+- What an 8-layer, impedance-controlled order costs at JLCPCB (a real quote, DroneChirp-ECP5, 2026-12-01)
+- A release script that skips parts with no LCSC code silently drops consigned parts
+
+**[Order-form options](fab-package-and-order.md#order-form-options)** (8 rules, newest 2026-12-01)
+
+- The order form, spelled out in the form's own order
+- Keep the order notes in the form's exact order, and re-read the form each time Jason sends a screenshot
+- Surface finish: ENIG, 1 U" gold
+- Order number: (Superseded: since May 2026 JLCPCB prints none by default and asks for no `JLCJLCJLCJLC`; choose "Remove Mark", see "No order numb
+- No order number: Since May 2026 JLCPCB adds none by default and asks that "JLCJLCJLCJLC" not be put on the silkscreen: choose "Remove Mark"
+- JLCPCB's order page: "Specify Stackup: No" is the JLC04161H-7628 construction
+- A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged
+- A part that overhangs the outline needs a panel request in the order
+
+**[Release folder and upload files](fab-package-and-order.md#release-folder-and-upload-files)** (2 rules, newest 2026-10-08)
+
+- Fill zones in the file you ship
+- Upload files: gerbers zip, BOM (one line per LCSC code), CPL (KiCad native), CPL JLC-corrected, assembly notes to paste, and a cost estimate
+
+**[Fab review](fab-package-and-order.md#fab-review)** (3 rules, newest 2026-11-26)
+
+- Fab review: JLCPCB may return a "gerbers_Y11" set to confirm
+- A pad that runs to the board's edge
+- Reading JLCPCB's "Confirm Production file" zip
+<!-- index:end -->

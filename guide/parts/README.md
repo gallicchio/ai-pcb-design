@@ -1,0 +1,97 @@
+# Parts
+
+Read when choosing any part or checking stock, and again on the day of the order.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Every code is checked against its description](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)
+- [The part must fit the copper](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)
+- ["In stock" is not "free to order"](sourcing-and-choosing.md#jlcpcb-stock-and-search)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- A definition is for one orderable part number: [build-system/generators-and-build.md](../build-system/generators-and-build.md#part-definitions-from-data-sheets)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 44 | 23 KB (~6k tokens) | 2026-11-26 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Parts: sourcing from JLCPCB/LCSC and choosing real components](sourcing-and-choosing.md)
+
+**[Shelf stock and consignment](sourcing-and-choosing.md#shelf-stock-and-consignment)** (4 rules, newest 2026-10-18)
+
+- One-step order: Every machine-placed part must be in JLCPCB's stock, deep enough to survive a week, and active at Digi-Key and Mouser too (GPSDO P2)
+- Query stock and price
+- Re-query stock on the day of the order
+- A line can run out AFTER the order is placed
+
+**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (11 rules, newest 2026-11-26)
+
+- The build re-reads every LCSC code against JLCPCB's own description
+- Basic parts where good enough
+- JLCPCB's 0402 basics (10 k C25744, 1 k C11702, 470 C25117, 1.5 k C25867, 100 n C1525, 1 n C1523) and the 0603 10 ohm (C22859) and 1 uF (C15849) are the
+- Choose the small package first, and look for it under every name
+- Thin stock the user has accepted is a per-part exception, not a loosened rule
+- Search JLCPCB by category before giving up on a part family
+- "In stock" is not "free to order"
+- Check the stock of every specialised chip before committing a new revision to it, and again on the day of the order
+- Run the parts survey before the plan names parts
+- JLCPCB stocks hinged-lid microSD sockets
+- A JLCPCB listing's minimum order
+
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (11 rules, newest 2026-11-25)
+
+- Every code is checked against its description
+- The part must fit the copper
+- Ratings: Read voltage, current and power off the code's own description: - a 50 mA chip inductor was drawn where a 600 mA power inductor wa
+- The part is its attributes, not its value field
+- Packages: 0805 or 0603 for hand rework and probing, unless the datasheet or the density says otherwise (GPSDO P6, Icepi P16)
+- A fetched footprint can carry the board edge
+- Look at a gate package's pinout against the routing before choosing it
+- A DIP switch is for milliamps
+- A termination is a load a signal generator can burn
+- Check a fresh part search for absolute-max traps
+- A current figure times the supply can already be the absolute maximum
+
+**[Data sheets](sourcing-and-choosing.md#data-sheets)** (2 rules, newest 2026-11-25)
+
+- Datasheets go in `datasheets/`, gitignored for copyright
+- Documents the user drops in are sorted the same day
+
+**[Connectors and parts worth knowing](sourcing-and-choosing.md#connectors-and-parts-worth-knowing)** (4 rules, newest 2026-11-26)
+
+- Connectors JLCPCB stocks only in part
+- Parts to know for a teaching board
+- An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF connector
+- A slide switch's travel can be read from the data sheet's section
+
+**[Capacitor types and their limits](sourcing-and-choosing.md#capacitor-types-and-their-limits)** (8 rules, newest 2026-10-24)
+
+- An integrator's capacitor is a filter part: film or C0G, never X5R
+- Class 1 ceramics (C0G/NP0)
+- Class 2/3 ceramics (X7R, X5R, Y5V...)
+- Self-resonance: every capacitor is a series RLC and an inductor above its self-resonant frequency
+- Aluminium electrolytics: the most capacitance per dollar; polarized (reversed, they vent "dirty brown muck and smoke"); leaky; ±20 %; and they wear out
+- Polymer (aluminium or tantalum polymer): "dry" electrolytics with low ESR, little loss of value under bias, and long life (check the datasheet)
+- Tantalum (MnO2) is mostly replaced by polymer
+- Film: stable, accurate, low loss, high voltage; polypropylene has the lowest loss
+
+**[Resistors, inductors and semiconductors](sourcing-and-choosing.md#resistors-inductors-and-semiconductors)** (4 rules)
+
+- Resistors: check dissipation at the worst case and the voltage rating (typically 50-75 V for 0603, 150 V for 0805)
+- Inductors: for a DC-DC converter, the type its datasheet asks for, with a saturation current above the peak current (not the average), shield
+- Linear regulators: dissipation is (Vin max - Vout) x I max, at the highest ambient inside the enclosure
+- Semiconductors: compute dissipation and junction temperature at the highest ambient
+<!-- index:end -->

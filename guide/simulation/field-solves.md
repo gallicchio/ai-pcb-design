@@ -1,0 +1,172 @@
+# 3D field solves and S-parameter cascades
+
+openEMS and the cascade of solved pieces with part files.
+
+## Running a believable 3D solve
+
+The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.py`, `launch_ab.py`, `launch_dry.py`) and
+`sim/aslaid` (`chains.py` section by section, `cascade.py` the chains whole, `rf_board.py`). What a night of them taught (CostasLink-FMC, 2026-11-26):
+
+- **Check in the first minutes that the port is driven:** the energy non-zero and rising, and no "Operator::CalcField
+  Excitation: Warning, no excitation properties found". An older script's `excite_amp=1` is swallowed by the newer
+  openEMS's `**kw` (it is `excite=1`) and the solve runs for hours on nothing. (CostasLink-FMC, 2026-11-26)
+- **Trace every "Unused primitive" warning to its primitive** before trusting the result: set the geometry up and run
+  it for two time steps with one feature taken away at a time (`launch_dry.py`); the warning that goes is the one.
+  Harmless: a fence via that lands inside the absorbing boundary; a 0.02 mm sliver standing for "no taper". Fatal: a
+  dielectric cylinder given a priority above the coax port's own conductors (PTFE at 56, the port at 40), which left
+  the port with no centre conductor. Order: board metal, then a dielectric that bores through it, then the port's
+  conductors, then pins. (CostasLink-FMC, 2026-11-26)
+  - When taking away a whole class of features each clears the warning, **bisect box by box**. Skipping boxes
+    [0, k) or [j, N) can only make the warning go, never come, so two binary searches find the pair in about ten
+    two-step runs. Then **ask openEMS what it actually made metal**: `Run(..., setup_only=True, debug_pec=True)`
+    writes `PEC_dump.vtp` (read it with `vtk`), and the suspect counts its PEC edges against its mirror image. The
+    end launch's warning needed the top pour and one pad via together, and that via had 2016 vertical edges like the
+    other five: harmless.
+  - Name no helper script after a standard module (`bisect.py`): numpy imports `bisect`, and finds yours first.
+- **A solve's result goes into the simulation record the day it lands**, with the file it came from. The end
+  launch's −15.1 dB, which the board's antenna jacks rest on, was in no document until the README needed it. (CostasLink-FMC, 2026-11-26)
+- **The smallest cell sets the time step for the whole solve.** Merge mesh lines closer than about 0.02 mm (two
+  lines 8 µm apart, a coax radius beside a smoothing line, cost a factor of 2.5), refine only where fields bend and
+  grade outward from there (the end launch went from 18 M cells to 5 M). (CostasLink-FMC, 2026-11-26)
+- **An energy that stalls (−32 dB for an hour) is a resonance that is not draining**; the step limit ends the run.
+  Say so beside the result. (CostasLink-FMC, 2026-11-26)
+- **Test a suspected cause with a coarse A/B pair before redesigning**: the geometry as drawn and the same with the
+  cause removed (the pin's stub: −4.2 against −11.2 dB). It turns an explanation into a measurement. (CostasLink-FMC, 2026-11-26)
+- **When EM and circuit disagree, first change the circuit, then the EM.** (DroneChirp, 2026-11-26)
+  - Rebuild the circuit with the solver's assumptions.
+  - Then run EM variants, each removing one suspected path: no stubs, extra stitching, ideal inductors, no pads.
+  - Have each variant dump frequency-domain fields at the frequencies that disagree.
+- **Each solved element becomes a library entry:** a Touchstone file, a compact model and the geometry that made it.
+  The circuit models read them, and the as-laid chain is assembled from them. (DroneChirp, 2026-11-26)
+- **Each solve takes 3-5 hours at 5 threads, so queue them.** Dry-run every model (mesh grading, PML, ports on
+  copper) before it queues, and give each solver its own PID file. (DroneChirp, 2026-11-26; DroneChirp-TXR and
+  DroneChirp-ECP5, 2026-11-25)
+
+## A stable FDTD recipe
+
+Tools: `sim/em_lib` (lines, launches, vias, footprints; Touchstone files plus `compact.json`), `sim/em_region`,
+`sim/em_stubs`, openEMS 0.37 in `~/.local/micromamba/envs/em`. The late-time-growth causes are under "openEMS late-time growth, the usual causes"; this is
+what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
+
+- **The recipe that decayed monotonically to -90 dB** on a 6-layer board window: PML_8 on all six sides, in air
+  (top and bottom too), with no small metal in or touching the PML; copper through a 2 mm buffer with the vias
+  kept inside it; only uniform planes extruded through the PML; a DC-free Gaussian; the default time step; a mesh
+  grading ratio of at most 1.3 between neighbouring cells. Proved by a thru line's S21 settling to its line loss,
+  and energy falling to -90 dB. (DroneChirp, 2026-11-26; DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **openEMS late-time growth, the usual causes:** (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+  - lumped elements with L or C in series (use plain R, or a parallel L||C);
+  - small metal (vias, pads, fill edges) inside the boundary's outer 8 cells;
+  - dispersive (Debye/Lorentz) dielectrics with a pole near the time step;
+  - MUR next to dielectric slabs;
+  - sliver cells or mesh ratios above about 1.4.
+
+  Bisect one change per run on a small window, and dump the late field to see where the growth starts. The proven
+  fix is the recipe above.
+- **openEMS: keep small metal out of the boundaries.** A board region whose planes ran into the
+  side PMLs decayed to -45 dB and then climbed back to 0 dB, which is a late instability that wastes hours. What
+  may cross a PML is in the recipe above. Watch each run's energy, and abort automatically if it
+  climbs 20 dB above its minimum. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Use `dc_free=True` for every run, and never read a DC-free run at low frequency.** A conductor with no DC path
+  to ground (an SMA's centre pin and line) holds a static charge from a Gaussian with DC content, and the energy
+  plateaus. But a DC-free pulse has almost no energy below about fmax/30 (about 0.2 GHz on these runs), so its
+  S-parameters there are noise: a launch's S11 read -30 dB at 10 MHz against a true -69 dB. Either run a second
+  pulse that carries DC for the low band, or fit a lumped model in band and cross-fade it in below.
+  (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25; DroneChirp, 2026-11-26)
+- **openEMS takes every core unless told.** `FDTD.Run(..., numThreads=N)` defaults to all of them. On a
+  shared machine always pass it, and nice the job. (meteor-passive-radar, 2026-12-15)
+- **Two mesh lines a millimetre apart cost a factor of 3-16 in run time.** The time step follows the smallest
+  cell. Lines from neighbouring features (a tube edge 2 mm from a sheet edge) must be merged: keep the feature
+  lines, drop any other line closer than the fill spacing, and drop feature lines closer than about 2 mm. (meteor-passive-radar, 2026-12-15)
+
+## Ports in a field solve
+
+- **Keep a port's plane off the absorbing boundary.** An early stability test was invalid because its port sat on the
+  MUR plane. (DroneChirp, 2026-11-26)
+- **Keep it off every pad.** A line port 1.0 mm in landed inside a filter's pad 0.45 mm away. The port measured a
+  negative line impedance, and the S-matrix gained 3 dB. The tool now refuses a port plane off its track or within
+  0.15 mm of a pad. Where a part's model attaches at its pad, use a lumped port there instead. (DroneChirp, 2026-11-26)
+- **Terminate each undriven port in its own impedance,** not an assumed 50 ohm. Use the solved line's (53.7 ohm here)
+  as the reference. (DroneChirp, 2026-11-26)
+- **Check every result for passivity** (no |S| over 1, no gain) **and reciprocity** (S21 = S12 within about 1e-3)
+  before anyone uses it. (DroneChirp, 2026-11-26)
+- **Lines extruded side by side out of the model window become a semi-infinite coupled pair.** Their backward
+  crosstalk saturates at Kb = (Ze-Zo)/2(Ze+Zo): -19 dB for a 0.35 mm differential pair (physical, since the board's
+  pair runs on) and -58 dB for two lines 2.5 mm apart (an artifact, since on the board one turns away). (DroneChirp, 2026-11-26)
+  - An S-matrix solved with every port driven (S = B A^-1) is immune, because the coupling sits beyond the port planes,
+    in the cascade's lines.
+  - Undriven ports' readings, and per-run sums of b/a, are not immune. Judge passivity on the full S only.
+  - Fan the lines apart where the board does, or drive every port.
+
+## What the solver gets wrong
+
+- **Model a coupled pair by its coupled impedance, not as two single lines.** The DroneChirp circuit models built each
+  leg from the single-line library, so a pair coupled at 0.15 mm on a 6-layer inner layer counted as about 107 ohm.
+  The 2D solve says 82-87 ohm, and no gap reaches 100 with those widths. Solve the pair's own cross-section, coupled
+  and uncoupled, and feed the eye and clock models per segment. (DroneChirp, 2026-11-26)
+- **A constant-conductivity dielectric has the right loss at one frequency only.** Set for tan d 0.02 at 5.5 GHz, it
+  acts as tan d 0.059 at 1.875 GHz and 0.44 at 0.25 GHz. Before you believe a gap between EM and circuit, rebuild the
+  circuit with the solver's own assumptions (here the dielectric, and lossless inductors). That reproduced the EM within
+  0.1 dB, and left one real gap. (DroneChirp, 2026-11-26)
+- **A nearly lossless lumped inductor can make an FDTD run unstable.** openEMS ran stably with a decoupler modelled as
+  0.02 ohm + 0.4 nH on one board's mesh, and diverged on the other's: the energy fell to -55 dB, then grew tenfold
+  every 5,000 steps. (DroneChirp, 2026-11-26)
+  - Model a sub-ohm decoupler as a short.
+  - Run every job under a watchdog that stops it when its energy rises well above its minimum (25 dB here).
+- **A shield can's walls drawn as zero-thickness sheets between mesh lines are silently dropped** (openEMS: "Unused
+  primitive"). A day of GNSS-isolation runs had cans with lids but no walls, open on all four sides. Snap every
+  zero-thickness sheet to a mesh line, and count the "Unused primitive" warnings against the primitives you expect
+  to lose (CostasLink's rule above applies here too). (DroneChirp, 2026-11-26)
+- **Model the copper as the CAD will build it:** removed unused pads, the fill clearances, and KiCad's via-join rule.
+  An 0.85 mm ground via inside a 0.9 mm antipad can't be built. (DroneChirp, 2026-11-26)
+
+## Whole-chain S-parameter cascade
+
+- **A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11.** A solve fed from
+  the coax gives S11 and S21; for a reciprocal, nearly lossless 2-port, S22 = −S11*·S21/S21*. Taking S22 = S11 put
+  the coax plane's phase on the line's side, and the launch's reflection met the LNA's at the wrong angle: 1.85 dB of
+  error in the receive chain's gain. (CostasLink-FMC, 2026-11-26)
+- **Clip the solved region out of the extraction.** A segment extractor does not see a zone of the signal net (the
+  launch's taper) and would see the pad as a 1.2 pF plate; cut the net's copper at the block's port plane. (CostasLink-FMC, 2026-11-26)
+- **De-embed a vendor amplifier file's test-board shunts when the board has its own.** Mini-Circuits' PMA3 files were
+  measured on the test board with the reference circuit fitted ("no port extension"): its shunt parts at the pins are
+  inside the file. Take them off (Y at each port minus the shunt's admittance, from the maker's measured part file, a
+  measured stand-in where that is missing), or the board's own 0.3 pF counts twice: a 2 dB swing in the chain's
+  comparison. (CostasLink-FMC, 2026-11-26)
+- **Gate a whole chain on absolute gain, not on a difference of ripples.** A reference with lines between its stages
+  ripples ±2 dB as the stages' small mismatches beat, at phases that move with every millimetre, and so does the
+  board; two ripples compared give either sign. The gate that works: the as-laid gain no more than 1 dB below the
+  makers' circuit at the pins less the path's own line loss (0.034 dB/mm at 5.8 GHz for 0.30 / 0.25 mm CPWG on
+  0.21 mm of 7628), across the band. Report flatness beside it: a chain flatter than its amplifiers (it misses their
+  gain peak by a mild mismatch) is not a fault where there is gain to spare. (CostasLink-FMC, 2026-11-26)
+- **A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts** (an amplifier's 0.3 pF
+  output match reads as 8 dB return loss between two 50 Ω ports). Use it to find copper faults (a 30 mm detour at
+  67 Ω, a pad), and the cascade with the measured files to judge the chain. (CostasLink-FMC, 2026-11-26)
+- **The 50 Ω copper is laid first and never moved, so check it before the routing finishes.** Pour the planned copper's
+  ground fills into a copy (`rf_board.py`) and run the cascade: a placement change is checked in five minutes, not
+  after a three-hour routing. It found the demodulator 25 mm from its chain's end, the lines into fine-pitch pins
+  falling back to 0.15 mm, the RF detector placed on the line, and the 45 mm interstage line. (CostasLink-FMC, 2026-11-26)
+- **The as-laid chain's shortfall, localised by sections.** Terminating one section at a time in 50 ohm (jack to
+  first LNA; PA to jack) and leaving out one shunt part at a time found in ten minutes what two days of whole-chain
+  numbers had not: the PA's output shunt capacitor, copied from the maker's test board, costs 0.4 to 1.0 dB on a
+  board whose own pad and line are already that capacitance. A maker's matching part is for the maker's board;
+  make it a place and let the as-laid model say whether to fit it. (CostasLink-FMC, 2026-11-27)
+
+## Part files and extraction traps
+
+- **Use the makers' measured passive files, and look at them before using them.** Murata's (SimSurfing: series-through,
+  fixture removed, 50 MHz-20 GHz) showed: the LQW15AN 39 nH self-resonates at 5.0 GHz and the 27 nH at 5.6 (kilohms
+  in band: good chokes); the LQW18AN 33 nH and the LQG15HS 18 nH are capacitive throughout 5-6.5 GHz; a GJM 1.5 pF
+  block's series resonance is 7.45 GHz, not the 5.8 GHz guessed from 0.5 nH. Coilcraft's site answers scripts with a
+  browser check: ask for its zips by hand (docs/TO_FETCH.md). (CostasLink-FMC, 2026-11-26)
+- **Coilcraft's files end just above each part's self-resonance; its SPICE note says how to go on.** The 0402CS and
+  0603CS S-parameter files and the lumped models in Document 158-1 stop at an "upper limit" (0402CS-39N 5.2 GHz,
+  0603CS-33N 3.7 GHz), below a 5.8 GHz band. The model, Z = R2 + [(R1 + 1/jωC) ∥ (k√f + jωL)] (R1 is the capacitor
+  branch's loss, not a shunt), reproduces the files to the digit, so it can carry the part above the limit: say
+  "extrapolated" beside any result that leans on it. (CostasLink-FMC: at 5.8 GHz the makers' 0603CS-33N is 472 Ω
+  capacitive, this board's Murata LQW18AN33N 481 Ω.) (CostasLink-FMC, 2026-11-26)
+- **Never fill a missing part file with a self-resonance from memory.** Mine had the 0402CS-39N at 2.4 GHz and the
+  0603CS-33N at 2.35; Coilcraft's data put them at 4.58 and 3.08. A part with no maker's data is a fetch-list item,
+  not a guess. (CostasLink-FMC, 2026-11-26)
+- **Two extraction traps.** A line that stops 0.1 mm short of a neck touches it through their round ends, and KiCad
+  calls that joined; an extractor that joins only coincident ends calls it open (every section −300 dB). And a
+  value parser that reads "1p5" as 1e-125 and "0p3" as 0: the letter is the decimal point. (CostasLink-FMC, 2026-11-26)

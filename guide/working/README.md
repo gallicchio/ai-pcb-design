@@ -1,0 +1,77 @@
+# Working with the owner
+
+Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests.
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Renders of parts with no 3D model: [kicad/kicad.md](../kicad/kicad.md#footprints-net-ties-and-3d-models)
+- Datasheets go in `datasheets/`, gitignored for copyright: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#data-sheets)
+- When a part's real price or lead time moves the board's cost by a large factor, stop and ask,: [planning/before-the-schematic.md](../planning/before-the-schematic.md#budgets-estimates-and-prices)
+- A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing: [kicad/kicad.md](../kicad/kicad.md#footprints-net-ties-and-3d-models)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 32 | 10 KB (~3k tokens) | 2026-12-10 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Working with the owner](with-the-owner.md)
+
+**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (8 rules, newest 2026-11-25)
+
+- Log everything: Each prompt goes verbatim, with minor typos fixed, into the project's `CLAUDE_CODE_CHAT.md`, followed by your response
+- Questions: Ask in the chat and in a temporary `QUESTIONS.md`; he answers in `ANSWERS.md`
+- "Go all night": Keep going, log progress in the chat as you go, and write findings down before a session or the power could die (GPSDO r28)
+- Be opinionated: Recommend, with the trade-off stated; do not survey options you will not pursue (GPSDO P14)
+- Every request is a lesson
+- A one-line instruction ("wait until 14:00", "keep going") changes what happens next
+- When a project starts from earlier work in the same session,
+- Check the log against the transcript
+
+**[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (7 rules, newest 2026-12-10)
+
+- Every image and infographic shown to the user goes in the repo
+- Name what is compared, not when
+- Put the conditions in the title
+- Define the metric on the figure,
+- The same names go into the data files' keys
+- Check the rendered PNG for clipped titles and notes
+- Write the page the collaborators need while you wait on them
+
+**[Revisions, git and licences](with-the-owner.md#revisions-git-and-licences)** (5 rules, newest 2026-11-26)
+
+- Rev A until ordered
+- Git: In OpticsPCBs, the branch is shared with other agents and projects
+- Open source by default, permissive
+- Licence: CERN-OHL-P-2.0 for hardware, MIT for software (LICENSE and LICENSE-HARDWARE.txt), unless Jason says otherwise
+- Snapshot before a rebuild when nothing is committed
+
+**[Naming boards and tiles](with-the-owner.md#naming-boards-and-tiles)** (3 rules, newest 2026-10-28)
+
+- Give a new board a new name
+- Give a family of boards one letter each, and name a tile by its letter and a number, in lower case
+- A rename must never move a name onto something else
+
+**[README as a showcase](with-the-owner.md#readme-as-a-showcase)** (4 rules, newest 2026-11-26)
+
+- Content: (Jason, DroneChirp, 2026-11-26) - 3D renders of the board (top and bottom) and of its enclosure, if it has one; - a short motivati
+- Credit and contact: "Designed by Jason Gallicchio and Claude", linking CLAUDE_CODE_CHAT.md, and his contact line at the very bottom
+- Upkeep: keep a script (`tools/readme_figures.py`) that regenerates the renders from the current board, and refresh them at every release
+- Check each README number against its source, not against your own notes
+
+**[Tasks left to a person](with-the-owner.md#tasks-left-to-a-person)** (5 rules, newest 2026-11-25)
+
+- Minimise what Jason must do beyond uploading the JLCPCB order,
+- Some sources refuse automated fetches (403s, bot checks), some time out, some sit behind a sales contact, and some facts live only with another team
+- Add an item the moment a fetch fails
+- Mark the items that block work now,
+- When an item comes back, read it, redo what depended on it, record what it says in the document that uses it and in CLAUDE_CODE_CH
+<!-- index:end -->

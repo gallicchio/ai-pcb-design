@@ -1,0 +1,109 @@
+# Schematic
+
+Read before drawing or generating a schematic, and before calling one done.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Pins: Check every pin of every generated symbol against the datasheet's pin figure](drawing-and-netlist.md#pin-checks-and-netlist-walks)
+- [Every host line needs a level of its own when the host is not there](drawing-and-netlist.md#resting-levels-of-control-lines)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive: [power/power.md](../power/power.md#input-protection-and-mains)
+- Two supplies, two blocking elements: [power/power.md](../power/power.md#input-protection-and-mains)
+- Straps against an FPGA that is still configuring: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
+- A control whose idle must be safe rests where an absent host leaves it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
+- Every op amp's supply range and input common-mode range against the rail it is on: [analog/accurate-analog.md](../analog/accurate-analog.md#op-amps-and-stability)
+- Trace a two-supply ORing in BOTH directions, with each FET's gate written out: [power/power.md](../power/power.md#input-protection-and-mains)
+- Let the board choose the swappable pins: river routing with late assignment: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)
+- A generated symbol can be incomplete, and every existing check passes: [verification/writing-checks.md](../verification/writing-checks.md#gate-inputs-and-frames)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 53 | 32 KB (~8k tokens) | 2026-12-15 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [The schematic as a drawing and as a netlist](drawing-and-netlist.md)
+
+**[Flow, sheets and wires](drawing-and-netlist.md#flow-sheets-and-wires)** (10 rules, newest 2026-12-09)
+
+- Flow: Signals go left to right and power comes from the top
+- No disappearing labels: A label that vanishes and reappears elsewhere is allowed only for power and ground
+- Sheets: Jason almost never prints: a big sheet that keeps a long signal path and its parallel copies together beats several small ones, an
+- Repeated blocks are identical pages or identical tiles, differing only in names, so paging through the PDF shows the pattern
+- Net names: Sensible, especially on long runs and anything leaving a page
+- No four-way junctions: Fix the ERC warnings that matter, refresh cached symbols, and save in KiCad 10's own format (`kicad-cli sch upgrade`) so opening t
+- Redrawing a generated schematic with wires, the circuit unchanged
+- A schematic drawn from a model can still be drawn by hand
+- Finish a chip after wiring it, not before
+- A root sheet as a block diagram, eleven sheets
+
+**[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (18 rules, newest 2026-12-01)
+
+- Symbols the right way up
+- Hierarchical and global arrows
+- A sheet pin's name reads inside its sheet box
+- A coaxial jack's pin faces the line
+- Do not split ICs into many sub-symbols
+- Decoupling: One capacitor per supply pin, drawn at that pin, never bunched off to the side
+- Generated symbols: every pin on the 1.27 mm grid
+- A box symbol's rows are not centred on its anchor
+- Vertical chokes on adjacent output pins need 15 mm of row pitch
+- A root sheet's wiring columns must stay clear of the sheet boxes, and the sheets' pin rows must not share a y with another sheet's pin rows that the same wires cross
+- Adding the pins a symbol lacked must not widen it
+- The generic schematic block
+- A single-cell tile's schematic block is small
+- A schematic joined by names needs one cell per part
+- When the schematic is a drawn view of a model, compare the two after every drawing change
+- Take a pin's direction from the side of the symbol it was put on, not from its position
+- Render every sheet and look at it at a readable zoom before showing it to anyone
+- A box symbol's corner is where its texts collide
+
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (17 rules, newest 2026-12-15)
+
+- Notes at the node
+- Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f
+- Limits at every connector
+- Labels in a row stand alike
+- Nothing overlaps anything: No text, reference or value overlaps a symbol, wire, box or other text, and everything stays inside the page border
+- Every IC's box opens with what the part is
+- Comments must not go stale
+- Never name a node after a part that exists
+- Make the schematic checker say which line drew the wire
+- Every wire states what is on it
+- Place, then check, then look
+- A shunt hanging down from the upper of two stacked rows runs through the lower row
+- A net that leaves its tile needs a board-wide name
+- Check the checker's text geometry
+- pdftotext's word box is about 2.6 times the font's size
+- Record a label's text where KiCad draws it, in every direction
+- The overlap check catches wide symbols
+
+**[Checks every schematic gets](drawing-and-netlist.md#checks-every-schematic-gets)** (2 rules, newest 2026-11-25)
+
+- The checks every schematic gets
+- Check that every footprint named exists, at the time the sheet is drawn
+
+**[Pin checks and netlist walks](drawing-and-netlist.md#pin-checks-and-netlist-walks)** (5 rules, newest 2026-12-15)
+
+- Pins: Check every pin of every generated symbol against the datasheet's pin figure
+- Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock
+- A filter drawn by hand is checked by its nets, not its picture
+- Read every page of a BGA's ball map
+- Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6
+
+**[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (1 rule, newest 2026-11-15)
+
+- Every host line needs a level of its own when the host is not there
+<!-- index:end -->

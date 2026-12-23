@@ -1,0 +1,197 @@
+# Firmware and gateware
+
+## Firmware before ordering
+
+- **Firmware is part of the design.** A board with an MCU or FPGA needs its first
+  firmware written and building before the board is ordered. That shakes out pin and
+  clock choices: the GPSDO's I²C driver could not *read* until bring-up (GPSDO r30
+  #28).
+- **Write the experiment's gateware before ordering too, and read its reset state against the
+  board** (CostasLink Response 15). Writing the safe state (`safe()`: TX muted, loop held,
+  receive) is what found that the board's own idle was not safe (`guide/fast-digital/`, "rests where an
+  absent host leaves it"). Keep a REVA_CHANGES list while writing it, each entry found / what /
+  change / state.
+
+## Host tests of firmware and gateware
+
+- **Run the host's driver against the RTL** (CostasLink `gateware/driver/test_sim.py`). Icarus
+  reads commands from one named pipe and answers on another (`$fscanf`, `$fwrite`, `$fflush`),
+  so the Python that will run the experiments drives the simulated core with a loopback model.
+  End every command on a falling edge: a model knob changed between commands otherwise races the
+  model's own rising-edge process, and a flipped bit or a trigger lands a clock off.
+- **Test the pin layer against the datasheets on a PC** (GPiBridge `test_wire.c`). Stub
+  the SDK's GPIO calls and model the chips on the other side from their function
+  tables. Then check, after every pin change, that no wire has two drivers and nothing
+  is driven into an unpowered chip. Plant a bug or two to prove the test can fail.
+- **Check the protocol with somebody else's decoder.** Record the simulated bus as a VCD
+  and have sigrok-cli's decoder read it back (GPiBridge `firmware/test/sigrok_check.py`).
+  An engine and a simulator written by the same author share their misunderstandings; an
+  independent decoder does not.
+- **When a netlist puts a new output on a pin that was unused, grep the init code for that pin**
+  (DroneChirp-ECP5 rp14, 2026-12-01). The heater arm line moved onto PA1, and the table of
+  outputs gained it, but hw_init() went on to set "the unconnected PA0/PA1" back to analog after
+  the output loop: on the chip the arm line would never have driven, and no heater would ever
+  have run. Every host test passed, because the hardware layer is the one file they replace.
+  For each pin a revision touches, read every write to its mode register, and give the
+  target-only file its own check: preprocess it for each build variant and flag any later mode
+  write to one of its outputs (DroneChirp's `firmware/test/test_pin_modes.py`; it finds the
+  planted bug).
+- **Read what a vendor library writes to a flash's status registers before trusting its block protection**
+  (DroneChirp-ECP5, 2026-12-01). LiteX's liblitespi, built with `SPIFLASH_MODULE_QUAD_CAPABLE`,
+  "enables quad mode" at every BIOS boot by sending 06h then 01h 43h 07h. A W25Q128JV takes those
+  as SR1 = 43h, which clears the block-protect bits, and SR2 = 07h, which sets SRL and locks the
+  status register until power-off. So no later code could protect the golden image. The -IQ
+  part ships with QE already set; the fix was to drop the define. Give the flash model in the
+  host tests the real status-register rules (BP, SRL, volatile and non-volatile writes), so a
+  boot sequence that breaks protection fails a test.
+
+## Protocols and host tools
+
+- **A bus adapter's write must wait as long as a busy instrument does** (GPiBridge firmware 0.4.2 on
+  an HP 33120A, 2026-11-18). One handshake limit of 1 s served writes too; the 33120A held NRFD
+  longer after a message's first byte, the adapter dropped the rest, and the half-message left the
+  instrument looking dead. The Prologix manual gives its read timeout to reads only. A listener that
+  is busy is normal IEEE-488; give writes their own long limit (NI's default is 10 s), and test it
+  with a simulated listener that stays busy.
+- **A host tool must set every option of a shared adapter it relies on** (GPiBridge's
+  `gpibridge.py`, 2026-11-19). The bring-up's library had switched on "append 0x04 after
+  EOI" for its session; the tool, run next, read an answer to its newline, and the 0x04
+  left behind became the first byte of a capture file, which sigrok then refused. Settings
+  a program does not save still outlive it in the device. Set them all on opening, and
+  test with another program's settings left in place. Likewise say why a query got
+  nothing: a parked adapter (off the bus) answered nothing for 70 s and reported only
+  `ok: false`.
+- **A protocol copied from another product copies its dead ends** (GPiBridge, the Prologix
+  `++read`, 2026-11-19). Its timeout runs between bytes, so an instrument that keeps
+  talking without EOI (an HP 5316B addressed to talk) held the adapter for good, every
+  host command queued behind the read. Give the host a way back that keeps the copied
+  behaviour for every program that worked before: here, input sent after a read began ends
+  it, but not input already waiting when it began (commands sent in one write). Put a
+  "never stops" instrument in the simulator, and test both cases.
+
+## RP2350 and Pico SDK
+
+- **RP2350 and the Pico SDK (2.1.1), two traps found on the bench:**
+  - `watchdog_caused_reboot()` is true after a deliberate `watchdog_reboot()` as well. A "three crashes
+    in a row go to BOOTSEL" failsafe built on it sent the board to BOOTSEL after `++rst` and two
+    re-enumerations. Count crashes with `watchdog_enable_caused_reboot()`, which is a timeout of the
+    watchdog the firmware enabled (the SDK's mark in SCRATCH4).
+  - `flash_safe_execute()` refuses, returning `PICO_ERROR_NOT_PERMITTED` and writing nothing (an assert
+    only in Debug builds), unless the other core is a lockout victim. A core 1 started only on demand
+    (a capture) meant no setting was saved in any power-up that had not run one. Start core 1 at boot,
+    or build with `PICO_FLASH_ASSUME_CORE1_SAFE=1` if it never runs, and put the refusals in the status
+    command, not only on a log nobody reads.
+- **Test every way in that the documents name, on the board as it runs** (GPiBridge,
+  2026-11-19). The docs said `picotool reboot -f -u` reaches the board; it had never been
+  run. It needed the board's own USB IDs (`--vid 0x1209 --pid 0x0001`, picotool looks only
+  for Raspberry Pi's), and its "reboot from flash" half never worked at all: the Pico SDK
+  does it as a 100 ms `watchdog_reboot()`, and firmware that feeds the watchdog from its
+  USB poll reloads those 100 ms for ever. A watchdog fed from a busy loop defeats every
+  delayed reboot.
+- **Open-drain on an RP2350** (GPiBridge Lite): assert by enabling the pin's output,
+  release by making it an input, and set the pad's output override to LOW
+  (`gpio_set_outover(pin, GPIO_OVERRIDE_LOW)`) so no software path can ever drive the
+  line high. `gpio_init()` rewrites the pin's whole control register and clears the
+  override: set it after. A host test that checks, after every pin change, that no
+  output is on without the override makes the order a tested fact.
+
+## FPGA tools and constraints
+
+- **FPGA tool facts that cost hours** (CostasLink Response 15):
+  - A Vivado block design's module reference needs a Verilog top, not SystemVerilog.
+  - Never edit the sources while Vivado builds: the module reference's out-of-context run goes
+    stale and the core comes out a black box, with no error.
+  - Vivado 2024.1 segfaults (exit 139) in synthesis on a function called with a variable part-select
+    of a parameter (`morse(CALLSIGN[8*ci +: 8])`): build the table in a generate loop with constant
+    indices.
+  - Yosys merges identical flip-flops even when marked `keep`; a copy of a register per block (a
+    register bus near each block, a reset tree) survives only as its own `keep_hierarchy` module.
+    Vivado honours either.
+  - nextpnr's Fmax moves 10 % from seed to seed on a full ECP5: once the paths are pipelined, let the
+    Makefile try seeds until one meets the clock rather than chase the last nanosecond.
+  - Every constant compare (`x > 1`, `x <= 1`) may become a carry chain in Yosys; write it as a
+    reduction (`|x[31:1]`). A block RAM's output on the ECP5 is 5.6 ns clock-to-out: register it.
+- **The bench PC's `PATH` hides the system's tools behind a vendor's** (GPiBridge, 2026-11-15). Vitis 2022.1 puts its own CMake 3.3.2 (which no longer starts: `libidn.so.11`) and an
+  `arm-none-eabi-gcc` 11 ahead of `/usr/bin`. A build script must name what it uses: put
+  `/usr/bin` first in the environment it gives CMake, pass the toolchain's place
+  (`-DPICO_TOOLCHAIN_PATH=/usr` for the Pico SDK), and build into `build-<hostname>/`, since a
+  CMake cache remembers the folder it was made in. Tools installed for a bring-up go under
+  `~/.local` with names that shadow nothing: `openocd-xpack` (an OpenOCD that knows the RP2350)
+  beside the system's `openocd`, which another project's scripts call.
+- **Vivado drops the tristates inside an IP Integrator module reference** (CostasLink rev A,
+  2026-10-29).
+  - **What happened:** the block design's cells were synthesized out of context, and every
+    PYNQ build said "[Synth 8-5799] Converted tricell instance to logic" for the I2C SCL and
+    SDA pins. That is a critical warning, and nobody read the log.
+  - **The result:** the FPGA drove the open-drain lines instead of releasing them. I2C never
+    worked on the board, and the build still reported success.
+  - **The fix:** `set_property synth_checkpoint_mode None` on the `.bd` (global synthesis),
+    or real IOBUF instances.
+  - **Check it in the build:** fail the build unless each tristate port's leaf cells are an
+    IOBUF or OBUFT (`get_pins -leaf` of the port's net; the plain net only reaches the
+    hierarchical cell). Read every critical warning of every build, not only the timing.
+  - **Give every bus master a timeout**, and a register showing its raw pin levels. A master
+    that waits forever on SCL turns a wiring fault into a hang. With the levels readable, the
+    fault took minutes to place.
+- **FPGA tool facts** (`guide/firmware/` has the earlier ones) (ECP5-2ADC-2DAC bring-up plan, 2026-11-15):
+  - `ecppll` fits only its first output exactly: asked for 50, 125 and 25 MHz it gave 52.08 or 150 MHz for the others.
+    Write the dividers by hand from one VCO that divides to all of them, and read the frequencies nextpnr derives.
+  - Yosys rejects `output reg a = 0, b = 0` in a module's port list (the second name is taken for an interface port):
+    one declaration per initialised port.
+  - A later `IOBUF` line for a port replaces the earlier one in nextpnr's LPF reader, so one design's pulls and drive
+    strengths can be a short file appended to the generated one. Count the `PULLMODE` words in the `.config` to see
+    that they arrived.
+  - A block that meets 125 MHz built alone met 98 to 117 MHz inside the full design: ask for a third more than the
+    clock when a block is built by itself, and never let an arithmetic compare feed a clock enable in the same cycle.
+- **Read a generated constraint file against each pin's job.** A rule that pulls every bidirectional pin up is wrong
+  for a USB device's D+ and D- (a host's 15 k pull-downs then sit against it) and for a hot-plug input. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
+- **Generate FPGA constraints for differential inputs from the pin plan.** Declare the P ball as LVDS, and give the N
+  ball no port. One LPF declared an input's N side as a 3.3 V output that would have driven against a buffer's output. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+
+## Bring-up gateware
+
+- **Gateware written for a bring-up should need the least of its host.** `pmodbench` runs from the host board's
+  oscillator, its serial channel and its Pmod pins: no PLL, no converter, no memory. It can be used as soon as the
+  host passes power, JTAG and a first bitstream, whatever its later stages find. (AMOD and RF-MOD bring-up plan, 2026-11-15)
+- **An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks.** (ECP5-2ADC-2DAC board A, 2026-11-16)
+  - **What happened:** the bring-up design promoted nine clock nets to globals (nine DCCA). It loaded over JTAG and
+    drove its pins, yet everything clocked by the TCXO was dead: no UART reply, no PLL lock. Every build with eight
+    globals or fewer worked, whichever block was removed (nextpnr-0.11.1-83).
+  - **The fix:** `(* noglobal *)` on clock inputs that only feed frequency counters, leaving five globals
+    (ECP5-2ADC-2DAC REVB 16).
+  - **How it was found, in order:**
+    1. an echo bitstream (`assign uart_tx = uart_rx`) proves the USB-UART path both ways;
+    2. a minimal UART and register-bus design proves the clock and the bus;
+    3. then bisection: drop blocks from the full design until it answers.
+  - **The rule:** keep the bring-up design's global count low, and keep an echo and a minimal design beside the full
+    one. Simulation and co-simulation passed this design every time. Only "load it and read the ID on the board"
+    shows this class of fault.
+
+## Board identity, sense pins and supply watches
+
+- **Tell an open pin from a divider with the pad's pulls:** read it with the pull-up, then the pull-down. A divider
+  barely moves; an open pin swings rail to rail. On the RP2350, keep the input buffer off (E9). (GPiBridge rev B, 2026-11-21)
+- **A board that can see a switched supply checks it before driving the chips it feeds.** Test it with the pin
+  rules on, not off as a planted fault. (GPiBridge rev B, 2026-11-21)
+- **Let firmware act on sense pins only for IDs it knows,** so an old image never refuses a newer board. Freeze the
+  settings layout and test an update in both directions on a real board. (GPiBridge rev B, 2026-11-21)
+- **A safety check that runs only between transfers is not one.** GPiBridge 0.6.0's watch on the transceivers' 5 V
+  ran from the main loop; a 3 s read went on driving 14 lines into unpowered chips after the supply fell (found by
+  the firmware review, in simulation). Check inside every wait, test with the pin rules on and a bounded grace for
+  the detection delay, and make an unpowered pin layer refuse to drive whatever the code above it asks. (GPiBridge rev B, 2026-11-21)
+- **A rail-good gate must use readings taken after the rail came back.** DroneChirp-TXR's firmware held the PLL's
+  enable until an I2C rail monitor read +3V3_PLL in range. After a 5 V dropout it trusted the monitor's last reading
+  from *before* the dropout, so CE returned during the regulator's 100 ms soft start: 885 abs-max violations in the
+  simulation. Timestamp every reading and accept only those taken a soft start or more after the supply returned. (DroneChirp-TXR, 2026-11-22)
+
+## Latched parts behind I2C expanders
+
+- **An expander can't update a 10-bit word in one write,** so sequence it round the part's latch. (DroneChirp-ECP5, 2026-11-26)
+  - **To enable:** write the output register with the latch held, then switch the pins from input to output, then
+    release the latch in a write of its own. If the latch is released together with the first drive, it races the
+    part's setup time (200 ps for an MC100EP196B).
+  - **To change the word:** write both ports while the latch holds, then release it. Otherwise a mixed word passes
+    for about 90 us: stepping 511 to 512 passed 767.
+- **Leave the expander's pins as inputs at power-up (0xFF),** so nothing drives the part until firmware enables it. (DroneChirp-ECP5, 2026-11-26)
+- **Test the write order in a host model** of the expander and the part, and check that breaking the order fails the
+  test. (DroneChirp-ECP5, 2026-11-26)

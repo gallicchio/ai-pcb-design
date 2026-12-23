@@ -1,0 +1,86 @@
+# Planning
+
+Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [When a part's real price or lead time moves the board's cost by a large factor, stop and ask,](before-the-schematic.md#budgets-estimates-and-prices)
+- [Read the data sheet of every chosen part before designing its block, and expect it to change the choice](before-the-schematic.md#reading-every-data-sheet)
+- [What the data sheets caught while the last eleven blocks were written](before-the-schematic.md#reading-every-data-sheet)
+- [Never route flight-critical wiring through a payload board](before-the-schematic.md#payload-safety-and-radio-silence)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Datasheets go in `datasheets/`, gitignored for copyright: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#data-sheets)
+- Remote first: anything a jumper, a DNP option or a re-cabling would set, set it from software instead: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#design-for-test-and-remote-control)
+- A mezzanine module is designed against the carriers on the shelf, not against the standard: [standards/interface-standards.md](../standards/interface-standards.md#fmc-modules-and-their-carriers)
+- Run the parts survey before the plan names parts: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#jlcpcb-stock-and-search)
+- An eFuse with an output clamp is "not recommended" for joining two supplies: [power/power.md](../power/power.md#input-protection-and-mains)
+- Work out the board's mean temperature as soon as the power budget exists: [power/power.md](../power/power.md#heated-zones-and-board-temperature)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 24 | 9 KB (~2k tokens) | 2026-11-25 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Before the schematic](before-the-schematic.md)
+
+**[Questions before each block](before-the-schematic.md#questions-before-each-block)** (1 rule)
+
+- Think five steps ahead
+
+**[Writing a plan](before-the-schematic.md#writing-a-plan)** (5 rules, newest 2026-11-25)
+
+- "Copy it from the other board" cites that board's schematic, not a description of it
+- Every number in a plan has its row, or it is not in the plan
+- When a term is the same in every option, say so first
+- A research agent's facts go into the repository as a document with its sources, the same hour
+- Say what replaces a thing in the same line that drops it
+
+**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (3 rules, newest 2026-11-25)
+
+- Read the data sheet of every chosen part before designing its block, and expect it to change the choice
+- A part remembered is a part not read
+- A pin table and an evaluation-board table can disagree; the pin table, the theory of operation and a built board outvote the eval table
+
+**[Parts the board plugs into](before-the-schematic.md#parts-the-board-plugs-into)** (1 rule, newest 2026-10-24)
+
+- Decode the off-board part's order code before trusting "a 10k linear track"
+
+**[Budgets, estimates and prices](before-the-schematic.md#budgets-estimates-and-prices)** (9 rules, newest 2026-11-25)
+
+- Count the microcontroller's free pins before promising a feature; put telemetry on I2C
+- Check the price before building on the part
+- When a part's real price or lead time moves the board's cost by a large factor, stop and ask,
+- Simulate the cheaper neighbours too
+- A mask is a requirement only if it is derived
+- Calibrate a timing tool against one bench figure on the same family before quoting it
+- Time a reloadable table as a table
+- An estimate given to the user is a file with each piece's source
+- Mass can be estimated from the netlist
+
+**[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (2 rules, newest 2026-11-25)
+
+- Never route flight-critical wiring through a payload board
+- Near radio telescopes, nothing radiates without an explicit command
+
+**[Boards for an optics lab](before-the-schematic.md#boards-for-an-optics-lab)** (2 rules, newest 2026-11-25)
+
+- Every LED can be turned off
+- A station that must agree in time with others takes the lab's reference in
+
+**[Product names and trademarks](before-the-schematic.md#product-names-and-trademarks)** (1 rule)
+
+- Check a product name against trademark rules, not just search results
+<!-- index:end -->

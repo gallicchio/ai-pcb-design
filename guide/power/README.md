@@ -1,0 +1,142 @@
+# Power, current and heat
+
+Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Put the fuse ahead of everything a student can reach](power.md#input-protection-and-mains)
+- [Mains stays off the board](power.md#input-protection-and-mains)
+- [Budget a rail in the board's worst state, not its working one](power.md#rail-current-budgets)
+- [Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,](power.md#decoupling-and-rail-impedance)
+- [Every line that turns power on needs a resistor that holds it off with its driver blank](power.md#fail-safe-enables-and-cut-offs)
+- [List what a heater's over-temperature cut-off actually stops, failure by failure](power.md#fail-safe-enables-and-cut-offs)
+- [A DAC's internal reference at a gain of two needs a supply of twice the reference](power.md#rail-current-budgets)
+- [An I2C expander with two supplies has an order](power.md#rail-current-budgets)
+- [Gate a part's supply and you must also gate whatever drives its inputs](power.md#input-protection-and-mains)
+- [A net that carries a rail's current is a power net, whatever it's called](power.md#current-in-copper-vias-and-connectors)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- A heated zone's cover has to seal: [mechanical/mechanical.md](../mechanical/mechanical.md#housings-and-collision-checks)
+- 2 oz outer copper: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits)
+- PCB coils as net-tie footprints: [kicad/kicad.md](../kicad/kicad.md#footprints-net-ties-and-3d-models)
+- Linear regulators: dissipation is (Vin max - Vout) x I max, at the highest ambient inside the enclosure: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#resistors-inductors-and-semiconductors)
+- Take a thermal model's copper from the routed board, not from fixed tables: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#thermal-models)
+- A switcher's small input capacitor gets its own gate, against VIN and GND both: [placement/placement.md](../placement/placement.md#passives-at-their-pins)
+- A current path the model does not carry is a path no gate checks: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [power.md](power.md) | Power, current and heat | 67 | 36 KB (~9k tokens) | 2026-12-16 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Power, current and heat](power.md)
+
+**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (10 rules, newest 2026-11-26)
+
+- Power: Distribute it in pours or wide traces
+- DC resistance of high-current paths
+- Width for current (IPC-2221): I = k · ΔT^0.44 · A^0.725, with A in mil², ΔT in °C, k = 0.048 for outer layers and 0.024 for inner
+- 2 oz copper changes the rules
+- Drop and heat: a square of copper is 0.98 mΩ at 0.5 oz, 0.49 mΩ at 1 oz and 0.25 mΩ at 2 oz, rising 0.39 % per °C
+- Vias carry about 1 A each
+- Connectors: check the rating of the exact part
+- Copper weight: order 2 oz outer copper when a coil or power path needs the conductance
+- A net that carries a rail's current is a power net, whatever it's called
+- Size a rail's trunk by the rail's total current,
+
+**[Rail current budgets](power.md#rail-current-budgets)** (8 rules, newest 2026-12-16)
+
+- Budget a rail in the board's worst state, not its working one
+- A part's maximum supply against the rail's tolerance, not its nominal
+- "V1/V2 only after VDD" is a sequencing rule
+- Let the model compute the power tree, and expect the first total to be news
+- A DAC's internal reference at a gain of two needs a supply of twice the reference
+- An I2C expander with two supplies has an order
+- An MMIC's supply minimum can sit above a "5 V" LDO
+- Set a power-good threshold at the tolerance corners, not at the nominal
+
+**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (8 rules, newest 2026-11-26)
+
+- Power integrity: keep the supply's impedance below Z_target = ΔV allowed / ΔI step from DC up to the edge rate: the regulator at low frequency, bul
+- Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,
+- Narrow escapes inside a BGA's ball field dominate an analog rail's drop
+- Check a PTC's hold current derated to its real temperature against the peak draw, warm-up included
+- Check each load's pin voltage at the regulator's tolerance corners against its datasheet range,
+- Late power fixes must not disturb other nets' copper
+- Put two vias at every layer change on a trunk
+- Check each rail's continuity on the planned board
+
+**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (4 rules)
+
+- Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
+- Switching converters: the datasheet's layout is the layout
+- Current sensing: a Kelvin (four-terminal) connection to the shunt, the two sense lines routed as a pair, an RC filter at the amplifier or ADC
+- Gate drive: a small gate loop (driver, gate, source, back), a gate resistor to set the edge and damp ringing, the bootstrap capacitor at the d
+
+**[Regulators near a receiver](power.md#regulators-near-a-receiver)** (3 rules, newest 2026-11-25)
+
+- A buck converter's suffix letter can decide whether it belongs near a receiver
+- Ask of every switching part what it does at light load
+- A low-noise LDO has three figures to read before its headline one
+
+**[Linear drivers, loops and heaters](power.md#linear-drivers-loops-and-heaters)** (5 rules, newest 2026-11-26)
+
+- A linear driver into a stalled motor dissipates most at half the rail, below any fuse
+- Check the heatsink on the board as built, in the build
+- A linear current loop's pass transistor dissipates most at half current, I = V/(2R), not at full scale
+- Check a linear current loop's full scale at the supply's low corner, through the whole chain, with every channel on
+- Set a heated zone's operating rule (set point against the air) from the supply's low corner, not its nominal
+
+**[Heated zones and board temperature](power.md#heated-zones-and-board-temperature)** (8 rules, newest 2026-12-08)
+
+- Ask the thermal model for the heater count after any change to the zone's area
+- Work out the board's mean temperature as soon as the power budget exists
+- Model the cover's heat transfer per case, not as one number
+- Identify parts by function, never by position
+- List every heat source,
+- The hot day is bounded by the zone's own heat
+- Don't switch heat sources inside a regulated zone
+- Before moving a timing part out of a zone, find which clock path it sits in
+
+**[Input protection and mains](power.md#input-protection-and-mains)** (18 rules, newest 2026-12-01)
+
+- A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
+- Two supplies, two blocking elements
+- Trace a two-supply ORing in BOTH directions, with each FET's gate written out
+- Put the fuse ahead of everything a student can reach
+- A PTC opens only above its trip current, and its own resistance is in the circuit
+- Split rails with series reverse-supply diodes want a clamp from each rail to ground
+- A series diode's resistance at a few milliamps couples load current into anything referenced to that rail
+- Hot-plugging a supply on a cable rings
+- Protect the input: reverse polarity: a P-MOSFET with its gate pulled to ground through a resistor and clamped by a zener, or an ideal-diode controlle
+- Mains stays off the board
+- Budget the bench input from the supply's terminals to the rail, at full load
+- An eFuse with an output clamp is "not recommended" for joining two supplies
+- Joining two supplies: use the eFuse maker's own figure, then read the footnotes around it
+- A protective clamp sets the highest input, not just the output
+- Set a current limiter for faults, and measure the current for everything else
+- Gate a part's supply and you must also gate whatever drives its inputs
+- Buffer a cable to a separately powered board with a hot-swap I2C buffer
+- When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while both are attached
+
+**[Fail-safe enables and cut-offs](power.md#fail-safe-enables-and-cut-offs)** (2 rules, newest 2026-12-01)
+
+- Every line that turns power on needs a resistor that holds it off with its driver blank
+- List what a heater's over-temperature cut-off actually stops, failure by failure
+
+**[PCB coils](power.md#pcb-coils)** (1 rule)
+
+- PCB coils: Inductance of a planar spiral, from the current-sheet formula of Mohan et al
+<!-- index:end -->

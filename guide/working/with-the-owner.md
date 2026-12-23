@@ -1,0 +1,134 @@
+# Working with the owner
+
+How Jason Gallicchio wants an agent to work with him: the log, questions, revisions and git, the documents he expects, and what is left to a person. Another owner's agent can skip this topic or swap in its own.
+
+## Log, questions and decisions
+
+- **Log everything.** Each prompt goes verbatim, with minor typos fixed, into the
+  project's `CLAUDE_CODE_CHAT.md`, followed by your response. Head each response with the
+  real time range of the work. Put decision tables **in the response**, not only in a
+  README. Responses show the renders as they were then, so the next prompt makes sense;
+  include images only when they changed (Lorenz P7, P8).
+  - The log lives in the board's own directory (`OpticsPCBs/<board>/CLAUDE_CODE_CHAT.md`),
+    never at the repository's top level. A conversation belongs to its board, not to
+    OpticsPCBs as a whole. CostasLink's first response was written to the top level and
+    had to be moved into the board's log (Jason, 2026-10-10: "They are specific to the
+    project or the board, not OpticsPCBs as a whole").
+- **Questions.** Ask in the chat and in a temporary `QUESTIONS.md`; he answers in
+  `ANSWERS.md`. Both are gitignored. Check them when you can (ECP5 P1).
+- **"Go all night".** Keep going, log progress in the chat as you go, and write findings
+  down before a session or the power could die (GPSDO r28). Do not stop to ask what you
+  can decide; record the decision and why.
+- **Be opinionated.** Recommend, with the trade-off stated; do not survey options you
+  will not pursue (GPSDO P14).
+- **Every request is a lesson.** When Jason asks for something on one board it goes into
+  this guide at once, as a rule with its reason, so he never asks for it again on the
+  next board (ECP5 P26: "Put this requirement and lessons on how to do it in
+  CLAUDE_PCB.md. Do that for all such requests and lessons").
+
+**Log every prompt, including the short and procedural ones** (DroneChirp-TXR, 2026-11-25)
+
+- A one-line instruction ("wait until 14:00", "keep going") changes what happens next. It goes in CLAUDE_CODE_CHAT.md
+  like any other prompt. One was missed here and recovered from the transcript two days later. (DroneChirp-TXR, 2026-11-25)
+- **When a project starts from earlier work in the same session,** log the prompts that led to it as a prologue above
+  Prompt 1, with pointers to where their answers live. (DroneChirp-TXR, 2026-11-25)
+- **Check the log against the transcript** now and then: each typed message should match a logged prompt. (DroneChirp-TXR, 2026-11-25)
+
+## Figures that outlive the conversation
+
+- **Every image and infographic shown to the user goes in the repo**, under docs/ (build/ and scratch are ignored or
+  temporary), with a README naming each file. Give the user the path. Publish decision pages as a self-contained HTML
+  that opens from disk (data inlined), plus a PNG of each chart. DroneChirp-TXR: tools/decision_page.py,
+  tools/placement_crop.py. (DroneChirp-TXR, 2026-11-22)
+
+**Figures must outlive the conversation** (DroneChirp-TXR, 2026-11-24)
+
+- **Name what is compared, not when.** "Today's designer" against "the new generator" means nothing a year later.
+  Name each technique by what it does, its file and its date: "flat-band design (sim/onebit_spectra.py, 2026-11-22)"
+  against "filter-weighted design (sim/pattern_gen.py, 2026-11-24)". (DroneChirp-TXR, 2026-11-24)
+- **Put the conditions in the title:** board revision, filter, rate, period, models. (DroneChirp-TXR, 2026-11-24)
+- **Define the metric on the figure,** not only in the README. (DroneChirp-TXR, 2026-11-24)
+- **The same names go into the data files' keys** ("old"/"new" in a JSON is as bad as in a legend), so a figure
+  redrawn from them later still says which is which. (DroneChirp-TXR, 2026-11-24)
+- **Check the rendered PNG for clipped titles and notes** before sending it. (DroneChirp-TXR, 2026-11-24)
+- **Write the page the collaborators need while you wait on them** (same day). The order waited on collaborators
+  for the detector inputs and trigger outputs, with nothing sent to them. One page fixes that: each circuit as
+  fitted, with numbers from the data sheets; the part swaps that change it without a new layout (bridging a
+  divider, high impedance, AC coupling, 47 ohm source termination for an input that does not terminate the cable);
+  and the questions whose answers decide the order. Writing it found three stale lines in the plan. (CostasLink-FMC, 2026-12-10)
+
+## Revisions, git and licences
+
+- **Rev A until ordered.** It stays "rev A" until Jason pays a fab. Then:
+  - lock it: a git tag, a `<board>-revA.zip` of the project and `mfg/release/`, and
+    SHA-256 sums;
+  - start `REVB_CHANGES.md`, applied all at once (Lorenz P2, GPSDO P37, P42).
+- **Git.** In OpticsPCBs, the branch is shared with other agents and projects. Do not
+  commit or push unless Jason asks, and never commit another project's files. In a
+  project's own repository, where Jason says it is the agent's alone, **commit as you
+  go** (Halloween board, 2026-10-07: "Commit as you go. You are the only one on this
+  repo, so use git").
+- **Open source by default, permissive** (GPS adapters P2, 2026-10-08: "This is going to be
+  an open source project with permissive license"). A new repository gets `LICENSE`
+  (CERN-OHL-P-2.0 for the hardware, MIT for the scripts, the third-party notes) and
+  `LICENSE-HARDWARE.txt` in its first commit, as GPiBridge has; the schematic's title
+  block and the board's back say which.
+- Licence: CERN-OHL-P-2.0 for hardware, MIT for software (LICENSE and LICENSE-HARDWARE.txt), unless Jason says
+  otherwise. (Jason, DroneChirp, 2026-11-26)
+- **Snapshot before a rebuild when nothing is committed.** Rev B rewrote the outline, the placement and four schematic
+  sheets of a project no one had put in git. A tarball of the sources and the board (archive/, git-ignored) is the
+  floor. (DroneChirp-TXR rev B, 2026-11-23)
+
+## Naming boards and tiles
+
+- **Give a new board a new name.**  AMOD-2 became PhMOD; the new passive board took AMOD-P2, not the freed AMOD-2,
+  because the commits, the tutorial and the chat log mean the physics board by the old name. (AMOD-P2, PhMOD and the placement audit, 2026-10-28)
+- **Give a family of boards one letter each, and name a tile by its letter and a number, in lower case.**  Jason
+  (AMOD-and-RFMOD Prompt 19): "If we can have a nice, well justified single-letter designator for each board, it would make
+  everything much more clear", and "D11, Q11, C11, etc look like a reference designators for diodes, transistors, and
+  capacitors.  d11, q11, and c11 don't look like obvious electronics or PCB things."  The letter is the initial of what
+  the board is about; board names keep their capitals, ports are capitals, titles mixed case. (renaming the AMOD and RF-MOD boards' tiles, 2026-10-28)
+- **A rename must never move a name onto something else.**  Keep every letter on its board and retire, never reuse, the
+  names that go: then a reference missed in the update points at nothing instead of at the wrong tile.  Reassigning A
+  from the active board to the passive one, or renumbering a board with gaps, would have turned every stale "A4" or "R5"
+  into a silent error.  Avoid letters that already mean something on the boards (s11 is a reflection coefficient) and
+  letters that read as digits (i, l, o). (renaming the AMOD and RF-MOD boards' tiles, 2026-10-28)
+
+## README as a showcase
+
+- **Content:** (Jason, DroneChirp, 2026-11-26)
+  - 3D renders of the board (top and bottom) and of its enclosure, if it has one;
+  - a short motivation;
+  - a specs table: target, simulated (with the tool and file it came from), and measured (TBD until bring-up);
+  - a gallery of the interesting schematic, PCB, simulated-spectrum and 3D-EM figures, each with a 1-3 sentence
+    caption written for someone in the field who might dig in or get in touch.
+- **Credit and contact:** "Designed by Jason Gallicchio and Claude", linking CLAUDE_CODE_CHAT.md, and his contact
+  line at the very bottom. (Jason, DroneChirp, 2026-11-26)
+- **Upkeep:** keep a script (`tools/readme_figures.py`) that regenerates the renders from the current board, and
+  refresh them at every release. Keep every number sourced, and say plainly what is still open. (Jason, DroneChirp, 2026-11-26)
+- **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
+  - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
+  - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;
+  - an older power figure left in the design notes.
+
+## Tasks left to a person
+
+- **Minimise what Jason must do beyond uploading the JLCPCB order,** even at some extra
+  cost (Halloween board, 2026-10-07). Every extra step lowers the odds that a deadline
+  project is finished, most of all steps that depend on each other: printing, ordering,
+  gluing magnets.
+  - Prefer what JLCPCB makes and fits: PCB parts instead of printed ones, connectors
+    instead of wiring, break-away tabs instead of separate orders, SMT standoffs
+    instead of stick-on feet.
+  - What remains goes on one list, and one print plate with no supports.
+  - Count the steps in the plan, and say which depend on which.
+
+**Keep a list of what only a person can fetch** (DroneChirp-TXR, 2026-11-24)
+
+- Some sources refuse automated fetches (403s, bot checks), some time out, some sit behind a sales contact, and some
+  facts live only with another team. Each project keeps `docs/TO_FETCH.md` for these. (DroneChirp-TXR, 2026-11-24)
+- **Add an item the moment a fetch fails** or a fact needs a person. Give it a link, what to look for, what it unblocks,
+  and where to put the file: papers in `docs/papers/`, vendor files in `datasheets/`. (DroneChirp-TXR, 2026-11-24)
+- **Mark the items that block work now,** so a short session at a real computer goes to them first. (DroneChirp-TXR, 2026-11-24)
+- When an item comes back, read it, redo what depended on it, record what it says in the document that uses it and in
+  CLAUDE_CODE_CHAT.md, and delete it from the list. The list holds only what is still outstanding (2026-11-25). (DroneChirp-TXR)

@@ -1,0 +1,279 @@
+# Parts: sourcing from JLCPCB/LCSC and choosing real components
+
+## Shelf stock and consignment
+
+- **One-step order.**
+  - Every machine-placed part must be in JLCPCB's stock, deep enough to survive a week,
+    and active at Digi-Key and Mouser too (GPSDO P2).
+  - Consign only when Jason agrees and it saves real cost or complexity.
+  - **Count a consignment's whole cost, spares included, before choosing it over JLCPCB's shelf**
+    (CostasLink, Prompt 31, 2026-10-14).  Jason: "factor in the spare 'attrition on consigned parts',
+    which I will probably not use. If I order more than 2 prototype boards, I'd be more willing to
+    consign than just for the initial 2 quick prototypes."  A consigned line costs the pieces for the
+    boards PLUS two spares a line (JLCPCB's attrition and one for the bench) that are never used, tax,
+    the distributor's shipping, the parcel to Shenzhen ($35-60) and a week; for a two-board order a
+    shelf part up to about $100 dearer than the distributor's price is still the cheaper buy
+    (`mfg/cost_estimate.py consignment_cost`), and the number shrinks as the board count grows.
+    - So: JLCPCB's shelf first when it covers the order; keep the distributor numbers as a
+      **fallback** the release applies only when the live stock is short on the day
+      (`gen/parts.py` `consign=` on a part that also has an LCSC code; `mfg/make_release.py`
+      parts_report).
+    - **A single part that forces a consignment is worth replacing** even by a slightly dearer or
+      slightly different part on the shelf, when the datasheets say it is the same thing.  The
+      ADL5380's sheet uses a Johanson 5400 balun (0 at JLCPCB); the TDK HHM1907B1 (7,884) is the same
+      ratio and band with better numbers, and swapping it took the only consigned line off the order.
+      Search JLCPCB's library by category ("balun", then every maker's prefix), not only by the
+      datasheet's part number: the earlier searches had tried three numbers and missed it.
+  - **A consigned part's distributor number and price come from the distributor's own page,
+    read on the day the release is written** (CostasLink, Prompt 30). Keep them once, with the
+    date, in the parts table, and let the estimate and the release read them there.
+    - The balun's Digi-Key number had been copied from an old listing and was no Digi-Key
+      part.
+    - Digi-Key had renumbered ADI's parts with a `505-` prefix.
+    - The ADL5375 was $17.26, not the $14.12 an aggregator had shown.
+  - **Read the datasheet of the number you buy, not of its legacy number.** Johanson's
+    5400BL15B0050001E is rated 4900-5875 MHz; the legacy 5400BL15B050E's sheet said 5900.
+    The board's band changed with it.
+  - Prefer Basic parts: each distinct Extended part costs a setup fee (about $3).
+- **Query stock and price** through JLCPCB's parts API (`jlc_api.py`, which caches each
+  answer with its timestamp). Never trust memory: "in stock" is a statement about a
+  moment, and their search web page does not render for an agent (GPSDO r40).
+- **Re-query stock on the day of the order** (`build_release.py N --refresh`): a cache
+  from yesterday is not "in stock".
+* **A line can run out AFTER the order is placed.** GPiBridge's L1 (Abracon AOTA 3.3 µH,
+  C42411119): 347 on JLCPCB's shelf when the release was costed (2026-10-08), the order placed
+  2026-10-06 with "stock >= the order" passing, and on 2026-10-18 an email: "Due to insufficient
+  stock of C42411119, we have enabled the 'Replace Parts' function for your order"; 3 left for 4
+  boards.  The fix is in Order History (Replace Parts: pick one, or leave it unpopulated); nothing
+  is re-uploaded.  Before answering, `tools/jlc_api.py` with a free-text search ("3.3uH 2016")
+  lists the shelf with stock, Isat, DCR and package in a minute, and the datasheet or the
+  vendor's design guide says what the part has to be (here: 3.3 µH, 2016 land, Isat > 1 A; the
+  AOTA's only special property was a polarity dot).  Keep the design's part and record the
+  substitution where the part is named (gen/parts, the design notes' risk list, the bring-up's
+  check of what the part affects, the README's status), so the next order expects it.
+
+## JLCPCB stock and search
+
+- **The build re-reads every LCSC code against JLCPCB's own description** (op-amp board,
+  `check_outputs.check_codes`): MPN prefix, value ("1kΩ", "100pF") and package ("0805", "SOT-23") must all
+  appear in the API's description, from the gitignored cache; offline, it notes the date the codes were
+  last checked rather than failing.
+- **Basic parts where good enough** (Jason, CostasLink-FMC, 2026-11-26: "If you don't need the Extended parts,
+  and you're quite sure that Basic parts are good enough, switch to basic parts").
+  - The fee is per code. Moving some of a line's uses saves nothing unless all of them move.
+  - A part chooser's own defaults ("C0G as required" for small capacitors, ±1 % or ±0.05 pF because it was the
+    tightest stocked) are not the circuit's needs. Read the data sheet for what the pin asks: an eFuse's timer
+    capacitor needs only a 4 V rating.
+  - Switch with confidence a capacitor whose tolerance or dielectric doesn't matter where it sits: bias decoupling
+    behind a choke, a DC block behind 1 kohm, a baseband pole far from the band, a telemetry input.
+  - Switch a resistor to the nearest Preferred value only where the change is far inside what the circuit
+    notices (a detector's 52.3 ohm match to 51).
+  - Leave Extended every divider that sets a voltage or a threshold, every gain or bias resistor, loop filters,
+    parts whose measured models are in the RF simulation, and anything whose rating the Basic part misses.
+  - Searching each line again on the day matters: JLCPCB reclassifies parts.
+  - The same pass found a line that could not be bought at all: a feeder minimum (`leastPatchNumber`, 645) over
+    the stock (446). The cost estimate should flag stock below the line's buy, not below the need.
+- **JLCPCB's 0402 basics** (10 k C25744, 1 k C11702, 470 C25117, 1.5 k C25867, 100 n C1525,
+  1 n C1523) and the 0603 10 ohm (C22859) and 1 uF (C15849) are the values that let a SOIC's
+  pins have their resistors at the pin pitch; 51 ohm (C25125) and 3.9 k (C51721) are extended. (AMOD-P and AMOD-A, 2026-10-25)
+- **Choose the small package first, and look for it under every name.**  A SOIC-16 (10.5 mm courtyard) and a SOIC-8
+  op amp did not fit beside both jacks; the TSSOP-16 and the SOT-23-6 did.  TI's TSSOP 4046 had 21 in stock, but
+  Nexperia's automotive grade (74HC4046APW-Q100J) had 234: search the "-Q100" and other vendors' parts before giving
+  up on a package.  Read the small package's pinout from the datasheet; the SOT-23-6 OPA847 moves the pins. (AMOD-P and AMOD-A, 2026-10-25)
+- **Thin stock the user has accepted is a per-part exception, not a loosened rule.**  `stock_exception` on the part
+  records who accepted it and when; the fab check prints it beside the stock instead of failing. (AMOD-2 and RF-MOD-2, 2026-10-25)
+- **Search JLCPCB by category before giving up on a part family.**  Part numbers found Mini-Circuits mixers with 2-15
+  in stock; the category "RF Mixers" found the ADEX-10L+ with 861. (AMOD and RF-MOD, 2026-10-28)
+- **"In stock" is not "free to order".** (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
+  - JLCPCB's parts API returns `stockCount` and `canPresaleNumber`. The second is the stock less what other orders hold.
+  - On the order day four codes read 644 to 51 401 in stock and were oversold, the free count negative: a 27 ohm and a
+    6.8 k 0402, a 220 nF 0402, the OPA847IDBVR. Another went from 40 328 to 74 in four days.
+  - The rule: check the free count, for the codes a board orders, on the day you pay. AMOD's stock gate now uses
+    `min(stockCount, canPresaleNumber)` and ignores codes no BOM orders (a dropped tile's crystal had none free).
+  - Swap for the same value and package; for an IC the same die on another reel (OPA847IDBVT for IDBVR).
+  - **Then fit the swapped code's rotation afresh.** JLCPCB draws each code separately: the IDBVT's drawing is a quarter
+    turn from the IDBVR's (+180 against +270). Copying the old code's entry would have put the op amp in a quarter
+    turn out; `check_rotations.py` caught it on the rebuilt BOM.
+- **Check the stock of every specialised chip before committing a new revision to it, and again on the day of the
+  order.** Every SOIC-20 listing of the SN75161B at JLCPCB showed 0 on the day rev B's release was made. (GPiBridge rev B, 2026-11-21)
+- **Run the parts survey before the plan names parts.** The plan carried a PA chosen three weeks earlier and an
+  ADC named from memory. JLCPCB's shelf on the day had none of that PA, one of that ADC (and 393 of its sibling),
+  and ten of the demodulator the whole receiver is built round. A survey is a script over a table of candidates
+  (`tools/parts_survey.py`), re-run on the day of the order; matching by part-number prefix also returns other
+  makers' parts under the same name and unrelated parts, so every row is read before it is believed. (CostasLink-FMC, 2026-11-25)
+- **JLCPCB stocks hinged-lid microSD sockets** (Hirose DM3CS-SF). Search the listing text "Hinged Lid", not "hinge". (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **A JLCPCB listing's minimum order** (minPurchaseNum) can make a part look short. Keep an alternate listing of the
+  same part (LCSC_ALT). (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+
+## Codes, ratings, packages and footprints
+
+- **Every code is checked against its description.** Eight ECP5 codes typed from memory
+  named the wrong part: a 2.2 pF capacitor was a 180 kΩ 1206 resistor, a 24.9 Ω load
+  470 kΩ. Every check that existed passed (ECP5 4c). The release must fail if:
+  - any LCSC code's JLCPCB description lacks the schematic's value and package;
+  - any SMD part has no code. Eleven codeless parts silently became "hand-solder" on
+    ECP5.
+- **The part must fit the copper.** Compare every ordered code's EasyEDA land pattern
+  with the board (`footprint_check.py`: HOLE, PADS, LAND, datum). A substituted switch
+  with two locating posts and no holes stopped JLCPCB's line (Icepi P38).
+  - An MPN search can return a zero-stock code first; read the stock column.
+  - Family variants differ mechanically.
+- **Ratings.** Read voltage, current and power off the code's own description:
+  - a 50 mA chip inductor was drawn where a 600 mA power inductor was required (ECP5 4b);
+  - check resistor power at the worst-case input (ECP5 R2).
+- **The part is its attributes, not its value field** (GPSDO, 2026-10-10). Rev A and
+  rev B carried F2002 as "1.1A PPTC", and its code C70076 is the nSMD050-24V: 0.5 A
+  hold, 1 A trip, under the 643 mA heater it fuses. Read every protection and power
+  part's ratings (hold and trip current, voltage, power) off the code's own attributes
+  (`jlc_api.by_code(code)` in GPSDO's `mfg/`) and compare them with the value printed
+  on the sheet. (A case of "Ratings".)
+- **Packages.** 0805 or 0603 for hand rework and probing, unless the datasheet or the
+  density says otherwise (GPSDO P6, Icepi P16). Prefer solderable packages that are
+  common everywhere.
+- **A fetched footprint can carry the board edge.** An edge-mount jack's EasyEDA
+  footprint (easyeda2kicad) draws Edge.Cuts lines, and KiCad cuts the board along them.
+  Read a fetched footprint's layers before vendoring it. Choose vertical or edge-mount
+  on purpose. CostasLink's first MMCX candidate, BWMMCX-KEF (C5250057), was edge-mount;
+  the taps wanted the vertical BWMMCX-KE (C5137198).
+- **Look at a gate package's pinout against the routing before choosing it.** The
+  74LVC2G14's VCC pin sits between its two outputs, so on a 2-layer board whose bottom was
+  all bus columns its supply had no way out. Two R + LED lamps from 3.3 V into the lines
+  (lit while low, about 1 mA, only then) did the job with no IC (GPS hub).
+- **A DIP switch is for milliamps.**  Its contacts are rated tens of milliamps: switch a reference resistor or a
+  coupling capacitor, never a current shunt.  Laid out at rot 90 its two rows become two columns: one side for the
+  common node, the other for the switched parts. (AMOD-2 and RF-MOD-2, 2026-10-25)
+- **A termination is a load a signal generator can burn.** (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
+  - A 49.9 ohm 0402 is rated 62.5 mW. A generator set to 10 V p-p into 50 ohm (20 V p-p open) puts 0.25 W in it.
+  - A back-termination behind an OPA810 into a shorted jack takes I_sc^2 R, about 0.28 W.
+  - The rule: rate every termination and back-termination at 0.2 W or more. That needs no layout change:
+    Vishay's CRCW0402...HP is 200 mW in 0402, and Yageo's SR0603 is 250 mW in 0603.
+  - This is the op-amp reviewers' "size the resistors a misplaced scope clip loads", applied to every jack.
+- **Check a fresh part search for absolute-max traps.** (DroneChirp-TXR rev B, 2026-11-23)
+  - The BGA524N6's PON may not exceed VCC + 0.3 V, even with VCC off. So a 3.3 V S-line cannot drive a 2.8 V LNA's
+    enable. Switch the LDO's EN and tie PON to the supply.
+  - Two facing PE42540s pair RF1-RF2 and RF3-RF4. Invert V1 only, not both control bits as with the ADRF5040.
+- **A current figure times the supply can already be the absolute maximum.** 175 mA at 8 V is 1.4 W, which was that
+  amplifier's absolute-maximum dissipation. Multiply before the layout: such a part needs copper, vias and a
+  temperature sensor planned around it. (CostasLink-FMC, 2026-11-25)
+
+## Data sheets
+
+- **Datasheets** go in `datasheets/`, gitignored for copyright. Fetch all of them: every
+  IC, connector and mechanical part. Read pinouts from the datasheet's **pin figure**,
+  not only its table.
+  - **Analog Devices PDFs download directly** (Jason, 2026-10-08):
+    `https://www.analog.com/media/en/technical-documentation/data-sheets/<name>.pdf`
+    with plain `wget` (ECP5 `tools/adi_datasheet.py ad9238`). The product pages that link
+    to them return 403 to scripts. The name is the datasheet's, not always the part's: the
+    AD9767 is in `ad9763_9765_9767.pdf` and `ad9767.pdf` is a 404. Case does not matter.
+    LCSC's copies come through JLCPCB's file endpoint (`tools/jlc_datasheet.py <code>`).
+  - **When you have to ask Jason for a datasheet, ask for the link** he would click, not
+    just the file: the link shows the vendor's URL pattern, so next time you can fetch that
+    vendor's PDFs yourself.
+- **Documents the user drops in are sorted the same day**: identified by title and version (pdfinfo, the first
+  page), exact duplicates found by hash, an older version removed only after a program has shown the newer one
+  contains what matters, renamed by what they are, moved to the git-ignored `datasheets/`, and listed in a tracked
+  `docs/DATASHEETS.md` with what each settled and what was removed. (CostasLink-FMC, 2026-11-25)
+
+## Connectors and parts worth knowing
+
+- **Connectors JLCPCB stocks only in part** (GPS adapters, 2026-10-08). The genuine JST GH
+  side-entry headers: 10-pin plenty (C2683602), 8-pin none (C265111), 6-pin 118. JUSHUO's
+  GH-compatible GH125-SxxDCA-00 had all three. Its signal pads match KiCad's JST land
+  pattern exactly, but its mounting pads sit 0.30 mm further toward the mating face, so the
+  footprint's pads were stretched to take either part. Beware "1.25 mm" headers that are
+  Molex PicoBlade (MX 1.25) clones, not GH: the description says which.
+- **Parts to know for a teaching board** (op-amp board, 2026-10-24):
+  - **RH-5019 SMT test loop, C5199800** ($0.10, 101 k in stock): one 4.0 x 2.2 mm pad, a 3.8 mm wire loop a
+    scope hook or mini-grabber takes. The right "test point" when students will clip on; a 2.54 mm pin
+    is through-hole and flops over with the hook. JLCPCB rotation 0 (predicted; the loop lies along x).
+  - **KingTek DSIC02LSGET 2-way DIP, C54949** (SMD, 2.54 mm, raised sliders): one per selectable variant,
+    so nothing ships loose. Same family as the Lorenz 6-way, whose +270 was read; the 2-way is +270
+    predicted. Pins 1-4 are position 1, 2-3 position 2; "ON" is toward +x in the footprint frame.
+  - **MMBT3906 has no Basic-library code**: C53444 (onsemi), C2143 and C727128 are all Extended. The
+    MMBT3904 C20526 is Basic. One Extended fee is the price of a real PNP.
+  - **Bourns 3362P-1-xxx, C52754333 (50 Ω)**: three holes in a triangle, so it fits one way; 520 in stock, with
+    the 100 Ω C52754331 as the drop-in alternate.  Its body is not centred on the pins: pins 1 and 3 sit
+    3.53 mm from the body's edge and pin 2 2.54 mm further in, so the body's centre is on the line of pins
+    1 and 3 (Bourns' 3362P drawing; EasyEDA's agrees).
+- **An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF
+  connector** (CostasLink-FMC, 2026-11-26). Searching for an end-launch SMA, the BWSMA-KE-Z001 and the
+  HL-SMA-KE-02 are listed as "board edge" and are vertical through-hole parts; most real edge clamps stocked are
+  rated to 3 GHz (XUNPU SMA-KE-347) or 6 GHz at VSWR 1.5 (MyAntenna A-SMA-KE-13.5A). The two that suit 5-6 GHz and
+  are stocked in quantity: **Amphenol RF 132322** (C42394535: DC-18 GHz, VSWR 1.3, the maker's land pattern, a
+  0.76 mm pin; JLCPCB lists it for SMT) and **Samtec SMA-J-P-H-ST-EM1** (C5199907: 20 GHz, a 1.27 mm pin, wave
+  soldered). Flat-tab versions (Amphenol 132357-11, 901-10309) are better launches but were out of stock. `guide/rf/` has the
+  launch.
+- **A slide switch's travel can be read from the data sheet's section.**  The MSK12C02
+  drawing shows the handle carrying the moving contact onto the terminal on its own side,
+  with the common in the middle: the slider toward pin 1 closes pin 1.  Still an ohmmeter
+  check on the first board. (PID motor board, 2026-10-24/26)
+
+## Capacitor types and their limits
+
+- **An integrator's capacitor is a filter part: film or C0G, never X5R.**  A 10 µF X5R
+  loses much of its value at the few volts the integrator holds, so I's time constant moves
+  with its own output (`guide/parts/`).  Polypropylene at 10 µF is a brick (27.5 mm leads), so
+  go to 1 µF and let the 1 M trimmer carry RC to 1 s; that also spreads the useful I range
+  over the whole turn instead of its first tenth.  The price is a bipolar op-amp's bias
+  current through the bigger resistance (LM321: 45 nA x 1 MΩ = 45 mV of residual), which a
+  behavioural op-amp model does not show: put it in a check.  Panasonic's ECW-F (450 V,
+  "active filter circuit" in its own data sheet) is stocked at JLCPCB (C242107, 18.1 x 9.3 mm,
+  leads on 15 mm); JLCPCB's land pattern (`easyeda.py`) confirmed the footprint's origin. (PID motor board, 2026-10-24/26)
+
+A schematic assumes ideal parts, and every real part does the circuit some damage.
+Choose the part that does the least, at a sensible price.
+
+- **Class 1 ceramics (C0G/NP0):** low loss, stable with voltage and temperature, 5 % (1 %
+  for more money), up to about 220 nF/25 V in 1210. Use them for filters, RF matching,
+  oscillators and crystal loads, PLL loop filters, timing, and low-distortion coupling.
+- **Class 2/3 ceramics (X7R, X5R, Y5V...)** are cheap and large, but their value moves:
+  - **with DC bias:** an X5R can lose about 84 % of its capacitance at its rated voltage.
+    Read the maker's bias curve for the actual part (Murata SimSurfing, TDK, Samsung)
+    and design with the capacitance at the working voltage. Use a larger value or a
+    higher rating: Rosenberg uses 100 nF/100 V X7R up to 35 V. The same value in a
+    smaller case loses more.
+  - **with temperature:** −70 % from 25 to 75 °C in the worst part Rosenberg has seen.
+  - So **never in an RC timer, a filter that sets a frequency, or an audio coupling
+    capacitor**: the time constant comes out short and the signal distorted.
+  - **They are piezoelectric.** They pick up vibration beside a sensitive sensor, and a
+    current at audio frequency makes them sing: LED PWM, coil drives and burst-mode
+    regulators between 1 and 20 kHz make MLCCs audible. Use C0G or film there, or
+    switch above 20 kHz.
+- **Self-resonance:** every capacitor is a series RLC and an inductor above its
+  self-resonant frequency. Pick values and packages whose SRF lies above the band they
+  serve. Mounted, the pads and vias usually add more inductance than the part (`guide/fast-digital/`).
+- **Aluminium electrolytics:** the most capacitance per dollar; polarized (reversed, they
+  vent "dirty brown muck and smoke"); leaky; ±20 %; and they wear out. Life is rated in
+  hours at 105 °C at rated ripple current, and roughly doubles for every 10 °C cooler.
+  Check the ripple current at the frequency it flows at.
+- **Polymer** (aluminium or tantalum polymer): "dry" electrolytics with low ESR, little
+  loss of value under bias, and long life (check the datasheet). An economical
+  replacement for a bank of large MLCCs.
+- **Tantalum (MnO2)** is mostly replaced by polymer. If one is used, derate its voltage
+  by half: they fail short, and can burn.
+- **Film:** stable, accurate, low loss, high voltage; polypropylene has the lowest loss.
+  Mostly through-hole; SMD parts are PPS. **Silver mica** is the best and dearest, for
+  crazy specifications only.
+
+## Resistors, inductors and semiconductors
+
+- **Resistors:** check dissipation at the worst case and the voltage rating (typically
+  50-75 V for 0603, 150 V for 0805). Thick film is fine for most things; use thin or
+  metal film for low 1/f excess noise and low distortion in precision analog, with a low
+  tempco and power to spare where self-heating would distort. Pulse-rated (anti-surge)
+  parts take inrush and surges. A hot resistor needs copper to spread its heat, and big
+  copper adds capacitance.
+- **Inductors:** for a DC-DC converter, the type its datasheet asks for, with a
+  saturation current above the peak current (not the average), shielded where
+  neighbours are sensitive. For RF matching and filters, simulate with the maker's model
+  including Q, and keep the SRF well above the frequency of use, or the inductor is a
+  capacitor.
+- **Linear regulators:** dissipation is (Vin max - Vout) x I max, at the highest ambient
+  inside the enclosure. ECP5's ADC LDO was 0.36-0.45 W in a SOT-23-5 (187 °C/W): 110-129 °C
+  in a 45 °C box. A resistor ahead of it shares the drop and filters the input (2.2 Ω
+  1206: 0.1 W), as long as the headroom at the lowest input stays above the dropout.
+- **Semiconductors:** compute dissipation and junction temperature at the highest
+  ambient. A MOSFET's R_DS(on) at 100 °C is about 1.5 times its 25 °C value; add
+  switching loss. θJA comes from the copper the part sits on, not from the datasheet's
+  test board.

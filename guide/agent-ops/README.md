@@ -1,0 +1,74 @@
+# Agent operations
+
+Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you.
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- How round 1 was run, with GitHub Copilot CLI: [reviews/design-reviews.md](../reviews/design-reviews.md#outside-review-rounds)
+- Redrawing a generated schematic with wires, the circuit unchanged: [schematic/drawing-and-netlist.md](../schematic/drawing-and-netlist.md#flow-sheets-and-wires)
+- A generated board's router is chaotic: build placement variants in parallel: [routing/router-and-closure.md](../routing/router-and-closure.md#closure-campaigns)
+- When agents build from their own copies of the generator, rebuild the release board from the repo itself before calling it reproducible: [build-system/generators-and-build.md](../build-system/generators-and-build.md#reproducible-one-command-build)
+- A shared bench needs a record of who holds what: [bringup/at-the-bench.md](../bringup/at-the-bench.md#instruments-and-measurement-technique)
+- Reading agents: give them the schema, a checker and one worked example, and nothing to decide: [build-system/generators-and-build.md](../build-system/generators-and-build.md#part-definitions-from-data-sheets)
+- openEMS takes every core unless told: [simulation/field-solves.md](../simulation/field-solves.md#a-stable-fdtd-recipe)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 29 | 12 KB (~3k tokens) | 2026-12-18 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Background jobs, long campaigns and several agents](jobs-and-sessions.md)
+
+**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (6 rules, newest 2026-12-15)
+
+- Your own background processes: never find them by a pattern your command contains
+- Several solves at once, each with its solver's own PID recorded
+- `pkill -f PATTERN` from a shell whose own command line contains PATTERN kills that shell
+- Stop the long jobs that a floorplan change makes stale
+- `pkill -f` / `pgrep -f | kill` inside a shell command matches the shell running it
+- `cd dir && cmd & echo $! > pid` backgrounds the whole list
+
+**[Long campaign jobs](jobs-and-sessions.md#long-campaign-jobs)** (5 rules, newest 2026-12-09)
+
+- Stop seeds that predate a code change
+- Save each expensive stage's result before the next stage runs, and guard the cheap stages that follow
+- Run a changed generator function once on a real board before long jobs launch with it
+- A stage that never finishes may be looping, not slow
+- Campaign scripts and intermediate inputs drift into build/, which git ignores
+
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (7 rules, newest 2026-12-01)
+
+- Each board keeps a hand-off file
+- Agents write the hand-off as they go, not at the end
+- Every running job has one owner
+- Cap the cores across all agents, and check the load before each build
+- Pin every maths library's thread count, not just OpenMP's
+- Keep every spec decision in one shared spec file
+- With several agents editing shared files, a parity gate is green for under a minute at a time
+
+**[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (7 rules, newest 2026-12-18)
+
+- No tool writes over a shared default input
+- A scratch mirror built from symlinks writes into the repo it mirrors
+- The boards' parent directory is a symlink
+- Scratch space: An agent's scratchpad directory can vanish between sessions
+- Absolute paths in every shell command
+- Keep frozen release folders in git, and never let a scratch tree symlink the real build folder
+- Apply a patch to a scratch tree only where the tree is its own git root
+
+**[Shell traps](jobs-and-sessions.md#shell-traps)** (4 rules, newest 2026-12-10)
+
+- Don't pipe a launcher that starts a background job
+- Never rewrite a shell script in place while a job runs it
+- Log a command's exit status before any other expansion in the same line
+- Never `source` a Python file in bash
+<!-- index:end -->

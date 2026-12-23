@@ -1,0 +1,208 @@
+# Writing checks that can fail
+
+## Checks that can fail
+
+- **Prove every release gate can fail, and tie the proof to the checker's own md5** (DroneChirp-TXR RC2.1, 2026-12-01).
+  - For each gate, copy the repository to scratch and run the gate twice: unbroken, where it must pass, and with one
+    fault of its kind planted, where it must fail with a line that names that fault. Examples: a track segment deleted,
+    a jack's silk line removed, a supply pin moved onto a higher rail, a document's number edited, a pad flashed into an
+    SMA's antipad in the plotted Gerber.
+  - Record the proof with the checker's md5, and have the release refuse a gate whose proof is missing or older than
+    its checker. Shared checkers change under a release: tools/launch_check.py changed three times in one hour that
+    evening, and each change was re-proved before the release ran (DroneChirp's mfg/gate_proofs.py).
+- **A check that skips itself when its tool is missing has never run on that machine**
+  (GPiBridge, 2026-11-15). `sigrok_check.py` said "skipped (no sigrok-cli)" and passed on the
+  bench PC; installed, sigrok 0.6 named the VCD's channels `gpib.DIO1` where 0.5 said `DIO1`,
+  and 0 of 12 recordings decoded. Install every tool a check wants on the bench PC before bench
+  day, make "skipped" a loud line in the build's summary, and write files that do not depend on
+  one version's naming (no `$scope` in a VCD meant for sigrok).
+- **A check that passes because of what ran before it proves nothing** (GPiBridge `bare`): "a setting
+  survives a reboot" passed only because the capture before it had started core 1. Put each check
+  where it depends on nothing earlier in the step, or run it first.
+- **When a check skips a fault class because a later step mends it, prove that on the finished board** (same board,
+  2026-12-16). (DroneChirp-TXR RC3)
+  - The planned-board DRC check skipped co-located holes because the router's tidy merged duplicate vias.
+  - Then a fix stopped tidy from touching planned copper, which stopped the merging too. 26 stacked via pairs, two
+    drill hits each, reached the finished board unreported.
+  - For every skipped class, keep a check on the finished board that the class is really gone, and revisit the skip
+    whenever the mending step changes.
+  - When one skip turns out false, audit every other skip in the same check that rests on the same premise. The
+    same check also skipped same-net vias 0.001-0.10 mm apart on the same "tidy merges them" premise. Three
+    near-co-located pairs then got through a later plan.
+- **A check that measured nothing must not pass.** Every gate and every before/after comparison counts what it
+  measured, and treats zero (no pairs, no nets, no rows) as an error, not a pass. On DroneChirp RC3 a repair step's
+  skew check read zero pairs in a test tree, took that as "no change", and silently did the wrong repair.
+- **Every check rev A had asked whether things were connected and correctly sized; none asked what they did together.** (CostasLink rev A, 2026-10-29)
+  - **What passed it:** DRC, ERC, the net and detour checks, the field-solved launches, the gerber parser and five reviews.
+  - **The rule:** a check that simulates the circuit as laid out is the only one that sees a stub, a ground return or a shared rail.
+- **A tool that walks copper takes its layers from the stack's own file, and a net it cannot walk is an error.**
+  The latency tool named the six-layer board's inner layers. On eight, a track on In5 joined no via in its walk, the
+  net came out as 0 mm and was left out of "the longest": 13 of 16 transmit legs. For two days the eight-layer
+  board's turnaround was reported as 1.26 to 1.37 ns; it is 1.44. I told Jason eight layers had bought 0.18 ns; it
+  was 0.09. (CostasLink-FMC, 2026-11-27)
+  - After a change of stack, grep every tool for layer names.
+  - A length of 0 on a net that has copper is a failure of the tool. Count such nets and exit non-zero.
+  - Two gates printed the same line's length side by side, 81 mm and 92 mm, in one report. **When two tools measure
+    one thing, compare them once.**
+- **A new gate's limit set so that today's board passes is a gate that has measured nothing.** The gate for nets
+  with no chip pin found a loop filter's capacitor 7 mm from its resistor; I set its limit at 8 mm with a reason, and
+  an hour later that capacitor's node was the one net no rip-up could join. When a new check's first finding is
+  inconvenient, fix the finding. (CostasLink-FMC, 2026-11-27)
+- **A release script that prints each gate's last lines hides every line before them.** The rail-resistance tool
+  printed "UNREACHED" for 27 supply pins, four whole rails among them, and only the last rail's line fell in the
+  eight lines the release run showed. A gate reports its own verdict on its last line and exits non-zero; the
+  release run shows that, not a tail. (CostasLink-FMC, 2026-11-27)
+- **A tool that walks copper needs every way two things can be joined, and a count of what it could not reach.**
+  Found missing, one after another, in two tools that had "worked" for weeks: a via standing in a pad with no track
+  between them; a pin drawn as two pads (a regulator's output and its tab: the source was on one and the copper on
+  the other); a track running through a pad without ending in it; two track ends a few hundredths apart inside each
+  other's round caps; and **KiCad's custom-shaped pads, whose `(size)` is the anchor's and not the copper's** (a
+  QFN's chamfered corner pins: 0.19 mm in the file for a 0.25 x 0.83 mm pad; take the primitives' polygon). (CostasLink-FMC, 2026-11-27)
+- **When a tool fails to reach something DRC says is joined, make it say where the island ends** (its nodes' box and
+  the nearest reached copper). Each of the five gaps above took one run to see that way and none by reading code. (CostasLink-FMC, 2026-11-27)
+- **Every gate's exit status is part of the gate.** The DRC wrapper printed its counts and returned 0 whatever it
+  found; the release's gates passed a board with a DRC error on it. A wrapper that summarises a tool must fail
+  when the tool found a failure, and the summary of the gates must be read from exit statuses, not from the eye.
+  See also "A release script that prints each gate's last lines hides every line before them", which asks the same
+  of each gate's last line. (CostasLink-FMC, 2026-11-27)
+- **Turn each of the last board's bench findings into a gate on the routed copper, not a line in the notes**
+  (CostasLink-FMC rev B, 2026-12-02). Rev A's list of changes said a reference clock 0.14 mm from a drive-ladder net
+  put sidebands on the carrier. Rev B's notes counted that row as applied. The routed board still ran its reference
+  2.6 mm alongside a transmit baseband net, 0.25 mm away on an inner layer, because nothing measured it. Rev A's
+  "the 5 V current through one 0.25 mm via" was likewise covered only by a resistance gate, and the board fed its
+  12 V (852 mA) through 2.6 mm of 0.15 mm track. What caught both, once written:
+  - a check of named net classes' spacing on the routed board (`tools/ref_clear.py`). A layer cost that keeps the
+    references off the baseband's inner layers did not meet it: the next route ran them 0.34 mm from the
+    baseband's short pieces on the outer layers instead. What met it was a halo: while the router searches for a
+    reference net, the baseband's tracks and vias stand 0.5 mm wider, for that net alone (`gen/routing.py _halo`);
+  - each part's current from the circuit model carried along its own copper and judged per track and via
+    (`tools/rail_drop.py`, IPC-2221), with a post-route step that widens what is over where room allows.
+
+  Go through the previous revision's list row by row, and for each row name the file and line where it is met
+  (CostasLink-FMC `docs/REVA_ROWS.md`). A plan that says "each row is applied" and cites 13 of 92 has not been
+  checked.
+- **A check that compares numbers must fail on NaN, and on a part outside its model.** CostasLink-FMC's
+  `sim/thermal.py` kept the board's old 120 mm length after the board grew to 168 mm. Nine of its sixteen parts
+  (the PA, the driver, both LNAs, the modulator, three regulators, both bucks) fell off the grid: their slices
+  were empty, their temperatures NaN, and `NaN > limit` is false, so the gate passed them for days. Corrected, the
+  PA's lead was 93 C at 2 m/s against its 85 C rating. Take every size from the board file, never a constant;
+  reject non-finite results and any part outside the model; list what was modeled and what was not. (CostasLink-FMC design review round 1, 2026-12-16)
+- **A count the notes promise must be counted again on the routed board, by the release gate.** The notes said
+  the PA's paddle got nine vias on 12-08. A later route ran a 0.5 mm supply track on In4 through the paddle, and
+  the via tool, which only adds vias where every layer is clear, kept two. Nothing failed. Check the routed board
+  for each thermal and RF via count the design relies on, and reserve a hot part's via field before routing (as
+  the layer markers' spot, above). (CostasLink-FMC design review round 1, 2026-12-16)
+- **A current path the model does not carry is a path no gate checks.** The DC jack's reverse-polarity diode (an
+  SS34, up to 2.5 A for the card and two mast feeds) sat on bare pads with 0.2 mm tracks, though the generator's
+  heavy-net table asked 1.2 and 1.0 mm. The router had not used those widths, and the current gate saw nothing,
+  because the model feeds the bus from the FMC's eFuse alone and gives the jack's path a fraction of a mA. Found by
+  an agent checking a reviewer's note on two 0.4 mm necks. For every second source (a jack, a battery, a bias
+  tee), give the model its worst-case current, and make the gate compare each heavy net's laid width against its
+  table entry, not only the model's current. (CostasLink-FMC design review round 1, 2026-12-16)
+- **A check that measures nothing must fail, not pass.** launch_check's gerber mode passed for days while measuring
+  nothing: it globbed *.gbr where KiCad wrote Protel extensions, and a missing board height put its samples 55 mm off
+  the board. Every check should print what it measured (files read, points sampled) and fail on zero. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Net names come in two forms,** plain (`CLK_Q2P`) and hierarchical (`/clock/CLK_Q2P`). Twice in one night, a
+  comparison between the two silently matched nothing: a crosstalk check returned an empty result, and an EM model
+  left its main line unconnected. Normalise net names in one helper, and make every lookup fail loudly on zero
+  matches. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Mutation-test the checkers.** Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a
+  path, route a path through a DNP part. A walker that misses them passes boards that are wrong. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+
+## Gate inputs and frames
+
+- **Pad checks.** Check pad positions against KiCad's own pcbnew
+  (`check_pads_kicad.py`), because rotation conventions have bitten every board.
+- **A generated symbol can be incomplete, and every existing check passes** (CostasLink, 2026-10-09,
+  Response 8: the pin audit found nine of the PE43711's grounds, the HMC536's paddle and the SMA's
+  centre pin without a net; ERC, the netlist walk and the sign-off renders all said fine).  The gate
+  that catches it: for every component, every pad of its library footprint must carry a net or a
+  no-connect flag (tools/net_check.py).  A vendored connector footprint numbered unlike its symbol
+  (JLCPCB's SMA: legs 1-4, centre 5; KiCad's Conn_Coaxial: 1 centre, 2 shield) is the same fault:
+  renumber the footprint's pads to the symbol's pins in the generator.
+- **A position a gate prints is in its own frame, so convert it before looking at the board.** (DroneChirp-TXR,
+  2026-12-10.)
+  - The pod's launch_check prints the design frame, with the outline's corner at (25, 25). The file is in page mm,
+    with the corner at (30, 15). checks.py prints board mm, with the corner at (0, 0).
+  - A failure "at (69.86, 60.46)" was taken as board mm. That pointed at a +3V3_RF via diamond, and two fixes
+    followed: a rule that grown vias must not touch, and a guard on grown vias.
+  - The real spot was board (44.86, 35.46), where grow_vias had added a +5V second via 0.31 mm from G1_N1's In2
+    line. Its antipad cut the line's In3 reference.
+  - **Convert with tools/board_frame.py, then list what is near the point on the file itself, before blaming
+    anything.** A tool's guard must test where each via lands (a new via's spot, a nudge's spot), not only the via
+    the item names.
+- **A gate's schematic parity is against the sheets beside the board at that minute.** While another agent regenerates
+  the schematic, the same board went from 0 to 217 parity items in three minutes. Gate a frozen board against the
+  committed sheets (tools/podfix/parity.sh BOARD TAG SHEETDIR). (DroneChirp-TXR)
+- **A gate must read the board's own netlist** (same board). (DroneChirp-TXR RC3, 2026-12-15)
+  - The thermal and heater gates read the main tree's netlist for every revision-10 run. It was two revisions old:
+    824 parts against 994, with other heater transistors and shunts.
+  - Pass the board's netlist explicitly and record its md5 in the gate output.
+
+## Pin audit against the distributor
+
+- **Compare every symbol's pins with the distributor's drawing.**  AMOD-and-RFMOD's `scripts/check_pinouts.py` reads the
+  pin names of each LCSC code from EasyEDA and sets them beside the schematic symbol's: on AMOD-C it found a dual
+  transistor whose pins were another part's order and a SAW filter whose output was on a ground pad.  The rest of its
+  differences are naming ("+" against IN+); read each against the maker's table and say so in the board's DOA list. (AMOD-C, AMOD-M and AMOD-B, 2026-10-28)
+- **Keep the polarised two-pin parts in the pin-name check.** (motor-pid rev A, 2026-10-29)
+  - AMOD's `check_pinouts.py` skips Device:D, LED and C. On motor-pid the diodes, LEDs and electrolytics are exactly where a numbering difference hurts.
+  - JLCPCB's KT-0805G numbers its anode 1, so a pin-number fit says +180; at 0, their cathode pad lies on ours, as GPiBridge's preview showed.
+- **EasyEDA's `c_spicepin` is the SPICE order, not always the printed pin number.** (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
+  - Pairing names by it made the PAM8302's pin 2 read IN- and its pin 8 NC.
+  - The printed number is the pin group's numeric text; use that when the two differ.
+- **A second witness for a part's pins need not be a second transcription.** KiCad's library and an earlier board's
+  library are symbols drawn by someone else from the same data sheet, and a built board's symbols have been proven
+  by the board. Compare by program, pin number against name, and only read a sheet twice where no such symbol
+  exists. Three traps in that comparison: a library names a symbol by part and package, and the same part in
+  another package has the same pin count and a different numbering, so match the package; a symbol with unnamed
+  pins (an op-amp, a gate) witnesses nothing; and a fuzzy match on names will pair AVDD with DRVDD, so match
+  supplies exactly. (CostasLink-FMC, 2026-11-25)
+- **JLCPCB's symbol server refuses automated requests** (HTTP 403 on 2026-11-25). Do not plan on it as a witness. (CostasLink-FMC, 2026-11-25)
+- **What the second witness found.** A second, independent reading of 23 pin tables agreed with the first on every
+  pin. What the comparison did catch was the wrong variant, and my own comparison code pairing the wrong supplies.
+  Expect a second witness to catch what was read, not how. (CostasLink-FMC, 2026-11-25)
+- **Check every copper pad on the PCB for a net,** not only the netlist. Footprints missing from an exposed-pad table
+  left two bucks' and an ADC's thermal pads unconnected. pcb_check now lists no-net pads. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+
+## Electrical rules on a circuit model
+
+- **A pin held only by resistors is a level nobody drives, so somebody must compute it.** An enable limited to
+  5.5 V on a divider from a 12 V bus, a pull-up to a rail above the pin's maximum: make the model (the typed
+  circuit model of "Make the circuit a typed model before anything is drawn",
+  `guide/build-system/generators-and-build.md`) solve every
+  such net with its supplies at their highest and compare with each pin's limit. (CostasLink-FMC, 2026-11-25)
+- **A rule that fails correct circuits will be switched off, so make it right.** The first level rule compared a
+  driver's output at its rated load current (12 or 24 mA) with a CMOS input that draws none, and took one rail at
+  its lowest for the driver and its highest for the receiver. It failed every translator on the board. Use the
+  data sheet's 100 uA row when the load is inputs and resistors of 1 kohm or more, and one voltage for a rail both
+  pins share. Then re-run the deliberately wired faults ("Test the rules with faults wired in on purpose") to see
+  that the rule still bites. (CostasLink-FMC, 2026-11-25)
+- **Run every electrical rule on every pin in every power state, and name the states.** Here: each I/O voltage a
+  carrier can give; that voltage off (a blank EEPROM); the auxiliary supply alone; the jack alone; the jack and the
+  carrier together; the wrong supply in the jack. A fault that exists in one state only (3.3 V into a pin whose
+  supply is off) is found by none of the others. (CostasLink-FMC, 2026-11-25)
+- **Test the rules with faults wired in on purpose.** A file of small circuits, each with one fault and the rule
+  that must catch it (a 3.3 V output on a 1.8 V pin, a crossed pair, a trigger line with no pull-down, an LDO with no
+  headroom, an enable pulled up to 12 V). Re-run it whenever a rule changes: a rule relaxed to stop false alarms must
+  still catch its fault. (CostasLink-FMC, 2026-11-25)
+- **A split-supply part's ranges are across two pins.** A TLV3801 or OPA2388 on +2.5 and -2.5 V has 2.5 V on its
+  positive pin, under its 2.7 V minimum, and 5 V across it, inside. The model's supply rule takes a definition's
+  "relative_to" pin; without it every such part is a false error or, worse, a waived one. (CostasLink-FMC, 2026-11-25)
+- **Outputs that share a line with their own selects are not two drivers.** The rule allows several outputs on a
+  net when each is declared released by a different select (a DAC chain's and an ADC's data-out on one MISO). (CostasLink-FMC, 2026-11-25)
+
+## Rail resistance tool
+
+- **A copper graph's T-junction test: the copper's overlap, not the end point inside the other track** (same day).
+  A rail-resistance tool joined a track's end to another track's body only when the end point lay within the other's
+  half width. A 0.2 mm track ending exactly on another's edge (0.1000 mm from its centre line) failed that by the
+  float's last digit, though the two overlapped by 0.2 mm and DRC joined them; a chip pin read "unreached". Test the
+  distance against both half widths less the minimum overlap the thin-join check asks (0.05 mm). (CostasLink-FMC rev B, 2026-12-09)
+- **A rail resistance tool that makes one node of a net's whole pour on a layer shorts its islands together** (same
+  day). CostasLink-FMC's rail_drop linked every via and pad inside any of a rail's fill polygons on a layer to one
+  zero-resistance node. A supply poured on the power layer in fifteen separate pieces then read as one sheet:
+  3V3_D's far end showed a 35 mm jump for 12 mOhm, and seven pins on three other rails (N2V5 up to 323 mOhm, a
+  2.5 V rail 53 mV at its current) passed the gate on every board until then. Make each filled polygon (each island)
+  its own node, and join the tracks that end in or cross an island. Each island is still one point, so the figure
+  stays a lower bound. Test a resistance tool on a rail you know is broken in pieces before trusting its passes. (CostasLink-FMC D+2, 2026-12-16)

@@ -1,0 +1,138 @@
+# Background jobs, long campaigns and several agents
+
+Running the agent's own machinery on a shared workstation.
+
+## Background jobs and PIDs
+
+- **Your own background processes: never find them by a pattern your command contains**
+  (Jason, 2026-11-04: "a recurring problem"). The Bash tool runs each command as
+  `bash -c '<the whole command>'`, so `pgrep -f X`, `pkill -f X` and `ps aux | grep X`
+  match the shell running them. A waiter `while pgrep -f "night.py gaps"` matched itself and
+  sat out its whole timeout an hour after the test had ended; `pgrep -f ... | tail -1`
+  returned a pipeline helper, so the waiter on it returned at once; `pkill -f X` kills its
+  own shell and anything else sharing X. The rules (the root `CLAUDE.md` has them in full):
+  1. **Take the PID at launch:** a simple background command with its output to a file,
+     `python3 run.py > run.log 2>&1 & echo $! > run.pid`. `$!` of a pipeline is its last
+     command (`... | grep > log &` gives grep's) and of `cd d && python3 run.py &` a
+     subshell (both tested 2026-11-04), so neither pipe a long run nor background a list.
+     `setsid CMD & echo $!` has the same trap: when the calling shell leads its own process
+     group, setsid forks, `$!` is setsid's pid (gone at once) and the job runs under another
+     (DroneChirp-ECP5, 2026-12-01: a "finished" gate run was still going, a second one shared
+     its tree, and the netlist read back with 446 differences). Run it through the tool's own
+     background runner, or read the real group from `ps -o pid,pgid,args` and record that.
+  2. **If you must search, anchor the pattern** to the program's own command line, which a
+     shell's (`/bin/bash -c ...`) cannot match: `pgrep -f '^python3 night.py gaps'`, then
+     `ps -o pid,lstart,args -p <pids>` before trusting it. Not the bracket trick
+     (`[n]ight.py`): it fails when the plain name appears elsewhere in the same command.
+  3. **Wait on a verified PID** (`tail --pid=<pid> -f /dev/null`, or `while kill -0 <pid>`),
+     never on a `pgrep` loop.
+  4. **Never `pkill -f` or `killall` by pattern:** kill the one PID `ps` has just shown; a
+     task the harness started is stopped with TaskStop.
+- **Several solves at once, each with its solver's own PID recorded.** A backgrounded `nohup ... &` inside a `&&`
+  chain takes the whole chain with it, and `$!` is then the wrapper shell; find the solver by `ps --ppid`, never by
+  name. (CostasLink-FMC, 2026-11-26)
+- **`pkill -f PATTERN` from a shell whose own command line contains PATTERN kills that shell** (exit 144). Match an
+  anchored pattern or the process name (`pgrep -x`). (GPiBridge rev B, 2026-11-21)
+- **Stop the long jobs that a floorplan change makes stale.** A router run takes 30-60 minutes. When the outline or
+  the placement changes under it, stop it (by its task, never by a pattern match) and start again. (DroneChirp-TXR, 2026-11-22)
+- **`pkill -f` / `pgrep -f | kill` inside a shell command matches the shell running it** (the same night: the command
+  that meant to stop four solves killed itself, exit 144). The rule here, never by pattern, keep the PIDs, is not
+  only about other sessions' processes. Start background jobs with `& echo $! >> pids.txt`. (CostasLink-FMC, 2026-11-25)
+- **`cd dir && cmd & echo $! > pid` backgrounds the whole list.** `$!` is then the subshell, and the pid file is
+  written before the cd. Write `cd dir; cmd & echo $! > pid`. (meteor-passive-radar, 2026-12-15)
+
+## Long campaign jobs
+
+- **Stop seeds that predate a code change.** Compare first passes only against builds of the same code. (DroneChirp, 2026-11-26)
+- **Save each expensive stage's result before the next stage runs, and guard the cheap stages that follow.** On the
+  ECP5, three seeds' 80-minute negotiations were lost when a newly enabled repair step raised an exception. Write the
+  board to disk after each long stage, and make every later attempt restore its rips and carry on if it fails. (DroneChirp, 2026-11-26)
+- **Run a changed generator function once on a real board before long jobs launch with it** (DroneChirp-TXR RC3,
+  2026-12-09). A post-route widening step was given wider steps (1.2 and 1.6 mm) than the router's largest width class
+  (1.0 mm). It parsed and nothing ran it until the widening stage, 80 minutes into each closure rework. One rework
+  crashed there, and four more that had launched with the same code had to be stopped and run again. Call the
+  changed function on a finished board (a few seconds) before any long job copies the code. Check every new value
+  against the tables it indexes.
+- **A stage that never finishes may be looping, not slow.** The ECP5 router's sweep tested a loose end at one radius and
+  trimmed it at a slightly larger one, so it put the track back and found it loose again, forever. Before raising a
+  time limit, test the stage on a few hundred small random boards for repeated states, and use one tolerance for both
+  the test and the action. (DroneChirp, 2026-11-26)
+- **Campaign scripts and intermediate inputs drift into build/, which git ignores.** On both DroneChirp boards, the
+  placement files, frozen netlists, rework launchers and post-pass scripts that made the release-candidate copper all
+  lived under build/. Before a release, move everything the final board depends on into tracked directories, and
+  write the exact recipe (lineage, env knobs, seeds, post-passes in order, input md5s) into the layout notes. (DroneChirp, 2026-11-26)
+
+## Several agents at once
+
+- **Each board keeps a hand-off file** (`docs/HANDOFF_ROUTING.md`), with one numbered section per agent (DroneChirp, 2026-11-26):
+  - what is done;
+  - what is running, with each job's PID file and its stop command;
+  - the next steps in order;
+  - the answers it was given and has not yet applied.
+- **Agents write the hand-off as they go, not at the end.** On a 1,331-part board, layout agents ran out of context in
+  30-60 minutes. Keep tool output short (head, tail, grep), wait on a job with one background wait instead of polling,
+  and report only the numbers. (DroneChirp, 2026-11-26)
+- **Every running job has one owner.** On a hand-off, the new agent takes over the old one's jobs, and the old one is
+  told to stop if it is resumed. Helpers report to the coordinator, not to an agent that may hand off. (DroneChirp, 2026-11-26)
+- **Cap the cores across all agents, and check the load before each build.** We used 12 of 32. Routing seeds, EM
+  queues and FPGA seeds compete, and an FPGA build that misses timing on a loaded machine may only be starved. (DroneChirp, 2026-11-26)
+- **Pin every maths library's thread count, not just OpenMP's.** A batch of 2D solves ignored OMP_NUM_THREADS through
+  NumPy's BLAS and pushed a 32-core machine to a load of 92. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and
+  OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)
+- **Keep every spec decision in one shared spec file** (`docs/SIMULATION_PLAN.md` §5), pushed to both boards' repos.
+  Agents cite it; a decision made only in a message gets lost at the next hand-off. (DroneChirp, 2026-11-26)
+- **With several agents editing shared files, a parity gate is green for under a minute at a time.** Arm a watcher
+  that runs the release at the first green reading, and have it recheck the netlist and DRC first. Don't wait for a
+  quiet hour. (DroneChirp-TXR, 2026-12-01)
+
+## Scratch trees and clones
+
+- **No tool writes over a shared default input.** A setup helper copied its board over the file every EM model read by
+  default (RC1's board copy), and for 40 minutes any other agent's model would have used the wrong board. (DroneChirp, 2026-11-26)
+  - Give each tool and run its own working copy.
+  - Make shared inputs read-only, and record their md5 in the run log.
+  - Key caches on the input's size and mtime, or on a hash, never on "cache newer than input". `shutil.copy2`
+    preserves mtimes and defeats that test.
+- **A scratch mirror built from symlinks writes into the repo it mirrors.** To test a shared checker against the sister
+  board, an agent linked the sister repo's directories into a scratch dir and copied only tools/. The checker's default
+  mode writes its report into hardware/checks/, so two test runs rewrote a file of the sister board's release (DroneChirp,
+  2026-12-01). Copy, don't link, every directory a tool can write to, or run it with its outputs pointed into the
+  scratch dir. Check `git status` in the other repo afterwards.
+- **The boards' parent directory is a symlink**, and `find` does not follow a
+  symlink given as its starting point: `find ~/boards -name fit_pdf.py` found nothing
+  and the op-amp board nearly got a second, divergent fitter.  Search with `find -L` or a
+  trailing slash (`find ~/boards/ ...`), and grep the tools a lesson names before
+  writing one.
+- **Scratch space.** An agent's scratchpad directory can vanish between sessions. Keep
+  build scratch inside the project's gitignored `build/`.
+- **Absolute paths in every shell command** (CostasLink, 2026-10-09).  The tool shell's working
+  directory can be reset between commands; one batch wrote four datasheet PDFs at the repository root.
+  Use absolute paths, and check `git status` at the repository root before calling a response done.
+- **Keep frozen release folders in git, and never let a scratch tree symlink the real build folder.** On DroneChirp RC3
+  a test ran an older generator, one that ignores the output-folder override, in a scratch tree whose build/ linked
+  to the real one. It overwrote the frozen schematic set's library and dropped a footprint, so the next layout launch
+  died at load. The folder wasn't in git; three identical run copies were what restored it.
+- **Apply a patch to a scratch tree only where the tree is its own git root.** `git apply` run inside a subfolder
+  of another repository applies paths relative to that repository's root, and it silently skips any path outside
+  the current folder. It prints nothing and exits 0. On DroneChirp (2026-12-18), an identity check's scratch copy
+  of the ECP5 sat inside the pod's repo, so the patch went nowhere, and the "patched" run would have been the
+  unpatched code. Run `git init` in the scratch tree first, or use `patch -p1`. Then compare the files' md5s with
+  the patch author's before trusting any run.
+
+## Shell traps
+
+- **Don't pipe a launcher that starts a background job** (DroneChirp-TXR, 2026-12-10). `launch.sh ... | tail -3` never
+  returned: the `( setsid nohup ./run.sh & )` subshell kept the pipe open for the whole run, and a loop of launches
+  stalled after the first. Send a launcher's output to a file and wait for its PID file instead.
+- **Never rewrite a shell script in place while a job runs it** (DroneChirp-TXR, 2026-12-10). Bash reads a script as it
+  goes and keeps a byte offset into the file. Text inserted above that offset makes the running shell resume in the middle
+  of a line once its current loop ends. A finish rehearsal was running tools/rc3/finish.sh when a new step was added to it
+  in place. Write the new version to a temporary file and `mv` it over the old one: the running shell keeps the old inode
+  (`/proc/PID/fd/255` shows it as "(deleted)"). If a file was already edited in place, first put the old bytes back into
+  the same inode (compare them with `git show HEAD:...`), then install the new version by rename.
+- **Log a command's exit status before any other expansion in the same line.** In `echo "$(date) done exit $?"`,
+  the `$(date)` runs first, so `$?` is date's status, always 0. On DroneChirp RC3 a crashed Monte Carlo step logged
+  "exit 0" this way. Its table row nearly passed on half its evidence. Capture `x=$?` right after the command, then
+  log `$x`. A table should still check its inputs (no traceback, output newer than the run) and not trust the log.
+- **Never `source` a Python file in bash.**  Its first line, `import atexit, glob, os`, runs ImageMagick's `import`,
+  which waits for a mouse click to grab the screen: the shell hangs until it is killed. (AMOD and RF-MOD, 2026-10-28)

@@ -1,0 +1,135 @@
+# Bring-up
+
+Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Remote first: anything a jumper, a DNP option or a re-cabling would set, set it from software instead](design-for-bringup.md#design-for-test-and-remote-control)
+- [Every test point is an MMCX jack; U.FL only where there really is no room for MMCX](design-for-bringup.md#test-points-and-monitor-taps)
+- [Bring the board up on a PC before it has power](design-for-bringup.md#the-simulated-bench)
+- [Say first, and plainly, when an output is about to come back on](at-the-bench.md#bring-up-in-visits)
+- [Working each block's expected numbers out of its netlist is a design review; do it before the order](design-for-bringup.md#the-table-of-tests)
+- [Write rework as "remove the whole part, wire to ONE named pad", never "lift one end"](at-the-bench.md#hand-assembly-and-rework)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Header pins: Every pin is labelled next to itself: the top row's labels above it, the bottom row's below: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#header-pin-labels)
+- Leave rework room on rev A: [rf/lines-launches-and-layout.md](../rf/lines-launches-and-layout.md#laying-out-the-rf-chain)
+- Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#synthesizers-and-lo-outputs)
+- Budget the bench input from the supply's terminals to the rail, at full load: [power/power.md](../power/power.md#input-protection-and-mains)
+- Test pads belong beside their sources: [placement/placement.md](../placement/placement.md#placing-for-routability)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [at-the-bench.md](at-the-bench.md) | At the bench | 37 | 20 KB (~5k tokens) | 2026-11-18 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 29 | 25 KB (~6k tokens) | 2026-11-16 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [At the bench](at-the-bench.md)
+
+**[Bring-up in visits](at-the-bench.md#bring-up-in-visits)** (9 rules, newest 2026-11-18)
+
+- A hand on a probe gets a beep, not a prompt
+- Say where the bring-up stands in a file the tool rewrites
+- Park the board between steps
+- When a step fails, compare bytes, and distrust the message
+- Plan every hand measurement for a meter too, and for the board's parked state
+- Say first, and plainly, when an output is about to come back on
+- Cut a bring-up into visits
+- A switch the student flips is a visit; order the visits so each changes one slider, and end where you began
+- A bring-up plan's visits depend on other boards' bring-ups: let them wait, not block
+
+**[The person at the bench](at-the-bench.md#the-person-at-the-bench)** (5 rules, newest 2026-11-16)
+
+- The supply's display can prompt the person
+- Find out what is plugged in; do not assume it
+- The person at the bench does not see the script's prompts; the agent does
+- A rule that ends a probe walk early must not fire on the first odd reading
+- A photo cannot show whether a header has a shunt on it
+
+**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (19 rules, newest 2026-11-18)
+
+- A motor's ohmmeter reading is high
+- Before calling a dip the chain's response, check that it follows a knob in the path
+- Try a new bench source as an aggressor before trusting it as a channel
+- Bench instruments are scriptable
+- A scope channel's input impedance is part of every probe measurement
+- Stop a bench loop with a flag, never with an exception raised mid-query, and test the stop
+- On a byte-stream instrument link, a read given up must be resynchronised with a marker
+- When a link seems slow, capture the bus before tuning the adapter
+- SCPI: after `;` a header without a leading `:` stays in the last command's subsystem
+- When an instrument locks up, swap the instrument before suspecting your board
+- Before calling an instrument hung, ask the bus who is there
+- At bring-up, separate the paths before interpreting a shape
+- Levels at the bench: quote volts into 50 ohm, and divide by a thru
+- A bring-up tool touches only the instruments it was given
+- Loads and source resistances a program can switch, with nobody there
+- A bench supply's current readback is not a measurement at 4 mA until it is zeroed
+- A shared bench needs a record of who holds what
+- A board with switching regulators draws less current as its input rises
+- The first USB plug-in tells a silent device from a broken one
+
+**[Hand assembly and rework](at-the-bench.md#hand-assembly-and-rework)** (4 rules, newest 2026-11-18)
+
+- Symmetric connectors need a check, not just a mark
+- An orientation check must work without markings nobody has seen
+- Check what an assembly order traps before saying a jig is optional, or required
+- Write rework as "remove the whole part, wire to ONE named pad", never "lift one end"
+
+### [Designing a board to be brought up](design-for-bringup.md)
+
+**[Design for test and remote control](design-for-bringup.md#design-for-test-and-remote-control)** (10 rules, newest 2026-11-16)
+
+- Remote first: anything a jumper, a DNP option or a re-cabling would set, set it from software instead
+- Rails at a glance
+- Give the board a way to see itself
+- Let the firmware read its own rails
+- Two of your own boards are each other's test fixture: give the firmware a raw mode
+- Count the visits at design time, and design them away
+- A board with converters should test itself through a few cables, and in the next revision through none
+- A board that its USB cable also powers cannot be power-cycled from the PC
+- For the meter, give a series resistor whose drop is a lesson a loop at each end
+- A board can measure its own analog chain, and found the slewing stage that way
+
+**[Test points and monitor taps](design-for-bringup.md#test-points-and-monitor-taps)** (4 rules, newest 2026-11-07)
+
+- Plug in; don't solder or hold
+- A monitor tap's series resistor is its divider and its load
+- Every test point is an MMCX jack; U.FL only where there really is no room for MMCX
+- Tap the node nothing else reaches
+
+**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (5 rules, newest 2026-10-24)
+
+- A picture beside every place a bring-up step names
+- Read the DNP flag before saying what is fitted
+- Bring-up order in a `HANDBOOK.md`: current-limited bench supply first, then each rail, then the programmer, then the first firmware, then the int
+- Say exactly what to buy and what plugs where
+- A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk
+
+**[The table of tests](design-for-bringup.md#the-table-of-tests)** (4 rules, newest 2026-11-16)
+
+- One table of tests, read by everything
+- Working each block's expected numbers out of its netlist is a design review; do it before the order
+- Every connector gets a test before the order, not a line saying "later gateware"
+- A test runs where its part is in specification, and the plan names the supply it runs from
+
+**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (6 rules, newest 2026-11-16)
+
+- Bring the board up on a PC before it has power
+- The first bugs a board finds are in the code no simulator runs
+- Rehearse the whole bring-up on a simulated bench before a board is touched
+- Run the bench procedures against the RTL, live
+- Play the plan's own calls through the driver into the RTL
+- Tooling: (op-amp board bring-up plan, 2026-11-15) - A Python signal handler that raises does nothing while a ctypes library (ngspice) holds
+<!-- index:end -->

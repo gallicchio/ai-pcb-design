@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the repository's gate before every commit.  Turn it on once per clone:
+#     git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check.py"

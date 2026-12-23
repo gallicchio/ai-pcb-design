@@ -1,0 +1,91 @@
+# Mechanical
+
+Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Dual-row headers, and right-angle ones above all, are worked out from geometry, never from pad numbers](mechanical.md#dual-row-and-right-angle-headers)
+- [Read the maker's drawing of every connector, whatever library its land pattern came from](mechanical.md#connector-drawings-and-footprints)
+- [No U.FL on a field connector](mechanical.md#field-rf-connectors)
+- [Take a mezzanine connector's orientation on the back from a board a fab has built](mechanical.md#connector-drawings-and-footprints)
+- [SMA jacks are spaced for a torque wrench, not for fingers](mechanical.md#field-rf-connectors)
+- [A mounting hole's foot is a keep-out for other nets' copper on both outer faces](mechanical.md#board-outline-holes-and-cable-room)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Every connector that follows a standard, against the standard's drawing, from the placed pads: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
+- pcbnew's Flip() onto the back mirrors y, whatever its enum says: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
+- JLC3DP prints SLA, MJF, SLS and FDM (8001 resin is clear or translucent) but nothing glow-in-the-dark; JLCCNC mills acrylic (polished edg: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits)
+- Check what an assembly order traps before saying a jig is optional, or required: [bringup/at-the-bench.md](../bringup/at-the-bench.md#hand-assembly-and-rework)
+- "Pmod pin k is pad 2k-1" is true of KiCad's numbering only: [standards/interface-standards.md](../standards/interface-standards.md#pmod)
+- When a carrier leaves room, the pod's shape is a design variable: [standards/interface-standards.md](../standards/interface-standards.md#syzygy)
+- The carrier's real mechanics, measured: [standards/interface-standards.md](../standards/interface-standards.md#fmc-modules-and-their-carriers)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 29 | 22 KB (~5k tokens) | 2026-12-15 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
+
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (8 rules, newest 2026-11-26)
+
+- Check footprints at 1:1
+- A connector's pad row faces the way its rotation says, not the way its name suggests
+- Connectors point out: Check the 3D render, not the footprint's rotation (ECP5 P2: an RJ45 faced into the board; Icepi P16: SMAs sideways)
+- Flush at the edge, or a little past it
+- An end-launch connector clamps the board's edge, so its slot is a board-thickness requirement
+- Read the maker's drawing of every connector, whatever library its land pattern came from
+- Read the drawing for the board it assumes, too
+- Take a mezzanine connector's orientation on the back from a board a fab has built
+
+**[Dual-row and right-angle headers](mechanical.md#dual-row-and-right-angle-headers)** (2 rules, newest 2026-11-16)
+
+- Gender and orientation of anything that plugs in
+- Dual-row headers, and right-angle ones above all, are worked out from geometry, never from pad numbers
+
+**[Field RF connectors](mechanical.md#field-rf-connectors)** (3 rules, newest 2026-11-26)
+
+- Field connectors are SMA, or MMCX where an SMA truly won't fit; U.FL is bench-only
+- SMA jacks are spaced for a torque wrench, not for fingers
+- A jack used in service is an SMA even when it is not an antenna
+
+**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (5 rules, newest 2026-12-09)
+
+- Cables: Leave room for fat plugs beside each other: USB next to HDMI next to RJ45 (ECP5 P14)
+- Holes: M3 mounting holes in the corners, clear of headers (GPSDO P4: a hole through the 2x20 header)
+- 3D models: Every part has one; missing ones were noticed every time (Lorenz P2, ECP5 P2, Icepi P39)
+- A board that grows past its host is fine
+- A mounting hole's foot is a keep-out for other nets' copper on both outer faces
+
+**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (5 rules, newest 2026-12-01)
+
+- Enclosures: Design for a real one and check it against its drawing
+- Check every cover against the placement with a script
+- A heated zone's cover has to seal
+- Rebuild a cover's STLs after every .scad change, before any check reads them
+- Include a plugged-in cable's overmold in a housing's collision check
+
+**[Bending modes under a printed cover](mechanical.md#bending-modes-under-a-printed-cover)** (4 rules, newest 2026-12-01)
+
+- Estimate it with the cover on, and model how the cover reaches the frame, not only its mass
+- Don't count on printed ledges gripping the board's edge
+- A pod hung from its connector end needs a stiff far-end bracket
+- The tool: a Kirchhoff plate with the parts as point masses and the cover's walls as beams read from its STLs (DroneChirp's `mech/modes.py`),
+
+**[Outdoor corrosion and wind loads](mechanical.md#outdoor-corrosion-and-wind-loads)** (2 rules, newest 2026-12-15)
+
+- Aluminium bolted to a pad outdoors wants a tin finish
+- Wind on a flat antenna: two cases
+<!-- index:end -->

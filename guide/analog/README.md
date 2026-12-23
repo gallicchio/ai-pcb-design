@@ -1,0 +1,61 @@
+# Accurate analog
+
+Read when the board measures or produces an accurate voltage or current.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Ground, not a supply plane, under every accurate analog signal](accurate-analog.md#accurate-analog-signals)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- An integrator's capacitor is a filter part: film or C0G, never X5R: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#capacitor-types-and-their-limits)
+- Model an LM358-class output 2 V from each rail: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
+- For a decision on a multi-level signal, a comparator's dispersion matters more than its delay: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#latency-links-and-decision-thresholds)
+- A DAC's internal reference at a gain of two needs a supply of twice the reference: [power/power.md](../power/power.md#rail-current-budgets)
+- Read every fast net on the routed board for what hangs on it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#edge-rates-lines-and-impedance)
+- A post-route supply pour reaches the layer next to it, over the accurate analog lines there: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pours-and-plane-nets)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [accurate-analog.md](accurate-analog.md) | Accurate analog | 17 | 8 KB (~2k tokens) | 2026-11-26 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Accurate analog](accurate-analog.md)
+
+**[Accurate analog signals](accurate-analog.md#accurate-analog-signals)** (8 rules, newest 2026-11-16)
+
+- ADC inputs and DAC outputs
+- references and the thresholds set from them
+- a VCXO's or VCO's tuning voltage, and loop filters
+- high-impedance nodes, summing junctions and high-gain stages
+- anything whose microvolts or picoamps matter
+- Ground, not a supply plane, under every accurate analog signal
+- Every amplifier in a converter's path must slew its full swing across the band it is sold for
+- The rest, from elsewhere in this guide
+
+**[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (4 rules, newest 2026-11-15)
+
+- Every op amp's supply range and input common-mode range against the rail it is on
+- A class-B output stage needs diodes in its current limiter
+- A lesson about budgets
+- Look for instability at more than one DC level
+
+**[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (5 rules, newest 2026-11-26)
+
+- A comparator has a floor; put it in the budget
+- A divider to the negative rail is a level shift
+- An ADC ID divider referenced to the ADC's own supply is ratiometric
+- Why a differential amplifier stays ahead of single-ended window comparators
+- An AC-coupled Schmitt squarer and a logic source
+<!-- index:end -->

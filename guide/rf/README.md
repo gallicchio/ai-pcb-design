@@ -1,0 +1,201 @@
+# RF
+
+Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Ground, not a supply plane, under every RF chain](lines-launches-and-layout.md#ground-supplies-and-isolation)
+- [The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice](lines-launches-and-layout.md#rf-connector-launches)
+- [Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA](lines-launches-and-layout.md#rf-connector-launches)
+- [A part in a matching network sits on the pin's own pad, or on the line at the pin, never on a branch](lines-launches-and-layout.md#laying-out-the-rf-chain)
+- [A 6 mm stitching grid lets plane pairs ring at 11 GHz](lines-launches-and-layout.md#ground-supplies-and-isolation)
+- [Never leave an RF filter's shunt arms to the autorouter](parts-filters-and-links.md#lumped-filter-design-and-layout)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF connector: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#connectors-and-parts-worth-knowing)
+- A control whose idle must be safe rests where an absent host leaves it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
+- And every RF net's length against the shortest path through its pads: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#net-length-and-detour-checks)
+- On a latency board, the fast path is placed and routed first, and measured pin to pin: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#net-length-and-detour-checks)
+- Give a sensitive receive input a keep-out that the router obeys: [routing/planned-copper.md](../routing/planned-copper.md#keep-apart-halos-for-sensitive-nets)
+- An end-launch connector clamps the board's edge, so its slot is a board-thickness requirement: [mechanical/mechanical.md](../mechanical/mechanical.md#connector-drawings-and-footprints)
+- Measure the mask dam between an RF pad and a ground land on the plotted gerbers: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits)
+- A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#bring-up-plans-and-documents)
+- Every RF path simulated as laid out: [verification/gates.md](../verification/gates.md#the-numbered-gates-1-to-33)
+- A comparator has a floor; put it in the budget: [analog/accurate-analog.md](../analog/accurate-analog.md#comparators-level-shifting-and-dividers)
+- A no-fill rule area empties every zone under it, the protected net's own included: [kicad/kicad.md](../kicad/kicad.md#zone-fills-and-rule-areas)
+- Do it for every path that carries a frequency where a millimetre matters: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
+- The as-laid simulation's own lessons: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
+- The 50 Ω copper is laid first and never moved, so check it before the routing finishes: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
+- A termination node carries the signal; route it as part of the RF chain: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#edge-rates-lines-and-impedance)
+- Every check rev A had asked whether things were connected and correctly sized; none asked what they did together: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
+- A buck converter's suffix letter can decide whether it belongs near a receiver: [power/power.md](../power/power.md#regulators-near-a-receiver)
+- JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)
+- The as-laid chain's shortfall, localised by sections: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
+- A simulation fed a measurement by hand goes stale at the next route: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 61 | 35 KB (~9k tokens) | 2026-12-22 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 53 | 24 KB (~6k tokens) | 2026-12-16 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [RF lines, launches, ground and layout](lines-launches-and-layout.md)
+
+**[Reference layouts and RF lines](lines-launches-and-layout.md#reference-layouts-and-rf-lines)** (11 rules, newest 2026-11-26)
+
+- Copy the radio vendor's reference layout exactly
+- Lines: grounded coplanar waveguide (CPWG) on L1 over a solid L2, a fence of ground vias on both sides at no more than λ/10 in the dielect
+- The 0.29 mm / 0.25 mm CPWG is 52.9 ohm as built,
+- Pad capacitance to the plane
+- Open stubs lose about 0.2 dB more at the band top than a lossless circuit model says
+- A tile's RF rules belong in the generator, not in each tile
+- A 50 ohm line may leave its tile, but its ground must go with it
+- Narrow a fine-pitch RF part's pads rather than the RF class
+- Field-solve the line formulas before trusting them,
+- When a shared line formula is corrected, check every script that imports it
+- Sanity-check line-loss figures: FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer stripline is about 0.12 dB/cm; a via is about 0.02 dB
+
+**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (12 rules, newest 2026-12-15)
+
+- Give low-level RF lines a clearance class of their own
+- Ground, not a supply plane, under every RF chain
+- Ground: many vias in an RF chip's exposed pad and along every RF line; no floating copper (Rosenberg: islands resonate); no slots; shield-
+- Isolation: the PA away from the LNA and the crystal; RF supplies through LC or ferrite-plus-capacitor filters (read the bead's impedance at i
+- RF grounds join the pour solidly: no thermal reliefs on the top or the inner layers
+- A 6 mm stitching grid lets plane pairs ring at 11 GHz
+- Printed stubs at 1.19 mm pitch couple through the pour fingers between them
+- Printed stubs behind a switch need compensation
+- A section of series parts at tight pitch gets no via fence from a per-segment fencer
+- Two-piece shields keep "no hand soldering"
+- Cross a shield's wall on an inner layer, not through a gap
+- Fence only the microwave lines
+
+**[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (14 rules, newest 2026-12-15)
+
+- Every jack gets launch voids in every plane under its pads, receive inputs included
+- Judge a jack in the band its signal uses
+- Match the jack with copper before adding a part
+- The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice
+- Check the RF launches in the plotted gerbers, not in the board's settings
+- A new stack or a new connector means the launch study is run again, not copied
+- Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA
+- An end launch's land is the maker's; the launch under it is yours to solve
+- Calibration standards on a board: the SHORT gets no launch void
+- A floating jack needs its legs on their own net and a void on every layer
+- An end launch's taper lies beyond the voids, over the first plane, and is a capacitance: make it short
+- Every RF jack gets launch voids, the receive inputs included
+- Orient a receive chain so its input sits nearest the jack
+- Count the vendor's stabilization network in the noise budget
+
+**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (7 rules, newest 2026-11-26)
+
+- A test-point MMCX hangs on a resistive pick-off whose pad sits on the line
+- On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line
+- Judge each element in the band its signal uses
+- A tap's pad on its line beats any branch
+- A resistive pick-off costs more than it looks
+- A tap's pad goes directly on its line,
+- A tap line ending at a reflective switch is an open stub when not selected
+
+**[Laying out the RF chain](lines-launches-and-layout.md#laying-out-the-rf-chain)** (17 rules, newest 2026-12-22)
+
+- Put the long run on the baseband side, not the RF side
+- A 50 Ω line needs a neck into a 0.5 mm pitch pin
+- Two chips with pins numbered the same way round, side by side on one face, meet pin for opposite pin
+- The ADL5380 and ADL5375 have their RF and LO pins on opposite sides
+- A part in a matching network sits on the pin's own pad, or on the line at the pin, never on a branch
+- A shunt part's ground return is part of its value
+- An RF IC's supply pin sees an inductance the vendor chose
+- A bias choke's cold end gets its RF bypass on its own pad, before any via to a plane
+- One supply island per RF chain, and ground under the RF lines
+- Stitch the pours: Near RF: every point within λ/20 of a ground via, which is a via grid at λ/10 (2.5 mm at 5.8 GHz in FR4)
+- The isolation budget is a design number
+- RF matching, decoupling and bias parts are anchored by hand to the pad they serve, and the build measures the distance
+- Leave rework room on rev A
+- Controlled impedance is necessary, not sufficient
+- At microwave frequencies, "next to the pin" is a distance with a phase
+- Supply networks are RF circuits too
+- CostasLink's RF gates on boards of internally matched blocks
+
+### [RF parts, filters, antennas and low-latency links](parts-filters-and-links.md)
+
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (12 rules, newest 2026-12-16)
+
+- Always leave a tuning network and a test port
+- Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
+- Crystals: the radio's ppm budget sets the crystal (Espressif asks for 40 MHz ±10 ppm)
+- An ESD / DC shunt on a microwave line must stay inductive across the band
+- Read the gain block's P1dB at the operating frequency, for the largest constellation point
+- Weak capacitive ports beat buffers in a crowded tile
+- Two single-direction couplers back to back make a dual directional coupler
+- A step attenuator can have switches and SPI at once
+- A pad is only its rated attenuation when it is loaded by its rated impedance
+- A PA's bias pin is part of its rating
+- The makers' own application circuits are the first source for RF values
+- A bias tee's RF bypass belongs at the RF choke's cold end, judged with its mounting inductance; a capacitor at a power choke's cold end can make things worse
+
+**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (9 rules, newest 2026-11-23)
+
+- Make a multi-throw switch pair's geometry do the decoding
+- A filter switched between bands has to be refitted with the switch in it
+- A narrow stop band inside a wide pass band needs a tapped resonator
+- A ladder of resonators hanging off a row needs its sides tracked
+- Never leave an RF filter's shunt arms to the autorouter
+- Extract the layout and refit before ordering
+- A row's arms set the rows' spacing
+- An RF switch's control pins can face into its own bank
+- A 6.35 mm ceramic notch in a filter row needs the arms on one side
+
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (4 rules, newest 2026-11-25)
+
+- A synthesizer loop filter for two bands at once
+- Before spending cells on a splitter, look for the output the chip already has
+- Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it
+- An unused differential output of a synthesizer is tied to its supply
+
+**[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (6 rules, newest 2026-12-15)
+
+- Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
+- Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
+- Regulatory (US): a certified module keeps its FCC ID only with its own or its listed antennas
+- Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
+- An antenna's outline is a loop
+- RF over a twisted pair
+
+**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (22 rules, newest 2026-11-26)
+
+- Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's sampling included
+- The decision SNR of a zero-IF arm is P / (kTF B), B its baseband noise bandwidth
+- A link that idles counts false events per hour, not errors per decision
+- For latency, a decision boundary should pass through the idle point, not the origin
+- No receiver decides sooner than t ≥ z²·N0 / P
+- In a latency link, selectivity costs delay at both ends: about order/(2π·f_c) each
+- Budget the whole chain before buying radio nanoseconds
+- A coherent receiver's "RSSI" from an averaging ADC works only when locked
+- A transceiver (SERDES) buys throughput and timing resolution, not latency
+- In free-space optics, pointing is a latency knob, and the terminal's length is latency
+- A link's rise time is the transmitter's and the receiver's together
+- A decision that is not referenced to the signal's own mean turns amplitude into time, in software as well as in hardware
+- A cable's dielectric is a latency choice
+- A symbol with several levels cannot be decided on its first threshold crossing
+- The idle must sit on one of the levels of each axis
+- Drive a multi-level transmitter with equal-weight lines
+- The direction with many levels needs the bandwidth; a direction with two or three messages does not
+- Change a link's band at the antenna, not in the radio
+- For a decision on a multi-level signal, a comparator's dispersion matters more than its delay
+- A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector
+- A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies
+- Two-way time transfer cancels only what is reciprocal
+<!-- index:end -->

@@ -1,0 +1,173 @@
+# Tidy passes and checks on routed copper
+
+## Tidy passes after routing
+
+- **A radius-0 cell query on a line laid at pad coordinates finds no cell at all** (CostasLink,
+  2026-10-09).  The track-widening pass asked the grid for the cells under a track's centre line
+  with reach 0; a fan-out stub drawn from a pad centre like x = 26.79 lies between the 0.1 mm grid
+  nodes, so the query returned nothing, nothing blocked it, and the stub at a 0.5 mm-pitch QFN pin
+  was widened to 0.8 mm into its neighbours (14 shorts).  Sample with half a pitch of reach; and
+  never widen a planned line or anything within a millimetre of a fine-pitch pin.
+- **Join a track that ends inside its own via, off the via's centre, to the centre**
+  (CostasLink Response 15). Planned fan-out vias sit at exact, off-grid places; a grid
+  router ends its tracks on its grid inside them, up to 0.2 mm off. KiCad does not count
+  such an end on an inner layer as connected. The cleanup pass then saw a dangling via,
+  removed it and cut ERR in two. Add a segment no wider than 0.15 mm from the end to the
+  centre: it lies inside the via's pad. Moving the end instead dragged 346 tracks at an
+  angle into their neighbours (18 clearance errors, 7 crossings) and collapsed short
+  tracks to nothing. A 0.5 mm rail-width segment stood out of the via's pad: 2 more.
+- **Ask KiCad which pads nothing reaches, and join them** (CostasLink Response 15). A grid router
+  can count a line that runs past a pad as joined to it; KiCad wants the copper on the pad.
+  TX_EN's line passed R227's pad 0.05 mm clear of its rounded corner, both of the line's ends
+  were anchored elsewhere, so the dangling-end pass never saw it, and DRC said "unconnected".
+  After the fill: for every SMD pad whose `GetConnectivity().GetConnectedItems(pad)` holds
+  nothing but pads, add a segment from its centre to the nearest same-net track on its layer
+  within reach. Decide by KiCad's connectivity, not by geometry of your own: a test of track
+  ends inside the pad flagged eight pads that a track crossing them already joined.
+- **A near-miss join is bounded by its own length, not by its target's box, and is tested for clearance**
+  (DroneChirp-TXR RC3, 2026-12-08). The cleanup pass took a dangling end "within 0.45 mm of a pad" by the pad's
+  bounding box, then drew the join to the pad's centre: the pad was a shield can's 15.6 x 10.6 mm frame, and the join
+  ran 6.6 mm across a GTP pair and shorted it, in a board that then passed every routing count. Join to where the
+  line meets the pad's copper, refuse a join longer than the reach (assert it), and test every added segment against
+  other nets' tracks, vias and pads before keeping it. Gate the finished board on KiCad's DRC shorts, crossings and
+  clearance, not only on unrouted counts.
+- **A rail routed wider than its fan-out stub leaves a sliver the tidy re-makes** (CostasLink Prompt 35: rails
+  routed at 0.3 mm into 0.15 mm stubs; a 0.2 mm overhang at the DSA's VDD pin was called dangling by the DRC,
+  removed by the refill, and laid again by the next tidy, in every pass of six builds).  Route a rail at the
+  stub's width and let the widening pass (which keeps narrow near fine pins) do the rest, or end the stub where
+  the wide track starts.  And measure the result by net: the widening finds room on a third of the length.
+- **Settings and deletions are fixed on the routed board, not by routing again**: a pad's inner rings, via tenting,
+  a stitching via in a fiducial's ring (`tools/post_fixups.py`, run by the release's checks). The generator gets the same
+  fix for the next run. (CostasLink-FMC, 2026-11-26)
+- **Lay pad joins at the widest width that clears, not at the line's width.** A join laid after the neck pass, at its
+  line's full 0.6 mm, sat 0.06 mm from the next pin; 0.40 mm cleared it. (DroneChirp, 2026-11-26)
+- **A clean-up that removes "dangling" stubs must check that nothing comes apart** (DroneChirp-TXR RC3, 2026-12-09).
+  A repair re-laid two rails at 0.8 mm over their own vias and a decoupling pad. Some of the new stubs were no longer
+  than they were wide: one end touched nothing, and the stub's body overlapping the pad or via was the only link.
+  KiCad's dangling test (TestTrackEndpointDangling) looks only at a track's ends, and the clean-up's rule ("a dangling
+  stub no longer than it is wide lies inside its neighbours' copper: remove it, nothing comes apart") took them away.
+  Both rails ended broken in every seed of a campaign, while the router's count, taken before the clean-up, called
+  them whole.
+  - After every removal batch, count each net's pieces that hold a pad, by KiCad's connectivity. Put back whatever
+    raised a count.
+  - Take the final "nets in pieces" from KiCad's DRC on the finished board, not from the router.
+  - KiCad 10 joins overlapping copper of one net, not only touching ends (a track ending 0.3 mm from a via's centre,
+    two tracks crossing mid-span). Check such claims on a two-item test board before building a fix on them.
+- **Finish every routed board with KiCad's own connectivity, not the router's grid.** A grid router
+  calls two pieces joined when their cells meet, but their copper can stop 0.05-0.2 mm apart, or a
+  stub can end just outside a pad's corner: DRC then reports dangling tracks and unconnected items
+  the router never saw. After the zones are filled, ask `GetConnectivity().TestTrackEndpointDangling`
+  for each track. Join each dangling end to same-net copper within 0.45 mm with a short segment;
+  remove what is left if it is a short dead stub, and remove dangling vias. Refill the zones.
+  Join before removing anything, and recompute after every round that joined: removing a dangling
+  via first stranded the tracks that nearly reached it, and later rounds removed those too, which
+  broke two nets in CostasLink's first run. `gen/tidy.py` is the pass.
+- **Merging duplicates by a key of their position removes BOTH of two items at one point** (DroneChirp-TXR,
+  2026-12-02).  A tidy pass merged a net's vias closer than the hole-to-hole rule by putting the dropped one's
+  (net, x, y) in a set and deleting every via whose key was in it.  Two vias at exactly the same point (a planned
+  row's and a rail fan-out's) share that key, so both went, and a planned rail lost 8 vias in every seed.  Remove by
+  identity, or count per key; and check a dedupe on the case of exact coincidence.
+- **A router can leave two vias of one net with their holes overlapping** (DroneChirp-TXR RC3, 2026-12-11). Two
+  +2V5_CML vias sat 0.20 mm apart with 0.25 mm drills. Connectivity was fine and DRC called it only a hole_to_hole
+  warning, but the board can't be drilled that way.
+  - Gate DRC at 0 items of every severity, not only errors.
+  - Merge such a pair by deleting one via, and only when every track end on it lies inside the other via's pad.
+  - Don't move the track ends onto the kept via: a 0.8 mm track's end cap moved 0.2 mm and broke clearance to a
+    neighbouring net.
+- **A cleanup pass must not reshape frozen copper** (same board). (DroneChirp-TXR RC3, 2026-12-16)
+  - The router's tidy straightened corners on planned rows with no clearance check. It cut a supply corner into a
+    diagonal against a no-connect pad, and joined a signal's end diagonally against another net's via.
+  - Once copper is planned and checked, every later pass (tidy, spread, prune) leaves it alone, or re-runs the checks
+    that passed it.
+- **Read DRC's "unconnected" between two zones of one net as a pad joined to nothing, and find the pad.** Three such
+  lines had been on every board for two days. I took them for islands of fill and wrote a pass to stitch them. One
+  was a regulator's ground pin: between its two input pins, a neighbour's fan-out vias in front of it, joined only
+  to a patch of fill. `tidy`'s "no room for a stitching via (pads U310.2)" named it; I had not asked why there was
+  no room. (CostasLink-FMC, 2026-11-27)
+- **A clean-up pass must judge copper by its full width, as the router did** (CostasLink-FMC rev B, 2026-12-02). The
+  router joined an inductor's supply pad to its rail through a track whose edge overlapped the pad by 0.04 mm on its
+  way to a via. It counted that as the join, so it never routed the pad's own planned via. The tidy pass then found
+  that via dangling and removed it. It trimmed the track back from its far end, testing points on the centre line,
+  which never meets the pad. The pad was left with no copper. DRC found it, and the release's rail check showed
+  three chips "unreached" on that rail. Two routes in a row did the same. Any pass that trims, removes or judges
+  "touching" must use the same geometry the router used to decide a join: the track's half width, not its centre.
+- **A via KiCad calls dangling may be the one joint between two items on its layer** (CostasLink-FMC D+2,
+  2026-12-15). KiCad calls a via dangling when it reaches copper on one layer only. A comparator pin's fan-out via
+  stood 1 mm off its pad on a stub, and a resistor's pad on the same net overlapped the via; the router counted that
+  as the join. The tidy pass removed the "dangling" via and split five nets, each 0.15 to 1.4 mm open. Before removing
+  such a via, list the items of its net it touches; if two or more, lay a track from its centre to each in its place.
+- **Remove duplicate tracks in every round of a tidy, not once before it** (same day). A step that replaces a
+  one-layer via with tracks to the items it joined can lay a track that repeats one already there, end for end. Each
+  copy's end then touches the other, so neither looks dangling. Three such spurs reached DRC. (CostasLink-FMC D+2, 2026-12-16)
+- **An island with a pad and no via passes the net check and fails DRC as zone against zone** (same day). The
+  tidy found no room for a stitching via in a fill island with one decoupling capacitor's ground pad. Every item
+  of the net was connected to the plane, so the net check passed it. KiCad's DRC reported 'GND top' against
+  'GND bottom' unconnected, with no position. Find such islands by testing each fill island (holes respected) for a
+  via or a pad with another connection. Read the tidy's "no room" lines as defects to repair, not notes. (CostasLink-FMC D+2, 2026-12-16)
+
+## Net length and detour checks
+
+- **Never fence a block on both routing layers** (GPSDO rev B, 2026-10-09). The helper
+  block's right edge carried the +3V3_D spine on F.Cu and an I2C pair on In2 for its
+  whole length, so nothing could leave that side. The six clock branches to the
+  right-hand column went round the block: 171-319 mm and 6-14 vias each, against rev
+  A's 39-115 mm and 2, and one did not route at all. The detours then stranded three
+  other nets. Run a long run on the layer that leaves the other free where the branches
+  cross, and draw the crossing by hand.
+- **After every routed build, list each clock net's length and vias against the last
+  revision.** DRC passes a 300 mm clock; the comparison does not. (GPSDO rev B, 2026-10-09)
+- **And every RF net's length against the shortest path through its pads** (CostasLink rev A
+  bring-up, 2026-10-29).
+  - What happened: LO TX MON's tap, C231 to the U.FL J204, 12.3 mm apart, was routed 115.6 mm round
+    the north half of the board.
+  - DRC, the net check and the design reviews passed it: they ask whether a net is connected, not
+    how far it goes. The bench found it: the monitor read 25.7 dB low at 5.8 GHz, and its loss grew
+    from 2 dB at 3 GHz with ripple, a long mismatched line.
+  - The check: each net's track length over its pads' minimum spanning tree, printed for every net
+    over 2x; an RF net (touching a U.FL, SMA or MMCX, or named RF or LO) fails at 1.5x and 10 mm
+    extra (CostasLink `tools/detour_check.py`).  A monitor tap is as much an RF line as the path it
+    taps: route it by hand, short, as the 50 ohm line it is.
+  - **Put it in the RF net class.** Neither CostasLink LO MON tap, nor the synthesizer outputs that
+    feed them, was in any class list. They went in at the Default 0.15 mm and 0.2 mm (about 60-75 ohm
+    against the 0.29 mm CPWG's 50), through 2-4 vias each, with their 27 nH pull-ups at the ends of
+    2.5-17 mm branches instead of at the pins. LO RX MON's 9.5 mm tap still read 8 dB low at 5.8 GHz
+    and 17-22 dB low at 3.0-3.4 GHz. The same chips' other outputs, in the LO class, were laid right:
+    the pull-up 1.0 mm from the pin.
+- **On a latency board, the fast path is placed and routed first, and measured pin to pin** (CostasLink-FMC, aiming at
+  10 ns jack to jack). Weighted like any slow net, the window comparators scattered (one 35 mm from the rest) and the
+  routed baseband amplifier's output reached its farthest comparator over 97 mm and 13 vias: 0.78 ns, where the budget
+  had 0.3. Give the latency legs' nets the 50 Ω nets' weight in placement, route them before the rails, and measure the
+  longest pin-to-pin path through the copper (`tools/fastpath_lengths.py`), not the net's total length: a fanned net's
+  branches add, its delay does not. At 6-7 ps/mm, moving a mixer along the chain trades RF line for baseband line at
+  nearly the same delay; only detours and vias cost time. (CostasLink-FMC, 2026-11-26)
+
+## Exact-geometry clearance tests
+
+- **The exact-geometry checks a generator places vias with must use each neighbour's class clearance**, not one number
+  (ground vias were 0.13 mm from 50 Ω lines whose class asks 0.2), and **the hole check must see pads' drills**, not
+  only vias' (twelve ground vias within 0.1 mm of an SMA's 1.6 mm posts). **The router must know the fiducials' clear
+  ring** (a 2V5 track and via ran through one), and **tent the vias** (an open via beside a pad is a mask bridge). All
+  four were DRC classes on the first complete board, and none is a routing problem. (CostasLink-FMC, 2026-11-26)
+- **When the track clearance goes under the hole clearance's reach, the via's keep-out is set by its drill.** Pad
+  0.45, drill 0.25, hole clearance 0.2: other copper stays 0.325 mm from the centre. At 0.13 mm of track clearance
+  the pad's own 0.355 covered it; at 0.095 it is 0.320, and the board had 93 errors of 5 um. (CostasLink-FMC, 2026-11-27)
+- **Check a widened or moved track against holes, not only copper** (same day). On an inner layer a via may have no
+  land, so its copper shape there is small. The board's 0.2 mm from a hole to other copper must be checked against
+  the via's hole shape as well. (CostasLink-FMC rev B, 2026-12-09)
+- **Judge "a pad ahead" by the pads' outlines, not their centres** (CostasLink-FMC D+2, 2026-12-16). The 50 ohm
+  necks at fine-pitch pins took the way out with no other pad's centre within 0.45 mm of the axis. A switch's ground
+  paddle is 1.2 mm tall, and its centre stood 0.5 mm off pin 6's axis. So the neck ran into the paddle and shorted the
+  detector line to ground. Test each pad's box against the neck's corridor: its half width plus the class clearance.
+- **Widen at a tight clearance by exact geometry; the router's grid is half a cell pessimistic** (same day). The
+  router closed two 50 ohm lines' last gaps to their vias at its 0.10 mm fallback. The grid's own widening test
+  (0.1 mm cells, 0.2 mm RF clearance) found no room. A test of the sampled centre line against each item's exact
+  shape widened all seven runs, and DRC passed. Widen right after the step that lays them, and again after routing. (CostasLink-FMC D+2, 2026-12-16)
+- **When a step refuses something, print which of its tests refused it before writing a fallback** (same day).
+  The connector's ground vias were refused beside a planned pair, and an exact-geometry fallback was added. It
+  changed nothing. A print of each refused pad's reason showed a no-via cell for all sixteen: every pad bans vias in
+  itself, this one too, and the fallback had repeated that test. Without it, 59 of 62 pads have their via, against
+  51 before. A search's goal snapped to the nearer grid row did the same: the one-row way between two vias was the
+  other row, so let either row end the search. (CostasLink-FMC D+2, 2026-12-16)
+- **A clearance probe that measures to a pad's edges misses a point inside the pad** (same day). A via placed by
+  such a probe sat inside a 1.6 x 0.9 mm power pad on the other side, and DRC caught it. Test inside before
+  distance. (CostasLink-FMC D+2, 2026-12-16)

@@ -1,0 +1,300 @@
+# Design reviews
+
+The author's own review and rounds of reviews by other LLMs.
+
+## Author's own review
+
+- **Self-critical review.** End with the most likely causes of a dead-on-arrival board
+  and what mitigates each (Lorenz P3: "If I got these back and told you they didn't
+  work, what would be the most likely cause?").
+- **Trace every path by hand before an order** (CostasLink, Prompt 32; `docs/PATHS.md` is the pattern):
+  hop by hop from each jack or pin through every series and shunt part to the next IC pin, with the DC on
+  the node, the level, the coupling, and a second table of every port's impedance, operating range and
+  absolute maximum against what the circuit presents.  A netlist walker (`tools/path_walk.py`) supplies
+  the hops so nothing is from memory.  Walking the paths this way is what found the ADC filters drawn
+  capacitor-first and the balun with no blocks (Prompt 31), which five reviewers reading the sheets had
+  missed.
+
+Two days of gates had passed a board with five faults in the one part of it no gate looked at: the circuit between
+the demodulator and the comparators, and between the connector and the modulator. All five were found by reading the
+routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
+
+- **A figure in a review comes from the data, not from memory.** Three in the first draft were wrong (a share, a
+  distance, a count); each took one script to get right. (CostasLink-FMC, 2026-11-26)
+
+## Outside review rounds
+
+- **Outside reviews.** When the board is ready, write a brief for other LLMs and keep
+  everything about the reviews under one `design_reviews/` directory at the project's
+  root (op-amp board, 2026-10-24, Jason: "make a new directory called design_reviews
+  ... They should make a new directory within this design_reviews directory that
+  includes the date and their name. They should write a report in their own directory
+  and only ever modify files within their own directory, since many agents will be
+  doing the review at the same time. If they need to copy or clone any part of this
+  project, they should do it in their own directory"). The op-amp board's
+  `design_reviews/DESIGN_REVIEW_PROMPT.md` is the template:
+  - `design_reviews/DESIGN_REVIEW_PROMPT.md` is the brief; `design_reviews/README.md`
+    explains the layout and indexes the rounds and their verdicts;
+  - each reviewer works in `design_reviews/<YYYY-MM-DD>_<Model-Version>/` (letters,
+    digits, dots, hyphens and underscores; `2026-10-24_Claude-Fable-5.1`), writes
+    `REPORT.md` there, and gets the project in its `project/` subdirectory to build
+    or change anything (since CostasLink-FMC, 2026-12-16, by `git clone`: see "Clone;
+    don't copy" in "A brief for reviewers who run on the author's own machine"; before
+    that by an `rsync` recipe in the brief, excluding `.git`, `build/`, the datasheets
+    and `design_reviews/` itself); the project's `.gitignore` has
+    `/design_reviews/*/project/` so the copies are never committed, and everything else
+    a reviewer leaves is kept;
+  - the brief says in bold, first, that only files count (below), lists what the build
+    rewrites so "do not run the build in place" is concrete, states the claim to break
+    with the board's own numbers, numbers the things to attack with the file to read for
+    each, restates this guide's rules as checks (the reviewers cannot read it), **asks every reviewer to redo the
+    power-pin voltage audit and the pair-polarity trace from the data sheets themselves, and to write each IC's table
+    into the report** (`guide/verification/gates.md`, "Checks no board ships without": the ECP5's five reviewers did neither), gives a
+    tools table with what each command writes, lists what is already known or decided,
+    and prescribes the report's sections (verdict; findings table first, then each in
+    full with severity, place, evidence, fix, confidence; the brief's questions answered
+    by number; what was checked and found right; what could not be checked; publishing
+    concerns; patches);
+  - **"already verified" in a brief names the script and its output**, and lists separately what was only read.
+    A reviewer told "verified" skips it: the ECP5's brief said "every IC's pin numbering against the datasheet ...
+    FT2232H". That was true of the pin numbers and false of the voltages and the D+/D- order, and nobody re-checked;
+  - the author's own review goes in the same place under its own model's name, written
+    before reading anyone else's (below);
+  - the date orders the rounds: a second round is a later date, not a "2" suffix. (The
+    boards before the op-amp used `design_review_<Name>/` directories at the root and
+    `design_review_<Name>2/` for the second round; leave those as they are.)
+  Then reconcile the reviews by evidence (datasheet numbers), not by majority (ECP5
+  P15-P17).
+  - **What the op-amp's own round-1 review found** (2026-10-24, the author reviewing
+    first, in `design_reviews/2026-10-24_Claude-Fable-5.1/REPORT.md`), each now a check:
+    - **Derive what each switch position does on its own from the netlist.** A 2-pole
+      DIP wired as a chain (pole 1 in series with the 1 k, pole 2 across the 1 k) made
+      "2 alone" an open circuit while the board, the sheet and the handbook all called it
+      "the bare 100 pF"; the checker's "pole 2 shorts R14" was true and useless. Write
+      the switch table (each pole alone, both, neither) from the netlist, and assert
+      each row.
+    - **Mark ON on the silkscreen** at the side the footprint says, and make the
+      preview check "the part's own ON marking is on the side of the silk ON". "On is
+      toward the number" cannot be checked in a preview and was not true as drawn.
+    - **A teaching board's bench-supply current limit is part of the design.** Compute
+      what a scope's ground clip on every probe loop does (here 0.55 to 0.68 W into an
+      0805 when Q2 C or Q3 E is grounded) and what a shorted output does; print the
+      limit on the board and make it the handbook's rule, not a bring-up step.
+    - **Rate the part JLCPCB stocks, not the famous maker's.** The C20526 "MMBT3904" is
+      200 mW and 625 K/W where onsemi's is 350 mW and 357 K/W; "a short to a rail is
+      survived" was written against the wrong datasheet.
+    - **Do not change the project while a round runs.** The reviewers hold copies of a
+      stated commit; the author's own fixes go into a tested patch in the author's
+      review directory and are applied when the round is reconciled.
+  - **What the outside reviewers then found on the op-amp** (2026-10-27, Gemini 4 Argon
+    and Kimi K3), each now a check:
+    - **A margin taken at 0 V in a class-B stage proves nothing about the load.** The
+      author's "100 pF of coax raises the margin to 90 degrees" was measured with the
+      push-pull in its dead band; a few volts off zero the follower oscillated at
+      13 MHz.  Simulate capacitive loads in transient with the output well away from
+      zero, and isolate the jacks with a resistor *after* the feedback tap (emitter
+      sense resistors are inside the loop and isolate nothing).
+    - **Size the resistors a misplaced scope clip loads, not just the supply limit.**
+      A clip on Q3 E drew 45 mA, under the 50 mA limit, and put 0.65 W in an 0805.
+      Compute every loop to ground at the real current and give each resistor a
+      package that survives it (here a 1 W 2512 and a 1206).
+    - **Read the side view for a terminal block's wire face.** "3.60" in the front view
+      was the pin length; the pins sit 4.0 mm from the back.  EasyEDA draws the wire
+      openings; fit them, not just the pin row, and set the CPL so they face the edge.
+    - **A lookup on the first designator of a row is a bug.** PLACEMENT_CHECKS matched
+      only "Q1" of "Q1, Q3, ..." and gave whole groups the wrong line or none.
+    - **Model the rail diodes and bypass in the simulation** and take the rail voltage
+      from it; a hard-coded 14.6 V beside ideal 15 V rails broke the handbook's KVL.
+    - **Count pads, not pad numbers.** Four BNC posts numbered "2" collapsed to one in a
+      dict keyed by number: 9 joints a board went missing from the cost.
+    - **Reviewers misname themselves.** Kimi K3 signed its review "Claude"; ask the
+      user which model ran before trusting a directory's name.
+    - **Protection is a part count against the board's message.** On a board whose
+      point is "op-amps are just transistors", a 741-style limiter (two transistors,
+      two sense resistors, two diodes) made a third of the transistors not the
+      op-amp.  One resistor inside the loop (330 ohm from the push-pull to OUT, the
+      feedback taken after it) did the same job: a short draws 46 mA, the SOT-23s
+      stay at 127 mW of 200, and it also isolates a cable.  Sweep the value for the
+      smallest one with margin (270 ohm left 84 % of the rating at 25 C), keep no
+      probe loop on the node it protects, and prefer the protection the student
+      reads as one part.
+  - **A second round before ordering** (ECP5 P31, 2026-10-07): after the fixes, a
+    second brief (`DESIGN_REVIEW_PROMPT_2.md` beside the first, in the op-amp layout,
+    the reviewers in new dated directories), so the
+    rounds sit side by side. The brief says what changed since the first round, states
+    the board's numbers and the claim "nothing blocks the order" for them to break,
+    lists every tool with the command that runs it and where it writes, and restates
+    this guide's rules as checks: reviewers who have only the git branch could not read the
+    then-uncommitted `CLAUDE_PCB.md` (this guide's predecessor), and the lessons added since the first round are the
+    new questions. Reviewers copy anything they want to change into a temporary place;
+    the author's own KiCad may have the project open, so nothing in the tree is touched.
+  - **Review the design yourself first, before reading theirs** (OWL round 1,
+    2026-10-09). With the four reports unread, the author's own pass found the one
+    fault none of them had whole: a driver standing on its sense shunt, so its supply
+    minus the shunt's drop sat under its UVLO in the worst corner (Kimi had the UVLO
+    "minor", without the shunt). Then read them in full and weigh each finding by its
+    evidence; the ranking that came out (Kimi: ran everything, found three real bugs,
+    wrote no report; Gemini: broad, patched, two findings wrong and severities
+    inflated; Grok: best judgment, saw the magnet cap nobody else saw; GPT: thin) says
+    a review's worth is in what it ran and re-derived, not in its length or its verdict.
+  - **Rebuild after folding reviews in, and expect three passes.** Every change the
+    reviews earned went through the generators and the whole build: the first board
+    pass showed a capacitor moved beside a sensor had overlapped two coil courtyards and
+    blocked the shared fault line's one pass, and an ESD diode placed 0.2 mm inside an
+    antenna's keep-out could not be reached; the second showed the fault line still in
+    pieces (the new nets shifted the routing order: the shared lines now go first); the
+    third was clean. A fix that is not rebuilt is a hypothesis.
+  - **Only what is written down counts** (ECP5 P32, 2026-10-07: Grok's round-2 review was lost because it answered in
+    its chat window and Jason closed the windows). Put it at the top of every review brief, in bold, before the ground
+    rules: "Nothing you say in the chat will be read or kept. Your review exists only if it is a file in your
+    directory." Make it equally plain that creating that directory and writing into it is **required**, not a change to
+    the project: "do not modify the project" must never read as "do not write anything". Give the exact path of the
+    report file, and ask the reviewer to write its verdict and findings table into it first, then fill it in.
+  - **Before a round, fix what this guide already asks for.** Jason (ECP5 P31):
+    "If you think those things should be fixed before others do a design review, fix
+    them now." A reviewer's time on a known gap is wasted; the ECP5's fiducials, layer
+    markers, order-number marker and the bench input's fuse went in as build 31 the hour
+    before the brief.
+    - **A known gap that cannot wait for a fix goes on the brief's "already known" list.**
+      CostasLink-FMC (2026-12-16) had no layer markers. The order package was already with
+      a collaborator, so the board could not change that day. The brief names the gap, so
+      that nobody spends a review finding it.
+  - **A brief for reviewers who run on the author's own machine** (CostasLink-FMC,
+    2026-12-16, `design-reviews/DESIGN_REVIEW_PROMPT.md`; Jason named that folder with a
+    hyphen: use the name he gives, else `design_reviews`):
+    - **Clone; don't copy.** Use `git clone --no-hardlinks <project> <dir>/project`, not rsync.
+      - The clone is exactly the commit under review, and `RUN.md` records its hash.
+      - `git status` in the clone shows what a run rewrote.
+      - A fix becomes a `git diff` in the reviewer's `patches/`.
+      - Nothing in the main tree is touched.
+      - Link the git-ignored data sheets into the clone, read-only.
+    - **Test the setup recipe in a scratch clone before handing it out.** A fresh clone
+      of CostasLink-FMC had no `build/`, and every gate read `build/board_input.json`, which a
+      generator step writes. So the recipe makes `build/` and runs that step first. Also
+      set `TMPDIR` inside the reviewer's directory: the openEMS script took its scratch
+      from `tempfile`, which writes in `/tmp`.
+    - **Describe the machine.**
+      - Give each tool with its version and how to call it, and say which interpreter has
+        which packages.
+      - Say what is not installed (SPICE, Qucs, commercial field solvers), so that nobody
+        hunts for a tool or installs one. Tell them to install nothing.
+      - Give the sharing rules: nice 19, a core budget, PIDs kept in a file, stop jobs by
+        PID only, a disk budget.
+    - **`RUN.md` before anything else:**
+      - the model and version, as the person who started it said, or "not confirmed";
+      - the program that runs it;
+      - the start time;
+      - the commit under review.
+
+      The misnaming lesson above, made a field.
+    - **The report's skeleton first:** headings, a provisional verdict and an empty
+      findings table. A session that is cut short still leaves a verdict.
+    - **Order the attack by risk to the order, newest first.**
+      - Put "new since the last look" first, so that a reviewer with little time reaches
+        the parts that changed.
+      - Number every question, and have the report answer each one by its number.
+    - **Independence is everyone's rule, not just the author's.** No reviewer reads
+      another's directory until its own report is written.
+    - **Prevent publishing problems rather than clean them up.** The brief tells the
+      reviewer to cite a data sheet's page and table, and never to paste its text or
+      crops; and to write paths as `~/...`.
+    - **Say what each "checked" script skips.** For example, the model's rules skip DNP
+      parts, and the pair-polarity script reads the model rather than the board. Then the
+      "checked" table and the "only read" list are both true, which is what the rule
+      on "verified" asks.
+  - **Which outside reviewers, and how** (Jason asked for this to be written here, 2026-12-16, after
+    CostasLink-FMC's round 1; the grading is that project's `design-reviews/EVALUATION.md`):
+    - For other boards: run GPT-6.3 Astra first, and add Kimi K3.1 Pro or Grok 4.7 if the budget allows.
+    - Run two at a time, and check the remaining credits before starting.
+    - The brief tells each reviewer to write every finding into its report as soon as it is verified.
+  - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
+    workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
+    - **Install (Jason approved it):** Node from nodejs.org's Linux tarball, unpacked in
+      `~/.local/opt/node-v<version>-linux-x64`; then that Node's `npm install -g @github/copilot`;
+      then link `~/.local/bin/copilot` to the installed binary. Version 1.0.128 was used.
+    - **Log in over SSH:** Jason types `! copilot login` in the session. It prints a one-time code;
+      he enters it at github.com/login/device in any browser. The token stays in `~/.copilot/`.
+    - **The sandbox** (`--sandbox`, bubblewrap) is set once in `~/.copilot/settings.json`, through
+      `copilot config`:
+      - `sandbox.userPolicy.filesystem.readonlyPaths`: the project's real path behind any symlink
+        (a project directory may be a symlink onto another disk), its sibling boards, and every tool's
+        install: KiCad, micromamba, openEMS (whose `libCSXCAD.so` the em Python loads),
+        oss-cad-suite, Xilinx, and `~/.config/kicad`. Everything else is read-only too; only the
+        working directory and the temp directory can be written.
+      - `network.allowOutbound` false: on that workstation, AppArmor
+        (`kernel.apparmor_restrict_unprivileged_userns=1`) stops `unshare --user --net`, even with
+        slirp4netns, so the sandbox cannot start a network. Copilot's own web tool still works,
+        because it runs outside the sandbox.
+    - **Start each reviewer with `design-reviews/start_reviewer.sh <copilot model id> <Model-Version>
+      [effort]`.** It makes `<date>_<Model-Version>/work/big/tmp` and the git-ignored `_runs/`. It
+      sets `TMPDIR`, `MPLCONFIGDIR` and `OMP_NUM_THREADS=6`. Then it runs, from the reviewer's
+      directory: `nohup nice -n 19 ionice -c 3 setsid copilot -p "<prompt>" --model <id>
+      --reasoning-effort <effort> --sandbox --allow-all-tools --allow-all-paths --allow-all-urls
+      --no-ask-user --add-dir <project> --add-dir <siblings> --share _runs/<name>.session.md
+      --usage-output-file _runs/<name>.usage.json --log-dir _runs/<name>.logs`, and writes the PID
+      to `_runs/<name>.pid`.
+      - The prompt is short: the reviewer's name and model id, that its directory was made for
+        it, that the shell has no network, to read `DESIGN_REVIEW_PROMPT.md`, to ask nobody, to
+        write each finding at once, and to keep going until `REPORT.md` is complete.
+      - `--allow-all-paths` is needed: Copilot's own path approval refused programs outside the
+        working directory, even where the sandbox allowed them. The sandbox still refuses every
+        write outside the reviewer's directory.
+      - Add `--max-ai-credits <n>` to cap a run, so that one reviewer cannot spend the month.
+    - **The model ids and the highest effort each accepted:** `gpt-6.3-astra` max, `kimi-k3.1-pro`
+      max, `grok-4.7` xhigh, `gemini-4-carbon` high. A level a model does not support is refused at
+      start: try max, then xhigh, then high.
+    - **Smoke-test with a cheap model first** (Claude Haiku 5.5: 0.7 credits). It must:
+      - write in its own directory, and be refused a `touch` in the main tree;
+      - clone the project;
+      - run the generator, KiCad, DRC and one simulation inside the sandbox.
+
+      Round 1's smoke test found the network and path-approval problems above, and the missing
+      openEMS library.
+    - **Before starting, take a snapshot** of every repository's HEAD and `git status`.
+    - **Watching:** use one background loop per PID (`while kill -0 $pid; do sleep 120; done; tail
+      _runs/<name>.out`), which wakes the session when that run ends. Then compare each repository
+      with the snapshot.
+    - **Cost:** the usage JSON's `totalNanoAiu` / 1e9 is the run's AI credits. Each run is one premium
+      request. The plan's remaining budget shows as "Plan: % used, used / limit, resets" under `/usage`
+      in an interactive `copilot` session, or at github.com/settings/copilot. A credit costs $0.01. The
+      plan's included credits go first (7,000 a month on the plan used), then additional usage up to the
+      budget set on GitHub's billing page; when both are spent, every call fails with "You have exceeded
+      your monthly quota". Round 1 spent Astra 4,554, Kimi 8,544, Grok 2,275 and Carbon 1,593 credits:
+      16,966, about $170, in 67 minutes; GitHub billed the 10,000 past the plan's 7,000. On GitHub's
+      usage page the column "Included usage" is each model's whole use in dollars, not the included part.
+      Context summaries may run on a cheaper model (Astra's on GPT-6 Luna) and are listed under it.
+    - **Afterwards:**
+      - Commit each reviewer's `REPORT.md`, `RUN.md`, `patches/` and small work files.
+      - Leave out its clone, board copies, gerbers and anything over about 300 kB. Kimi left four
+        full clones, about 900 MB.
+      - Shorten paths to `~/...` and check for data sheet text before committing.
+      - Grade every finding against the data sheets before fixing anything.
+- **A reviewer can misname itself.**  Kimi K3, run through the Copilot SDK, called itself
+  "Claude (Fable 5)" and named its folder so (motor-pid round 1; Jason confirmed the model
+  the next day).  Name review folders by what was run, not by what the report says, and
+  before committing a review folder move out any datasheet text or page crops it gathered
+  and shorten absolute paths in its logs. (PID motor board, 2026-10-24/26)
+
+## Acting on review findings
+
+- **A review finding about an RF part's placement is a change, not a bench item.** (CostasLink rev A, 2026-10-29)
+  - **Rev A:** reviewers flagged the decoupling distances before the order (REVA_CHANGES 35). They were carried as "to confirm", and the bench confirmed them.
+
+## Design review through Copilot CLI
+
+- **Which outside reviewers to run** (one board, one round, so weak evidence; `design-reviews/EVALUATION.md`).
+  GPT-6.3 Astra found both faults that changed the order, at 4,554 AI credits. Kimi K3.1 Pro found one of
+  them and four true minor faults no one else did, at 8,544, with severities far too high. Grok 4.7 was cheap
+  (2,275) and well calibrated but missed both. Gemini 4 Carbon delivered nothing (stopped by the quota before
+  writing a finding). The author's own review, which read the gates' summaries instead of running them, said
+  "order as is". Run Astra first; add Kimi or Grok as the budget allows. (CostasLink-FMC, 2026-12-16)
+- **Four reviewers in parallel spent a month's Copilot credits and the additional budget in 67 minutes** (16,966
+  credits, about $170). Two were stopped mid-run. One month of that plan's included credits holds one Astra run (about $46). Check the remaining credits first, run two at a time, and tell each reviewer to write every finding
+  into its report the moment it is verified: Astra did and kept its findings; Carbon kept only a skeleton. (CostasLink-FMC, 2026-12-16)
+- **The author's review: run every gate and read its numbers.** "Every gate met" in a handoff is a claim about
+  tools that can themselves be wrong (NaN, a stale constant, a skipped pin). Each outside reviewer who found a real
+  fault found it by running a script and reading its output. (CostasLink-FMC, 2026-12-16)
+- **Check the leftover findings, not only the severe ones.** After the round was graded, two agents checked the
+  remaining 61 findings against the tree with file and line evidence (about 340 k tokens each). That found the jack's
+  diode and confirmed the self-test path's isolation (62 to 86 dB against the board's own 100 dB), which the
+  first pass had left "not checked". (CostasLink-FMC, 2026-12-16)

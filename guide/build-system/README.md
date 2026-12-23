@@ -1,0 +1,134 @@
+# Build system
+
+Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [All paths are relative](generators-and-build.md#reproducible-one-command-build)
+- [One place for every parameter and every computed passive](generators-and-build.md#one-source-of-truth-per-fact)
+- [Number the probe points by name, never by the order they were drawn](generators-and-build.md#one-source-of-truth-per-fact)
+- [Never replace a string you have not proved non-empty](generators-and-build.md#scripted-edits-and-renames)
+- [A fix found on one board goes to every board that copies the part, the same day](generators-and-build.md#sibling-boards-and-revisions)
+- [Add a check script to both boards' release gates](generators-and-build.md#sibling-boards-and-revisions)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- A picture beside every place a bring-up step names: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#bring-up-plans-and-documents)
+- pcbnew from a script: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
+- Run every electrical rule on every pin in every power state, and name the states: [verification/writing-checks.md](../verification/writing-checks.md#electrical-rules-on-a-circuit-model)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 70 | 41 KB (~10k tokens) | 2026-12-10 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Generators, sources of truth and the build](generators-and-build.md)
+
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (9 rules, newest 2026-11-27)
+
+- One command makes everything
+- Reproducible from a fresh clone
+- All paths are relative
+- A stage that reads another stage's output must make it if it is missing
+- "Laid by the same generator code" does not mean "the same copper" as a board that went through reworks
+- When agents build from their own copies of the generator, rebuild the release board from the repo itself before calling it reproducible
+- Moving a jack moves what was behind it
+- The pcb stage reads the tiles' JSON written by the sch stage
+- The settings a shipped board was built with are the generator's defaults, or they are in a tracked file
+
+**[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (9 rules, newest 2026-12-09)
+
+- One source of truth per fact
+- One place for every parameter and every computed passive
+- Number the probe points by name, never by the order they were drawn
+- One budget file has many readers
+- Keep the old board's block beside the new one
+- Loads declared outside the PCB follow the budget too
+- A simulation run "just to check" can overwrite the output the documents cite
+- A table the board's Python and the schematic's Python share must import nothing
+- A `try: ... except Exception` does not catch SystemExit
+
+**[The circuit as a model, the schematic as a view](generators-and-build.md#the-circuit-as-a-model-the-schematic-as-a-view)** (2 rules, newest 2026-11-25)
+
+- Make the circuit a typed model before anything is drawn
+- Declare every loose end, with who will take it
+
+**[Part definitions from data sheets](generators-and-build.md#part-definitions-from-data-sheets)** (4 rules, newest 2026-11-25)
+
+- A part definition is a transcription with a line cited for every value, checked by program
+- A definition is for one orderable part number
+- When two tables of one data sheet disagree, record both with their lines
+- Reading agents: give them the schema, a checker and one worked example, and nothing to decide
+
+**[Generator structure and hygiene](generators-and-build.md#generator-structure-and-hygiene)** (13 rules, newest 2026-12-09)
+
+- Choose the sheet and the board's place on it before the first route, and write page, origin and title block from one generator constant
+- Every tool must ask the file where its board is
+- A cache keyed on a file's size and mtime must also record what its numbers mean
+- A pad table keyed by pad number loses pads
+- One hand-laid geometry per circuit kind, reused with an offset
+- A tile's local net names share a namespace with its helpers'
+- Run the stage that consumes your edit
+- Pass every width: A ground stub that defaults to "the tile's first wire" took a 1 mm motor rail's width on two tiles and shorted the pads beside it
+- Write the final expression, not a placeholder
+- A generator that checks itself against the thermal model catches a stale layout
+- Match a footprint by more than a word in its name
+- A pass vendored from another board: check each of its functions is called
+- A consumer's fallback hides a producer's missing key
+
+**[Determinism](generators-and-build.md#determinism)** (5 rules, newest 2026-12-10)
+
+- Gerber and drill files carry the time they were plotted
+- Hash every UUID the generator writes
+- KiCad gives new items random UUIDs, so a script that picks among items by UUID (e.g. the first DRC marker's item) is not repeatable: a rerun of the same step on the sa...
+- Check that a generator change touched only what it meant to by comparing boards as sets of items, not by line diff
+- A committed generated file must come out the same on every run
+
+**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (13 rules, newest 2026-12-01)
+
+- A second board from the same pipeline
+- Board IDs: To tell variants apart in one firmware image, look first for a resistor that both boards already have in the same place, and fit i
+- A board's placement record is not a shared file, even if its code is generic
+- The next revision's netlist beside the released one, from the same generator
+- Draw a part added late at the END of its sheet
+- Variants of one instrument keep one harness
+- A fix found on one board goes to every board that copies the part, the same day
+- A new footprint goes into a folder of its own, not into the previous revision's
+- After changing a generator that an older revision shares, rebuild the older revision in a copy and compare
+- Classify every common file
+- Add a check script to both boards' release gates
+- Number every cross-board change
+- Where code must differ only in numbers,
+
+**[Scripted edits and renames](generators-and-build.md#scripted-edits-and-renames)** (5 rules, newest 2026-11-21)
+
+- Never replace a string you have not proved non-empty
+- Rename with a tokenizer, not a regular expression
+- A document can hold two numberings
+- Rename the file with its references
+- After a scripted edit of a generator, list its definitions
+
+**[Generated documents](generators-and-build.md#generated-documents)** (10 rules, newest 2026-11-26)
+
+- Generated documents: From the source of truth, generate: - the pinout (ASCII art), a bring-up handbook and the end-user guide (GPSDO P29); - PDFs and P
+- Look at the output
+- Every page fits what is on it: sized to it, centred, filling it
+- Bound every scripted edit of a hand-written document by the thing it replaces
+- A document-claims check must collapse whitespace before matching
+- Block diagrams are generated, annotated and pedagogical
+- Give each tile its own picture in its handbook entry
+- Generate the README's tables and the handbooks from one source
+- An assembly drawing is plotted from Fab, silkscreen and outline, without the drawing sheet
+- Check each connector's sentence in the documents against the model
+<!-- index:end -->

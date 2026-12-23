@@ -1,0 +1,268 @@
+# Circuit and system simulation
+
+ngspice, power and thermal models, Monte Carlo, and what makes a simulation believable.
+
+## Simulate the circuit the copper makes
+
+- **Model an LM358-class output 2 V from each rail.**  TI: V+ - 2 V typical, V+ - 3 V
+  guaranteed, and it sinks milliamps only about 2 V above V-; a model clamped at V+ - 1.5
+  and V- + 0.1 overstated the drive by more than a volt. (PID motor board, 2026-10-24/26)
+
+CostasLink rev A's receive chain had controlled-impedance lines everywhere:
+- 0.29 mm CPWG;
+- the 0.25 mm gap held along every millimetre;
+- solid ground under all of it;
+- a via fence.
+
+It still lost about 30 dB at 5.8 GHz (bench, 2026-10-29). Two layout faults caused it:
+- **the parts on the lines were not where the vendor's circuit puts them;**
+- **the bias chokes fed a supply plane that both chains share.**
+
+The checks the board passed could not see either fault, because none of them asks what circuit the copper makes:
+- DRC and ERC;
+- the net check and the detour check;
+- the field-solved launches and the gerber parser;
+- five design reviews.
+
+A rough simulation of the as-laid circuit shows both faults in an afternoon. Jason: "Even if the simulation doesn't match exactly, it helps to know if it's going to roughly (and certainly qualitatively) work."
+
+**Do it for every path that carries a frequency where a millimetre matters:** above about 500 MHz, or wherever λ/50 in the dielectric is under 2 mm. Do it before the order, then rerun it in the design review from the written board.
+
+1. **Cut the paths at their ports.**
+   - **What a port is:** every jack and every IC pin on the path.
+   - **Representing an IC:** its vendor's S-parameters, or the datasheet's S11 and S22. For a part matched by external parts, use the admittance that the vendor's matching network assumes (CostasLink: Y = 1/50 − jωC_match).
+   - **Scope:** the simulation does not need to go through the ICs, only between them: jack to pin, pin to pin, pin to jack.
+2. **Extract from the written board, not the schematic.** Read the `.kicad_pcb` (CostasLink `bringup/layout/rfgeo.py`: tracks, arcs, vias, pads, zone fills).
+   - **Each track segment of each RF net:** its width, length and layer.
+   - **Each junction:** a branch is a stub. Record its length and what hangs on its end.
+   - **Each pad:** a shunt capacitance to the plane under it, or the relief and what lies below that.
+   - **Each via:** its inductance and the layers it spans. About 0.1 nH to a plane 0.2 mm down; about 1 nH through a 1.3 mm core.
+   - **Each part:** between its own pads.
+   - **Each part's ground return:** its pad, the track or pour to its via, and the via.
+3. **Model every element.**
+   - **Lines:** transmission lines, with Z0 and εeff from the stack's formula for each width and gap (`sim/rf_lines.py`).
+   - **Parts:** the makers' Touchstone files where they exist (Murata, Coilcraft and the IC vendors publish them).
+   - **Capacitors without a file:** C with its mounted ESL (0402: about 0.3 nH) and ESR.
+   - **Inductors without a file:** L with its Q and its self-resonance, C_p = 1/((2π·f_SRF)²·L), taken from the datasheet's SRF. Above f_SRF the part is a capacitor.
+   - **Ground returns:** series inductance. A 0.2 mm track over a 0.2 mm dielectric is about 0.3 nH/mm; a 0.4 mm track about 0.25 nH/mm.
+4. **Simulate the reference beside it.** This is the vendor's circuit with the same parts placed at the pins: no lines and a via-in-pad ground. The difference between the two is what the layout costs.
+   - **Anchor the model first where you can.** The vendor's evaluation circuit should give the datasheet's gain within a few dB, as the launch study anchors on its cached point.
+5. **Sweep what is uncertain:**
+   - ESL 0.2-0.5 nH;
+   - each ground return ×0.5 to ×2;
+   - εr 4.2-4.7.
+
+   If the result flips inside that range (for example, a resonance wanders into the band), change the layout. Do not tune the model.
+6. **Pass criteria,** across the band and 20 % either side:
+   - the as-laid path within 1 dB of the reference;
+   - no dip or peak of 3 dB that the reference does not have;
+   - each IC port's return loss what the vendor assumed.
+
+   Write a table and a plot per path into the design notes, so a reviewer can rerun them.
+7. **Run the same simulation on the power and ground paths.**
+   - **Supply pins:** each RF IC's supply pin, through its tracks, inductor and capacitors to their ground vias. Compare the impedance the pin sees across the band with the reference circuit's.
+   - **Bias tees:** model each choke from its maker's file, and look at what sits on its cold end. Above its SRF the choke is a capacitor of a few hundred ohms, so RF reaches the cold end.
+   - **Ferrite beads:** each bead at its DC current, with the capacitors after it. Find the bead-capacitor resonance and its damping.
+   - **Plane islands:** treat each island as a cavity. List its modes, f_mn = c/(2√εr)·√((m/a)² + (n/b)²) from its size. List which chokes, relief windows and vias tap it.
+   - **Coupling between chains:** from all of the above, the coupling from each transmitter or amplifier output to each receiver input through the rails, in dB. Compare it with what the receiver must reject.
+8. **Tools.**
+   - **The circuit:** plain ABCD cascades in numpy (`bringup/layout/lna_input_model.py`, 80 lines), or scikit-rf with the Touchstone files. Qucs-S, or ngspice's transmission-line elements, for an AC sweep.
+   - **3D discontinuities only** (launches, wide pads, a via transition): openEMS. Its results go into the circuit as S-parameter blocks.
+   - **The geometry:** `bringup/layout/layout_survey.py` reads the board file for everything gates 26-32 measure.
+- **The as-laid simulation's own lessons** (CostasLink rev A, `sim/aslaid/REPORT.md`):
+  - **Count the pads' capacitance on a thin dielectric.** An 0402 pad 0.21 mm over its plane is about 0.08 pF (not settled: "Pad capacitance to the plane" in `guide/rf/lines-launches-and-layout.md` has 0.102 pF per 0402 pad at the same height, solved on DroneChirp). Eight DC blocks, the shunts and the tees on rev A's receive chain cost about 2 dB at 5.8 GHz and 8 dB at 5.0, through gain blocks with a poor match. Void the plane under RF passives' pads, or use 0201 parts and fewer series parts.
+  - **Take a CPWG's width from a field solver, not a closed form.** Rev A's lines are 53.7 Ω by a 2D finite-difference solve, where the closed form gave 49.8. Its couplers' quarter wave came out at 5.97 GHz, not 5.8, because the even and odd modes' εeff (3.20 / 2.73) were never computed.
+  - **Find where a vendor's S-parameters are referenced.** A gain block's table is often measured at its evaluation board's SMAs, launches and lines included. It is not the pins.
+  - **Fit at most one parameter, and say which.** Rev A's model matched the bench after one fit (C102's ground return, 0.14 nH extracted, 0.59 nH fitted). A model with several free parasitics fits anything and predicts nothing.
+- **A rough model early beats an exact one late.** (CostasLink rev A, 2026-10-29)
+  - **Rev A's model:** 80 lines of ABCD matrices, with lossless lines and an idealised LNA.
+  - **What it did:** gave the bench's trend and most of its size, and named the part to lift.
+  - **How far to trust it:** the anchor (the vendor's circuit at the pins) and the parasitic sweep tell you.
+  - **What it settles:** whether the design will work roughly, and certainly qualitatively, before money is spent.
+- **Simulate the baseband as well as the RF.** The field solves and the cascade covered every 5.8 GHz net; nothing
+  covered the nets the latency is made of. A board's simulation plan needs a row for each stage of its critical
+  path, not for each kind of solver. (CostasLink-FMC, 2026-11-26)
+- **Bound a supply-spur path before modelling it** (same day, S3). Give each stage whose sheet has no figure at the
+  frequency 0 dB, and the beads none at all; if the answer still passes, the unknowns don't matter. From two 2.1 MHz
+  bucks behind beads and LDOs, the comparators' inputs saw 1.7 uV at most even so, against a 1.22 mV threshold step.
+  The one path that did not pass that bound was a charge pump with no LDO after it feeding a comparator's VEE
+  directly (2 mV p-p of its own ripple): look first for a switcher whose output reaches a sensitive pin without a
+  regulator between. (CostasLink-FMC rev B, 2026-12-09)
+- **A simulation fed a measurement by hand goes stale at the next route** (CostasLink-FMC, 2026-12-09, Prompt 71:
+  "If something is out of date or if a simulation needs to be rerun..."). The synthesizers' loop-filter pickup
+  simulation carried the couplings of a board routed 12 days and four routes earlier, typed in. The current route had
+  put the SPI read-back line 5.8 mm beside the transmit charge pump at 0.30 mm: 2.2 degrees of LO phase at each edge,
+  which the stale table could not show. Have the measuring tool write a file, the simulation read it, and the release
+  run make both and gate the result. Then keep the nets apart in the router (a halo between the loop-filter nodes
+  and every net with edges), not only in the check.
+- **Solve the coupling you would otherwise assume** (same day). "A tenth of the line's own capacitance" per mm, scaled
+  by a power of the gap, was half the field solve at 0.1 mm and five times it at 0.5 mm between two planes, where
+  coupling falls off exponentially (0.030 pF/mm at 0.1 mm, 0.00003 at 1.0 on In2; the outer layers fall more slowly).
+  A 2D quasi-static solve of the stack takes a minute for a table of gaps; keep the table in the simulation. (CostasLink-FMC, 2026-12-09)
+- **Rerun every simulation after a route, diff its output, and read what each one reads** (same day). Of twelve
+  rerun, one had changed: the carrier loop's, which runs through the chains as laid. A results file that changes
+  points at exactly the numbers to look for in the documents. But the pickup simulation's came out identical, because
+  its couplings were typed in (above): identical output proves nothing about a simulation that never looks at the
+  board. List each one's inputs and ask which of them a route can move. (CostasLink-FMC, 2026-12-09)
+- **Search the simulations for a board's name** (same day, after the route). Two more simulations carried numbers
+  measured on an older board, each with a comment naming the commit: the reference clocks' lines, layer by layer
+  (two routes old; one line now had 8 mm on another layer and a via more), and the copper share per layer in the
+  thermal model. Grep every simulation for a commit hash, a build's name, "as laid" or "measured on". Then make it
+  read the board (a walk through the net's copper from pad to pad is a few dozen lines) and run it in the release, or
+  measure again and say where. (CostasLink-FMC, 2026-12-10)
+- **Model vias as the gerbers make them.** KiCad's remove-unused-layers leaves a signal via with pads only on its
+  outer layers and the layers it connects. A 3D model that drew a pad on every layer added about 0.36 pF and failed a
+  via that is fine. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Footprints repeat pad numbers;** a pad table keyed by (ref, number) silently drops them. On one board that lost
+  590 pads: the LTCC filters' ground pads, exposed-pad sub-pads, an SMA's ground posts. That's harmless for
+  connectivity, but wrong for any EM or thermal geometry built from it. Keep every pad, and assert the count against
+  the board. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+
+## ngspice through the netlist
+
+- **Simulate the exported netlist, not a hand-typed deck.**  `sim/pid_sim.py` parses
+  `out/<stem>.net`, emits an R/C/D/Q/X line per component with behavioural models, adds the
+  plant, and sweeps the switches and trimmers by name; a wiring mistake on the sheet then
+  shows up as a wrong step response rather than staying hidden in a deck that says what was
+  meant. (PID motor board)
+- **Take a transistor's dissipation from its own pins.**  The stall sweep computed Q1's
+  power as I x (V(+15 V) - V(DRIVE)) with DRIVE at the emitter resistors' junction, which
+  quietly counted the 1 Ω resistor's I²R as transistor heat (3.7 W, of which 0.25 W was the
+  resistor); when the fuse moved, DRIVE became a node past the PTC too.  Use V(collector) -
+  V(emitter) from the netlist's own pins (`Deck.pin("Q1", 2)`), and say what a rounded-up
+  figure covers when a check keeps it. (PID motor board)
+- **Report a step's peak, its swing back and where it comes to rest separately.**  With
+  sticking friction a step can stop past the target without ever overshooting; one
+  "overshoot" number (peak past target) called the dead band an overshoot and "settles in
+  1500 ms" meant "never enters the band round the target". (PID motor board)
+- **Make the netlist-to-SPICE step refuse a value it has no model for.**  The sim stage ran
+  before the schematic stage on the previous netlist; after the transistors were renamed,
+  the old value fell through to the SOT-23 branch and every result was garbage with no
+  error.  An unknown value stops the build with "rebuild the schematic first". (PID motor board)
+- **`limit(x, lo, hi)` in ngspice is a random (Monte-Carlo) function**, not a clamp: an
+  op-amp model written with it returned zero.  Use `min(max(x, lo), hi)`. (PID motor board)
+- **"+15V" and "-15V" sanitise to the same node name** unless the sign is spelled ("P15V",
+  "M15V"); the op point failed silently until it was. (PID motor board)
+- **An integrator starts railed** unless the deck says `.ic V(<its output>)=0`; the
+  scenario that switches I in needs it. (PID motor board)
+- **Friction that lets the slider creep is wrong.**  Coulomb friction as `F tanh(v / v0)`
+  with v0 a fair fraction of the working speed lets anything below break-loose creep, and
+  a P-only loop then walks its residual away.  Make v0 tiny (10 µm/s) and add a Stribeck
+  rise, `(Fc + (Fs - Fc) exp(-(v / vs)^2)) tanh(v / v0)`: the deck then sticks, slips and
+  hunts on a slow triangle as the bench fader does, and ngspice (gear, 20-50 µs steps)
+  still runs it.  `vs` is a fit to what the bench shows, so say so. (PID motor board)
+- **Measure the natural frequency from the ringing, not from all the crossings.**  With
+  friction, a step at high gain rings a few cycles (31 Hz) and then hunts slowly (5 Hz); the
+  mean of every zero crossing in the first second gave 5 Hz and a D rule off the end of the
+  trimmer.  Count crossings in the first 150 ms after the first half-cycle.  Settle to 5 %,
+  not 2 %: sticking friction leaves a few per cent of dead band. (PID motor board)
+- **Score a refit on the worst Monte Carlo board, not the mean.** A least-squares fit over a 12-board ensemble
+  improved the nominal filter response but pushed the worst of 300 boards below its stop-band ask (39.7 -> 36.9 dB).
+  A greedy search that scored each candidate value change on the worst of 300 boards met the ask with two parts. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Re-derive pad parasitics from EM** before trusting an as-laid fit. Pads were 1.36-1.47x the assumed capacitance,
+  enough to push one row under its ask and pull another's pass band down 1.9 dB on the worst board. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+
+## Model the bench and every setting
+
+- **Simulate a feedback loop with its sensor's noise and quantisation before trusting
+  its gains.** The Halloween board's levitation loop held the bat at the first tuning,
+  but with 0.6 A rms of chatter (1.4 W) from Hall-sensor noise through the derivative
+  term. Averaging the ADC and a lower bandwidth took it to 20 mA rms (1 mW) with the
+  same catch range (`halloween1/sim/physics/levitation_loop.py`).
+- **Put the bench on the model before quoting a number in a handbook.** (op-amp board bring-up plan, 2026-11-15)
+  - The simulated bench's board is the SPICE deck that designed the board, plus what a student hangs on it: a metre of
+    coax (100 pF) and a scope's 1 Mohm and 15 pF on the output, 50 ohm behind the generator, a meter's 10 Mohm, a x10
+    probe's 12 pF.
+  - Run against that, three sentences of the handbook turned out to be true of the bare board only: "clean edges, no
+    ringing" is 9 % of overshoot through the cable the same sentence tells the student to use; "2.2 nF leaves it
+    clean" is 30 % and two and a half cycles; "the gain is 10.1" is 9.7 to 10.6 with amplitude.
+  - **The check behind a sentence must measure what the sentence says.** The design's cable check measured the ripple
+    left 30 us after the edge (none: it does not oscillate) and the handbook wrote "clean". Overshoot and cycles of
+    ringing are the words a student would use, so they are what to compute.
+- **Enumerate every switch setting in the model; it takes a tenth of a second.** Three two-way DIP switches are 64
+  settings. The operating point of each found the one that breaks the handbook's "a rail over 10 mA is a fault" (no tail
+  with both feedback sliders on: 14.5 mA, nothing wrong), and gave the power-up ramp its current allowance at each
+  voltage for any setting the board may arrive in. (op-amp board bring-up plan, 2026-11-15)
+- **Every Monte Carlo varies the board as well as the parts** (Jason, 2026-11-22: "include variation in the PCB
+  materials and fabrication process as well as components"). (DroneChirp-TXR, 2026-11-22)
+  - **What to vary:**
+    - each dielectric's thickness, εr and loss tangent;
+    - copper thickness and roughness;
+    - the etch (trace width, CPWG gap, printed-stub length and width), correlated, since over-etch narrows a trace as
+      it widens its gap;
+    - solder-mask thickness and εr;
+    - via drill and plating;
+    - layer registration;
+    - placement offset on 0402 pads.
+  - **Correlation:** draw board-wide parameters once per board and panel-wide ones once per panel. Never draw them
+    per part.
+  - **Report:** each band's spread broken down by source (parts, laminate, etch, mask, registration). The breakdown is
+    the evidence for or against paying for impedance control.
+
+## Power integrity and DC drop models
+
+- **A PDN model that finds each pad's ground via by distance hides island ground pads** (DroneChirp-TXR RC3,
+  2026-12-11). A 100 pF decoupler's GND pad sat inside a heater drain pour with no way to ground, so it was an
+  island that decoupled nothing. The PDN tool took the nearest ground via by distance, not by connectivity, so it
+  modelled the pad as 0.18 nH from ground on every board.
+  - Gate ground connectivity on its own: KiCad's nets in pieces, GND included, must be 0.
+  - Never let a PDN curve stand in for that gate.
+- **Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net.** Four joint
+  bugs made loads look unjoined (DroneChirp, 2026-11-26):
+  - overlapping track ends;
+  - tees at an end shared by two stubs;
+  - a pad touched by a passing track, tested against its inscribed circle rather than its polygon;
+  - a track's end cap lying over a second pad.
+
+## Thermal models
+
+- **Take a thermal model's copper from the routed board, not from fixed tables.** The ECP5's model gave the cold slot's
+  bridges fixed copper fractions (lines and In1 only). The zone's GND pours had spilled onto the bridges on F and B
+  (about 60 % on the centre bridge), and as routed the timing drift rose from 3.49 to 4.41 ps against a 4.6 ps gate.
+  On the pod the fills covered 50-85 % of F, In2 and B on every bridge. As laid, its drift was 10.43 ps, 2.3 times
+  the gate; its first release candidate had been accepted at 4.00 ps on the tables. (DroneChirp-TXR, 2026-11-22)
+  - Put no-fill rule areas on F and B over every thermal bridge, keeping the tracks.
+  - Keep crossing signals on the layers next to the plane that stays whole across the bridge.
+  - Extract each bridge's per-layer copper fraction from the board before judging thermal.
+
+## Second-opinion SI/PI checker: kisi (not yet tried)
+
+[kisi](https://github.com/riehlies/kisi) (GPL-3.0, by David Riehl, TU Darmstadt) reads a `.kicad_pcb` with its
+`.kicad_pro` (KiCad 6-10) and checks:
+- every track's impedance against a target taken from the net class name (`50Z`, `90Z_Diff`), with a 2D field solver;
+- per net: loss, return loss, TDR, via models, crosstalk, pair skew and a linear eye against interface profiles (PCIe,
+  USB, DDR, LVDS, Ethernet);
+- power: the regulator chain, DC drop per rail and in the ground return, PDN impedance per IC with its decouplers
+  ranked by loop inductance, and a board and junction temperature estimate. (noted 2026-12-01, not yet tried)
+
+**How to run it:**
+
+- **Command line,** with JSON out, for scripts and agents:
+  `curl -fsSLO https://github.com/riehlies/kisi/releases/latest/download/kisi.mjs`, then
+  `node kisi.mjs gaps board.kicad_pcb` (what the analyses lack) and `node kisi.mjs check board.kicad_pcb`.
+- **The browser page,** which runs offline; nothing is uploaded.
+- **A KiCad plugin.**
+- **Claude Code skills:** `/plugin marketplace add riehlies/kisi` gives kisi-prepare and kisi-si-pi-review.
+
+Missing data (regulators, loads, interface ends) goes in `<board>.kisi.json` or the `PI_REG` / `PI_LOAD` fields.
+
+**Where it fits:** an independent cross-check of our own tools, the way Freerouting was a second opinion on our router.
+- **Impedance and vias:** em_lib's xsec solves and the openEMS via models.
+- **Pairs:** `pair_skew.py`.
+- **Power:** dc.py's IR drop, the pdn and cavity checks, the thermal plate model.
+
+It is a fast linear estimate, validated against CST, HFSS and openEMS but not against measurement, with no IBIS,
+equalisation or jitter. So it flags disagreements to look into; it doesn't sign a board off. Our own gates stay the
+release gates.
+
+**First use:** a routed DroneChirp board (pod RC3 or the ECP5). Name the net classes in its convention, or map them,
+and compare its impedance map and DC drops with ours. Related tools it lists: KiPI (PDN for KiCad) and padne (FEM DC
+drop).
+
+- **A tool to try as a second witness: kisi** (https://github.com/riehlies/kisi, GPL-3.0, noted 2026-12-01 at Jason's
+  suggestion; not yet run on any of these boards). What it reads, what it estimates and how it is run are
+  above under this heading (down to "First use"). This adds:
+  - Where our own tools already measure something (rail resistances, pair geometry, the as-laid RF chains), its
+    figures are an independent check of the tool. Where we have nothing (PDN impedance per chip, a thermal map,
+    a crosstalk scan of every net), it is a first look.
+  - Read its `docs/models.md` before trusting a number, and download it only with the person's agreement.

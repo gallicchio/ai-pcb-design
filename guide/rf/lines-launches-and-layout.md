@@ -1,0 +1,352 @@
+# RF lines, launches, ground and layout
+
+## Reference layouts and RF lines
+
+Written for boards to come, from the vendors' reference designs, Rosenberg, and the
+SyzygyRadioDrivers field-solver study. Rules that name a board and a date have since
+been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneChirp,
+2026-11-26).
+
+- **Copy the radio vendor's reference layout exactly**, as GPiBridge copied the RP2350's
+  regulator: the same kind of stack-up, the same 50 Ω line, the matching network beside
+  the chip, the ground vias under and round it.
+- **Lines:** grounded coplanar waveguide (CPWG) on L1 over a solid L2, a fence of ground
+  vias on both sides at no more than λ/10 in the dielectric (1-1.5 mm in practice below
+  6 GHz), the gap constant, no right-angle corners at multi-GHz (mitre or curve them).
+  Match pad widths to the line, or void the plane under wide pads (U.FL, SMA, 0603). At
+  one SMA launch, SyzygyRadioDrivers measured 70 % of the power reflected and got back
+  to 20 % with four changes that cost nothing to fabricate. Not settled: "EMC"
+  (`guide/fast-digital/fast-digital.md`) stitches a pour's edges with vias at λ/20, where
+  this fence allows λ/10; no board here has decided between them.
+
+**Numbers worth carrying** (0.2104 mm of 7628 to In1; JLCPCB's mask)
+
+- **The 0.29 mm / 0.25 mm CPWG is 52.9 ohm as built,** not the closed form's 50. Effective permittivity is 3.15 on the
+  outer layers (3.00-3.30 by width) and 4.40 for In2 stripline. (DroneChirp, 2026-11-26)
+- **Pad capacitance to the plane:** 0.102 pF per 0402 pad, 0.222 pF per 0603 pad. That was 1.36-1.47 times the
+  assumed values, and it pulled a 5 Gb/s stub section's stop-band resonances from 10.7 to about 10 GHz.
+  Not settled: "On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line" has 0.08 pF for
+  an 0402's 0.56 × 0.62 mm pad at the same height, and "Judge each element in the band its signal uses" about
+  0.08 pF for a tap's 0402; no board here has decided between them. (DroneChirp, 2026-11-26)
+- **Open stubs lose about 0.2 dB more at the band top than a lossless circuit model says** (an effective tan d of
+  0.018). Put that loss into every post-layout model. (DroneChirp, 2026-11-26)
+- **A tile's RF rules belong in the generator, not in each tile.**  A wire of one width (0.29 mm on JLC04161H-7628)
+  is a 50 ohm CPWG line: the generator gives it an "RF" net class (0.25 mm clearance), pours L1 ground round it at
+  0.25 mm, fences it with ground vias (0.845 mm off its centre, every 1.0 mm, wherever a via fits clear of pads,
+  tracks and other vias), and voids L2-L4 within 2.2 mm of every RF jack's centre pin (rule areas with fills
+  forbidden).  The tile only says `t.rf(net, pts)`. (RF-MOD and the Icepi Pmod adapter, 2026-10-25)
+- **A 50 ohm line may leave its tile, but its ground must go with it.**  R10's second output runs 1.25 mm below the
+  tile, in the margin, because the slide switch fills the tile's bottom edge.  Outside the tile's top pour it was a
+  microstrip (about 58 ohm on JLC04161H-7628); a tongue of pour that follows it (`Tile.pour_below`) makes it coplanar
+  again.  Keep it 1.25 mm below the frame: KiCad's box for 0.9 mm text is 1.68 mm tall, and the jack's name sits there. (AMOD and RF-MOD, 2026-10-28)
+- **Narrow a fine-pitch RF part's pads rather than the RF class.**  JLCPCB's land pattern for the 1608 coupler leaves
+  0.2 mm between 0.35 mm pads, under the RF class's 0.25 mm.  The part's terminals are 0.25 wide; 0.29 mm pads clear
+  the class and still cover them.  Say so in the footprint's description and the DOA list. (AMOD and RF-MOD, 2026-10-28)
+- **Field-solve the line formulas before trusting them,** with the fab's real mask thickness. The closed-form CPWG
+  was 8-9 % low in Z and 4-7 % high in eeff on JLCPCB's 6-layer stack, so the 50 ohm lines are about 53 ohm as
+  built. That's harmless in itself, but a model calibrated with 50 um of mask in the gaps (JLCPCB's is 30 um) made
+  electrical lengths 3.5 % long. Correct the formulas to the solves in one shared module. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **When a shared line formula is corrected, check every script that imports it.** A correction meant for the as-built
+  line moved the filter design module's line to one that existed nowhere: neither the designed nor the built line.
+  Keep design-time and as-built line models separate and named, and let each analysis say which it uses. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Sanity-check line-loss figures.** FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer
+  stripline is about 0.12 dB/cm; a via is about 0.02 dB. A helper's 0.2 dB/cm doubled the estimate. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+
+## Ground, supplies and isolation
+
+- **Give low-level RF lines a clearance class of their own** (same board). (DroneChirp-TXR RC3, 2026-12-15)
+  - The GNSS lines (about -130 dBm) were in no clearance list. Under the default 0.15 mm, a trigger line ran 0.18 mm
+    from one for 18 mm, and a sense line 0.25 mm from it for 14 mm.
+  - The lane's isolation fell 24 dB short, and removing either line restored it.
+  - Shape the rule by what couples: runs within 1 mm for more than 1 mm are out, and single vias and crossings need
+    0.5 mm. The EM box judges.
+- **Ground, not a supply plane, under every RF chain** (Jason, 2026-11-04: first here and first in `guide/analog/`).
+  Every copper layer that an RF line, pad or part can see is ground:
+  - the layer under the line, on whichever side of the board it runs. A line on B.Cu of a 4-layer board
+    sees In2, which the stack-up in `guide/routing/` makes the supply layer: fill it with ground there.
+  - whatever lies under a void in that ground: the relief window under a wide pad, a launch's antipad, a slot;
+  - the layer under each match, bypass, choke and load.
+
+  The supply islands go beside the chains, never under them. Each RF part's supply comes in as a short
+  filtered feed: the choke with its bypass on its cold pad, then a ferrite (the bullets below).
+  - **Why:** a line's return current runs in the plane nearest it (`guide/fast-digital/`). Over a supply, the return
+    reaches ground only through that supply's decoupling capacitors. The island is also a cavity that
+    every pad, window and choke opening onto it shares: what one chain puts in, every other reads out.
+    Over ground, the return runs straight back under the line, and the fields end on the reference that
+    every part of the chain measures against.
+  - **Rev A broke it** (CostasLink; `sim/aslaid/REPORT.md` findings 5, 6 and 8):
+    - one +5V_RF island, 86 x 44 mm on In2, under both chains, opened onto by the In1 relief windows
+      under the ADL5611s' pads;
+    - RFOUTB's pull-ups on B.Cu over the PLL supply islands;
+    - the coupler taps and J204's route referenced to a supply.
+
+    Its transmitter leaks into its own receiver at -53 dBm at RX MON (REVB 10), and the path is still
+    not found. The as-laid model puts the plane's own share 20-40 dB under the leak, only because that
+    island happens to sit 0.21 mm over the bottom ground (the "one supply island" bullet below). Do not
+    count on the stack to rescue the next board: rev B puts ground on In2 under the RF chains (REVB 10, 54).
+  - **Check it:** gates 29 and 32 (`guide/verification/gates.md`) check the plane under every RF segment and every void in it.
+- **Ground:** many vias in an RF chip's exposed pad and along every RF line; no floating
+  copper (Rosenberg: islands resonate); no slots; shield-can footprints round RF
+  sections where the budget allows (the assembler places a frame; the lid goes on
+  later).
+- **Isolation:** the PA away from the LNA and the crystal; RF supplies through LC or
+  ferrite-plus-capacitor filters (read the bead's impedance at its DC current, and damp
+  the bead-capacitor resonance); regulators with PSRR at the frequencies that matter.
+- **RF grounds join the pour solidly: no thermal reliefs on the top or the inner layers** (CostasLink,
+  Prompt 32, from the SyzygyRadioBoard checklist).  A relief's four 0.25 mm spokes are inductors at
+  5.8 GHz; a balun's ground pad, an ESD shunt, a 49.9 ohm load or an SMA's leg through them is not grounded
+  at RF.  Set the zone's pad connection to solid (gen/routing.zone connect="solid"); give the one
+  hand-soldered part its own thermal setting on its pads (zone_connect 1) and leave the back fill thermal.
+  Reflow does not need reliefs.
+- **A 6 mm stitching grid lets plane pairs ring at 11 GHz** (DroneChirp-TXR RC3, 2026-12-11). Six millimetres is
+  about half a wavelength at 11.25 GHz in FR-4, so a patch of ground fill on two layers with vias only every 6 mm
+  resonated at a clock harmonic. The patch lay under a transistor's B-side drain pour, where through-vias can't land.
+  A 2.5 mm grid of ground vias over the patch, kept 0.5 mm off the pour, cleared it with 11 vias and changed no other
+  gate. Run a cavity-mode check on every finished board, and stitch any flagged patch at lambda/10 or finer.
+- **Printed stubs at 1.19 mm pitch couple through the pour fingers between them.** (DroneChirp-TXR, 2026-11-22)
+  - openEMS showed the 5.1 GHz notch gone and 12 dB lost near 5 GHz.
+  - Lay them at the pitch the filter was fitted with, 2.0 mm here, with a via at the line end of each finger and every
+    1.2 mm along it (sim/em_stubs/README.md).
+- **Printed stubs behind a switch need compensation.** (DroneChirp-TXR, 2026-11-22)
+  - Below 2 GHz each open stub is about 0.9 pF to ground. Behind a filter ladder the last shunt capacitor absorbs it;
+    behind a switch nothing does, and four stubs cost 1.2-2.7 dB and left 4-6 dB of return loss.
+  - Series inductors between the stubs (half-sections at the ends: 1.3/2.2/2.2/2.2/1.3 nH) make a 50 ohm low-pass
+    whose zeros are the stubs. The loss falls to 0.2-0.5 dB, and the stubs' own rejection rises from 12 to 43 dB.
+- **A section of series parts at tight pitch gets no via fence from a per-segment fencer:** fence the section as a
+  whole. (DroneChirp-TXR, 2026-11-22)
+  - DroneChirp-TXR's stub section (five 0402 inductors at 2 mm, each segment pad to pad, shorter than the fence pitch)
+    had one ground via along 10 mm, and the pour beside it ran unstitched 13 mm to the board's edge.
+  - openEMS: 14 dB lost at 6.5-8 GHz. A row of ground vias 1 mm out from the line, every 1.2 mm, restores it.
+  - Check every RF line's fence from the built copper, not from the planner's segment list.
+- **Two-piece shields keep "no hand soldering".** No stocked frame fitted 15-22 x 8-12 mm. Clips that JLCPCB places
+  (Harwin S0911-46R) with a can clipped on by hand (Harwin S03) do the job. The can's footprint is a land ring with no
+  courtyard; the placer gives it a speck on its ring, and keep-outs hold the ring clear. Stagger the clips of two cans
+  that share a 1 mm gap. (DroneChirp-TXR rev B, 2026-11-23)
+- **Cross a shield's wall on an inner layer, not through a gap.** A continuous ring land is easy to solder and needs no
+  mouse holes. The chain dives to In2 under the wall. (DroneChirp-TXR rev B, 2026-11-23)
+- **Fence only the microwave lines.** Every "50 ohm" net was fenced, the trigger and reference jacks' among them: a
+  via every 1.2 mm across the middle of the board, on every layer, for pulses under 1 GHz. (CostasLink-FMC, 2026-11-26)
+
+## RF connector launches
+
+- **Every jack gets launch voids in every plane under its pads, receive inputs included.** The GNSS SMA was -9.0 dB at
+  1.16-1.61 GHz as built (a 0.59 dB mismatch loss). With the voids it was -24.6 dB. (DroneChirp, 2026-11-26)
+- **Judge a jack in the band its signal uses.** (DroneChirp, 2026-11-26)
+  - A through-hole right-angle SMA resonated near 12 GHz (-0.5 dB) and was -9 dB at 6 GHz. That is harmless for a
+    10 MHz-1.875 GHz band.
+  - Out of band, the emission limit is what binds, and a mismatch only helps it.
+  - A higher line rate (5 against 3.75 Gb/s) moves the images, not the band the jack must pass.
+- **Match the jack with copper before adding a part.** The output section's shunt parts load the jack end with
+  capacitance. A 7.7 mm feed from the last shunt pad to the jack pin, narrowed to 0.15 mm (about 70 ohm, the coplanar
+  gap kept at 0.25 mm), acts as a series inductor that cancels it. S22 went from -15.2 to -23.4 dB. (DroneChirp, 2026-11-26)
+- **The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice**
+  (SyzygyRadioDrivers' first test board: 70 % of the power reflected, found on the bench with a VNA;
+  CostasLink build 36: 85 % in the gerbers, 8 dB at each of five jacks, found by a gerber parser one
+  commit before an order of about $1,000 of boards).  What the vendor's and KiCad's default pad does:
+  the through-hole pad carries its full ring on every layer (`remove_unused_layers no`), a 2 mm disc
+  0.2 mm above the ground plane and a flange at every inner layer; the planes come up to the barrel at
+  the zone's clearance (0.25-0.9 mm); the top pour hugs the pad at the line's CPWG gap; and DRC never
+  says a word, because each of those is "correct".  Together they are 2 pF across a 50 Ω line at
+  5.8 GHz.  **Standard practice for every through-hole RF launch, on every board from now on:**
+  1. the signal pad on the end layers only (`remove_unused_layers yes` + `keep_end_layers yes`),
+     confirmed in the plotted inner layers, not in the footprint file (KiCad 9 and 10 rewrite an
+     explicit layer list);
+  2. an antipad on every inner and back layer drawn as a rule area without copper fill, in the
+     generator (CostasLink: radius 2.2 mm on a 1.6 mm 4-layer board; the study: 4.0-4.6 mm across on
+     its 6-layer): never a DRC `hole_clearance` rule (a wrong property name in its condition matches
+     nothing, silently) and never the pad's own clearance property (it binds every layer, every
+     connector with that footprint and every track, and the generator's router does not know it);
+  3. the top pour the solved distance off the pad (0.9 mm on both boards), as a rule area on the top
+     layer too;
+  4. a plain round pad of the vendor's diameter, symmetric under rotation: no taper (the study's
+     "1.0 mm taper" was hidden inside its pad disc; CostasLink's real 1 mm taper from the pad's edge
+     moved S11 by 0.03 dB) and no smaller pad for an annulus under 0.3 mm;
+  5. nothing else inside the legs on any layer: a router keep-out over the connector's body (the
+     LNA's supply track once circled J101's pin inside the legs to get across the line);
+  6. the field solve re-run on the actual stack and connector with the study's model, anchor first,
+     the result and the gerber distances written up (`docs/LAUNCH.md`);
+  7. the gerber parser as a release gate (`guide/verification/gates.md`, item 22).
+  The two notes below are the details of how this was learned.
+- **Check the RF launches in the plotted gerbers, not in the board's settings** (CostasLink, Prompt 33).
+  A DRC rule meant to hold the planes 1.35 mm off an SMA's pin never matched (a wrong property name),
+  DRC said nothing, and the gerbers had a 1.8 mm antipad where the design said 4 mm; the top pad sat
+  over the ground plane at 0.21 mm.  Draw the antipads and the ground relief under RF pads as rule
+  areas in the generator (explicit copper, whatever the DRC engine thinks), and gate the release on a
+  parser of the copper gerbers (`tools/launch_check.py`: no pad flash at the pin on the inner layers,
+  the planes the designed radius off it, the plane under each relieved pad clear).  Jason, from the
+  SyzygyRadioBoard study: the KiCad defaults for a connector's through-board transition are not right.
+- **A new stack or a new connector means the launch study is run again, not copied** (CostasLink,
+  Prompt 33).  The SyzygyRadioDrivers field solve (`SMABridgeTestAnalysis/fieldsolver/launch_model.py`,
+  validated on the V1 and V3 test boards) is parametric; `CostasLink-PYNQ-Z2/sim/launch/launch_cl.py` is
+  the same model with the 4-layer stack and the BWSMA-KWE-Z001 substituted.  Order of work: reproduce one
+  of the study's cached points with its own code on the machine at hand (the anchor: S11 and IL to three
+  figures), run the study's rasterised-metal check on every new geometry, then sweep the knobs that the
+  study showed matter (inner antipad, pad diameter, taper, pad clearance to the top pour, B.Cu clearance)
+  and read the optimum off the sweep.  Twelve to twenty solves of 1-2 M cells, six at a time, in one to two
+  hours on 32 cores (`em-env`).  Jason: "I'd rather spend design time and simulation time here to get it
+  right."
+- **Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA** (CostasLink-FMC,
+  2026-11-26, openEMS on the six-layer JLC06161H-7628 stack).
+  - **Why:** when the line leaves a through-hole pin on the top layer, everything of the pin below that layer is an
+    open stub: the barrel through the board inside its antipad (about 32 Ω), then the pin under the board (1.9 mm
+    of a right-angle BWSMA-KWE-Z001). That is about 37° at 5.8 GHz, roughly 0.7 pF, and with the pad's fringing the
+    launch fits a 0.8-1.0 pF shunt: S11 −3.1, −4.0, −4.2 dB at 5.8 GHz with 2.6, 3.4 and 4.0 mm antipads
+    (`CostasLink-FMC/sim/launch/antipad_*.log`). The antipad barely moves it, and the four posts at ±2.55 mm cap it
+    near 5 mm. The same model with the stub taken away gives −11.2 dB (`sim/launch/launch_ab.py`): the stub is most of it.
+  - **The earlier numbers say the same**, read at 5.8 GHz: the SyzygyRadioDrivers study's best launch, "20 % of the
+    power reflected", is −7 dB; rev A's fitted launch (0.49 pF, 0.19 nH) is −7.7 dB. The through-hole practice above
+    makes such a launch as good as it gets; it does not make it good at 5.8 GHz.
+  - **Where a through-hole jack is fine:** pulses and anything below about 2 GHz. The same 0.9 pF into 50 Ω both
+    sides is a 25 ps time constant and 17 dB of return loss at 1 GHz (CostasLink-FMC keeps vertical SMAs for its
+    detector inputs, trigger outputs, reference and 1 pps).
+  - **Or launch from the bottom layer**, where the pin's whole barrel is the through path and only the trimmed pin
+    is a stub, if the line can stay there or change layer through a solved via.
+  - The parts to buy are in `guide/parts/`; the slot and assembly in `guide/mechanical/` and `guide/manufacturing/`.
+- **An end launch's land is the maker's; the launch under it is yours to solve** (CostasLink-FMC, Amphenol 132322:
+  `sim/launch/endlaunch.py`, one geometry shared by footprint, copper generator and solve in `gen/launch_geom.py`).
+  - The recommended centre pad is 1.5 mm wide for a 0.76 mm pin: over 0.21 mm of 7628 it is about 1.2 pF. Void the
+    inner planes under it, as a rule area, so its reference lies deep: In1 and In2 voided gave S11 −12.6 dB at
+    5.8 GHz, In1 to In3 −15.3, all four −15.6 (worst across 4.9-6.0 GHz −15.1). Widening the void from 3 to 4 mm
+    gained 0.1-0.2 dB: depth matters, width hardly.
+  - Then a 1 mm taper from the pad to the 0.30 mm line, the top pour's gap narrowing from the layout's 1.27 mm to the
+    line's 0.25 mm (a rule area drawn to that shape), three ground vias down each ground pad joining top and bottom
+    pads to every plane, and no other net's track or via in the void on any layer.
+  - Draw the taper as a zone of the signal net with a short stub of the line beyond it for the router to meet, and
+    keep the generator's other passes (straight runs, necks) off the jack's pads.
+- **Calibration standards on a board: the SHORT gets no launch void.**  A launch void (no top pour within 1.9 mm of the
+  pin) leaves a pin on the ground net connected to nothing; the short wants the pour all round it.  The OPEN keeps its
+  void.  The LOAD can sit at the end of a few millimetres of 50 ohm line, outside the jack's courtyard: a matched line
+  is still a match. (AMOD-P2, PhMOD and the placement audit, 2026-10-28)
+- **A floating jack needs its legs on their own net and a void on every layer.**  A 1:1 transformer's OUT whose shell
+  is the secondary: the four legs on their own net joined by a U of track, no plane within 5.6 mm, the schematic
+  labelling the shield instead of grounding it. (AMOD-P2, PhMOD and the placement audit, 2026-10-28)
+- **An end launch's taper lies beyond the voids, over the first plane, and is a capacitance: make it short.** On the
+  eight-layer stack a 1.5 mm pad to a 0.30 mm line: taper 1.5 mm -11.8 dB, 1.0 mm -14.9, 0.5 mm -19.2, 0.25 mm
+  -23.1 dB worst in 4.9 to 6.0 GHz. The void's width (2.6, 3.0, 4.0 mm) moved it half a decibel. (CostasLink-FMC, 2026-11-27)
+- **Every RF jack gets launch voids, the receive inputs included.** The GNSS SMAs had none (inner planes 0.2 mm from
+  the hole): about 2 pF, roughly 1 dB of noise figure at L1. Every RF net, the receive chain included, goes in the RF
+  class, so its CPWG gap rule applies. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Orient a receive chain so its input sits nearest the jack.** Line loss ahead of the first stage adds directly to
+  the noise figure. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Count the vendor's stabilization network in the noise budget.** The PGA-103+'s (620 nH, 150 ohm, 330 pF to
+  ground at the input, from TB-761-103+) costs 0.5 dB at 54 MHz and 0.2 dB at 108 MHz: the LNA's 0.5 dB noise
+  figure was measured without it. (meteor-passive-radar, 2026-12-15)
+
+## Pads and taps on a line
+
+- **A test-point MMCX hangs on a resistive pick-off whose pad sits on the line** (DroneChirp, 2026-11-25: "A resistive pick-off costs more than it looks"). The spec is judged in
+  band: at most 0.35 dB of main-line loss with the MMCX terminated, and at least 20 dB return loss. (DroneChirp, 2026-11-26)
+- **On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line.** An 0402's 0.56 × 0.62 mm pad
+  over In1 at 0.21 mm is 0.08 pF; the pads cost each CostasLink-FMC chain about 1.2 dB at 5.8 GHz. Relief windows in
+  In1 under all 82 of them, with no In2 track under a window, took back about half a dB in each.
+  Not settled: "Pad capacitance to the plane" has 0.102 pF per 0402 pad from DroneChirp's solves at the same
+  0.21 mm, with no pad size given; no board here has decided between the two figures. (CostasLink-FMC, 2026-11-26)
+- **Judge each element in the band its signal uses** (section 7). For example, a resistive tap's 0402 on the line
+  adds about 0.08 pF (not settled against the 0.102 pF per 0402 pad of "Pad capacitance to the plane"). It passes
+  20 dB in a 1.875 GHz band, but 25 dB at 6 GHz would need under 0.03 pF. (DroneChirp, 2026-11-26)
+- **A tap's pad on its line beats any branch.** Two taps sharing a 2.66 mm branch cost 1.06 dB in band and gave 8 dB
+  return loss at 6 GHz. With each pad on the line: 0.30-0.35 dB and 22 dB. (DroneChirp, 2026-11-26)
+- **A resistive pick-off costs more than it looks.** A series R into a 50 ohm port shunts the line with R + 50 ohm. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+  - The loss is 20 log10(1 + 25/(R + 50)): 470 ohm costs 0.41 dB, 1 k costs 0.21 dB.
+  - Use the largest R the instrument can still read, and carry the loss as a calibration constant.
+- **A tap's pad goes directly on its line,** with the line running into the pad: no branch, and no two taps sharing
+  an arm. Two tap resistors on a shared 2.7 mm, 0.4 mm branch loaded the line with 0.55 pF (1.06 dB, 16 dB return
+  loss in band). The branch copper, not the resistors, set the loss. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **A tap line ending at a reflective switch is an open stub when not selected.** At its quarter wave (24 mm near
+  1.7 GHz) the main line sees the bare tap resistor to ground, about 0.9 dB. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+  - Use an absorptive switch. Each line then sees the same load whether selected or not, so monitoring never changes
+    the transmitted signal.
+
+## Laying out the RF chain
+
+- **Put the long run on the baseband side, not the RF side** (CostasLink-FMC, 2026-11-26). On 0.21 mm of 7628 a
+  0.30 mm CPWG loses 0.034 dB/mm at 5.8 GHz (`sim/aslaid/circuit.tl_y` with the field-solved Z0); baseband loses
+  nothing per millimetre. The demodulator had been put 25 mm from the end of its receive chain, to be near the
+  comparators, and the modulator 45 mm from the power amplifier, to be near the connector: 5.4 dB and 2.3 dB in the
+  as-laid check. The mixer stands at the RF chain's end, its synthesizer beside it, and the I/Q lines run.
+- **A 50 Ω line needs a neck into a 0.5 mm pitch pin.** A 0.30 mm line cannot reach it and keep the RF class's
+  0.2 mm from the next pin; a pad exactly as wide as the line (the ADL5380's 0.30 mm) fails too, by a grid
+  router's rounding. Every such net fell back to thin lines on other layers. Lay a 0.2 mm neck, 0.4 mm past the
+  pad's tip, before the 50 Ω lines (60 Ω for 0.7 mm: a fortieth of a wavelength at 5.8 GHz). On a part with corner
+  pads (a balun), aim it the free way that faces the rest of its net.
+- **Two chips with pins numbered the same way round, side by side on one face, meet pin for opposite pin**, so a
+  differential pair between them crosses: a via in a 5.8 GHz line. Leaving a MAX2871's output A, P is on the right
+  of the direction of travel; arriving at an ADL5380's or ADL5375's LO pins, LO+ is on the left. Where the sign is
+  free (an LO: it turns I and Q both over, or the carrier by 180°, and a Costas loop's I×Q is blind to it), swap the
+  pair in the circuit and say why beside it. Work the chirality out on paper before placing.
+- **The ADL5380 and ADL5375 have their RF and LO pins on opposite sides.** With the RF arriving along a chain and
+  an FMC standoff hole beside the chain's end, CostasLink-FMC stood each mixer off the chain's line (RF pins toward
+  it) with its synthesizer straight beyond, output A facing the LO pins: each pair is 5 mm long. Check the standard's
+  fixed holes before drawing the chain's end.
+
+The faults this simulation, and the gates that measure their causes, should have caught on CostasLink rev A:
+
+- **A part in a matching network sits on the pin's own pad, or on the line at the pin, never on a branch.**
+  - **Phase length:** at 5.8 GHz on JLC04161H-7628, 1 mm of 50 Ω CPWG is 12°.
+  - **What rev A did:** the LNA's 0.5 pF input shunt (Skyworks: "a shunt capacitor match at the RF input port") sat 4.0 mm of track from RF_IN, about 50°. It was at the end of a 1.8 mm branch of 0.2 mm track.
+  - **Why it failed:** the branch's ~0.6 nH, the capacitor's 0.3 nH and its ground's ~0.5 nH series-resonate with 0.5 pF near 5.9 GHz. That is a short across the input.
+  - **Result:** the model loses 25 dB at 5.8 GHz; the bench lost 20-30 (`CostasLink-PYNQ-Z2/bringup/REVB.md` row 8).
+  - **The rule:** the track from the part to the pin under λ/50 at the top frequency (0.5 mm here), on no branch.
+  - **Background:** this is "Copy the radio vendor's reference layout exactly", above, made measurable. Skyworks says of its LNAs that "the most sensitive regions are the input match and the RF decoupling regions", and adds multiple vias on its evaluation boards to cut their parasitic inductance (Microwave Journal, "Two-Stage Ultra Low Noise Amplifiers", SKY65048/49/66).
+- **A shunt part's ground return is part of its value.**
+  - **The rule:** every RF shunt part (match, ESD choke, load, bypass) gets a via in, or touching, its ground pad, to the plane right under it.
+  - **Model it:** count the return's inductance in the simulation.
+  - **Rev A:** its parts reached ground through the pour to vias 0.7-0.8 mm away. The LNA's exposed pad had one via.
+- **An RF IC's supply pin sees an inductance the vendor chose.**
+  - **The reference:** the SKY65404 has 0.6 nH from VCC to its 100 nF.
+  - **Rev A:** 1.6 mm of 0.2 mm track before the inductor and 2.3 mm of 0.4 mm track after it, about 2 nH in all.
+  - **The rule:** put the inductor on the pin and the capacitor on the inductor's far pad, with a via in its ground pad. Count the tracks' inductance.
+- **A bias choke's cold end gets its RF bypass on its own pad, before any via to a plane.**
+  - **The parts:** rev A's three ADL5611 chokes are LQW18AN43NG00D, self-resonant at 2.7 GHz or above (Murata). At 5.8 GHz each is a capacitor of about 340 Ω.
+  - **What happened:** each went to a +5V_RF via 0.8 mm from its cold pad, with no capacitor within 5.4-13.6 mm. The 68 pF the schematic drew "beside" the receive chokes was placed 36 mm away.
+  - **The risk:** RF on the plane can reach the other chain. On rev A it did not, measurably (the next bullet), but only because of the stack.
+  - **The rule:** on the cold pad, via in pad, put a capacitor that is series-resonant near the band (a few pF in 0402) and a 68-100 pF. Then a ferrite or a resistor to the rail.
+- **One supply island per RF chain, and ground under the RF lines.**
+  - **Rev A's plane:** +5V_RF was one 86 x 44 mm island under both chains. Every choke and every relief window under an ADL5611 pad opened onto it.
+  - **What the bench found:** a transmitter leak entering the receiver after its step attenuator, at -53 dBm at RX MON. It capped the attenuator's range at 23 dB and swamped the chain above 5.86 GHz (REVB row 10).
+  - **Model the plane before blaming it.** The shared island was the first suspect, but the as-laid simulation cleared it.
+    - **Why:** the island sits 0.21 mm over the bottom layer's ground pour. That thin cavity is a low-impedance plane pair, about 1 Ω between the chokes' vias.
+    - **The numbers:** the choke-to-plane-to-choke path models 20-40 dB under the measured leak, with the wrong shape against frequency (`CostasLink-PYNQ-Z2/sim/aslaid/REPORT.md`).
+    - **The lesson:** the cavity that matters is the one each island forms with its nearest ground, which may not be the plane named in the stack-up. Simulate it (step 7 of "Simulate the circuit the copper makes", `guide/simulation/circuit-and-system.md`) before calling it the path.
+  - **The rule still stands:** separate islands for transmit and receive, each through its own ferrite and capacitors. A stack with the supply far from any ground would have made rev A's plane a real path. The layer under a relief window is ground, not a supply.
+- **Stitch the pours.**
+  - **Near RF:** every point within λ/20 of a ground via, which is a via grid at λ/10 (2.5 mm at 5.8 GHz in FR4).
+  - **Everywhere else:** within λ/6, so that no via-free patch reaches the half wave that resonates.
+  - **Rev A:** its fences ran along the lines only. 43 % of the top pour round the receive chain was more than 2.5 mm from a ground via, up to 8.6 mm. Elsewhere on the board it reached 20.7 mm.
+  - **Not settled:** "EMC" (`guide/fast-digital/fast-digital.md`) stitches a pour's edges with vias at λ/20 (about 3 mm at 2.4 GHz), not at λ/10; no board here has decided between them.
+  - **The arithmetic above does not close** (noticed 2026-12-22 when this guide was assembled; arithmetic, not a board's finding). A square grid at pitch p leaves points 0.71 p from the nearest via, so a grid at λ/10 leaves pour λ/14 from a via, not λ/20; λ/10 is the pitch of a fence along a line. Holding every point within λ/20, which is what gate 30 measures (1.25 mm at 5.8 GHz), takes a square grid at about λ/14: 1.8 mm at 5.8 GHz, 4.2 mm at 2.4 GHz. Rev A's 43 % counts pour more than 2.5 mm from a via, the looser figure. Decide which one the board's gate uses before quoting either.
+- **The isolation budget is a design number.**
+  - **Before the order:** estimate each path from a transmitter to a receiver: rails, plane cavities, layout coupling. Write the leak beside the weakest signal the receiver must resolve and beside its attenuator's range.
+  - **On the bench:** measure it first (`guide/bringup/`).
+- **RF matching, decoupling and bias parts are anchored by hand to the pad they serve, and the build measures the distance.**
+  - **What the rule placer does (`guide/placement/`):** it hangs a rail's capacitor on "the chip the schematic drew it beside", at the pin's fan band (3-8 mm). If the sheet's nearest chip on that rail is another one, the capacitor goes tens of mm away.
+  - **Rev A:** its design reviews flagged this ("no decoupling within 2.5 mm of any RF chip's supply pin", REVA_CHANGES 35), and it was sent to the bench as "to confirm".
+  - **The rule:** a review finding about where an RF part sits is a layout change before the order, not a bench item.
+- **Leave rework room on rev A.**
+  - **Why:** rev A's faults can be tested on the bench only because the parts are reachable: lift C102; bodge a capacitor onto a choke's cold pad.
+  - **The rule:** give each RF IC pin a DNP 0402 shunt pad on its own pad, and each choke's cold end a capacitor pad. Then the bench can try what the simulation suggests.
+- **Controlled impedance is necessary, not sufficient.** (CostasLink rev A, 2026-10-29)
+  - **What it means:** a 50 Ω line delivers what its ends present to it.
+  - **Rev A:** every line measured right in the board file, and the chain still lost 30 dB at 5.8 GHz. The circuit made of the parts, their branches and their grounds was wrong; the lines were not.
+  - **The question to ask:** check "is the circuit the copper makes the circuit we meant?", not only "is the line 50 Ω?".
+- **At microwave frequencies, "next to the pin" is a distance with a phase.** (CostasLink rev A, 2026-10-29)
+  - **The arithmetic:** at f, 1 mm is 360°·√εeff·f/c. That is 12° at 5.8 GHz on FR4 CPWG, and 2° at 1 GHz.
+  - **The trap:** the vendor's schematic shows lumped values at the pins. Its layout puts them there, and its numbers are only true there.
+  - **The rule:** write down how far each part is, in degrees.
+- **Supply networks are RF circuits too.** (CostasLink rev A, 2026-10-29)
+  - **Above a few hundred MHz:**
+    - a choke is a capacitor above its SRF;
+    - a capacitor is an inductor above its own;
+    - a via through a core is a nanohenry;
+    - a plane island is a resonant cavity.
+  - **The rule:** simulate the bias and decoupling paths with the signal paths, and keep each chain's supply its own.
+- **CostasLink's RF gates on boards of internally matched blocks** (RF-MOD, IQ-MOD; `gates.py` in the session's scratchpad). (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
+  - The lines were exact: 0.29 mm, a 0.25 mm gap, ground under 100 % outside the jacks' designed launch voids.
+  - No matching part sat on a branch. The RF chips are internally matched, so the only shunt parts on RF lines are bias
+    chokes, 0.5-2 mm off the line: under 10 degrees at 2.4 GHz.
+  - The stitching fell short of gates 30 and 32 at the 5.8 GHz stretch, though:
+    - fences of 0.2-1.7 vias per mm;
+    - the top pour 2.0 mm (median) and up to 9.8 mm from a ground via near the lines.
+    That is fine at 2.4 GHz (lambda/20 is 3 mm), and short of the gates at 5.8 GHz.
+  - Write each gate's result per band, not only at the board's top frequency.
+  - The synthesizers' output-pin nets were in no class, as on CostasLink, but here they are 3 mm long.

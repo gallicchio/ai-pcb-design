@@ -1,0 +1,54 @@
+# Design reviews
+
+Read before calling a design finished, and before setting up a round of reviews by other models.
+
+## Start with these
+
+The rules of this topic that have cost a board, an order or a week when missed.
+
+- [Trace every path by hand before an order](design-reviews.md#authors-own-review)
+- [The author's review: run every gate and read its numbers](design-reviews.md#design-review-through-copilot-cli)
+
+## Rules filed elsewhere
+
+Rules a reader of this topic needs that are filed under another one.
+
+- Do it for every path that carries a frequency where a millimetre matters: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
+- A bias tee's RF bypass belongs at the RF choke's cold end, judged with its mounting inductance; a capacitor at a power choke's cold end can make things worse: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#matching-rf-parts-and-test-ports)
+
+<!-- index:begin -->
+## Files in this topic
+
+| file | covers | rules | size | newest lesson |
+|---|---|---|---|---|
+| [design-reviews.md](design-reviews.md) | Design reviews | 10 | 24 KB (~6k tokens) | 2026-12-16 |
+
+## Every rule, by file and heading
+
+Each line is a rule's own opening words. Open the file at the heading for the reason,
+the evidence and how to check it.
+
+### [Design reviews](design-reviews.md)
+
+**[Author's own review](design-reviews.md#authors-own-review)** (3 rules, newest 2026-11-26)
+
+- Self-critical review: End with the most likely causes of a dead-on-arrival board and what mitigates each (Lorenz P3: "If I got these back and told you t
+- Trace every path by hand before an order
+- A figure in a review comes from the data, not from memory
+
+**[Outside review rounds](design-reviews.md#outside-review-rounds)** (2 rules, newest 2026-12-16)
+
+- Outside reviews: When the board is ready, write a brief for other LLMs and keep everything about the reviews under one `design_reviews/` directory
+- A reviewer can misname itself
+
+**[Acting on review findings](design-reviews.md#acting-on-review-findings)** (1 rule, newest 2026-10-29)
+
+- A review finding about an RF part's placement is a change, not a bench item
+
+**[Design review through Copilot CLI](design-reviews.md#design-review-through-copilot-cli)** (4 rules, newest 2026-12-16)
+
+- Which outside reviewers to run
+- Four reviewers in parallel spent a month's Copilot credits and the additional budget in 67 minutes
+- The author's review: run every gate and read its numbers
+- Check the leftover findings, not only the severe ones
+<!-- index:end -->

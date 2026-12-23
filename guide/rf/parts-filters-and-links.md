@@ -1,0 +1,263 @@
+# RF parts, filters, antennas and low-latency links
+
+## Matching, RF parts and test ports
+
+- **Always leave a tuning network and a test port:** a pi (shunt-series-shunt) footprint
+  set between radio and antenna, fitted 0 Ω and DNP at first, and a U.FL or a switch
+  connector (Murata MM8030) to measure S11 and conducted power. Tune it on the bench with
+  a NanoVNA.
+- **Parts:** C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP),
+  self-resonances well above the band, and the makers' S-parameter models in the
+  simulation (Rosenberg).
+- **Crystals:** the radio's ppm budget sets the crystal (Espressif asks for 40 MHz
+  ±10 ppm). Load capacitors from C_L = C1·C2/(C1+C2) + C_stray, with 2-5 pF of stray.
+  Close to the chip, guarded, nothing routed under it.
+- **An ESD / DC shunt on a microwave line must stay inductive across the band.**  Use a wirewound part
+  whose self-resonance is above the band (CostasLink: LQW15AN6N8, 6.8 nH, ≥ 6.0 GHz, 400 Ω-1.5 kΩ across
+  4.9-6 GHz, ~0.05 dB).  A multilayer 0402 of the same value (LQG15HS: 3.4-4.5 GHz) is capacitive there.
+  - Put it on the jack's side of the DC block, so it drains the cable's static.
+  - Anchor it by hand on the line.  A rule placer stood it 4 mm off, a stub that would detune the line
+    once fitted.  Keep any stub under ~0.05 of a wavelength.
+- **Read the gain block's P1dB at the operating frequency, for the largest constellation
+  point.** The ADL5611's P1dB is 21 dBm at 900 MHz and 12.8 dBm at 5.8 GHz. That is
+  where CostasLink's corner points land when the axis point is 9.8 dBm.
+- **Weak capacitive ports beat buffers in a crowded tile.**  Two coupled LC tanks read through 2.2 pF into the host's
+  50 ohm inputs (about -43 dB at 10 MHz) need no op amp, no bias and no power, and load the tanks less than a buffer's
+  input would: the cavity's coupling antennas, on a board. (AMOD-2 and RF-MOD-2, 2026-10-25)
+- **Two single-direction couplers back to back make a dual directional coupler.**  Each is used in the direction its
+  datasheet specifies ("bi-directional: no"), its isolated port in 51 ohm: FWD from the first, REFL from the second. (AMOD and RF-MOD, 2026-10-28)
+- **A step attenuator can have switches and SPI at once.**  The PE43711's direct parallel mode (P/S low, LE high) is
+  pSemi's "ideal for manual control": an 8-way DIP (way 1 drives P/S for SPI, ways 2-8 the bits), 100 k pull-downs on
+  every bit and P/S, LE pulled up by 100 k so a floating FPGA pin leaves the switches in charge.  In serial mode the
+  parallel pins must be low (every bit off).  The chip still needs its 3.3 V: switches do not make an active switch
+  array passive. (AMOD and RF-MOD boards' back panels, 2026-10-28)
+- **A pad is only its rated attenuation when it is loaded by its rated impedance.** (GPSDO-PYNQ-Z2 and DroneChirp-TXR, 2026-11-24)
+  - A 50 ohm, 6 dB pi pad in front of a 2 k input presents 81 ohm and gives no attenuation at all: 0.49 E at the pin,
+    against 0.50 E for a bare 50 ohm termination.
+  - Design the pad for the load it really has. A pi of 150 / 37.4 / 37.4 gives 50 ohm in and -6 dB into a high
+    impedance.
+  - Check every input's level twice, at the jack and at the pin, as the GPSDO board's handbook does.
+- **A PA's bias pin is part of its rating.** The PMA3-83MP+ is characterized with 1.7 V on Iadj (139 mA); grounded,
+  as a quick reading of "single supply" suggests, it draws 63 mA and its compression point is not the sheet's.
+  Derive the bias from the PA's own switched supply, so it goes when the supply does. (CostasLink-FMC, 2026-11-25)
+- **The makers' own application circuits are the first source for RF values.** Choke values, input shunts (an
+  18 nH from the PMA3-83LN+'s input to ground) and 100 pF blocks came from them; the values remembered from
+  rev A (6.8 nH chokes, 2.2 pF blocks) were not what the makers draw. (CostasLink-FMC, 2026-11-25)
+- **A bias tee's RF bypass belongs at the RF choke's cold end, judged with its mounting inductance; a capacitor at
+  a power choke's cold end can make things worse.** A reviewer and a verifying agent both asked for 10 pF at the
+  cold end of each mast feed's 1 uH (a molded power inductor), and I listed it as a fix. A swept model
+  (CostasLink-FMC `sim/bias_tee_leak.py`) said otherwise. In the band the 1 uH is a lossy sub-pF capacitor, so it
+  isolates almost nothing, and a capacitor behind it, with the 0.6 to 1.4 nH of its pads and via, resonates with
+  it. That left the median unchanged and made a third of the cases worse, by up to 16 dB. The real weakness was the
+  100 pF at the 6.8 nH's cold end, hung on 1.2 mm of 0.10 mm track: j40 ohm in the band. That let -15 to -48 dB of
+  the carrier onto the feed's copper, and the two feeds join through their eFuses, a second TX-to-RX path. Place
+  that capacitor at the RF choke's pad on wide copper (two in parallel, each with its own via), keep the power
+  choke for low frequencies, and leave a feed's choke unfitted where the feed is not used. Before adding an RF
+  part a reviewer proposes, model it over its parasitics. (CostasLink-FMC design review round 1, 2026-12-16)
+
+## Lumped filter design and layout
+
+- **Make a multi-throw switch pair's geometry do the decoding.** (DroneChirp-TXR, 2026-11-22)
+  - Two SP4Ts face each other across a filter bank, one turned 180 degrees from the other. Each row then meets the
+    second switch on the throw whose code is the bitwise inverse of the first's (ADRF5040: RF1<->RF4, RF2<->RF3).
+  - One dual inverter decodes it.
+  - Draw the throws on the sheet in the board's row order, using a second symbol drawing of the same part, so the sheet's
+    rows match the board's.
+- **A filter switched between bands has to be refitted with the switch in it.** (DroneChirp-TXR, 2026-11-22)
+  - The high-band ladder fitted alone lost 5.1 dB in band once two PE4259s and 2-3 mm of line sat in the cascade.
+  - Refitting nine values brought it back to 3.2 dB.
+  - The switches' measured S-parameters showed the idle port is a 6 ohm short to ground, not an open, which changed the
+    predicted leak around the idle path.
+- **A narrow stop band inside a wide pass band needs a tapped resonator:** a coupling capacitor into an L-C tank to
+  ground. A plain series L-C needs 0.4 pF, whose +-0.05 pF moves the zero 5-6 %; the tapped form keeps the
+  capacitors at 1-3 pF and the zero within +-1.7 %. (DroneChirp-TXR, 2026-11-22)
+- **A ladder of resonators hanging off a row needs its sides tracked.** Track where each side of the row is free
+  again, stack a resonator's tank under its branch, and alternate sides junction by junction. A one-sided row of nine
+  stacked resonators ran 35 mm; alternating sides brought it to about 25 mm. (DroneChirp-TXR, 2026-11-22)
+- **Never leave an RF filter's shunt arms to the autorouter.** DroneChirp-TXR's post-layout extraction (sim/PATH_MODEL.md)
+  found the router had joined the L-band and broadband rows' arms to their nodes through 8-11 mm of 0.15 mm track,
+  some by B.Cu and two vias. That added 3-6 nH to arms of 1.5-4 nH, put -40 dB holes in the pass band and moved the
+  GNSS notch from 1585 to 1400 MHz. The fix: each arm stands perpendicular to the row, centred on its node, its
+  signal pad 0.35 mm from the line, tied by planned copper with a ground via at every ground pad (gen/placement.
+  compact_row, gen/routes.row_ties). A node with two arms gets one each side. (DroneChirp-TXR, 2026-11-22)
+- **Extract the layout and refit before ordering.** Even with every arm tied, the pads (0.11 pF an 0402, 0.22 pF an 0603),
+  inductor lands (0.1-0.3 nH) and per-part ground vias moved that GNSS notch 185 MHz. The lumped design had none of them.
+  Fit the filter values through a model of the copper as laid, not the schematic. (DroneChirp-TXR, 2026-11-22)
+- **A row's arms set the rows' spacing.** A PS arm (L then C collinear) or a PCT fork reaches about 4.6 mm from its
+  row's centre with its via; facing rows at the same node pitch need 9.2 mm plus clearance. Budget it in the floorplan
+  table (gen/bank.py), not afterwards. (DroneChirp-TXR, 2026-11-22)
+- **An RF switch's control pins can face into its own bank.** The ADRF5040's VDD, VSS, V1 and V2 sit opposite its common
+  port, so with RFC toward the source they point into the filter rows. Plan their escape: fan-out vias straight below,
+  and the 100 nF and 100 pF on the bottom underneath. (DroneChirp-TXR, 2026-11-22)
+- **A 6.35 mm ceramic notch in a filter row needs the arms on one side.** The rows hang their arms on one side (A and B
+  toward the switch column, C and D away from it), so each wide part has the gap between rows to itself. Start a row a
+  few mm lower (bank.ROW_Y0) when its wide part would otherwise meet the neighbour row's last arm. (DroneChirp-TXR rev B, 2026-11-23)
+
+## Synthesizers and LO outputs
+
+- **A synthesizer loop filter for two bands at once:** the VCO's range is fixed (3-6 GHz on the MAX2871) and the
+  output divider sits outside the loop, so each band sees the loop through Kvco / N at the VCO.  Search the stocked
+  values with the open-loop model over the Kvco spread and every N in use, and keep the phase unwrapped (a margin of
+  350 degrees is a wrapping bug, not a stable loop). (RF-MOD and the Icepi Pmod adapter, 2026-10-25)
+- **Before spending cells on a splitter, look for the output the chip already has.**  Two RF-MOD tiles were resistive
+  splitters (two cells each, 6 dB lost) while each MAX2871's complementary output, RFOUTA-, sat terminated in 51 ohm.
+  Brought to its own jack it is a second LO at full power, 180 degrees from the first.  A part the student can buy as a
+  cable accessory (Jason: "I have passive splitters") does not earn board area. (AMOD and RF-MOD, 2026-10-28)
+- **Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it.** (CostasLink rev A, 2026-10-29)
+  - **What happened:** CostasLink Response 10 swapped the I arm's inputs so its pair would route uncrossed. Its note said the Costas loop "locks 180 degrees round". That is true when the LO is inverted, which flips I and Q together.
+  - **Why it was wrong:** with I alone inverted, sign(-I) x Q = -sign(I) x Q, so the loop's feedback sign flipped. The jumpers' default was never changed.
+  - **How it showed:** a wrong sign in a loop with a sign() detector does not run away, as the bring-up text expected. It holds at the detector's jumps (+-90 degrees) with the comparator chattering, which looks like a lock.
+  - **The rule:** write the loop's sign out end to end in the design notes. That means the demodulator's I/Q convention, each arm's polarity, the comparator's sense, the switch's select, every inverting stage and the oscillator's tuning slope.
+  - **Check it on the bench before closing the loop:** with the loop held and the carrier on a known side of the LO, the arms' phase order (Q ahead of or behind I) gives the sign.
+- **An unused differential output of a synthesizer is tied to its supply** (MAX2871), not left open. (CostasLink-FMC, 2026-11-25)
+
+## Antennas, harmonics and regulation
+
+- **Antennas:**
+  - A chip or PCB antenna sits at a board edge or corner, with every layer cleared to
+    the vendor's keep-out, and the ground plane size the vendor assumed: the ground is
+    half the antenna.
+  - No metal near it: batteries, screws, shields, cables.
+  - A plastic case or a hand pulls the resonance down a few percent (εr 2-3). Design a
+    little high and tune down.
+  - A custom antenna is simulated with the real stack-up, the board's ground plane and
+    the enclosure (openEMS; NEC2 for wire antennas), then measured. FR4's Dk (4.2-4.7)
+    and loss tangent (about 0.02) vary from lot to lot.
+- **Harmonics:** keep the vendor's low-pass at the PA output, and look at the harmonics
+  with a spectrum analyser.
+- **Regulatory (US):** a certified module keeps its FCC ID only with its own or its
+  listed antennas. A bare-chip radio with a custom antenna is uncertified: FCC §15.23
+  lets a hobbyist build up to five, not from a kit and not for sale, for personal use. A
+  board that radiates says this in its README.
+- **Buy the dish.** Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort
+  and risk. (CostasLink-FMC, 2026-11-25)
+- **An antenna's outline is a loop.** A bowtie arm made of tube round the triangle's edge resonates where the
+  perimeter is about a wavelength (here 91-98 MHz: 1,164 ohm, zenith gain -3 dBi). Open fans of tubes ring
+  like thin dipoles. Either use sheet (perforated is fine) or tie the tubes with cross members so every loop is
+  well under a wavelength round; a 7-tube, 4-cross-tube grid matched the sheet within 0.3 dB. (meteor-passive-radar, 2026-12-15)
+- **RF over a twisted pair.** Signals on the outside pairs, 1-2 and 7-8, through 1:2 transformers (50 to 100 ohm);
+  DC on the middle pairs, 4-5 and 3-6, bypassed at both ends so they guard. In an RJ45 the split 3-6 pair couples
+  most to its neighbours (3-6 with 4-5 is about 40 dB at 100 MHz in a plug), and 1-2 with 7-8 least. S/FTP shield
+  bonded at both ends, a jack with no magnetics, and a "not Ethernet" label on both ends. Skew between pairs (up to
+  45 ns per 100 m by the standard) depends on the maker's twist rates: measure it and calibrate it out. DC between
+  two pairs is not harmless to an Ethernet device: its "Bob Smith" 75 ohm terminations join the centre taps, so
+  check a port's current before leaving it powered. Amplify before the cable: then 25 m of Cat6A (3.5-5 dB at 54-108 MHz) adds
+  about 2 K. (meteor-passive-radar, 2026-12-15)
+
+## Latency links and decision thresholds
+
+- **Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's
+  sampling included** (CostasLink, Prompt 20, `sim/hosts.py`).  The Icepi Zero's missing 200 Ω
+  header resistors save 2 ns over the PYNQ-Z2 only if its inputs sample at 656 Ms/s (GDDRX2); at the
+  200 Ms/s its first gateware used, the 5 ns grid gave all of it back and tripled the jitter.  A
+  carry-chain TDC (CARRY4, CCU2) beats any sampling grid, on any host, without new hardware.  And
+  where a threshold is set by the noise (CFAR), widening the detection filter speeds the rise but
+  moves the threshold out: the two nearly cancel, so check before widening.
+- **The decision SNR of a zero-IF arm is P / (kTF B), B its baseband noise bandwidth.**
+  The I noise is the RF noise of both sidebands, 2B wide, so a sign comparator errs with
+  probability Q(√snr), not the textbook Q(√(2 Eb/N0)) with Eb/N0 = snr. CostasLink's
+  rates script used the textbook form, and every coherent range was 3 dB optimistic. An
+  RF-level simulation (carrier, white noise, ideal mixer, brick-wall B) settles it in ten
+  lines.
+- **A link that idles counts false events per hour, not errors per decision.** Noise
+  carries the idle point over a threshold u σ away at Rice's rate, ν0·exp(−u²/2), with
+  ν0 ≈ the filter's corner. For one false event an hour at 100 MHz, u = 7.3. A wrong
+  message needs only about 3.7 σ, for 1e-4 of the messages sent. Set the idle-side
+  threshold from the idle, 7.3 σ out, not halfway to the message. The FPGA finds that
+  place by counting each comparator's false events (CFAR, as radar does).
+- **For latency, a decision boundary should pass through the idle point, not the
+  origin.** The filtered signal moves from the idle point to the message in a straight
+  line. A boundary through the idle point, or a threshold set from it, is crossed at a
+  fraction of the rise that falls as the SNR rises. A line through the origin (sign(I),
+  a phase comparator) is crossed at a fixed fraction whatever the SNR: half the rise for
+  a 180° flip. CostasLink's search is `sim/constellations.py`.
+- **No receiver decides sooner than t ≥ z²·N0 / P**: the received energy must clear the false-alarm
+  threshold z ≈ 7.5 σ (a sequential test at best).  CostasLink's board alone gives 85 ps at the
+  bench but 3.1 ns at 3 km; a +20 dB PA makes that 31 ps.  At range, transmitter power is a
+  latency knob before bandwidth, and widening the bandwidth speeds a noise-set threshold crossing
+  only as 1/√B.  And before buying speed in the radio, find where the time goes: in a responder the
+  clocked FPGA path dominates (rev A's decoder ~59 of ~71 ns), and a CML path outside the FPGA is the
+  big step (PLAN.md section 19, `sim/latency_roadmap.py`).
+- **In a latency link, selectivity costs delay at both ends: about order/(2π·f_c) each.**  To
+  slot CostasLink into a WiFi channel, a 4th-order filter at both ends adds ~17 ns for 80 MHz and
+  ~33 ns for 40 MHz.  That turns a 2.4 ns path into 20-36 ns.  A one-pole "channel" is cheap but
+  rejects the neighbour by only ~7.5 dB.  Get interference immunity from what costs no time:
+  directional antennas, the channel choice, gating the receiver to when an event can come, and a
+  decoder that wants a settled vector.  Put the idle carrier on the interferer's spectral nulls
+  rather than narrowing (PLAN.md section 19, `sim/wifi_channels.py`).
+- **Budget the whole chain before buying radio nanoseconds.**
+  - In CostasLink's QPV prover, the Pockels driver and cell (25-55 ns) and the photon detector
+    (10-60 ns) dwarf a well-made radio path (~25 ns).  The responder's antenna cables count (3.9 ns/m
+    each way; 10 m is 78 ns).
+  - So the radio should be robust (decide on the first edge, veto with a slower, more sensitive path,
+    answer "invalid"), not heroic.
+  - Links between trusted nodes need precision, not latency.  A herald can wait in a fibre coil:
+    1 km is 4.9 µs for ~0.2 dB.
+  - (docs/SYSTEM.md, `sim/system_budget.py`.)
+- **A coherent receiver's "RSSI" from an averaging ADC works only when locked.**  On a zero-IF arm,
+  unlocked noise and interference average to zero, whatever their power.  If the receiver must ever
+  measure the band it is not locked to (an interference survey, a channel choice), give it a detector
+  (an RMS or log detector after the channel filter, not a broadband RF one at the input).  Or use what
+  CostasLink rev A had to fall back on: window comparators with DAC thresholds and a counter.  Duty
+  against threshold is the amplitude distribution, and its probit line gives σ (PLAN.md section 19,
+  `survey()`).
+- **A transceiver (SERDES) buys throughput and timing resolution, not latency.**  It works in
+  words.  Even raw, with its buffers bypassed, a decision waits ~6-10 word clocks (≈ 15-25 ns at
+  25 Gb/s, est).  Its CDR wants a running, balanced stream, and 100G Ethernet's RS-FEC adds hundreds
+  of ns.  An RFSoC's converters are 90-117 ns from DAC to ADC (QICK).  The fast path is a
+  combinational LVDS or CML path; the transceiver is the time-stamper and the verifier's waveform
+  source.
+- **In free-space optics, pointing is a latency knob, and the terminal's length is latency.**
+  - Étendue fixes the detector: d = θ·D/NA.  A photodiode's bandwidth falls with its area, roughly
+    10 GHz × (40 µm/d)^1.6.  A steadier beam (a fast steering mirror) permits a smaller, faster
+    detector.
+  - A refractor's 0.55 m from objective to focus is 1.8 ns each way, more than all the fast
+    electronics.  Give the fast path short dedicated apertures.
+  - A metre of fibre is 4.9 ns.
+  - Never amplify after the modulation with an EDFA: its 5-30 m of doped fibre is 25-150 ns.
+    Amplify the CW light before the modulator, or use an SOA.
+  - A 1 mm plastic fibre at a 550 mm focus throws a 1.8 mrad beam, which closes only ~100 m
+    (PLAN.md section 19, `sim/optics_roadmap.py`).
+- **A link's rise time is the transmitter's and the receiver's together.**  CostasLink's
+  94 MHz receiver arm rises in 3.9 ns, but the PYNQ's 200 Ω header resistors into about 10 pF
+  add 4.4 ns at the transmitter's ladder: 6.6 ns end to end, as if the link were 53 MHz wide
+  (`sim/trajectories.py`).  Budget the transmitting pins' RC with the arm, and simulate the jump
+  from the idle with every pole in it before choosing thresholds and decision delays.
+- **A decision that is not referenced to the signal's own mean turns amplitude into time, in software as well as in
+  hardware.** (GPSDO-PYNQ-Z2 and DroneChirp-TXR, 2026-11-24)
+  - In hardware, the GPSDO board's self-biased gate crossed 70 mV off a sine's midpoint: 147-231 ps per dB. A replica
+    gate, or a differential input whose two legs share one bias node, removes it.
+  - In software, a least-squares fit of a known waveform to a one-bit stream needs a constant term. The pod's
+    injection fold, fitted without one, read -3.1 ps for a sampler offset of 0.1 sigma. The error scaled with the
+    chain's gain; with the constant it was zero.
+  - Whenever a fit, a correlator or a threshold sets a time, ask what it does with a DC offset.
+- **A cable's dielectric is a latency choice.** Foam coax is 85 to 88 % of c, solid polyethylene 66 %: 45 ns over a
+  20 m route, there and back. In a latency loop no cable is chosen by loss alone. (CostasLink-FMC, 2026-11-25)
+- **A symbol with several levels cannot be decided on its first threshold crossing.** The wait is the fraction of the
+  edge to its last threshold: about 0.3 of the edge for one level, 0.6 for two, 0.8 for three. Rev A's 1 of 8 needed
+  7.5 ns after its first comparator on a 12 to 16 ns edge, as that predicts. Fix the edge before adding comparators. (CostasLink-FMC, 2026-11-25)
+- **The idle must sit on one of the levels of each axis**, because the carrier loop puts it at Q = 0. Odd numbers of
+  levels centre on it; an even number is lopsided and costs the peak power of the next odd one. (CostasLink-FMC, 2026-11-25)
+- **Drive a multi-level transmitter with equal-weight lines.** Any step then only adds or removes lines, so skew
+  between pins shapes the edge and never passes through a wrong level, which a binary ladder does. (CostasLink-FMC, 2026-11-25)
+- **The direction with many levels needs the bandwidth; a direction with two or three messages does not.** Its
+  messages are decided at the first crossing of a low threshold, a twentieth of the edge at 40 dB. (CostasLink-FMC, 2026-11-25)
+- **Change a link's band at the antenna, not in the radio.** Above 6 GHz the I/Q chips cost four to seven times as
+  much and want a laminate JLCPCB makes in two layers. A mixer, an oscillator and amplifiers at the mast reuse the
+  whole radio as the intermediate frequency, and that box is the mast amplifier a long cable may need anyway. (CostasLink-FMC, 2026-11-25)
+- **For a decision on a multi-level signal, a comparator's dispersion matters more than its delay.** One part's
+  delay moves 350 ps with overdrive and another's 5 to 15 ps; a window comparator sees every overdrive from
+  millivolts to several steps. (CostasLink-FMC, 2026-11-25)
+- **A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector.** 222 mm
+  here, 1.5 ns, however it is divided between RF line and baseband. Work it out before chasing detours, and before
+  growing the board. (CostasLink-FMC, 2026-11-26)
+- **A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies.** Jitter per edge
+  is the comparator's input noise over the slope at the crossing (2 pi f Vpk). A 10 MHz +7 dBm sine halved by a
+  50 ohm divider gives 22 mV/ns, so 0.3 mV of noise is 14 ps. Times 580 to a 5.8 GHz carrier, inside an 80 kHz
+  loop, that is about 5 to 6 degrees rms: enough to put the outer points of a 5 x 5 grid outside their windows.
+  Fast comparators rarely give an input noise. Accept logic levels or +13 dBm, keep the jack's full swing at the
+  comparator, and measure the squared output's jitter at bring-up (CostasLink-FMC, docs/TIME_TRANSFER.md).
+- **Two-way time transfer cancels only what is reciprocal.** Separate TX and RX antennas, or carriers on two
+  frequencies, make reflections non-reciprocal: tens to hundreds of ps indoors with horns. One antenna per
+  station (a T/R switch) and one carrier in turn (TDD) cancel them exactly. Time a step by the mean of its rising
+  and falling crossings: the walk with level then cancels to first order. (CostasLink-FMC, docs/TIME_TRANSFER.md)
