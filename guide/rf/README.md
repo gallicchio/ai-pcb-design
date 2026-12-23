@@ -43,8 +43,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 63 | 36 KB (~9k tokens) | 2026-12-23 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 56 | 26 KB (~7k tokens) | 2026-12-23 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 64 | 36 KB (~9k tokens) | 2026-12-23 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 58 | 27 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -101,10 +101,11 @@ the evidence and how to check it.
 - Orient a receive chain so its input sits nearest the jack
 - Count the vendor's stabilization network in the noise budget
 
-**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (7 rules, newest 2026-11-26)
+**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (8 rules, newest 2026-12-23)
 
 - A test-point MMCX hangs on a resistive pick-off whose pad sits on the line
 - On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line
+- The parts behind a jack need the relief too, the ESD diode's pad included, and In2 can be the floor
 - Judge each element in the band its signal uses
 - A tap's pad on its line beats any branch
 - A resistive pick-off costs more than it looks
@@ -133,7 +134,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters, antennas and low-latency links](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (14 rules, newest 2026-12-23)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (15 rules, newest 2026-12-23)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -148,6 +149,7 @@ the evidence and how to check it.
 - The makers' own application circuits are the first source for RF values
 - A bias tee's RF bypass belongs at the RF choke's cold end, judged with its mounting inductance; a capacitor at a power choke's cold end can make things worse
 - "Absorptive" is a claim about a switch's throws. Look for what its common pin shows when nothing is selected, and which control code gives the state
+- Size a jack's blocking capacitor for the charge it passes when DC is plugged in live, not only for its corner
 - An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC
 
 **[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (10 rules, newest 2026-12-22)
@@ -163,8 +165,9 @@ the evidence and how to check it.
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
-**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (4 rules, newest 2026-11-25)
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (5 rules, newest 2026-12-23)
 
+- A synthesizer's stated output power belongs to its stated load
 - A synthesizer loop filter for two bands at once
 - Before spending cells on a splitter, look for the output the chip already has
 - Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it

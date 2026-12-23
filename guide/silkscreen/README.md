@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 57 | 30 KB (~8k tokens) | 2026-12-22 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 58 | 31 KB (~8k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -52,13 +52,14 @@ the evidence and how to check it.
 - Ports named for the student
 - A tap's name says what it carries, and sits tight against the jack
 
-**[RF connector labels](silkscreen.md#rf-connector-labels)** (5 rules, newest 2026-11-26)
+**[RF connector labels](silkscreen.md#rf-connector-labels)** (6 rules, newest 2026-12-23)
 
 - "Cosmetic silk screen issues are fine on this tight board
 - Derive each limit from the parts (DC blocks, bias tees, the first active part's absolute maximum, attenuator ratings)
 - If an enclosure hides the silk, emboss the same labels on the enclosure beside each opening
 - How they were placed on CostasLink-FMC (2026-11-26, `gen/jack_labels.py`)
 - Writing a limit on the board checks the circuit behind it
+- A printed limit must hold in every state the board can enter by itself, not only in the one it is used in
 
 **[Header pin labels](silkscreen.md#header-pin-labels)** (4 rules, newest 2026-12-22)
 

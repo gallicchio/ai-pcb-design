@@ -247,6 +247,12 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   In1 under all 82 of them, with no In2 track under a window, took back about half a dB in each.
   (The 0.08 pF is a parallel plate times 1.2; a field solve gives 0.102 pF, so the real cost is higher: "Pad
   capacitance to the plane".) (CostasLink-FMC, 2026-11-26)
+- **The parts behind a jack need the relief too, the ESD diode's pad included, and In2 can be the floor.** BenchRF's group of 0402 blocking
+  capacitor, 1 M DC tap and 0.13 pF ESD diode on a 0.32 mm line over 0.21 mm was estimated at 0.05 pF of pads; a field solve gave 0.23 pF, and
+  10.4 dB return loss at 6 GHz for the group alone. In1 opened under the capacitor and tap (1.95 x 1.9 mm) and on under the diode's signal pad
+  (1.2 x 1.3 mm), with a patch of ground and no tracks on In2 below: 25.3 dB. Capacitor and tap alone: 14.0 to 32.1 dB with 1.5 x 1.6 mm.
+  Capacitor alone: 20.1 to 38.5 dB with 0.7 x 1.6 mm. Two models by two agents agreed to 0.1 dB. Each solve took 3 to 8 minutes, so do it before the
+  first routed board. (BenchRF, 2026-12-23; solved, not measured)
 - **Judge each element in the band its signal uses.** For example, a resistive tap's 0402 on the line
   adds about 0.08 pF (0.102 pF by field solve: "Pad capacitance to the plane"). It passes
   20 dB in a 1.875 GHz band, but 25 dB at 6 GHz would need under 0.03 pF. (DroneChirp, 2026-11-26)

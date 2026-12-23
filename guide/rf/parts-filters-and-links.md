@@ -59,6 +59,9 @@
   route is off; and "all off, terminated" is one code of sixteen (V4 high, V1 to V3 low), not "V4 high". Hold that code with resistors, so
   that a board with no firmware is terminated, and park a common pin on a load throw from firmware. (BenchRF's pin audit, 2026-12-23; from the data
   sheet, not measured)
+- **Size a jack's blocking capacitor for the charge it passes when DC is plugged in live, not only for its corner.** 100 nF at 25 V puts 2.5 uC through
+  the RF switch behind it, whose 1 kV human-body rating is 0.1 uC. 10 nF is a tenth of that and still 1.6 ohm at 10 MHz. Print "connect DC first, then
+  switch it on" as well. (BenchRF, 2026-12-23; the switch's true pulse limit is not published)
 - **An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC.** The jack can then carry DC up to
   the capacitor's rating, and the whole +-15 V of an ESD103-B1-02EL is there for the signal (+30 dBm is 10 V peak). On the jack's side, 12 V of
   bias would leave 3 V. (BenchRF, 2026-12-23; from data sheets, not measured)
@@ -112,6 +115,10 @@
 
 ## Synthesizers and LO outputs
 
+- **A synthesizer's stated output power belongs to its stated load.** The MAX2871's -4 to +5 dBm are with a choke to the supply (data sheet, note 4);
+  with a 50 ohm pull-up, flat over the band, one output gives 3 to 6 dB less. BenchRF's self-test expected the data sheet's figure within 6 dB, at a
+  detector whose own intercept is spread by +6 to -3 dB, and would have failed good boards on the first day. Ask such a test for a change between off
+  and on, not for a level. (BenchRF, 2026-12-23; found by a review, nothing measured)
 - **A synthesizer loop filter for two bands at once:** the VCO's range is fixed (3-6 GHz on the MAX2871) and the
   output divider sits outside the loop, so each band sees the loop through Kvco / N at the VCO.  Search the stocked
   values with the open-loop model over the Kvco spread and every N in use, and keep the phase unwrapped (a margin of
