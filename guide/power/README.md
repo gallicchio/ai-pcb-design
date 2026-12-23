@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 74 | 43 KB (~11k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 79 | 45 KB (~11k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -80,12 +80,14 @@ the evidence and how to check it.
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 
-**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (4 rules, newest 2026-12-23)
+**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (6 rules, newest 2026-12-23)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
 - Current sensing: a Kelvin (four-terminal) connection to the shunt, the two sense lines routed as a pair, an RC filter at the amplifier or ADC
 - Gate drive: a small gate loop (driver, gate, source, back), a gate resistor to set the edge and damp ringing, the bootstrap capacitor at the d
+- Read when a converter's "output discharge" works: often only while it is enabled
+- Count the regulator's own shunt and the copper after its feedback point in the drop to a connector
 
 **[Regulators near a receiver](power.md#regulators-near-a-receiver)** (3 rules, newest 2026-11-25)
 
@@ -112,7 +114,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (22 rules, newest 2026-12-23)
+**[Input protection and mains](power.md#input-protection-and-mains)** (23 rules, newest 2026-12-23)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -132,16 +134,19 @@ the evidence and how to check it.
 - Set a current limiter for faults, and measure the current for everything else
 - Gate a part's supply and you must also gate whatever drives its inputs
 - To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down
+- On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are
 - Buffer a cable to a separately powered board with a hot-swap I2C buffer
 - When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while both are attached
 - Drop a supply for LEDs with a silicon diode, not a Schottky, when the drop is there to protect them
 - A second source on a buck's output can stop the buck from starting
 
-**[Fail-safe enables and cut-offs](power.md#fail-safe-enables-and-cut-offs)** (3 rules, newest 2026-12-23)
+**[Fail-safe enables and cut-offs](power.md#fail-safe-enables-and-cut-offs)** (5 rules, newest 2026-12-23)
 
 - Every line that turns power on needs a resistor that holds it off with its driver blank
 - List what a heater's over-temperature cut-off actually stops, failure by failure
 - Trace every path from a switched rail back to its own enable
+- Pull-ups that hang on a power-good load it: work out its level with every branch pulled low
+- A TVS diode's stand-off voltage is not what it lets through
 
 **[PCB coils](power.md#pcb-coils)** (1 rule)
 

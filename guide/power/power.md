@@ -207,6 +207,13 @@ standards and app notes, with the arithmetic checked.
 - **Gate drive:** a small gate loop (driver, gate, source, back), a gate resistor to set
   the edge and damp ringing, the bootstrap capacitor at the driver, dead time between
   the two switches of a half bridge.
+- **Read when a converter's "output discharge" works: often only while it is enabled.** The TPS55288 empties its output (40 to
+  170 mA) with EN high and its output bit off. Firmware that dropped EN left 254 uF at 20 V on the jack for the next board: 6.7 s
+  through a 10 k bleeder. Output off first, wait until it is measured low, then EN; and size the bleeder for the case that
+  nothing else works. The simulator had set the voltage to 0 at once and hid it. (BenchPower, GPT-6.3 Astra's review, 2026-12-23)
+- **Count the regulator's own shunt and the copper after its feedback point in the drop to a connector.** The feedback was
+  taken before a 5 mohm shunt: 40 mV at 8 A, and 47 mV of copper, neither in the sum that said "4.77 V, enough for USB-C's
+  4.75": it was 4.73 V. With 0.1 % resistors in the feedback it holds, for $0.05. (BenchPower, the same review, 2026-12-23)
 
 ## Regulators near a receiver
 
@@ -399,6 +406,10 @@ standards and app notes, with the arithmetic checked.
 - **To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down.**
   The trip acts in a millisecond, the converter's loop in several: set together, a healthy load trips when its limit is
   lowered. A bench table run against the simulated board found it. (BenchPower, 2026-12-23)
+- **On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are.** A debug UART on 28 and 29 through
+  100 ohm gave a cable at 5 V a way into an unpowered board (IOVDD + 0.5 V is their limit, data sheet 14.8.2.1 and 14.9.1).
+  Give sockets the other pins, or put 4.7 k in series. BenchPower's `gen/build_model.py` now knows which pins have a diode.
+  (BenchPower, GPT-6.3 Astra's review, 2026-12-23)
 - **Buffer a cable to a separately powered board with a hot-swap I2C buffer** (TCA4307) enabled by the far board's own
   3.3 V. Nothing back-feeds an unpowered device, and a stuck bus recovers. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while
@@ -441,6 +452,12 @@ standards and app notes, with the arithmetic checked.
   to the enable line made 1.5 V against the line's 10k pull-down, and the regulators need under 0.4 V to switch off: once
   on, the rail kept itself on when the FPGA let go. Size the pull-down against everything that can pull up (1k here), and
   work it out for "was on, controller gone", not only for a cold start. (a private radar receiver board, 2026-12-23)
+- **Pull-ups that hang on a power-good load it: work out its level with every branch pulled low.** Two hub resets, each
+  through 10 k from a power-good that itself had 10 k to 3.3 V, dragged it to 1.66 V when firmware held both hubs in reset,
+  under the 2.0 V that the two other hubs' resets need. The same resistors at 47 k leave 2.2 V. (BenchPower, GPT-6.3 Astra's review, 2026-12-23)
+- **A TVS diode's stand-off voltage is not what it lets through.** An SMF20A stands 20 V, conducts from 22 V and lets 32 V pass
+  at its rated surge; behind it were a fuse good for 28 V and a converter good for 25. Write down the clamping voltage beside
+  the absolute maximum of what it protects, and say which events it is for. (BenchPower, the same review, 2026-12-23)
 
 ## PCB coils
 

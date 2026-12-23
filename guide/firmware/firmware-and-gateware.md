@@ -234,5 +234,28 @@
   and stopped nothing, and the two that guard the whole board could be missing at power-up without a word. Compare the
   configuration and the limit of each in turn, for ever, and switch nothing on while a shared guard does not answer. Do
   not read a latched alarm's register for it: that read clears the alarm. (BenchPower, 2026-12-23)
+- **After a restart with outputs on, switch off what cannot be read back whole; never fill the gap with a default.** The
+  firmware takes over what a watchdog reset left on. Six ways to get that wrong, all in one image, all found by an outside
+  reviewer with the board's own simulator (BenchPower, GPT-6.3 Astra, 2026-12-23):
+  - a converter that did not answer was taken for off, and stayed at 20 V;
+  - a monitor that had lost its 0.1 A limit was given the default 1 A;
+  - a ceiling of 3.3 V became the range's 5.3 V, because only the DAC's range could be read back;
+  - an interlock opened for a port that was off stayed open, and nothing looked at ports that were off;
+  - "switch off when the PC is gone" waited for a PC to have been seen first, which was before the restart;
+  - no error said that a restart had happened.
+  Put a restart into the middle of the simulator's tests, each time with one chip silent or without its registers.
+- **Before writing an expander, read back that it is as you left it.** Its registers were changed by a reset line that a
+  finger can pull for less time than one round of the loop: the next one-bit change then writes the other fifteen from
+  memory, and what the button switched off comes on again. After a reset that did not arrive, make the lines inputs first and
+  only then write levels. (BenchPower, the same review, 2026-12-23)
+- **A command that waits has to ask, before it switches on, whether everything was stopped meanwhile.** "Off for 60 s, then
+  on again" went on after the red button and after the PC had gone: count the stops nobody asked for, and compare. (BenchPower,
+  the same review, 2026-12-23)
+- **A power budget counts the higher of where a supply is and where it is told to go.** Told 5 V at 0.1 V a second, a supply
+  at 20 V and 3 A was allowed 5 A at once: 100 W of a 60 W converter. (BenchPower, the same review, 2026-12-23)
+- **A sensor that is broken counts as over its limit.** An open thermistor gave NaN, and `NaN > 95` is false. Test it with the
+  sensor broken off and shorted. (BenchPower, the same review, 2026-12-23)
+- **Check the CRC and the status word that a converter sends anyway.** An ADC whose data line hangs on a pull-up reads -1
+  count in every channel, a good 0.0000 V on a live input. (ADS131M08; BenchPower, the same review, 2026-12-23)
 - **Test the write order in a host model** of the expander and the part, and check that breaking the order fails the
   test. (DroneChirp-ECP5, 2026-11-26)
