@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 70 | 39 KB (~10k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 70 | 40 KB (~10k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 

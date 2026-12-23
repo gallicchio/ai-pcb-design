@@ -19,7 +19,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 45 | 24 KB | 2026-12-23 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 25 | 11 KB | 2026-12-22 |
-| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 1 | 70 | 39 KB | 2026-12-23 |
+| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 1 | 70 | 40 KB | 2026-12-23 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 10 | 24 KB | 2026-12-16 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 122 | 64 KB | 2026-12-23 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 203 | 123 KB | 2026-12-22 |

@@ -180,6 +180,16 @@ standards and app notes, with the arithmetic checked.
 - **Current sensing:** a Kelvin (four-terminal) connection to the shunt, the two sense
   lines routed as a pair, an RC filter at the amplifier or ADC. A low-side shunt lifts
   the load's ground; a high-side one needs an amplifier with the common-mode range.
+  - **A router and a pour both undo a Kelvin connection, and DRC is content: plan the sense lines and check them.**
+    (BenchPower, 2026-12-23) The netlist knows only that the monitor's pin and the shunt share a net. On 22 INA226 the
+    via-in-pad rule had dropped the pin into the 12 V plane 3.6 mm from its shunt, and pours ran over sense pins. The
+    TPS55288's ISP pin stands between its output pins: in the output's pour it saw 1.3 mohm more than its 10 mohm shunt,
+    so a 5 A limit would have acted at 4.4 A.
+    - **Lay them before the router:** a track from the pin to the inner edge of the shunt's pad, where no current runs;
+      no via at the pin; a no-pour rule area where the pin stands in the pour; a via and an inner layer if it must
+      leave from the middle of one.
+    - **Check on the finished board:** from the pin follow tracks and vias, and fail where they first touch a pour or
+      plane of the net anywhere but at the shunt (`tools/check_board.py`, sense). A DC solve gives the error in mV.
 - **Gate drive:** a small gate loop (driver, gate, source, back), a gate resistor to set
   the edge and damp ringing, the bootstrap capacitor at the driver, dead time between
   the two switches of a half bridge.
