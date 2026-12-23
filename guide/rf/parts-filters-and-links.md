@@ -66,8 +66,9 @@
     20 V in SPICE, and nothing brought it down. A check of DC before connecting does not see it: watch it afterwards too, or give the line a
     resistor to ground. (BenchRF, 2026-12-23, simulated)
   - **A large resistor from an RF line to ground is not free: its pads are a capacitor.** 10 k costs 0.02 dB as a circuit. As an 0402 with a
-    0.2 mm track, its pads beside the line were about 0.1 pF and took the jack's return loss at 6 GHz from 14.6 to 9.8 dB. Solve the
-    footprint before laying it, or do the job in firmware. (BenchRF, 2026-12-23, solved in 3D)
+    0.2 mm track, its pads beside the line were about 0.1 pF and took the jack's return loss at 6 GHz from 14.6 to 9.8 dB. With
+    its first pad centred on the line, no track, and the next plane open under that pad it cost nothing. Solve the footprint before laying it.
+    (BenchRF, 2026-12-23, solved in 3D)
 - **An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC.** The jack can then carry DC up to
   the capacitor's rating, and the whole +-15 V of an ESD103-B1-02EL is there for the signal (+30 dBm is 10 V peak). On the jack's side, 12 V of
   bias would leave 3 V. (BenchRF, 2026-12-23; from data sheets, not measured)

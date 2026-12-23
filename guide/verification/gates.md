@@ -53,6 +53,9 @@ restated the note as checked. A claim of "checked" names the script and its outp
   - At least as strict as JLCPCB's rules for the chosen stackup, at every severity, 0
     errors, with schematic parity.
   - Fill the zones and save them first.
+  - **Also before the router, on the copper your script lays itself.** An autorouter obeys its keep-outs; a planned fan-out does not. Vias of
+    two op amps' fan-outs stood on an RF line, and only the check after an 18-minute route showed the shorts. The same check on the
+    planned board takes a minute. (BenchRF, 2026-12-23)
   - Count unconnected items yourself: GPSDO printed a false "UNROUTED" caption while
     DRC said 0.
 

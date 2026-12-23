@@ -38,7 +38,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 53 | 20 KB (~5k tokens) | 2026-12-23 |
+| [gates.md](gates.md) | The gates every build runs | 53 | 21 KB (~5k tokens) | 2026-12-23 |
 | [writing-checks.md](writing-checks.md) | Writing checks that can fail | 42 | 23 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
@@ -48,7 +48,7 @@ the evidence and how to check it.
 
 ### [The gates every build runs](gates.md)
 
-**[Checks no board ships without](gates.md#checks-no-board-ships-without)** (7 rules, newest 2026-11-16)
+**[Checks no board ships without](gates.md#checks-no-board-ships-without)** (7 rules, newest 2026-12-23)
 
 - Every power pin of every IC, by voltage
 - Every pair's polarity, connector to chip
