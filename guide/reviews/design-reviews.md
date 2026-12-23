@@ -215,7 +215,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       on "verified" asks.
   - **Which outside reviewers, and how** (Jason asked for this to be written here, 2026-12-16, after
     CostasLink-FMC's round 1; the grading is that project's `design-reviews/EVALUATION.md`):
-    - For other boards: run GPT-6.3 Astra first, and add Kimi K3.1 Pro or Grok 4.7 if the budget allows.
+    - For other boards: run GPT-6.3 Astra first (on the Copilot plan), and add Kimi K3.1 Pro (through OpenRouter, below) or Grok 4.7 (Copilot) if the
+      budget allows.
     - Run two at a time, and check the remaining credits before starting. `/usage` shows the plan's credits only. **The budget on GitHub's page is not
       the only limit:** GitHub has its own, undisclosed one on unpaid additional usage. Three runs stopped at $120.77 of a $500 budget with "You've reached your
       additional usage limit"; the owner pays what has accrued to go on, or upgrades.
@@ -224,9 +225,18 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       sessions review in the same days they spend one account: agree on a total and a cap for each run first (three boards, 2026-12-23).
     - The brief tells each reviewer to write every finding into its report as soon as it is verified.
     - **Copilot bills the makers' list prices, to the cent** (five runs recomputed from their usage files, 2026-12-23), so an API key elsewhere at list
-      price saves nothing. A plan can: ChatGPT Plus or Pro with the Codex CLI for Astra (not tried yet). So can a cheaper host for Kimi, whose weights are
-      open: four fifths of its $85 run was cached input, so compare hosts by that price ($0.05 to $0.50 per million on OpenRouter). Copilot's CLI takes
-      another provider's key (`copilot help providers-env`), which would keep the launcher and the sandbox (not tried yet).
+      price saves nothing. A plan can: ChatGPT Plus or Pro with the Codex CLI for Astra (not tried yet).
+    - **Run open-weight models (Kimi) through OpenRouter, not on Copilot's credits** (Jason, 2026-12-23). Many companies host them, and CostasLink-FMC's
+      $85 Kimi run is $30 to $45 at the cheaper ones: four fifths of it was cached input, so compare hosts by that price.
+      - Copilot's CLI stays the program, so the launcher and the sandbox stay too. Set `COPILOT_PROVIDER_BASE_URL=https://openrouter.ai/api/v1`,
+        `COPILOT_PROVIDER_WIRE_API=responses`, `COPILOT_PROVIDER_MODEL_ID=kimi-k3.1-pro`, `COPILOT_PROVIDER_WIRE_MODEL=moonshotai/kimi-k3.1-pro:floor`
+        (`:floor` takes the cheapest host), `COPILOT_PROVIDER_VISION=true`, and an `x-session-id` header in `COPILOT_PROVIDER_HEADERS` to stay with one
+        host and its cache. BenchRF's `design_reviews/start_reviewer.sh` does all this when the model's name has a slash.
+      - **The key is in `~/.config/openrouter/key`, mode 600.** Pass `COPILOT_PROVIDER_API_KEY_COMMAND="cat <that file>"`, never the key itself: the reviewer's
+        shell inherits the variables. The sandbox hides the file. Never print the key or put it in a repository.
+      - `--max-ai-credits` counts Copilot's credits, not these: the cap is the key's own limit and the prepaid deposit. One review at a time on one deposit.
+      - Tested with Kimi K3.1 Pro on BenchRF: shell, files, search and pictures worked, writes outside its directory and the key were refused, and repeated
+        input was billed at the cached rate. No whole review has run this way yet.
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
     - **Install (Jason approved it):** Node from nodejs.org's Linux tarball, unpacked in
