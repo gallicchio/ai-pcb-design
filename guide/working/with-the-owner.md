@@ -63,6 +63,17 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - lock it: a git tag, a `<board>-revA.zip` of the project and `mfg/release/`, and
     SHA-256 sums;
   - start `REVB_CHANGES.md`, applied all at once (Lorenz P2, GPSDO P37, P42).
+- **Before a first order, say what rev A is worth if it misses: Jason sets the quantity from that.** His words
+  (2026-12-22, on a bench switch matrix): "If we're sure we'll get back a useful thing, even if it's not optimal, I'm
+  happy to do 3 or even maybe 5 in revA. If I'm probably never going to use these once we are quickly forced to do a
+  revB, I'd only go with 2." So:
+  - design rev A to stay useful when a figure falls short (a loss that calibration corrects; a board that still
+    serves beside its rev B because the connectors and commands did not change; a self-test that says which
+    functions work);
+  - before the order, write one page: each way the board can fall short, what it is still good for, the evidence,
+    and the price of 2, 3 and 5. Recommend a number.
+
+  (planning a bench switch matrix, 2026-12-22; a request, not yet carried through an order)
 - **Git: in a board's own repository, commit often and push at milestones** (Jason,
   2026-12-22, making CostasLink-FMC's and DroneChirp's practice the default; before that,
   Halloween board, 2026-10-07: "Commit as you go. You are the only one on this repo, so use

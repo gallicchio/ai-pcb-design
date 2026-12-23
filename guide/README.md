@@ -7,7 +7,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 <!-- index:begin -->
 | topic | read it when | files | rules | size | newest lesson |
 |---|---|---|---|---|---|
-| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 30 | 13 KB | 2026-12-22 |
+| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 31 | 14 KB | 2026-12-22 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 17 | 8 KB | 2026-11-26 |
 | [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 67 | 47 KB | 2026-12-22 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 70 | 41 KB | 2026-12-10 |
@@ -29,5 +29,5 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 36 | 20 KB | 2026-10-28 |
 | [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail. | 2 | 92 | 40 KB | 2026-12-22 |
-| [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 32 | 11 KB | 2026-12-22 |
+| [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 33 | 12 KB | 2026-12-22 |
 <!-- index:end -->

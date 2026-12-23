@@ -81,6 +81,20 @@ Running the agent's own machinery on a shared workstation.
   OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)
 - **Keep every spec decision in one shared spec file** (`docs/SIMULATION_PLAN.md` §5), pushed to both boards' repos.
   Agents cite it; a decision made only in a message gets lost at the next hand-off. (DroneChirp, 2026-11-26)
+- **A hand-off to an agent that will start a board names every file from the home directory, and says which
+  computer it was written on.** Jason (2026-12-22): "Point to all of the relevant files on the file system, not with
+  absolute paths, but with paths relative to $HOME." His home directory is kept in step between computers by a file
+  sync, and the same tree sits under a different absolute path on each: `~/pcbs/<board>/...` works on all of them and
+  an absolute path on one. Two more things the same hand-off taught:
+  - **Say what could not be tried from the computer the hand-off was written on.** The planning session ran on a
+    computer that could not reach the lab's network, and learned that only by trying an instrument's address three
+    times. Check which computer you are on (`hostname`, its address) before trying a lab instrument, and write
+    "not tried: no route from here" in the hand-off, so the next agent does not take it for a fault of the
+    instrument.
+  - **Check that every file the hand-off points to exists** with a script. Two of about forty pointers named a
+    file at the top of a repository that was really under `docs/` or `bringup/`.
+
+  (starting two bench boards for other agents, 2026-12-22)
 - **With several agents editing shared files, a parity gate is green for under a minute at a time.** Arm a watcher
   that runs the release at the first green reading, and have it recheck the netlist and DRC first. Don't wait for a
   quiet hour. (DroneChirp-TXR, 2026-12-01)
