@@ -16,6 +16,10 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   - **It crosses pours that carry amperes.** The fill flows round a track, DRC is clean, and a converter's switching node is
     cut from its coil. Give it one-layer keep-outs over necks, loops and lanes, and check afterwards that each power net's
     pads hang together through pours and vias alone (`tools/check_board.py`, power).
+    Where a pour narrows into a pin, bar vias as well. A cut pour is not an open net: the router patches it with its own
+    0.15 mm track, so its tracks in a net that owns a pour are the sign.
+  - **Repair, do not start over.** The last stage took 20 minutes and left one net open and two pours cut. A repair stage
+    that lifts only the nets crossing a keep-out and those named, and lays them with the rest free to move, took 5.
   - **Flags that mattered:** `KICAD_PYTHON` naming a Python with `pcbnew` (exact zone fills), `--max-iterations 3000000` (the
     default gives up on a 20 mm way on a 0.05 mm grid), `--escalation board` (the default narrows tracks to 0.089 mm, below
     the board's own rules). Hand it the board without its `.kicad_dru`: a rule for one area was applied everywhere.

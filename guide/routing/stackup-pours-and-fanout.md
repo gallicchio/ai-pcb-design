@@ -183,6 +183,12 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   name the accurate analog nets once, beside the RF and fast classes, and keep the rails and their pours off them.
   After the route, cutting bands out of finished pours went wrong ("KiCad removes a pour's islands only on a fill
   made after the connectivity knows the zone's fill", `guide/kicad/kicad.md`). (CostasLink-FMC rev B, 2026-12-09)
+- **A field of vias makes one hole of the ground planes under it.** At 0.9 to 1 mm pitch with 0.45 mm vias and 0.2 mm of
+  clearance the web between two antipads is under the zone's minimum width, so the fill drops it, and a ground pad inside
+  the field is cut off. Give the ground planes a minimum width of 0.13 mm, and leave a lane without vias to each ground
+  pad in the field. Look at a plot of the plane: DRC shows only the stranded pad. (BenchPower, 2026-12-23)
+- **After routing, join every piece of the ground pour that no via or plated pad reaches,** by a search for a free place in
+  each piece of the filled board, then fill again (`join_islands` in BenchPower's `gen/board.py`, 2026-12-23).
 
 ## Fine-pitch fan-out
 

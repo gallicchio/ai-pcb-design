@@ -42,7 +42,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 28 | 16 KB (~4k tokens) | 2026-12-16 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 49 | 27 KB (~7k tokens) | 2026-12-16 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-23 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 59 | 39 KB (~10k tokens) | 2026-12-10 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 61 | 40 KB (~10k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -247,7 +247,7 @@ the evidence and how to check it.
 - No vias in holes
 - JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable
 
-**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (17 rules, newest 2026-12-10)
+**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (19 rules, newest 2026-12-23)
 
 - A pour's membership test must use its outline, not its bounding box
 - Never route ground, or a rail with a plane or pour, "whole" as a net
@@ -266,6 +266,8 @@ the evidence and how to check it.
 - Redraw the planes when the outline changes
 - A post-route pour pass should cut out a stray piece, not drop the whole pour
 - A post-route supply pour reaches the layer next to it, over the accurate analog lines there
+- A field of vias makes one hole of the ground planes under it
+- After routing, join every piece of the ground pour that no via or plated pad reaches,
 
 **[Fine-pitch fan-out](stackup-pours-and-fanout.md#fine-pitch-fan-out)** (15 rules, newest 2026-12-09)
 

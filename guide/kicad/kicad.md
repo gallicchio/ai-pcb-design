@@ -409,6 +409,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   - KiCad pads the knockout by at least a tenth of the code's size (9 mm -> 10.8 mm), and
     DRC wants 1 mm of "barcode visual separation" from the board edge and from vias.
   - Make it on the front and `Flip()` it to the back, so it reads right from the back.
+  - Give the search for its place the mounting holes too: they are often added outside the parts list. And excuse
+    DRC's "barcode visual separation" for vias alone, never as a kind: BenchPower's script excused them all, and the
+    code stood on the centre hole until a render showed it (2026-12-23).
   - Measure its extent with `GetBoundingBox()`, not from the size you asked for.
 - **KiCad's text bounding box includes the font cell**, about 0.3-0.4 mm above the
   capitals. A containment check on KiCad's boxes needs that much tolerance, or a heading

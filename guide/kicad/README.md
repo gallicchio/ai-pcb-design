@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 72 | 36 KB (~9k tokens) | 2026-12-13 |
+| [kicad.md](kicad.md) | KiCad 10 | 72 | 36 KB (~9k tokens) | 2026-12-23 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -132,7 +132,7 @@ the evidence and how to check it.
 - Render from a copy and `${KIPRJMOD}` points at the copy's folder
 - A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing
 
-**[Text, fonts and barcodes](kicad.md#text-fonts-and-barcodes)** (6 rules)
+**[Text, fonts and barcodes](kicad.md#text-fonts-and-barcodes)** (6 rules, newest 2026-12-23)
 
 - KiCad's stroke font is about as wide as it is tall
 - The schematic's own characters
