@@ -89,6 +89,15 @@
 - **An RF switch's control pins can face into its own bank.** The ADRF5040's VDD, VSS, V1 and V2 sit opposite its common
   port, so with RFC toward the source they point into the filter rows. Plan their escape: fan-out vias straight below,
   and the 100 nF and 100 pF on the bottom underneath. (DroneChirp-TXR, 2026-11-22)
+- **A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard
+  faces.** A bench matrix's plan put a short, an open and a load on spare throws of each board-port switch, and said
+  the analyzer could be re-calibrated through the route. That switch's common pin faced the board. The standards
+  therefore faced the board, and the analyzer could never have seen them. Reading how an open electronic calibrator
+  places its standards (on each port's own switch, facing outward), and then tracing one route pin by pin, showed it.
+  The fix is a second switch at the board port whose common pin faces the analyzer; it costs 1.1 to 1.4 dB at 6 GHz
+  on every route (PE42482 data sheet, typical). The check is that trace: from the instrument, the signal must reach
+  the standard through commons and selected throws only, never from one throw to another. (planning a bench switch
+  matrix, 2026-12-22; from planning, before any board)
 - **A 6.35 mm ceramic notch in a filter row needs the arms on one side.** The rows hang their arms on one side (A and B
   toward the switch column, C and D away from it), so each wide part has the gap between rows to itself. Start a row a
   few mm lower (bank.ROW_Y0) when its wide part would otherwise meet the neighbour row's last arm. (DroneChirp-TXR rev B, 2026-11-23)

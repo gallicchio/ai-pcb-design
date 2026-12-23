@@ -70,6 +70,22 @@
 - **When a second site lacks pins, put there what a second module can do without, and say what it loses.** The low
   bits of an ADC and a qualifying threshold went to the four pairs one FMC site does not connect. (CostasLink-FMC, 2026-11-25)
 
+## Debug and telemetry connectors
+
+- **A board for other people carries published connectors, not a custom debug port.** A plan proposed one "bench
+  port" header for the console, reset, the telemetry I2C bus and a few rail taps. Jason, 2026-12-22: "If I make a
+  bunch of open source boards for different people, I want them to have very standard interfaces -- even if that
+  meant plugging and unplugging a few more things. As a consumer of open hardware projects, I'd be turned off by
+  someone's custom bench port." No published standard bundles those signals, so use the published one for each:
+  - USB-C for power and USB;
+  - the Raspberry Pi 3-pin debug connector on a board with one of its microcontrollers: a 3-pin JST-SH carrying
+    UART or SWD, marked "UART" or "SWD" (Raspberry Pi's specification RP-003139-SP);
+  - a Qwiic or STEMMA QT socket on a telemetry I2C bus: a 4-pin JST-SH with ground, 3.3 V, SDA and SCL;
+  - Pmod for digital add-ons (above).
+
+  A Qwiic socket carries 3.3 V on pin 2: a host that has its own supply leaves that pin open, or two powered boards
+  fight. (planning a bench power unit, 2026-12-22; from planning, not yet built into a board)
+
 ## Pixhawk and CubePilot GPS ports
 
 - **A vendor's interface table can be wrong; its schematic and the firmware decide.**

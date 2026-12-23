@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [interface-standards.md](interface-standards.md) | Interface standards and mezzanines | 17 | 7 KB (~2k tokens) | 2026-11-25 |
+| [interface-standards.md](interface-standards.md) | Interface standards and mezzanines | 18 | 8 KB (~2k tokens) | 2026-12-22 |
 
 ## Every rule, by file and heading
 
@@ -60,6 +60,10 @@ the evidence and how to check it.
 - A gate fails on what a carrier enforces and warns on what it does not
 - A standard's power limits are a budget to close before the schematic
 - When a second site lacks pins, put there what a second module can do without, and say what it loses
+
+**[Debug and telemetry connectors](interface-standards.md#debug-and-telemetry-connectors)** (1 rule, newest 2026-12-22)
+
+- A board for other people carries published connectors, not a custom debug port
 
 **[Pixhawk and CubePilot GPS ports](interface-standards.md#pixhawk-and-cubepilot-gps-ports)** (1 rule)
 

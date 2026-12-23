@@ -24,6 +24,10 @@ Requirements, architecture and budgets settled before any part is placed.
   files contradict the brief**: that question is what surfaced it. (CostasLink-FMC, 2026-11-25)
 - **Every number in a plan has its row, or it is not in the plan.** Two figures written from memory ("11 DAC trims",
   "4 dB overnight") were wrong or unsupported and came out when each was checked against the log before sending. (CostasLink-FMC, 2026-11-25)
+  - **A size is such a number.** A bench switch matrix was planned with 8 board ports because the stocked switch has 8
+    throws. Asked "What determined the numbers?" (Jason, 2026-12-22), a count of the jacks named in one set of boards'
+    bring-up steps gave 16, 16 and 23, and the plan changed to boards that chain. Take a size from a count of what it
+    serves, not from the size of a part. (planning a bench switch matrix, 2026-12-22)
 - **When a term is the same in every option, say so first.** The cable between a roof and a lab is crossed twice
   whatever it carries: RF, a trigger or a detector pulse. The options differ in what else they add. Finding the
   common term turns a five-way comparison into a short one. (CostasLink-FMC, 2026-11-25)
