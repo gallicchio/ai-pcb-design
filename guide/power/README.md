@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 81 | 46 KB (~11k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 82 | 46 KB (~12k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -114,7 +114,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (25 rules, newest 2026-12-23)
+**[Input protection and mains](power.md#input-protection-and-mains)** (26 rules, newest 2026-12-23)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -124,6 +124,7 @@ the evidence and how to check it.
 - Split rails with series reverse-supply diodes want a clamp from each rail to ground
 - A series diode's resistance at a few milliamps couples load current into anything referenced to that rail
 - Hot-plugging a supply on a cable rings
+- A regulator with a large output capacitor needs a way out when its input is shorted
 - Protect the input: reverse polarity: a P-MOSFET with its gate pulled to ground through a resistor and clamped by a zener, or an ideal-diode controlle
 - An input switch that slows the inrush works its MOSFET in the linear region: check the switch-on current against the safe-operating-area diagram's DC line, at the high...
 - Mains stays off the board

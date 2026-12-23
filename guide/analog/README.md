@@ -24,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [accurate-analog.md](accurate-analog.md) | Accurate analog | 17 | 8 KB (~2k tokens) | 2026-11-26 |
+| [accurate-analog.md](accurate-analog.md) | Accurate analog | 18 | 8 KB (~2k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -51,10 +51,11 @@ the evidence and how to check it.
 - A lesson about budgets
 - Look for instability at more than one DC level
 
-**[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (5 rules, newest 2026-11-26)
+**[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (6 rules, newest 2026-12-23)
 
 - A comparator has a floor; put it in the budget
 - A divider to the negative rail is a level shift
+- A high-ohm divider into a multiplexed ADC needs a buffer: multiply its source resistance by the input's worst leakage
 - An ADC ID divider referenced to the ADC's own supply is ratiometric
 - Why a differential amplifier stays ahead of single-ended window comparators
 - An AC-coupled Schmitt squarer and a logic source

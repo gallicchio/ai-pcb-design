@@ -62,6 +62,9 @@
 - **Size a jack's blocking capacitor for the charge it passes when DC is plugged in live, not only for its corner.** 100 nF at 25 V puts 2.5 uC through
   the RF switch behind it, whose 1 kV human-body rating is 0.1 uC. 10 nF is a tenth of that and still 1.6 ohm at 10 MHz. Print "connect DC first, then
   switch it on" as well. (BenchRF, 2026-12-23; the switch's true pulse limit is not published)
+  - **Give the switches' side of every blocking capacitor a way to ground.** Between two of them a route floats: 25 V switched on at one jack
+    after the route was made left the switches at 12 to 20 V in SPICE, and nothing brought it down. 10 k at each jack costs 0.02 dB
+    (*computed*). A check of DC before connecting does not see it. (BenchRF, 2026-12-23, simulated)
 - **An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC.** The jack can then carry DC up to
   the capacitor's rating, and the whole +-15 V of an ESD103-B1-02EL is there for the signal (+30 dBm is 10 V peak). On the jack's side, 12 V of
   bias would leave 3 V. (BenchRF, 2026-12-23; from data sheets, not measured)

@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 29 KB (~7k tokens) | 2026-12-23 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 32 | 29 KB (~7k tokens) | 2026-12-23 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 33 | 29 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -122,9 +122,10 @@ the evidence and how to check it.
 - A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged
 - A part that overhangs the outline needs a panel request in the order
 
-**[Release folder and upload files](fab-package-and-order.md#release-folder-and-upload-files)** (2 rules, newest 2026-10-08)
+**[Release folder and upload files](fab-package-and-order.md#release-folder-and-upload-files)** (3 rules, newest 2026-12-23)
 
 - Fill zones in the file you ship
+- The gerber job file states a stack-up and a finish, and a generated board states KiCad's defaults
 - Upload files: gerbers zip, BOM (one line per LCSC code), CPL (KiCad native), CPL JLC-corrected, assembly notes to paste, and a cost estimate
 
 **[Fab review](fab-package-and-order.md#fab-review)** (3 rules, newest 2026-11-26)

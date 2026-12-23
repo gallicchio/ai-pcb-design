@@ -237,7 +237,7 @@ the evidence and how to check it.
 
 ### [Stack-up, pours, fan-out and tracks](stackup-pours-and-fanout.md)
 
-**[Stack-up, ground and layout basics](stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)** (10 rules, newest 2026-11-26)
+**[Stack-up, ground and layout basics](stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)** (10 rules, newest 2026-12-23)
 
 - Ground: Keep an unbroken ground reference under every fast signal, and ground, never a supply plane, under every RF and accurate analog si
 - Stack-up and layer assignment

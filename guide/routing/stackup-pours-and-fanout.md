@@ -8,6 +8,9 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   never a supply plane, under every RF and accurate analog signal** (`guide/rf/`, `guide/analog/`). A layer change
   gets a ground via within about 1.5 mm. Keep analog and digital apart physically, and
   keep switch nodes small (ECP5 P2).
+  - **A reference layout copied to another stack-up brings its cut-outs along.** The RP2350's guide voids the layer under the core
+    regulator's switch node (VREG_LX, figure 27). A block copied from a four-layer board to six layers had lost it, and the plane was nearer
+    than before. List the voids of the maker's layout and check each on your layers. (BenchRF, found by an outside reviewer, 2026-12-23)
 - **Stack-up and layer assignment** (Rosenberg). Choose the stack-up before routing, from
   the fab's own table, because impedances and via inductances follow from its
   thicknesses (JLCPCB's JLC04161H-7628: 0.21 mm from L1 to L2; inner copper 0.5 oz

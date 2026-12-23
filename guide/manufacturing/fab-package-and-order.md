@@ -323,6 +323,10 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **Fill zones in the file you ship.** GPSDO's committed board had **no pours**: zones
   were filled into a copy for DRC, and the original went to the gerbers (GPSDO r29 #18).
   Count `filled_polygon` in the shipped `.kicad_pcb` and fail on zero.
+- **The gerber job file states a stack-up and a finish, and a generated board states KiCad's defaults.** An impedance-controlled
+  six-layer board's release, not yet ordered, had a stack-up in its `.gbrjob` that nobody had chosen, against the one in its notes. Write the real
+  one into the board file, and have the release compare the job file's layers, thickness, finish and revision with the design's.
+  (BenchRF, found by an outside reviewer, 2026-12-23)
 - **Upload files:** gerbers zip, BOM (one line per LCSC code), CPL (KiCad native), CPL
   JLC-corrected, assembly notes to paste, and a cost estimate. Write `release/` so that
   Jason uploads exactly that folder.

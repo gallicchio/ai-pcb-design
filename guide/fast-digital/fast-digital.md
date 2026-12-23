@@ -7,6 +7,9 @@
     treated it as slow, and its driver had no series resistor.
   - Simulated, it rang far outside the receiver's absolute maximum at every corner, and a ringing edge would
     double-count in the carrier's frequency counter. A 47.5 Ω series resistor fixed it, chosen by a corner sweep.
+  - **Slow shift-register lines need the resistor too:** the driver's edge counts, not the clock's rate. At 100 mm and 13 loads
+    33 ohm let the clock step back 0.21 V near the threshold; 330 ohm did not, and it also limits what a controller pushes
+    into a chip whose own 3.3 V is off or shorted (50 mA down to 7 mA a pin). (BenchRF, 2026-12-23, simulated)
   - List every clock and edge-timed net from the schematic, not from net names. Check each against the fast list, and
     for source termination, before layout.
 

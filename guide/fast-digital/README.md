@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 49 | 22 KB (~5k tokens) | 2026-12-16 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 49 | 22 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -35,7 +35,7 @@ the evidence and how to check it.
 
 ### [Fast digital](fast-digital.md)
 
-**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (11 rules, newest 2026-12-16)
+**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (11 rules, newest 2026-12-23)
 
 - Check every net's edge rate against the fast-net list
 - Edges, not clocks, set the bandwidth

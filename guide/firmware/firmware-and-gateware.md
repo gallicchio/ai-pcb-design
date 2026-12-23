@@ -107,6 +107,8 @@
   board header that sets `PICO_PLATFORM rp2350`, defines `RASPBERRYPI_DEBUG_PROBE`, and puts the Debug Probe's five
   LED pins on GPIOs that go nowhere; wire SWCLK 12, SWDI 13, SWDIO 14, TX 4, RX 5. With `-DPICO_NO_PICOTOOL=1` it needs
   no picotool; pack the .uf2 yourself. The FreeRTOS submodule needs its own Community-Supported-Ports submodule.
+- **The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it.** On a board where every pin
+  controls something, set `PICO_STDIO_USB_RESET_BOOTSEL_FIXED_ACTIVITY_LED=1` and name no pin. (BenchRF, found by an outside reviewer, 2026-12-23)
 - **Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own.** BOOT is the flash's chip select:
   joined, one chip reading its flash pulls the others' select. And a blank controller's pull-downs hold a RUN line
   at half level against the chip's weak pull-up. (BenchPower, found by a reviewing agent, 2026-12-23)

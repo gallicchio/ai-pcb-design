@@ -76,6 +76,10 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
 - **A divider to the negative rail is a level shift.**  A current amplifier's output centred on 1.65 V reaches 0 V
   through R1 from the output and R2 to -5 V with R2 x 1.65 = R1 x 5 (3.3 k and 10 k): gain 0.75, a 2.5 k source, read at
   an ADC's or a scope's high impedance.  It fitted where a difference amplifier did not. (AMOD-C, AMOD-M and AMOD-B, 2026-10-28)
+- **A high-ohm divider into a multiplexed ADC needs a buffer: multiply its source resistance by the input's worst leakage.** 1 M
+  over 45 k into an ADS7828 (1 uA at most) could read a jack 1 V wrong, and the sampling itself moved it by 0.2 V. A CMOS op amp as a
+  follower, 0.1 % resistors for the two that set zero and 10 nF at its input gave +-0.07 V. (BenchRF, found by two outside reviewers,
+  2026-12-23; simulated)
 - **An ADC ID divider referenced to the ADC's own supply is ratiometric:** choose values so every 1% corner stays at
   least 0.01 inside its window, and reserve future values (and the mirrors for a second family) at once. (GPiBridge rev B, 2026-11-21)
 - **Why a differential amplifier stays ahead of single-ended window comparators**: each window compares one leg with

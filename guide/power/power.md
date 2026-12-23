@@ -353,6 +353,12 @@ standards and app notes, with the arithmetic checked.
   input make an LC that rings to about twice the supply at contact (Linear Technology
   AN88): 12 V becomes 24 V or more. Damp it with a bulk electrolytic or polymer capacitor
   (its ESR is the damping), and clamp with a TVS above the working voltage.
+  - **5 V from USB does it too, and small regulators are the part that minds.** Three TPS7A20 (6.5 V absolute maximum) on a
+    bare VBUS saw 7.0 V at plug-in in SPICE. 0.47 ohm in series and 1 uF at the socket brought it to 5.0 V, for 0.13 V at
+    full load. (BenchRF, 2026-12-23, simulated)
+- **A regulator with a large output capacitor needs a way out when its input is shorted.** With VBUS shorted in SPICE the
+  outputs stood 2.2 V above the inputs and up to 12 A flowed back. One Schottky diode before all the regulators cut the
+  difference to 0.01 V. Simulate the collapse, not only the unplugging, which was harmless. (BenchRF, 2026-12-23, simulated)
 - **Protect the input:**
   - reverse polarity: a P-MOSFET with its gate pulled to ground through a resistor and
     clamped by a zener, or an ideal-diode controller (a series Schottky wastes

@@ -238,7 +238,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
         shell inherits the variables. The sandbox hides the file. Never print the key or put it in a repository.
       - `--max-ai-credits` counts Copilot's credits, not these: the cap is the key's own limit and the prepaid deposit. One review at a time on one deposit.
       - Tested with Kimi K3.1 Pro on BenchRF: shell, files, search and pictures worked, writes outside its directory and the key were refused, and repeated
-        input was billed at the cached rate. No whole review has run this way yet.
+        input was billed at the cached rate. The whole review took 70 minutes and about $9 (53.2 M tokens in, 48.7 M of them cached) for 19
+        findings, 6 of them major (2026-12-23).
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
     - **Install (Jason approved it):** Node from nodejs.org's Linux tarball, unpacked in

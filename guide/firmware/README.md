@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 47 | 24 KB (~6k tokens) | 2026-12-23 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 48 | 25 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -60,10 +60,11 @@ the evidence and how to check it.
 - A host tool must set every option of a shared adapter it relies on
 - A protocol copied from another product copies its dead ends
 
-**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (5 rules, newest 2026-12-23)
+**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (6 rules, newest 2026-12-23)
 
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
 - Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch
+- The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it
 - Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own
 - Test every way in that the documents name, on the board as it runs
 - Open-drain on an RP2350
