@@ -54,6 +54,14 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
     custom rules, and its save writes the defaults over the `.kicad_pro` (CostasLink build
     18: Default clearance 0.2 mm, 479 DRC errors).  Fill by the project's rules in a fresh
     process (`AppRun python3.11 board.py --refill`), then write the project file again.
+  - **Fill in memory with the project's clearances, and check that a second fill changes nothing** (BenchPower, 2026-12-23).
+    A board built from `CreateEmptyBoard()` has the default class at 0.2 mm: give it the project's with
+    `GetDesignSettings().m_NetSettings.GetDefaultNetclass().SetClearance()`. Then load the saved file, fill it, and compare
+    each pour's area and pieces. 79 of 137 differed here, and a tool that refilled saw a lane whole that was in two pieces in
+    the file, which is what the gerbers are made from.
+  - **A custom clearance rule holds for pours too.** `A.intersectsCourtyard('U*') && B.intersectsCourtyard('U*')`, meant for
+    fine-pitch leads, let every pour come within 0.1 mm of the vias near a chip. Add `&& A.Type != 'Zone' && B.Type !=
+    'Zone'`. (BenchPower, 2026-12-23)
   - `pcbnew.WriteDRCReport()` segfaults in a bare Python (it needs KiCad's program object).
     Run `kicad-cli pcb drc` on the saved file instead.
   - **KiCad's DRC and its connectivity API disagree about a track end that lands on the

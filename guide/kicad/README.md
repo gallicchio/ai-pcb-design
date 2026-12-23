@@ -54,7 +54,7 @@ the evidence and how to check it.
 - Let an explicit tool path win, and check the version of one found on PATH
 - The AppImage does not ship every 3D model its footprints name
 
-**[pcbnew from a script](kicad.md#pcbnew-from-a-script)** (14 rules, newest 2026-12-09)
+**[pcbnew from a script](kicad.md#pcbnew-from-a-script)** (14 rules, newest 2026-12-23)
 
 - pcbnew's Flip() onto the back mirrors y, whatever its enum says
 - The page: The board sits in the middle of its page with a margin (25 mm) and the title block clear below it; a board at the page's 0,0 overl
