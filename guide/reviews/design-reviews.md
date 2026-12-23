@@ -229,6 +229,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
         Copilot (1.0.128 and 1.0.129) makes the tree that holds the working directory writable, and its `.git`. Only an entry with
         exactly that real path, behind any symlink, overrides it; a read-only parent (`~/pcbs`) does not. On BenchRF, with the
         parent listed, a test run wrote in the main tree, and with the tree listed it still wrote in `.git`. (BenchRF, 2026-12-23)
+      - **List a symlinked spelling too, if the brief uses it.** A path through a symbolic link in the home directory does not exist in the
+        sandbox unless that spelling is an entry as well: `~/pcbs` was listed and worked, another project's link was not, and its
+        brief's setup would have failed at the first line. (a private radar board, 2026-12-23)
       - Also read-only there: the sibling boards and every tool's install: KiCad, micromamba, openEMS (whose
         `libCSXCAD.so` the em Python loads), oss-cad-suite, Xilinx, `~/.config/kicad`, and `/usr/include` for host compiles
         (without it BenchRF's firmware tests stopped at `ctype.h`).
