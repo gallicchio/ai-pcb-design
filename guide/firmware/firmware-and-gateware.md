@@ -55,6 +55,17 @@
   the temperature sensor has no reading, so the status command that a person types right after plugging in raised an error. A stand-in written with
   the driver never showed it. (BenchRF, 2026-12-23)
 
+- **Give a detector a second event on the heels of the first.** A pulse detector's clear had two nonblocking assignments in
+  one always block, `clr <= start;` and further down `clr <= 0;` under another condition. The last one wins, so a stronger
+  pulse that restarted the measurement did not clear the sums, and the answer lay between the two frequencies. Fourteen
+  test runs of single pulses never started it twice. A sweep of 216 pairs, 25 to 120 ns apart, gave 23 to 33 wrong
+  answers over eight seeds, and 0 to 4 once mended. It now runs in every build and fails with the old code. Write one
+  assignment for each register, with the whole condition in it. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **Two converters, each with its own clock into the FPGA, need their words lined up, not only their bits.** Each gearbox
+  and each clock-crossing FIFO leaves reset by itself, so I and Q can start one or two words apart and every single-channel
+  test still passes. Plan a whole-word delay, a training pattern common to both, and an output that stays silent until they
+  agree. (a private radar receiver board, the same review, 2026-12-23; found by reading, not yet tried on a board)
+
 ## Protocols and host tools
 
 - **A bus adapter's write must wait as long as a busy instrument does** (GPiBridge firmware 0.4.2 on

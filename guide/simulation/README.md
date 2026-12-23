@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 60 | 24 KB (~6k tokens) | 2026-12-23 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 62 | 25 KB (~6k tokens) | 2026-12-23 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 38 | 17 KB (~4k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
@@ -78,7 +78,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (6 rules, newest 2026-12-23)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (8 rules, newest 2026-12-23)
 
 - Simulate a feedback loop with its sensor's noise and quantisation before trusting its gains
 - Put the bench on the model before quoting a number in a handbook
@@ -86,6 +86,8 @@ the evidence and how to check it.
 - Every Monte Carlo varies the board as well as the parts
 - Play recorded signals through the model, not only made ones
 - Give a simulated event a random phase against every clock, and use causal filters
+- Simulate the load switched off, too
+- Judge a stimulus by what it was made into, and print the limit beside the error
 
 **[Power integrity and DC drop models](circuit-and-system.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)
 

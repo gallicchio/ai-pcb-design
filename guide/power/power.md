@@ -426,6 +426,14 @@ standards and app notes, with the arithmetic checked.
   start. Take the second source off the rail with a P-FET that the input's own voltage turns off, below the converter's start
   threshold, and give the rail a bleed. (a private radar receiver board, 2026-12-23)
 
+- **A USB device with its own supply must know whether the host's port is on.** With the board powered from its input and the
+  PC off, an FT2232H still pulls D+ up to 3.3 V, into a dead port. FTDI's self-powered circuit holds RESET# low
+  through a divider from VBUS (4.7 k over 10 k gives 3.4 V). Do the same for any self-powered USB chip, and check that
+  the divider hangs from VBUS and not from the board's own 3.3 V. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **Work out what a P-FET on the USB path does at plug-in.** With its gate simply pulled to ground it put 66 uF on the port at
+  once: 5.8 A in simulation. USB 2.0 allows 10 uF. 100 nF from gate to source, against the pull-down that is there, makes it
+  0.54 A over about 3 ms. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+
 ## Fail-safe enables and cut-offs
 
 - **Every line that turns power on needs a resistor that holds it off with its driver blank.** On DroneChirp the four

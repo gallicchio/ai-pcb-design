@@ -382,6 +382,11 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   numbers 1-5. Renumber the symbol's pins in the generated library (primary dot 6, primary 4, secondary dot 1,
   centre tap 2, secondary 3) so the netlist meets the pads. (meteor-passive-radar, 2026-12-15)
 
+- **Tie a strap to the supply its limit is written against.** An ADC's output-enable was strapped to the digital 1.8 V while its
+  absolute maximum is the analog 1.8 V plus 0.3 V, and the two rails have no fixed order at power-up. The voltages are equal,
+  so ERC and every level check pass. For each strap read the pin's own line in the absolute-maximum table, and put the net's
+  name in the netlist check. The same table catches a clock driven into a chip whose supply is still off. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+
 ## Resting levels of control lines
 
 - **Every host line needs a level of its own when the host is not there.** Writing the driver's per-board pin profiles

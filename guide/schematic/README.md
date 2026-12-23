@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 34 KB (~8k tokens) | 2026-12-23 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 56 | 34 KB (~9k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -97,13 +97,14 @@ the evidence and how to check it.
 - The checks every schematic gets
 - Check that every footprint named exists, at the time the sheet is drawn
 
-**[Pin checks and netlist walks](drawing-and-netlist.md#pin-checks-and-netlist-walks)** (5 rules, newest 2026-12-15)
+**[Pin checks and netlist walks](drawing-and-netlist.md#pin-checks-and-netlist-walks)** (6 rules, newest 2026-12-23)
 
 - Pins: Check every pin of every generated symbol against the datasheet's pin figure
 - Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock
 - A filter drawn by hand is checked by its nets, not its picture
 - Read every page of a BGA's ball map
 - Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6
+- Tie a strap to the supply its limit is written against
 
 **[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (1 rule, newest 2026-11-15)
 

@@ -208,6 +208,13 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   filter shows a strong pulse before it arrives, and sent the search for the best timing the wrong way. Start each
   filter and hold capacitor at its resting value, not at 0: a level that began at 0 V looked like an enormous pulse. (a private radar receiver board, simulated, 2026-12-23)
 
+- **Simulate the load switched off, too.** A supply switch was sized with its amplifier drawing 156 mA all the way down. In
+  use the amplifier's gate is already off, it draws nothing, and nothing emptied the drain: over 5 ms above 1 V, where the
+  data sheet wants it at zero before the gate supply goes. A 470 ohm bleed takes 2 ms. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **Judge a stimulus by what it was made into, and print the limit beside the error.** Recorded pulses cut from 680 ns to 50
+  were looked up under 680, so the score had no right limit, and a README said "just inside". With the right limit, and two
+  stronger levels, 62 to 87 % of them missed. State the range of levels with every such claim. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+
 ## Power integrity and DC drop models
 
 - **A PDN model that finds each pad's ground via by distance hides island ground pads** (DroneChirp-TXR RC3,
