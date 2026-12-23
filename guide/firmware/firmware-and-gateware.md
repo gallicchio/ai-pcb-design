@@ -23,6 +23,10 @@
   the SDK's GPIO calls and model the chips on the other side from their function
   tables. Then check, after every pin change, that no wire has two drivers and nothing
   is driven into an unpowered chip. Plant a bug or two to prove the test can fail.
+  - **Wire the simulated board from the schematic's netlist, and the firmware's tables from the pin table.** BenchPower's
+    came from one source at first, and three planted wiring faults went unseen: firmware and simulator were wrong
+    together. With two sources a swapped line fails a test. It also catches the circuit changing under the simulator:
+    transistors put into a bus stopped the generator until it knew them. (2026-12-23)
 - **Check the protocol with somebody else's decoder.** Record the simulated bus as a VCD
   and have sigrok-cli's decoder read it back (GPiBridge `firmware/test/sigrok_check.py`).
   An engine and a simulator written by the same author share their misunderstandings; an
@@ -87,6 +91,14 @@
     (a capture) meant no setting was saved in any power-up that had not run one. Start core 1 at boot,
     or build with `PICO_FLASH_ASSUME_CORE1_SAFE=1` if it never runs, and put the refusals in the status
     command, not only on a log nobody reads.
+- **Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch** (BenchPower, 2026-12-23; built, not yet
+  run). The files they offer are for an RP2040, or for a Pico 2 with other pins. Give the Pico SDK (2.3.0 or later) a
+  board header that sets `PICO_PLATFORM rp2350`, defines `RASPBERRYPI_DEBUG_PROBE`, and puts the Debug Probe's five
+  LED pins on GPIOs that go nowhere; wire SWCLK 12, SWDI 13, SWDIO 14, TX 4, RX 5. With `-DPICO_NO_PICOTOOL=1` it needs
+  no picotool; pack the .uf2 yourself. The FreeRTOS submodule needs its own Community-Supported-Ports submodule.
+- **Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own.** BOOT is the flash's chip select:
+  joined, one chip reading its flash pulls the others' select. And a blank controller's pull-downs hold a RUN line
+  at half level against the chip's weak pull-up. (BenchPower, found by a reviewing agent, 2026-12-23)
 - **Test every way in that the documents name, on the board as it runs** (GPiBridge,
   2026-11-19). The docs said `picotool reboot -f -u` reaches the board; it had never been
   run. It needed the board's own USB IDs (`--vid 0x1209 --pid 0x0001`, picotool looks only

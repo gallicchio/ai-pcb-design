@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 29 | 22 KB (~6k tokens) | 2026-12-22 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 29 | 23 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -39,7 +39,7 @@ the evidence and how to check it.
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
-**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (8 rules, newest 2026-11-26)
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (8 rules, newest 2026-12-23)
 
 - Check footprints at 1:1
 - A connector's pad row faces the way its rotation says, not the way its name suggests

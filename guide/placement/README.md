@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 79 | 40 KB (~10k tokens) | 2026-12-16 |
+| [placement.md](placement.md) | Placement | 80 | 41 KB (~10k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -102,7 +102,7 @@ the evidence and how to check it.
 - Fiducials: three on the board, at three corners and as far apart as possible, and three more at the corners of a box round each fine-pitch part (Rosenberg)
 - Layer markers: each copper layer's number in copper on that layer, all at one spot, so the fab (and anyone holding the board against a light) can
 
-**[Rule-based placement](placement.md#rule-based-placement)** (15 rules, newest 2026-12-16)
+**[Rule-based placement](placement.md#rule-based-placement)** (16 rules, newest 2026-12-23)
 
 - Three hundred passives are placed by rule, not by hand, and the rules are the schematic's own
 - A series part placed at the midpoint of a long line strands it under whatever is there
@@ -112,6 +112,7 @@ the evidence and how to check it.
 - A floorplan's anchors go stale when a fixed part moves
 - A greedy legalizer beats pushing apart
 - An annealer places by wire length, and wire length does not know what is noisy
+- For a block of 15 to 45 parts, annealing works well, if the rules name the few distances that matter
 - Report every anchored part the placer moved off its anchor
 - A chip that has a hand-placed cell is fixed in place
 - Anchors go stale: A second case of "A floorplan's anchors go stale when a fixed part moves": a level translator and an oscillator anchored two days

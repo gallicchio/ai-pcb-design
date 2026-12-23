@@ -156,6 +156,9 @@ standards and app notes, with the arithmetic checked.
   drop. Two is the floor; the count comes from "Vias carry about 1 A each", so three at 2 A and four at 3 A. (DroneChirp, 2026-11-26)
 - **Check each rail's continuity on the planned board.** Two vias placed later split a narrow pour bar, leaving a whole
   branch of a flip-flop supply open. KiCad's unrouted list shows it. (DroneChirp, 2026-11-26)
+  - **Solve the planned board's DC drop too, before the router starts** (BenchPower, 2026-12-23). `sim/pi/dc.py` puts each
+    path's current through the filled copper and reports drop, heating and current per via in half a minute. It found
+    a 5 A lane cut in two after one small part moved, twice, each time in minutes and not after an hour of routing.
 
 ## Converters, bridges and current sensing
 
@@ -323,6 +326,15 @@ standards and app notes, with the arithmetic checked.
     survive, or an eFuse, which also limits inrush;
   - a TVS. A 12 V, 5 A brick can make a dropped paper clip across two pads hot enough
     to burn a finger.
+- **An input switch that slows the inrush works its MOSFET in the linear region: check the switch-on current against
+  the safe-operating-area diagram's DC line, at the highest input voltage.** (BenchPower, 2026-12-23) A gate
+  capacitor sets it: I = C_bus x I_gate / C_gate. With 2.4 mF on a 12 V bus the first value, 22 nF, gave 5.9 A into a
+  part that stands 1.1 A for 10 ms at 12 V, and 0.51 A for ever, though it is sold as a 1.4 mohm, 100 A part. 1 uF
+  gives 0.13 A. Compute it with the bus at its largest and the gate current at its greatest, in the build.
+  - **Clamp the gate to the source when that capacitor is large.** At power-off it holds the gate up while the source
+    falls, past the 20 V the gate stands: a 12 V zener diode from gate to source, cathode at the gate.
+  - **A bench supply's current limit for the first power-up must exceed the inrush,** or the bus never fills and a good
+    board looks shorted.
 - **Mains stays off the board:** a certified (UL/ETL-listed) external adapter. A board
   that touches mains needs the creepage and clearance of a safety standard (IEC
   62368-1), which no board here has had.
@@ -352,6 +364,13 @@ standards and app notes, with the arithmetic checked.
   100 ohm stayed on, about 18 mA each into input clamps rated for 10 mA. The power-state rules judged logic pins
   only, so a check that ran in eight states passed it. For every rail that can be off while another is on, list each
   analog source on the on side that reaches a pin on the off side, and the current its series resistance allows.
+  - **A converter that is disabled counts as off, and its bus pins with it.** The TPS55288 rates SCL and SDA at its own
+    VCC + 0.3 V, and VCC is made inside, only while it is enabled: four of them, off by default, could have held two
+    I2C buses down. A 2N7002 in each line, gate on that converter's VCC, source at the converter, lets go of the bus by
+    itself. (BenchPower, found by a reviewing agent from the netlist, 2026-12-23)
+- **To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down.**
+  The trip acts in a millisecond, the converter's loop in several: set together, a healthy load trips when its limit is
+  lowered. A bench table run against the simulated board found it. (BenchPower, 2026-12-23)
 - **Buffer a cable to a separately powered board with a hot-swap I2C buffer** (TCA4307) enabled by the far board's own
   3.3 V. Nothing back-feeds an unpowered device, and a stuck bus recovers. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while

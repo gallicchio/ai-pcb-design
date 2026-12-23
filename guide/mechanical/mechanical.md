@@ -29,6 +29,8 @@
   drawing shows through-hole legs, 0.95 mm long, in plated slots: the connector would have stood on its legs with its
   contacts 0.95 mm above their pads. JLCPCB's data had the slots; the script that read it knew only round drills.
   A slot in EasyEDA's SVG is a `polyline` with `c_padhole="1"` (its stroke the width, its two points the centre line). (GPiBridge rev B, 2026-11-21)
+  KiCad's own library can be behind the maker as well: its XT60PW-M has 2.7 mm holes and 0.6 mm slots, where Amass's
+  2025 drawing asks for 2.9 (+0.1) and 0.8 x 1.9: a 20 A connector that might not have gone in. (BenchPower, 2026-12-23)
 - **Read the drawing for the board it assumes, too.** The same drawing is for a 0.8 mm board: on 1.6 mm the legs end
   inside the slots and are soldered from the top only, and a 6.4 mm tall receptacle then wants the housing to take
   the cable's leverage. (GPiBridge rev B, 2026-11-21)

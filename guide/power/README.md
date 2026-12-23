@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 68 | 36 KB (~9k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 70 | 39 KB (~10k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -67,7 +67,7 @@ the evidence and how to check it.
 - An MMIC's supply minimum can sit above a "5 V" LDO
 - Set a power-good threshold at the tolerance corners, not at the nominal
 
-**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (8 rules, newest 2026-11-26)
+**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (8 rules, newest 2026-12-23)
 
 - Power integrity: keep the supply's impedance below Z_target = ΔV allowed / ΔI step from DC up to the edge rate: the regulator at low frequency, bul
 - Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,
@@ -110,7 +110,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (19 rules, newest 2026-12-23)
+**[Input protection and mains](power.md#input-protection-and-mains)** (21 rules, newest 2026-12-23)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -121,6 +121,7 @@ the evidence and how to check it.
 - A series diode's resistance at a few milliamps couples load current into anything referenced to that rail
 - Hot-plugging a supply on a cable rings
 - Protect the input: reverse polarity: a P-MOSFET with its gate pulled to ground through a resistor and clamped by a zener, or an ideal-diode controlle
+- An input switch that slows the inrush works its MOSFET in the linear region: check the switch-on current against the safe-operating-area diagram's DC line, at the high...
 - Mains stays off the board
 - Budget the bench input from the supply's terminals to the rail, at full load
 - An eFuse with an output clamp is "not recommended" for joining two supplies
@@ -128,6 +129,7 @@ the evidence and how to check it.
 - A protective clamp sets the highest input, not just the output
 - Set a current limiter for faults, and measure the current for everything else
 - Gate a part's supply and you must also gate whatever drives its inputs
+- To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down
 - Buffer a cable to a separately powered board with a hot-swap I2C buffer
 - When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while both are attached
 - Drop a supply for LEDs with a silicon diode, not a Schottky, when the drop is there to protect them

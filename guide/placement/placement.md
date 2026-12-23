@@ -327,6 +327,14 @@ and the planned copper, not the router:
   comparators over 30 mm. Place every chip on a hand anchor by function, and let the program only make the
   passives fit. Run it with the annealing off once the anchors are deliberate: at one per millimetre of spring it
   still moved chips 30 mm, and swapped two of them. (CostasLink-FMC, 2026-11-26)
+- **For a block of 15 to 45 parts, annealing works well, if the rules name the few distances that matter.** (BenchPower,
+  2026-12-23) A repeated block is solved once as a tile and copied: the anchors and keep-outs given by hand, a weighted
+  spring from a pad to a pad for each short connection (gate, sense, bootstrap, bypass), no overlap of courtyards, 60
+  to 90 starts in parallel, the best kept in a file with a hash of its rules. 20 s to 3 minutes a tile; 13 tiles hold
+  a thousand parts, and the bypass and Kelvin checks passed on what it gave.
+  - **Do not solve a good tile again to add a part.** Three late parts gave a new arrangement each time, 5 % better by
+    its own cost and worse for the copper planned over it: twice it cut a 5 A lane. List the free spots by distance
+    to the pins the part serves, and put it in one (a 40-line script).
 - **Report every anchored part the placer moved off its anchor.** An anchor that does not fit (5.9 mm of pads in a
   6.4 mm gap between two jacks) is not an error to a legalizer: the chip went 3.8 mm into a row of drivers, a latency
   line ran under its body, and two nets failed on every route for days. The same report found three of four status

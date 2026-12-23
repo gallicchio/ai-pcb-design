@@ -171,7 +171,12 @@
     with plain `wget` (ECP5 `tools/adi_datasheet.py ad9238`). The product pages that link
     to them return 403 to scripts. The name is the datasheet's, not always the part's: the
     AD9767 is in `ad9763_9765_9767.pdf` and `ad9767.pdf` is a 404. Case does not matter.
-    LCSC's copies come through JLCPCB's file endpoint (`tools/jlc_datasheet.py <code>`).
+    LCSC's copies come through JLCPCB's file endpoint (`tools/jlc_datasheet.py <code>`). By 2026-12-23 the parts
+    search gives the link in a new field, `dataManualFileAccessIdUrl`, good for 30 minutes: ask afresh for each file
+    (BenchPower `tools/fetch_datasheets.py`; the old field is empty, which looks like "no data sheet").
+  - **Read the small parts' sheets as well, before the layout.** On BenchPower the last 21, put off as "common parts",
+    moved the inrush (the MOSFET's operating area), the 5 V rail (LEDs' 5.3 V limit), and the holes of the 20 A
+    connector. (2026-12-23)
   - **When you have to ask Jason for a datasheet, ask for the link** he would click, not
     just the file: the link shows the vendor's URL pattern, so next time you can fetch that
     vendor's PDFs yourself.
