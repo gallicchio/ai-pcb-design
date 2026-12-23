@@ -206,6 +206,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - Number every question, and have the report answer each one by its number.
     - **Independence is everyone's rule, not just the author's.** No reviewer reads
       another's directory until its own report is written.
+      The project's chat log and hand-off count too: once the first report is discussed there, a later reviewer sent to them reads its findings. Have the
+      brief say up to where to read (BenchRF, 2026-12-23: the second reviewer was restarted for this).
     - **Prevent publishing problems rather than clean them up.** The brief tells the
       reviewer to cite a data sheet's page and table, and never to paste its text or
       crops; and to write paths as `~/...`.
