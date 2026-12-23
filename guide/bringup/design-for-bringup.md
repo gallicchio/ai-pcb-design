@@ -71,6 +71,11 @@
   - one line that turns every tile on, beside the students' slide switches;
   - a divided monitor jack on every driven output (bridges, the class-D amplifier, the phases);
   - a looped pair of host lines and a row of pads by the plug.
+
+  **Count the steps by kind.** The finished plan for these nine boards (`bringup/VISITS.md`, counted 2026-12-22) has
+  128 steps. 63 only move a cable: 29 between generator and scope, 26 network-analyzer port pairs, 8 on the spectrum
+  analyzer. 12 set a DIP way or a jumper by hand, and 7 walk the slide switches. The kinds say what to design away: a
+  hand setting is a switch the board should have had, and a cable move is what a bench switch matrix would take.
 - **A board with converters should test itself through a few cables, and in the next revision through none.** (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
   - Three short SMA cables (DAC 1 OUT to ADC A IN, DAC 2 OUT to ADC B IN, CLK OUT to CLK IN) turned everything except
     absolute calibration into a visit that needs a supply and two USB cables: transfer line, noise, spurs, capture
@@ -199,6 +204,20 @@
   jacks, its stimulus, its model and its limits; the cards, the measuring tool, the pictures and the rehearsal are all
   made from it. A jack that does not exist, or a visit that needs more channels than the bench has, fails a test on the
   PC instead of confusing a person at the bench (three cross-tile jack names were wrong in the first draft). (AMOD and RF-MOD bring-up plan, 2026-11-15)
+- **Give every jack its limits as data, beside the table of tests.** For each jack: direction, coupling, impedance,
+  any DC it carries, the most it may be driven with, the most it puts out, and whether it may be left open. A person
+  reads these in a handbook. A tool that chooses the cabling (a switch matrix, a route picked by software) cannot,
+  and a wrong route costs a part. Found in one afternoon across five boards' documents, each in a different file:
+  - an antenna jack that carries 3.3 V DC for an active antenna (AMOD's IQ-MOD q8);
+  - an output that must be "never open, never a tee" (PhMOD h2);
+  - an LNA that "dies at +1 dBm", on a board whose transmitter makes +15.2 dBm at 3 GHz (CostasLink rev A);
+  - antenna jacks whose bias tees can put 10 to 15 V DC on them (CostasLink-FMC's `README.md`);
+  - inputs of 50 ohm, 1 k and 10 k, with the value printed beside only some (AMOD `REVB.md` 3.1).
+
+  Derive each limit from the parts behind the jack, as the silk's limit labels are (`guide/silkscreen/`). The
+  generator writes one file (`bringup/jacks.json`), and the silk labels, the handbook's table and the bench tool read
+  it. GPSDO's `gateware/board/bench_wiring.csv` has the columns for the cable's side (instrument, channel, node,
+  coupling, range). (planning a bench switch matrix, 2026-12-22; from planning, not yet built into a board)
 - **Working each block's expected numbers out of its netlist is a design review; do it before the order.** (AMOD and RF-MOD bring-up plan, 2026-11-15)
   - Writing the 555 tile's test found that its CV jack, DC-coupled to the control pin through 2.2 k with a 51 ohm
     termination to ground, drags the thresholds down: the tile will not run at the frequency its silkscreen prints.

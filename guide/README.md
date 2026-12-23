@@ -9,16 +9,16 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 |---|---|---|---|---|---|
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 30 | 13 KB | 2026-12-22 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 17 | 8 KB | 2026-11-26 |
-| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 66 | 45 KB | 2026-12-22 |
+| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 67 | 47 KB | 2026-12-22 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 70 | 41 KB | 2026-12-10 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 49 | 22 KB | 2026-12-16 |
 | [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 1 | 29 | 16 KB | 2026-12-01 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 2 | 80 | 39 KB | 2026-12-13 |
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 50 | 56 KB | 2026-12-22 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 29 | 22 KB | 2026-12-22 |
-| [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 44 | 23 KB | 2026-11-26 |
+| [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 45 | 23 KB | 2026-12-22 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 79 | 40 KB | 2026-12-16 |
-| [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 24 | 9 KB | 2026-11-25 |
+| [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 25 | 11 KB | 2026-12-22 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 1 | 67 | 36 KB | 2026-12-16 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 10 | 24 KB | 2026-12-16 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 114 | 59 KB | 2026-12-22 |

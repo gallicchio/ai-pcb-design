@@ -33,6 +33,18 @@ Requirements, architecture and budgets settled before any part is placed.
   was dropped from rev A, meaning the slow bus. Jason read it as losing the threshold DACs and the telemetry
   (2026-11-25: "Wasn't it useful to have DACs to set the comparator thresholds and ADCs to measure telemetry?").
   A "dropped" list names the function that stays and the part that now does it. (CostasLink-FMC, 2026-11-25)
+- **"None found" after one search is a count, not a finding: search for the products that contain the block.** A
+  research note listed "whether any open 6 GHz switch matrix exists (one search, negative)" among what it could not
+  verify. The project list then said "no open 6 GHz switch matrix was found", and a board was about to be planned
+  round the gap. Four more searches found three: an open four-port electronic calibrator, sold assembled, whose own
+  page calls it a switch matrix (four SP6T switches, with open, short and load on each port); a student 4 x 2 matrix
+  that missed its loss target and was not released; a controller for bought coaxial relays. The gap that was left is
+  narrower (N x M, with calibrated paths), and the calibrator became a part of the plan.
+  - Search under the names of the **products that contain the block** (a calibrator, a test set, a multiplexer), not
+    only under the block's own name.
+  - Carry the number of searches with the claim ("one search, negative") until more are made, and do not let a
+    summary drop it.
+  (planning a bench switch matrix, 2026-12-22; from planning, before any board)
 
 ## Reading every data sheet
 

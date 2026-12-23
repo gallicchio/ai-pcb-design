@@ -84,6 +84,11 @@
   records who accepted it and when; the fab check prints it beside the stock instead of failing. (AMOD-2 and RF-MOD-2, 2026-10-25)
 - **Search JLCPCB by category before giving up on a part family.**  Part numbers found Mini-Circuits mixers with 2-15
   in stock; the category "RF Mixers" found the ADEX-10L+ with 861. (AMOD and RF-MOD, 2026-10-28)
+- **A JLCPCB search row whose code has eleven characters and begins C99 is a catalogue placeholder, not an offer.**
+  Of 412 rows returned by one afternoon's searches, 51 were of this kind: every one with no stock, and priced at
+  $0.0396, $0.0057 or $0.0007 for one piece (an AD8317 log detector "at $0.04" beside the real row at $11.55). A
+  survey that takes the first match, or sorts by price, reads these first. Keep only rows with stock above zero before
+  reading a price. (JLCPCB's parts search as of 2026-12; planning a bench switch matrix, 2026-12-22)
 - **"In stock" is not "free to order".** (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
   - JLCPCB's parts API returns `stockCount` and `canPresaleNumber`. The second is the stock less what other orders hold.
   - On the order day four codes read 644 to 51 401 in stock and were oversold, the free count negative: a 27 ohm and a
