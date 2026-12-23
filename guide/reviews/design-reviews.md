@@ -21,6 +21,11 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 
 - **A figure in a review comes from the data, not from memory.** Three in the first draft were wrong (a share, a
   distance, a count); each took one script to get right. (CostasLink-FMC, 2026-11-26)
+- **Give the author's review two fresh readers for the tables.** The model that designed the board wrote the brief and
+  answered it, and passed an enable that holds itself on. Two sub-agents of the same model, given only the netlist, the
+  placed board, the data sheets and one table each to fill (every power pin and every state; every pair, connector and
+  pad 1), and told not to read the author's notes, found two receivers that would probably have been dead, two supply faults and an exchanged bit order in
+  about 25 minutes. The task was a table to complete, not "look for problems". (a private radar receiver board, 2026-12-23)
 
 ## Outside review rounds
 

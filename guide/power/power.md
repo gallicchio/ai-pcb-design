@@ -404,6 +404,11 @@ standards and app notes, with the arithmetic checked.
   and a USB-C source may give 5.5 V. The worst case is with every LED dark, at microamps, where a Schottky drops next to nothing; an M7 still
   drops about 0.3 V (an estimate from the diode law; the sheet gives 1.1 V at 1 A). It also lowers the first LED's input threshold (0.55 VDD), which 3.3 V
   logic needs. The circuit model refused the Schottky once a supply behind a diode had a smallest drop as well as a largest. (BenchRF, 2026-12-23)
+- **A second source on a buck's output can stop the buck from starting.** A converter with a bootstrap capacitor and a diode
+  as its low side charges that capacitor only while its switch pin is low. USB through a Schottky held the 6 V rail, and
+  through the inductor the switch pin, at 4.4 V: with USB plugged in first, or after an input dip, the main supply may never
+  start. Take the second source off the rail with a P-FET that the input's own voltage turns off, below the converter's start
+  threshold, and give the rail a bleed. (a private radar receiver board, 2026-12-23)
 
 ## Fail-safe enables and cut-offs
 
@@ -427,6 +432,10 @@ standards and app notes, with the arithmetic checked.
     heater feed, opened by the arm line the over-temperature alert pulls, ends it.
   - **Count that switch's on-resistance in the low-corner heater budget:** on the pod each 25 mohm cost about 0.4 C
     of the set point's cold-end window.
+- **Trace every path from a switched rail back to its own enable.** An interlock's diode and 10k from the switched 3.3 V rail
+  to the enable line made 1.5 V against the line's 10k pull-down, and the regulators need under 0.4 V to switch off: once
+  on, the rail kept itself on when the FPGA let go. Size the pull-down against everything that can pull up (1k here), and
+  work it out for "was on, controller gone", not only for a cold start. (a private radar receiver board, 2026-12-23)
 
 ## PCB coils
 

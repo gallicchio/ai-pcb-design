@@ -65,6 +65,14 @@
 - **An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC.** The jack can then carry DC up to
   the capacitor's rating, and the whole +-15 V of an ESD103-B1-02EL is there for the signal (+30 dBm is 10 V peak). On the jack's side, 12 V of
   bias would leave 3 V. (BenchRF, 2026-12-23; from data sheets, not measured)
+- **Ask of every RF pin what it sees at DC, and check it with a script.** Many mixer, amplifier and modulator inputs hold
+  their own bias and their data sheets ask for a series capacitor. A resistive pad or splitter to ground, or a filter or balun
+  that passes DC, takes the bias away and the stage is dead. ERC, pair checks and RF simulation see nothing: two boards had
+  three mixer pins grounded that way. One was the unused arm of a splitter, ended in 50 ohm on the variant that did not need it;
+  on the other variant that arm ended in a capacitor. The other pin had its capacitor in one leg of the balun only.
+  - The check walks each pin's net through resistors, coils, ferrites, stubs, transformers' joined windings and filters that
+    pass DC, and stops at capacitors. It lists pins that must reach nothing, and pins that must reach ground (a PIN limiter's
+    return, a demodulator with ground-referenced inductors). Run it on every variant. (a private radar receiver board, 2026-12-23)
 
 ## Lumped filter design and layout
 

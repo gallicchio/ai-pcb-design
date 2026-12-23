@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 64 | 36 KB (~9k tokens) | 2026-12-23 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 62 | 29 KB (~7k tokens) | 2026-12-23 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 63 | 30 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -134,7 +134,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters, antennas and low-latency links](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (15 rules, newest 2026-12-23)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (16 rules, newest 2026-12-23)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -151,6 +151,7 @@ the evidence and how to check it.
 - "Absorptive" is a claim about a switch's throws. Look for what its common pin shows when nothing is selected, and which control code gives the state
 - Size a jack's blocking capacitor for the charge it passes when DC is plugged in live, not only for its corner
 - An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC
+- Ask of every RF pin what it sees at DC, and check it with a script
 
 **[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (10 rules, newest 2026-12-22)
 

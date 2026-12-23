@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 71 | 41 KB (~10k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 73 | 42 KB (~11k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -111,7 +111,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (21 rules, newest 2026-12-23)
+**[Input protection and mains](power.md#input-protection-and-mains)** (22 rules, newest 2026-12-23)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -134,11 +134,13 @@ the evidence and how to check it.
 - Buffer a cable to a separately powered board with a hot-swap I2C buffer
 - When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while both are attached
 - Drop a supply for LEDs with a silicon diode, not a Schottky, when the drop is there to protect them
+- A second source on a buck's output can stop the buck from starting
 
-**[Fail-safe enables and cut-offs](power.md#fail-safe-enables-and-cut-offs)** (2 rules, newest 2026-12-01)
+**[Fail-safe enables and cut-offs](power.md#fail-safe-enables-and-cut-offs)** (3 rules, newest 2026-12-23)
 
 - Every line that turns power on needs a resistor that holds it off with its driver blank
 - List what a heater's over-temperature cut-off actually stops, failure by failure
+- Trace every path from a switched rail back to its own enable
 
 **[PCB coils](power.md#pcb-coils)** (1 rule)
 

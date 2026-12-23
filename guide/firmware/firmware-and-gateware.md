@@ -172,6 +172,10 @@
 - **A Verilog concatenation is unsigned, and makes the whole expression so.** `{i[7], i, 2'b0} - offset` extended a negative
   offset with zeros and moved the answer by up to 190 MHz. Write `$signed({...})`. A simulation with a nonzero, negative offset found it; one with
   zero offsets would not have. (a private radar receiver board, simulated, 2026-12-23)
+- **Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge".** The ADC gave a sample's even
+  bits at the falling edge and its odd bits at the next rising edge; the FPGA's 1:4 input cell starts its word with a rising
+  edge. The receiver compiled, met timing, and paired the bits of neighbouring samples. A page of test bench with a counter
+  as the signal and plain models of the input cells showed 0 of 460 words right, and 460 after the fix. (a private radar receiver board, 2026-12-23)
 
 ## Bring-up gateware
 

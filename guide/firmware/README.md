@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 35 | 19 KB (~5k tokens) | 2026-12-23 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 36 | 19 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -66,7 +66,7 @@ the evidence and how to check it.
 - Test every way in that the documents name, on the board as it runs
 - Open-drain on an RP2350
 
-**[FPGA tools and constraints](firmware-and-gateware.md#fpga-tools-and-constraints)** (8 rules, newest 2026-12-23)
+**[FPGA tools and constraints](firmware-and-gateware.md#fpga-tools-and-constraints)** (9 rules, newest 2026-12-23)
 
 - FPGA tool facts that cost hours
 - The bench PC's `PATH` hides the system's tools behind a vendor's
@@ -76,6 +76,7 @@ the evidence and how to check it.
 - Generate FPGA constraints for differential inputs from the pin plan
 - Name the ECP5 multiplier yourself to get its input registers
 - A Verilog concatenation is unsigned, and makes the whole expression so
+- Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge"
 
 **[Bring-up gateware](firmware-and-gateware.md#bring-up-gateware)** (2 rules, newest 2026-11-16)
 
