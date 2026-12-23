@@ -44,6 +44,12 @@
   part ships with QE already set; the fix was to drop the define. Give the flash model in the
   host tests the real status-register rules (BP, SRL, volatile and non-volatile writes), so a
   boot sequence that breaks protection fails a test.
+- **Test a chain of shift registers with a pattern and its inverse, not with the present setting.** A self-test that shifted the present setting
+  through and compared it passed a bit that was stuck at the level it happened to have; it showed only when a change of the idle state
+  moved that bit. Both polarities can go through without a latch pulse, so nothing at the outputs moves. (BenchRF, 2026-12-23; found on the simulated board)
+- **Run a unit's PC driver against the firmware's simulator from its first second.** BenchRF's driver failed only there: for the first second
+  the temperature sensor has no reading, so the status command that a person types right after plugging in raised an error. A stand-in written with
+  the driver never showed it. (BenchRF, 2026-12-23)
 
 ## Protocols and host tools
 

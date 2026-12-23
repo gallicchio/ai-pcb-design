@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 29 | 16 KB (~4k tokens) | 2026-12-01 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 31 | 16 KB (~4k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -42,13 +42,15 @@ the evidence and how to check it.
 - Firmware is part of the design
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (5 rules, newest 2026-12-01)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (7 rules, newest 2026-12-23)
 
 - Run the host's driver against the RTL
 - Test the pin layer against the datasheets on a PC
 - Check the protocol with somebody else's decoder
 - When a netlist puts a new output on a pin that was unused, grep the init code for that pin
 - Read what a vendor library writes to a flash's status registers before trusting its block protection
+- Test a chain of shift registers with a pattern and its inverse, not with the present setting
+- Run a unit's PC driver against the firmware's simulator from its first second
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (3 rules, newest 2026-11-19)
 

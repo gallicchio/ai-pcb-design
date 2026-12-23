@@ -41,6 +41,10 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
 - **Each solve takes 3-5 hours at 5 threads, so queue them.** Dry-run every model (mesh grading, PML, ports on
   copper) before it queues, and give each solver its own PID file. (DroneChirp, 2026-11-26; DroneChirp-TXR and
   DroneChirp-ECP5, 2026-11-25)
+- **Solve a frozen copy of the board, and take a window's place from the plan, not from typed coordinates.** A crosstalk solve of four runs read
+  the live board file while a build was rewriting it, so its ports came from two different boards; it was thrown away. Later the same
+  window, typed in millimetres, pointed at empty copper after the tracks were reordered ("no track crosses edge x0"). Copy the board
+  file first, name the copy in the run (`EM_BOARD=`), and compute the window from the net's own via. (BenchRF, 2026-12-23)
 
 ## A stable FDTD recipe
 
@@ -96,6 +100,9 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
     in the cascade's lines.
   - Undriven ports' readings, and per-run sums of b/a, are not immune. Judge passivity on the full S only.
   - Fan the lines apart where the board does, or drive every port.
+  - What the board's far end gets can still be read from one run: the constant part is the pair's Kb and the far end's own part stands in
+    quadrature to it, so take the imaginary part of (far wave / through wave) and divide by the length. BenchRF's pair read a flat -36.5 dB at
+    every frequency until this was done; the true far end grew with frequency, 0.00144 a mm at 6 GHz. (BenchRF, 2026-12-23)
 
 ## What the solver gets wrong
 

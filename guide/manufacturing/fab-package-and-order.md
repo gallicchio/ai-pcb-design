@@ -53,6 +53,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - **JLC3DP** prints SLA, MJF, SLS and FDM (8001 resin is clear or translucent) but
     nothing glow-in-the-dark; JLCCNC mills acrylic (polished edges on request) but
     nobody in the group laser-cuts it.
+- **Count holes per square metre before the order:** JLCPCB charges extra above 150,000 (its help page of 2026-12, which shows the amount only as a
+  picture). A board stitched with ground vias gets there easily: BenchRF has 2,968 on 200 x 74 mm, 200,000 a square metre. Print the figure in the
+  order's notes and read the charge off the cart. (BenchRF, 2026-12-23; not ordered yet)
 
 ## Holes and slots
 

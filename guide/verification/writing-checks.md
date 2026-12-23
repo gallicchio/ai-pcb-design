@@ -58,6 +58,7 @@
   the other); a track running through a pad without ending in it; two track ends a few hundredths apart inside each
   other's round caps; and **KiCad's custom-shaped pads, whose `(size)` is the anchor's and not the copper's** (a
   QFN's chamfered corner pins: 0.19 mm in the file for a 0.25 x 0.83 mm pad; take the primitives' polygon). (CostasLink-FMC, 2026-11-27)
+  A **router** has the same fault: one that keeps clear of a custom pad's `(size)` runs a track over its corner (BenchRF, 2026-12-23).
 - **When a tool fails to reach something DRC says is joined, make it say where the island ends** (its nodes' box and
   the nearest reached copper). Each of the five gaps above took one run to see that way and none by reading code. (CostasLink-FMC, 2026-11-27)
 - **Every gate's exit status is part of the gate.** The DRC wrapper printed its counts and returned 0 whatever it
@@ -108,6 +109,10 @@
   matches. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **Mutation-test the checkers.** Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a
   path, route a path through a DNP part. A walker that misses them passes boards that are wrong. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **"Every jack can reach every jack" does not check a switch matrix: compare every throw with the firmware's table.** Two trunk lines swapped at one
+  switch left all 32 routes possible, each through the other's throw, and the path walk passed it. Walking the board file and holding each of
+  the 208 throws and 104 control lines against the table the firmware is built with caught it. Plant such a swap in a copy of the board before
+  believing the check. (BenchRF, `tools/path_walk.py`, 2026-12-23)
 
 ## Gate inputs and frames
 

@@ -43,8 +43,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 61 | 35 KB (~9k tokens) | 2026-12-22 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 54 | 25 KB (~6k tokens) | 2026-12-22 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 63 | 36 KB (~9k tokens) | 2026-12-23 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 56 | 26 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -67,7 +67,7 @@ the evidence and how to check it.
 - When a shared line formula is corrected, check every script that imports it
 - Sanity-check line-loss figures: FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer stripline is about 0.12 dB/cm; a via is about 0.02 dB
 
-**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (12 rules, newest 2026-12-15)
+**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (14 rules, newest 2026-12-23)
 
 - Give low-level RF lines a clearance class of their own
 - Ground, not a supply plane, under every RF chain
@@ -81,6 +81,8 @@ the evidence and how to check it.
 - Two-piece shields keep "no hand soldering"
 - Cross a shield's wall on an inner layer, not through a gap
 - Fence only the microwave lines
+- In a bus of switched RF lines, order the tracks by which two can be on at once, and count their vias too
+- Ground vias between two parallel lines are worth 7 dB, not a total cure
 
 **[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (14 rules, newest 2026-12-15)
 
@@ -131,7 +133,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters, antennas and low-latency links](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (12 rules, newest 2026-12-16)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (14 rules, newest 2026-12-23)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -145,6 +147,8 @@ the evidence and how to check it.
 - A PA's bias pin is part of its rating
 - The makers' own application circuits are the first source for RF values
 - A bias tee's RF bypass belongs at the RF choke's cold end, judged with its mounting inductance; a capacitor at a power choke's cold end can make things worse
+- "Absorptive" is a claim about a switch's throws. Look for what its common pin shows when nothing is selected, and which control code gives the state
+- An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC
 
 **[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (10 rules, newest 2026-12-22)
 

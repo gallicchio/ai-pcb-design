@@ -119,6 +119,7 @@ are TXR's release candidates.
 | symbol pins, second source | Symbol pin names against EasyEDA's. `ai_unleashes_chaos/scripts/check_pinout.py` uses the datasheet and KiCad's library | `AMOD-and-RFMOD/scripts/check_pinouts.py` | generic | ordered: caught a wrong array pinout |
 | connector orientation | Against the pads of an independent working board | `GPiBridge/tools/check_plug.py` | specific | works |
 | FMC interface | One table makes `docs/INTERFACES.md` and an XDC per carrier; carrier maps from two sources compared; FRU EEPROM image | `CostasLink-FMC/gen/fmc_pins.py` | any FMC card | gate: FMC; no hardware |
+| every path of a switch matrix | Reads the board file only: each route through each switch by pin, what every throw leads to, every control line from the shift registers; fails when one differs from the firmware's table | `BenchRF/tools/path_walk.py` | specific | gate: five planted faults caught; not built |
 
 ## SI, PI and RF checks
 
@@ -130,6 +131,7 @@ are TXR's release candidates.
 | power integrity | Copper dump; DC drop and current density; PDN impedance; ground-cavity modes at clock harmonics | `DroneChirp-TXR/sim/pi/` | tables | gate: RC3; closed-form self-test |
 | rail resistance | Resistance to every supply pin; track current against IPC-2221 | `CostasLink-FMC/tools/rail_drop.py` | tables | gate: FMC; two faults found in the tool later |
 | RF survey | RF rules measured on the board: detours, stubs, chokes, pour vias, CPW geometry. Flags only | `AMOD-and-RFMOD/scripts/rf_survey.py` | generic | ordered: run before the order |
+| as-laid cascade of a switch matrix | From the routed copper: ground under and beside every RF line, leakage between routes that are on together, loss and match of every route; `gen/busplan.py --order` puts bus tracks in the order that leaks least | `BenchRF/sim/aslaid/cascade.py` | specific | gate: BenchRF; not measured |
 
 ## Manufacturing
 

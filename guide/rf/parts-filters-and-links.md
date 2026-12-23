@@ -54,6 +54,14 @@
   that capacitor at the RF choke's pad on wide copper (two in parallel, each with its own via), keep the power
   choke for low frequencies, and leave a feed's choke unfitted where the feed is not used. Before adding an RF
   part a reviewer proposes, model it over its parasitics. (CostasLink-FMC design review round 1, 2026-12-16)
+- **"Absorptive" is a claim about a switch's throws. Look for what its common pin shows when nothing is selected, and which control code gives
+  the state.** The PE42482's 50 ohm resistors are drawn on the throws only, so an instrument wired to a common pin sees an open when its
+  route is off; and "all off, terminated" is one code of sixteen (V4 high, V1 to V3 low), not "V4 high". Hold that code with resistors, so
+  that a board with no firmware is terminated, and park a common pin on a load throw from firmware. (BenchRF's pin audit, 2026-12-23; from the data
+  sheet, not measured)
+- **An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC.** The jack can then carry DC up to
+  the capacitor's rating, and the whole +-15 V of an ESD103-B1-02EL is there for the signal (+30 dBm is 10 V peak). On the jack's side, 12 V of
+  bias would leave 3 V. (BenchRF, 2026-12-23; from data sheets, not measured)
 
 ## Lumped filter design and layout
 

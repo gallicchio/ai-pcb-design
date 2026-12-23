@@ -358,6 +358,10 @@ standards and app notes, with the arithmetic checked.
   both are attached.** Raising the heaters to 9 W on drone power would have put 3.4 A on a 3 A USB-C source for the
   limiter's first cycle, if the drone input dropped on the bench. With USB attached the cap is 7 W (3.0 A at worst);
   on the drone alone it is 9 W. Test the transition from the both-attached state, the one that actually happens. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Drop a supply for LEDs with a silicon diode, not a Schottky, when the drop is there to protect them.** WS2812B-2020 LEDs are rated to 5.3 V
+  and a USB-C source may give 5.5 V. The worst case is with every LED dark, at microamps, where a Schottky drops next to nothing; an M7 still
+  drops about 0.3 V (an estimate from the diode law; the sheet gives 1.1 V at 1 A). It also lowers the first LED's input threshold (0.55 VDD), which 3.3 V
+  logic needs. The circuit model refused the Schottky once a supply behind a diode had a smallest drop as well as a largest. (BenchRF, 2026-12-23)
 
 ## Fail-safe enables and cut-offs
 

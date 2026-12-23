@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 58 | 23 KB (~6k tokens) | 2026-12-11 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 36 | 16 KB (~4k tokens) | 2026-12-15 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 37 | 17 KB (~4k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -110,7 +110,7 @@ the evidence and how to check it.
 
 ### [3D field solves and S-parameter cascades](field-solves.md)
 
-**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (9 rules, newest 2026-11-26)
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (10 rules, newest 2026-12-23)
 
 - Check in the first minutes that the port is driven
 - Trace every "Unused primitive" warning to its primitive
@@ -121,6 +121,7 @@ the evidence and how to check it.
 - When EM and circuit disagree, first change the circuit, then the EM
 - Each solved element becomes a library entry
 - Each solve takes 3-5 hours at 5 threads, so queue them
+- Solve a frozen copy of the board, and take a window's place from the plan, not from typed coordinates
 
 **[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (6 rules, newest 2026-12-15)
 
@@ -131,7 +132,7 @@ the evidence and how to check it.
 - openEMS takes every core unless told
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (5 rules, newest 2026-11-26)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (5 rules, newest 2026-12-23)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad

@@ -323,7 +323,7 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   - write the body as VRML, sized from its pads in the footprint's frame, on a copy of the board;
   - KiCad reads VRML in 0.1 inch units, with y up;
   - it draws `Box` but no `Cylinder`, so draw a barrel as a 20-sided prism (`IndexedFaceSet`) wound outward
-    (wound inward, it renders black);
+    (wound inward, it renders black), its end caps as triangles round a centre point (a 28-sided face came out with spikes);
   - use KiCad's own model where one of the same shape exists (Amphenol 132134 for a 4-post vertical SMA). Never use
     one of another size: the library's only FMC model is the 10-row HPC, not the 4-row LPC;
   - render with a transparent background and crop to the alpha channel;

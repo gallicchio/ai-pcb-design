@@ -124,6 +124,14 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   mouse holes. The chain dives to In2 under the wall. (DroneChirp-TXR rev B, 2026-11-23)
 - **Fence only the microwave lines.** Every "50 ohm" net was fenced, the trigger and reference jacks' among them: a
   via every 1.2 mm across the middle of the board, on every layer, for pulses under 1 GHz. (CostasLink-FMC, 2026-11-26)
+- **In a bus of switched RF lines, order the tracks by which two can be on at once, and count their vias too.** Lines of one
+  instrument, or of one port, are never both on; two of different instruments and ports can be, and what leaks between them passes
+  no switch, so the switches' isolation does not help. BenchRF's first order had two such lines side by side for 35 mm at 1.3 mm pitch:
+  -26 dB at 6 GHz (solved), where 45 dB was wanted. Reordering the same tracks, with no line longer, brought it to 7.8 mm at
+  most and the worst pair of routes to 47 dB. A first reordering that counted only the length side by side moved the worst pair from the lines to the vias:
+  two signal vias 1.3 mm apart couple about -36 dB at 6 GHz, as much as 10 mm of line. (BenchRF, 2026-12-23; solved, not measured)
+- **Ground vias between two parallel lines are worth 7 dB, not a total cure:** 3 of them over the length against 24 took the far-end coupling
+  of 35 mm from -19 to -26 dB at 6 GHz (0.32 mm lines, 1.3 mm pitch, 0.21 mm over their plane). (BenchRF, 2026-12-23; solved, not measured)
 
 ## RF connector launches
 
