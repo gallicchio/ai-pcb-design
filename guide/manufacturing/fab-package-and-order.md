@@ -316,7 +316,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     uploads, with JLCPCB's rotations and positions; `<board>_cpl_kicad_native.csv` is
     KiCad's own numbers, for reference. The names say which file goes to JLCPCB, which
     `_cpl.csv` beside `_cpl_jlc_corrected.csv` (GPSDO, Icepi) or `_cpl_native.csv` (ECP5)
-    did not. Every board in OpticsPCBs was renamed to it; a plugin's `CPL-<board>.csv`
+    did not. Every board of the time was renamed to it; a plugin's `CPL-<board>.csv`
     (SyzygyRadioDrivers) is renamed after each run.
 
 ## Fab review

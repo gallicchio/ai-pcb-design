@@ -8,7 +8,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 - [Dual-row headers, and right-angle ones above all, are worked out from geometry, never from pad numbers](mechanical.md#dual-row-and-right-angle-headers)
 - [Read the maker's drawing of every connector, whatever library its land pattern came from](mechanical.md#connector-drawings-and-footprints)
-- [No U.FL on a field connector](mechanical.md#field-rf-connectors)
+- [Prefer SMA, then MMCX, to U.FL wherever one of them fits; most of all where a cable attaches in the field](mechanical.md#field-rf-connectors)
 - [Take a mezzanine connector's orientation on the back from a board a fab has built](mechanical.md#connector-drawings-and-footprints)
 - [SMA jacks are spaced for a torque wrench, not for fingers](mechanical.md#field-rf-connectors)
 - [A mounting hole's foot is a keep-out for other nets' copper on both outer faces](mechanical.md#board-outline-holes-and-cable-room)
@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 29 | 22 KB (~5k tokens) | 2026-12-15 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 29 | 22 KB (~6k tokens) | 2026-12-22 |
 
 ## Every rule, by file and heading
 
@@ -55,9 +55,9 @@ the evidence and how to check it.
 - Gender and orientation of anything that plugs in
 - Dual-row headers, and right-angle ones above all, are worked out from geometry, never from pad numbers
 
-**[Field RF connectors](mechanical.md#field-rf-connectors)** (3 rules, newest 2026-11-26)
+**[Field RF connectors](mechanical.md#field-rf-connectors)** (3 rules, newest 2026-12-22)
 
-- Field connectors are SMA, or MMCX where an SMA truly won't fit; U.FL is bench-only
+- Prefer SMA, then MMCX, to U.FL wherever one of them fits; most of all where a cable attaches in the field
 - SMA jacks are spaced for a torque wrench, not for fingers
 - A jack used in service is an SMA even when it is not an antenna
 

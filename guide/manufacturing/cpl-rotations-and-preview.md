@@ -43,9 +43,12 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
      placements, Icepi jlcbuild).
   2. **Per-footprint correction**, taken only from a real "Confirm parts placement"
      preview. Absent from the table means nobody has looked; zero means somebody looked.
-     A prediction from the drawings is a placeholder, not a reading: CostasLink's SMAs
-     were predicted +90 from a wrong reading of the footprint's barrel direction and every
-     one needed turning in the preview.  When a part is predicted, read the footprint's
+     **A correction belongs to the footprint, not to the LCSC code.** CostasLink's SMAs were
+     given the +90 that was right for the ECP5 board, whose footprint for the same part
+     has its barrel along -y; CostasLink's has it along +x, and every one needed turning in
+     the preview. The 0 read there was then copied back to the ECP5's table, where it is
+     wrong (found 2026-12-22 by comparing the two footprints). Key the table by both.
+     A prediction from the drawings is a placeholder, not a reading.  When a part is predicted, read the footprint's
      own body outline (F.Fab) for its direction at 0, not a description of it.  The
      predictions by pin number (`footprint_check.py`'s fit of JLCPCB's drawing on ours)
      were right 32 for 32 on CostasLink rev A; the one from a description was the wrong one.
@@ -65,7 +68,8 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
 | 6-way DIP switch C54952 | +270 | Lorenz P8 |
 | 78L12 / 79L12 SOT-89 (C8615, C8626) | +180 | Lorenz P8 |
 | BNC C41416668 | +90 | Lorenz P8 |
-| Edge SMA BWSMA-KWE-Z001 C496551 | **0** | READ in JLCPCB's viewer (CostasLink rev A, 2026-10-17): at +90 all nine SMAs needed a quarter turn clockwise.  The footprint says the same: its body runs along +x at 0, as JLCPCB's drawing does.  The +90 had been predicted from a misreading of the footprint (barrel along -y), and the ECP5 build 33 note that '+0 lay along the edge' is contradicted by this reading: ECP5 re-reads its SMAs in its own preview before ordering |
+| Edge SMA BWSMA-KWE-Z001 C496551, on the EasyEDA footprint (`SMA_BWSMA-KWE-Z001`, barrel along +x at 0) | **0** | READ in JLCPCB's viewer (CostasLink rev A, 2026-10-17): at +90 all nine SMAs needed a quarter turn clockwise. Its body runs along +x at 0, as JLCPCB's drawing does |
+| The same part on KiCad's own footprint (`SMA_BAT_Wireless_BWSMA-KWE-Z001`, barrel along -y at 0) | **+90** | BUILT: ECP5-2ADC-2DAC rev A was ordered at +90 and all six barrels point off the edge (its photos, 2026-11-16); at +0 its preview showed them along the edge (build 33) |
 | 2.54 mm headers PZ254V-11-02P C492401, -03P C2937625, -06P C492405, PZ254V-12-18P C492426 | +270 | JLCPCB draws them lying along x, KiCad standing along y (ECP5 build 34; the 1x3, 1x6 and 2x9 by pin number, the 1x2 from the drawing). READ for the 1x2 and 1x3, with their 1.27 / 2.54 mm datum moves, in CostasLink rev A's preview (2026-10-17) |
 | 2835 red LED XL-2835SURC-05 C2843878 | +180, and the CPL point 2 x 0.30 mm along its axis | READ in JLCPCB's viewer (ECP5 build 34, 2026-10-08): our footprint is JLCPCB's own drawing, yet +0 showed the cathode on the anode's side |
 | 2x6 right-angle Pmod socket C22373932 | +270 | ECP5 build 33 preview showed +0 wrong (a quarter turn round); +270 from the drawings' body directions. Confirm in the next preview |
@@ -180,9 +184,9 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
     silkscreen outline shows where the barrel or the socket goes) against KiCad's
     courtyard, put the correction in the per-part table, and make the release fail on any
     part of three or more pads that has neither a prediction nor a table entry (ECP5
-    `mfg/make_fab.py` does since build 34). Not settled for the edge SMA: its row in the table
-    under "Per-footprint correction" was read right at 0 on CostasLink rev A (2026-10-17),
-    against this build 33 reading; ECP5 re-reads its SMAs in its own preview before ordering.
+    `mfg/make_fab.py` does since build 34). The edge SMA
+    reads differently on CostasLink because its footprint differs: see the table under
+    "Per-footprint correction".
   - **Every correction lives in the file, made by the script, from a source of truth** (Jason,
     2026-10-08): never nudge or turn a part in JLCPCB's viewer. "I don't want to do that every
     time I upload the BOM and CPL", and every hand fix is lost on the next upload. A preview

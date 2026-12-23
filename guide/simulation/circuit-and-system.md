@@ -70,7 +70,7 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
    - **3D discontinuities only** (launches, wide pads, a via transition): openEMS. Its results go into the circuit as S-parameter blocks.
    - **The geometry:** `bringup/layout/layout_survey.py` reads the board file for everything gates 26-32 measure.
 - **The as-laid simulation's own lessons** (CostasLink rev A, `sim/aslaid/REPORT.md`):
-  - **Count the pads' capacitance on a thin dielectric.** An 0402 pad 0.21 mm over its plane is about 0.08 pF (not settled: "Pad capacitance to the plane" in `guide/rf/lines-launches-and-layout.md` has 0.102 pF per 0402 pad at the same height, solved on DroneChirp). Eight DC blocks, the shunts and the tees on rev A's receive chain cost about 2 dB at 5.8 GHz and 8 dB at 5.0, through gain blocks with a poor match. Void the plane under RF passives' pads, or use 0201 parts and fewer series parts.
+  - **Count the pads' capacitance on a thin dielectric.** An 0402 pad 0.21 mm over its plane is about 0.08 pF by the parallel-plate estimate, and 0.102 pF by DroneChirp's field solve, which is the one to use ("Pad capacitance to the plane", `guide/rf/lines-launches-and-layout.md`). Eight DC blocks, the shunts and the tees on rev A's receive chain cost about 2 dB at 5.8 GHz and 8 dB at 5.0, through gain blocks with a poor match. Void the plane under RF passives' pads, or use 0201 parts and fewer series parts.
   - **Take a CPWG's width from a field solver, not a closed form.** Rev A's lines are 53.7 Ω by a 2D finite-difference solve, where the closed form gave 49.8. Its couplers' quarter wave came out at 5.97 GHz, not 5.8, because the even and odd modes' εeff (3.20 / 2.73) were never computed.
   - **Find where a vendor's S-parameters are referenced.** A gain block's table is often measured at its evaluation board's SMAs, launches and lines included. It is not the pins.
   - **Fit at most one parameter, and say which.** Rev A's model matched the bench after one fit (C102's ground return, 0.14 nH extracted, 0.59 nH fitted). A model with several free parasitics fits anything and predicts nothing.
@@ -168,7 +168,7 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   its gains.** The Halloween board's levitation loop held the bat at the first tuning,
   but with 0.6 A rms of chatter (1.4 W) from Hall-sensor noise through the derivative
   term. Averaging the ADC and a lower bandwidth took it to 20 mA rms (1 mW) with the
-  same catch range (`halloween1/sim/physics/levitation_loop.py`).
+  same catch range (`OWLternatingCurrent/sim/physics/levitation_loop.py`).
 - **Put the bench on the model before quoting a number in a handbook.** (op-amp board bring-up plan, 2026-11-15)
   - The simulated bench's board is the SPICE deck that designed the board, plus what a student hangs on it: a metre of
     coax (100 pF) and a scope's 1 Mohm and 15 pF on the output, 50 ohm behind the generator, a meter's 10 Mohm, a x10

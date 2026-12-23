@@ -75,7 +75,7 @@ the evidence and how to check it.
 - Check a PTC's hold current derated to its real temperature against the peak draw, warm-up included
 - Check each load's pin voltage at the regulator's tolerance corners against its datasheet range,
 - Late power fixes must not disturb other nets' copper
-- Put two vias at every layer change on a trunk
+- Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 
 **[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (4 rules)

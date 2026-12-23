@@ -6,7 +6,7 @@ it, and is free to write something better. Nothing here is obligatory. The catal
 2026-12-22 by reading the repositories, not by running them: try a tool before trusting it.
 
 Paths are written `Repository/path/file.py`. The repositories are expected to be cloned beside
-this one; the public ones are at `https://github.com/gallicchio/<Repository>`. The boards are
+this one; all those cited are public at `https://github.com/gallicchio/<Repository>`. The boards are
 described in [../boards/README.md](../boards/README.md). When a board improves a tool, move its
 pointer here and say what improved ([MAINTAINING.md](../MAINTAINING.md)).
 
@@ -49,8 +49,8 @@ are TXR's release candidates.
   `sim/` are byte-identical, but for a few per-board ones. Rows cite TXR. `gen/`, `mech/`,
   `firmware/` and the routing scripts differ.
 - **Split between repositories, and needing a merge:**
-  - `kisch.py`: FMC's (2026-12-10) adds sheet pins; meteor-passive-radar's (12-15, not yet
-    public) has a mirrored-field fix; neither has both.
+  - `kisch.py`: FMC's (2026-12-10) adds sheet pins; meteor-passive-radar's (12-15,
+    private) has a mirrored-field fix; neither has both.
   - `footprint_check.py`: TXR (12-18), FMC (12-08) and GPiBridge (11-21, adds slots) have
     not been compared with each other.
   - `jlc_rotation.py`: one method, but each copy's correction table holds its own board's
@@ -238,8 +238,8 @@ the wrong rail and its D+ and D- swapped, and it reproduces both faults.
   changes polarity between connector and chip, on joined rails and on diodes across rails,
   with do-not-fit parts fitted and not.
 - **A board's table** holds `RAILS` (derived from their source), `PARTS` (each pin's name,
-  range and quoted datasheet line), `PAIRS`, `PASSTHRU` and `DNP`. Example tables for four
-  public boards show the form, with the connector checks for the same boards.
+  range and quoted datasheet line), `PAIRS`, `PASSTHRU` and `DNP`. Example tables for five
+  public boards show the form, ECP5-2ADC-2DAC's among them, with connector checks for four.
 - **Two briefs** tell an auditing agent how to work: one for this audit, one for checking
   connectors against the standard's drawing from the placed pads, which is how the mirrored
   Pmod sockets were found.

@@ -9,9 +9,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   real time range of the work. Put decision tables **in the response**, not only in a
   README. Responses show the renders as they were then, so the next prompt makes sense;
   include images only when they changed (Lorenz P7, P8).
-  - The log lives in the board's own directory (`OpticsPCBs/<board>/CLAUDE_CODE_CHAT.md`),
-    never at the repository's top level. A conversation belongs to its board, not to
-    OpticsPCBs as a whole. CostasLink's first response was written to the top level and
+  - The log lives with its board: `CLAUDE_CODE_CHAT.md` at the top of the board's own
+    repository or, in a repository that holds several boards (as OpticsPCBs did), in the
+    board's directory, never at the shared top level. A conversation belongs to its board. CostasLink's first response was written to the top level and
     had to be moved into the board's log (Jason, 2026-10-10: "They are specific to the
     project or the board, not OpticsPCBs as a whole").
 - **Questions.** Ask in the chat and in a temporary `QUESTIONS.md`; he answers in

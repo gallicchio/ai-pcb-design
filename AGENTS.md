@@ -80,6 +80,17 @@ as not yet tried on a board; version-bound facts name the version (KiCad 10.0.x,
 that, **and change the rule in the same session** so the next agent starts from there:
 [MAINTAINING.md](MAINTAINING.md).
 
+**Weigh a rule by what it records.** Where it records a fault or physics (a dead port, a stopped
+order, a hot via), break it only with evidence that its reason does not apply. Where it records
+what the owner prefers (connectors, labels, documents), it is a strong default, not a law: on a
+board where it costs too much, take the exception, write the reason in the board's log and tell
+him. U.FL connectors are the example: disliked, and accepted where nothing larger fits.
+
+**Paths.** `guide/...` and `tools/pin_audit/...` are here. Any other path or list in a rule
+(`tools/x.py`, `gen/...`, `REVB 14`) is in the repository of the board the rule cites. Many boards
+began in a shared private repository, OpticsPCBs, and now have their own; read
+`OpticsPCBs/<board>/...` as `<board>/...`.
+
 Citations such as "(ECP5 P31)" or "(GPSDO r29)" name the board and the prompt or round in its
 log that taught the lesson; [boards/README.md](boards/README.md) lists the boards and the short names.
 "(Rosenberg)" is Hans Rosenberg's *Electronic Product Development Checklist*, version 5 (2025).

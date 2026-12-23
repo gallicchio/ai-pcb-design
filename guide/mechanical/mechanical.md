@@ -178,12 +178,15 @@
 
 ## Field RF connectors
 
-- **Field connectors are SMA, or MMCX where an SMA truly won't fit; U.FL is bench-only** (Jason, 2026-11-25, "No
-  U.FL on a field connector": "U.FL cannot be something for in the field, only for bench debugging and only if
-  there's really absolutely no room for anything else.")
+- **Prefer SMA, then MMCX, to U.FL wherever one of them fits; most of all where a cable attaches in the field**
+  (Jason, 2026-11-25: "U.FL cannot be something for in the field, only for bench debugging and only if there's
+  really absolutely no room for anything else."). It is a strong preference, not a ban (Jason, 2026-12-22: "a
+  strong preference against U.FL in cases where MMCX or SMA connectors can fit. On extremely space-constrained
+  boards, I'd accept U.FL.").
   - Any connector a cable attaches to outside the lab (antenna, GNSS, reference, RF out) is SMA, or MMCX where an
-    SMA truly cannot fit.
-  - U.FL is for a bench test point with no room for an MMCX, and each one gets its reason written down.
+    SMA will not fit.
+  - U.FL is for a board, or a bench test point, with no room for an MMCX. Write down the reason for each one, and
+    tell him. It is rated for 30 matings, and it lets go when a cable is pulled.
   - Check the harness list for U.FL before release.
   - DroneChirp's GNSS inputs use JLCPCB's stocked BWSMA-KWE-Z001. (DroneChirp, DroneChirp-TXR and
     DroneChirp-ECP5, 2026-11-25 and 2026-11-26)
@@ -194,8 +197,8 @@
   turn past the board. At most two rows, so that every jack has an open side. Rev A's 11 mm "for the nuts and
   fingers" is too close. The generator refuses a board that breaks it (CostasLink-FMC gen/board.py verify_jacks).
 - **A jack used in service is an SMA even when it is not an antenna** (the same prompts): detector inputs, trigger
-  outputs, reference and 1 pps. Only bench monitors are MMCX; a jack in service is one only where an SMA truly cannot
-  fit ("Field connectors are SMA, or MMCX where an SMA truly won't fit; U.FL is bench-only"). Ask what each jack
+  outputs, reference and 1 pps. Only bench monitors are MMCX; a jack in service is one only where an SMA will not
+  fit ("Prefer SMA, then MMCX, to U.FL wherever one of them fits"). Ask what each jack
   is for before shrinking it. (CostasLink-FMC)
 
 ## Board outline, holes and cable room

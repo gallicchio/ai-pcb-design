@@ -23,11 +23,11 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 
 - **The 0.29 mm / 0.25 mm CPWG is 52.9 ohm as built,** not the closed form's 50. Effective permittivity is 3.15 on the
   outer layers (3.00-3.30 by width) and 4.40 for In2 stripline. (DroneChirp, 2026-11-26)
-- **Pad capacitance to the plane:** 0.102 pF per 0402 pad, 0.222 pF per 0603 pad. That was 1.36-1.47 times the
+- **Pad capacitance to the plane:** 0.102 pF per 0402 pad (0.54 × 0.64 mm), 0.222 pF per 0603 pad: openEMS, In1
+  0.21 mm below, the ground pour 0.25 mm off, mask on. That was 1.36-1.47 times the
   assumed values, and it pulled a 5 Gb/s stub section's stop-band resonances from 10.7 to about 10 GHz.
-  Not settled: "On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line" has 0.08 pF for
-  an 0402's 0.56 × 0.62 mm pad at the same height, and "Judge each element in the band its signal uses" about
-  0.08 pF for a tap's 0402; no board here has decided between them. (DroneChirp, 2026-11-26)
+  Use these. The 0.075-0.08 pF quoted elsewhere is a parallel plate times 1.2, which leaves out the pour beside
+  the pad. (DroneChirp, 2026-11-26)
 - **Open stubs lose about 0.2 dB more at the band top than a lossless circuit model says** (an effective tan d of
   0.018). Put that loss into every post-layout model. (DroneChirp, 2026-11-26)
 - **A tile's RF rules belong in the generator, not in each tile.**  A wire of one width (0.29 mm on JLC04161H-7628)
@@ -239,10 +239,10 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 - **On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line.** An 0402's 0.56 × 0.62 mm pad
   over In1 at 0.21 mm is 0.08 pF; the pads cost each CostasLink-FMC chain about 1.2 dB at 5.8 GHz. Relief windows in
   In1 under all 82 of them, with no In2 track under a window, took back about half a dB in each.
-  Not settled: "Pad capacitance to the plane" has 0.102 pF per 0402 pad from DroneChirp's solves at the same
-  0.21 mm, with no pad size given; no board here has decided between the two figures. (CostasLink-FMC, 2026-11-26)
-- **Judge each element in the band its signal uses** (section 7). For example, a resistive tap's 0402 on the line
-  adds about 0.08 pF (not settled against the 0.102 pF per 0402 pad of "Pad capacitance to the plane"). It passes
+  (The 0.08 pF is a parallel plate times 1.2; a field solve gives 0.102 pF, so the real cost is higher: "Pad
+  capacitance to the plane".) (CostasLink-FMC, 2026-11-26)
+- **Judge each element in the band its signal uses.** For example, a resistive tap's 0402 on the line
+  adds about 0.08 pF (0.102 pF by field solve: "Pad capacitance to the plane"). It passes
   20 dB in a 1.875 GHz band, but 25 dB at 6 GHz would need under 0.03 pF. (DroneChirp, 2026-11-26)
 - **A tap's pad on its line beats any branch.** Two taps sharing a 2.66 mm branch cost 1.06 dB in band and gave 8 dB
   return loss at 6 GHz. With each pad on the line: 0.30-0.35 dB and 22 dB. (DroneChirp, 2026-11-26)

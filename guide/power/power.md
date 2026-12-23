@@ -51,10 +51,10 @@ standards and app notes, with the arithmetic checked.
   25 mΩ: 75 mV and 0.23 W at 3 A. Count the squares of every high-current path, its
   ground return included (Rosenberg).
 - **Vias carry about 1 A each** (0.3 mm drill, for a 10 °C rise): use an array at every
-  power layer change (at least four for 3 A), and thermal vias under hot parts. Not
-  settled: "Put two vias at every layer change on a trunk" (DroneChirp, 2026-11-26) put
-  two on trunks of 1.8-2.9 A, where this count gives three or four; no board here has
-  decided between them.
+  power layer change (at least four for 3 A), and thermal vias under hot parts.
+  DroneChirp-TXR's limits say the same: at most 1.0 A a via (0.25 mm drill), two or more
+  at 1 A, three or more at 2 A. Single vias at 1.6 A in its heater feed came out at 57-79 °C
+  in simulation at the trip current (2026-11-26).
 - **Connectors:** check the rating of the exact part. Barrel jacks run from 1 A to 5 A
   and more; 2.54 mm headers about 3 A a pin; screw terminals by their datasheet.
 - **Copper weight:** order 2 oz outer copper when a coil or power path needs the
@@ -152,8 +152,8 @@ standards and app notes, with the arithmetic checked.
   after routing walled in 10 nets the board had joined, a heater link among them. The causes: a site finder that
   treated non-GND signal and heater tracks as soft, and wide trunks laid through slow-net corridors. Add capacity
   after the import in free cells only, and import-test each candidate for dropped non-power nets before launching. (DroneChirp, 2026-11-26)
-- **Put two vias at every layer change on a trunk.** A single via carrying 1.8-2.9 A is a hot spot and a drop. Not
-  settled: "Vias carry about 1 A each" asks for at least four at 3 A; no board here has decided between them. (DroneChirp, 2026-11-26)
+- **Put at least two vias at every layer change on a trunk.** A single via carrying 1.8-2.9 A is a hot spot and a
+  drop. Two is the floor; the count comes from "Vias carry about 1 A each", so three at 2 A and four at 3 A. (DroneChirp, 2026-11-26)
 - **Check each rail's continuity on the planned board.** Two vias placed later split a narrow pour bar, leaving a whole
   branch of a flip-flop supply open. KiCad's unrouted list shows it. (DroneChirp, 2026-11-26)
 
