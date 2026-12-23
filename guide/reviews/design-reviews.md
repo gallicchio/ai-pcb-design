@@ -213,7 +213,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   - **Which outside reviewers, and how** (Jason asked for this to be written here, 2026-12-16, after
     CostasLink-FMC's round 1; the grading is that project's `design-reviews/EVALUATION.md`):
     - For other boards: run GPT-6.3 Astra first, and add Kimi K3.1 Pro or Grok 4.7 if the budget allows.
-    - Run two at a time, and check the remaining credits before starting.
+    - Run two at a time, and check the remaining credits before starting. `/usage` shows the plan's credits only. When several boards'
+      sessions review in the same days they spend one account: agree on a total and a cap for each run first (three boards, 2026-12-23).
     - The brief tells each reviewer to write every finding into its report as soon as it is verified.
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
@@ -224,15 +225,20 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       he enters it at github.com/login/device in any browser. The token stays in `~/.copilot/`.
     - **The sandbox** (`--sandbox`, bubblewrap) is set once in `~/.copilot/settings.json`, through
       `copilot config`:
-      - `sandbox.userPolicy.filesystem.readonlyPaths`: the project's real path behind any symlink
-        (a project directory may be a symlink onto another disk), its sibling boards, and every tool's
-        install: KiCad, micromamba, openEMS (whose `libCSXCAD.so` the em Python loads),
-        oss-cad-suite, Xilinx, and `~/.config/kicad`. Everything else is read-only too; only the
-        working directory and the temp directory can be written.
+      - **Name the project's real path and its `.git` in `sandbox.userPolicy.filesystem.readonlyPaths`, each on its own line.**
+        Copilot (1.0.128 and 1.0.129) makes the tree that holds the working directory writable, and its `.git`. Only an entry with
+        exactly that real path, behind any symlink, overrides it; a read-only parent (`~/pcbs`) does not. On BenchRF, with the
+        parent listed, a test run wrote in the main tree, and with the tree listed it still wrote in `.git`. (BenchRF, 2026-12-23)
+      - Also read-only there: the sibling boards and every tool's install: KiCad, micromamba, openEMS (whose
+        `libCSXCAD.so` the em Python loads), oss-cad-suite, Xilinx, `~/.config/kicad`, and `/usr/include` for host compiles
+        (without it BenchRF's firmware tests stopped at `ctype.h`).
+      - The launcher checks: BenchRF's `design_reviews/start_reviewer.sh` refuses to start when an entry is missing.
       - `network.allowOutbound` false: on that workstation, AppArmor
         (`kernel.apparmor_restrict_unprivileged_userns=1`) stops `unshare --user --net`, even with
-        slirp4netns, so the sandbox cannot start a network. Copilot's own web tool still works,
-        because it runs outside the sandbox.
+        slirp4netns, so the sandbox cannot start a network. **Copilot's own web tool is refused as well**
+        ("Sandbox blocks outbound network access", in CostasLink-FMC's transcripts and again on BenchRF, 2026-12-23; this guide said
+        that it worked). So put every data sheet and design guide on disk, and have the brief say that there is no network and
+        ask for a list of what the reviewer would have looked up.
     - **Start each reviewer with `design-reviews/start_reviewer.sh <copilot model id> <Model-Version>
       [effort]`.** It makes `<date>_<Model-Version>/work/big/tmp` and the git-ignored `_runs/`. It
       sets `TMPDIR`, `MPLCONFIGDIR` and `OMP_NUM_THREADS=6`. Then it runs, from the reviewer's
@@ -252,7 +258,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       max, `grok-4.7` xhigh, `gemini-4-carbon` high. A level a model does not support is refused at
       start: try max, then xhigh, then high.
     - **Smoke-test with a cheap model first** (Claude Haiku 5.5: 0.7 credits). It must:
-      - write in its own directory, and be refused a `touch` in the main tree;
+      - write in its own directory, and be refused a `touch` in the main tree, in its `.git` and in a sibling board, and a file
+        made with the edit tool: look for the files afterwards, since a model's "refused" is only its word;
       - clone the project;
       - run the generator, KiCad, DRC and one simulation inside the sandbox.
 
