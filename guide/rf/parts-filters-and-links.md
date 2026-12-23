@@ -123,6 +123,10 @@
   output divider sits outside the loop, so each band sees the loop through Kvco / N at the VCO.  Search the stocked
   values with the open-loop model over the Kvco spread and every N in use, and keep the phase unwrapped (a margin of
   350 degrees is a wrapping bug, not a stable loop). (RF-MOD and the Icepi Pmod adapter, 2026-10-25)
+- **A modulator's carrier leaks out as soon as its chain is switched on, before any signal.** -35 dBm at 1.9 GHz (ADL5385, unadjusted) and 35 dB of gain after it put
+  0 dBm on the transmit jack; with 40 to 60 dB between the antennas that is as strong as the weakest pulse being measured. In a transponder, enable the transmit
+  chain after the last sample of the received pulse, not at detection, and null the carrier with a constant in the DAC. Work out what the transmitter emits when
+  it is on and silent, and compare it with the receiver's smallest signal. (a private radar receiver board, 2026-12-23, calculated, not yet measured)
 - **Before spending cells on a splitter, look for the output the chip already has.**  Two RF-MOD tiles were resistive
   splitters (two cells each, 6 dB lost) while each MAX2871's complementary output, RFOUTA-, sat terminated in 51 ohm.
   Brought to its own jack it is a second LO at full power, 180 degrees from the first.  A part the student can buy as a

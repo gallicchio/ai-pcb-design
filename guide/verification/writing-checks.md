@@ -114,6 +114,9 @@
     through a resistor, to this net" caught all ten in a second. (BenchRF design review, `tools/straps_check.py`, 2026-12-23)
   - **Read the planted copy back, and run an untouched copy as the control.** Twice the planting was wrong and the result looked
     right: a moved settings file made every case "caught", and a careless edit dropped pins instead of moving them. (the same review)
+  - **Plant exchanged bus lines, turned diodes and MOSFETs, and wrong feedback resistors.** Supply-pin and pair checks passed eight such faults of twelve: two DAC
+    bits, a memory line, TDI with TDO, a 5 V regulator set to 6.8 V, the catch diode, the input MOSFET. One table of "this pin, on this net" from the data sheets'
+    pin tables, and one line of arithmetic a regulator, caught all but a chip on the wrong rail inside its own range. (a private radar receiver board, 2026-12-23, `tools/check_values.py`)
 - **"Every jack can reach every jack" does not check a switch matrix: compare every throw with the firmware's table.** Two trunk lines swapped at one
   switch left all 32 routes possible, each through the other's throw, and the path walk passed it. Walking the board file and holding each of
   the 208 throws and 104 control lines against the table the firmware is built with caught it. Plant such a swap in a copy of the board before

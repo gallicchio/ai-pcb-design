@@ -84,6 +84,15 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   assembly minimum. A 2 x 3 panel of a small two-sided board makes the smallest order 30 boards, 12 of them
   assembled, and every stock and cost line must count boards from panels. (GPiBridge rev B, 2026-11-21)
 
+- **Compare what stands off the board's edges with where the notes put the rails.** The notes of the board before said "rails on the long edges"; the new board
+  had two right-angle SMA jacks 7.5 mm over one of them. List every body past the outline by edge, choose the rails from that list, or write in the
+  assembly remark which jacks go in after the rail is off. (a private radar receiver board, 2026-12-23, found in the author's review)
+- **Every sentence of the notes that describes the board comes from the board file.** A fixed sentence announced "long mask openings" over the RF lines; the layout had
+  given them up before and the mask layer held only the fiducials. A fab engineer stops such an order with a question. (the same board)
+- **Make the whole order package while the board is on hold, under names that cannot be uploaded by mistake.** While a hold file stands, the release script writes to
+  `mfg/draft/`, puts DRAFT_DO_NOT_ORDER in every file name and heads the notes with the reason. Rotations, stock and cost were then settled before the last blocker
+  was, and four faults came out of it. (the same board)
+
 ## Through-hole and hand-soldered parts
 
 - **Nothing hand-soldered, except a host socket that costs more than a few dollars to

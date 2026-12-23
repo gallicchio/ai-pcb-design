@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 72 | 36 KB (~9k tokens) | 2026-12-23 |
+| [kicad.md](kicad.md) | KiCad 10 | 73 | 37 KB (~9k tokens) | 2026-12-23 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -45,10 +45,11 @@ the evidence and how to check it.
 
 ### [KiCad 10](kicad.md)
 
-**[Running KiCad and its Python](kicad.md#running-kicad-and-its-python)** (5 rules)
+**[Running KiCad and its Python](kicad.md#running-kicad-and-its-python)** (6 rules, newest 2026-12-23)
 
 - KiCad's Python has no numpy
 - Running KiCad: On the owner's workstation the AppImage is `~/.local/bin/kicad-10.0.6-x86_64.AppImage` (`kicad-cli` is a subcommand)
+- Two KiCad AppImages started together in one `TMPDIR` mount over each other, and one waits forever
 - The GUI under Wayland
 - Let an explicit tool path win, and check the version of one found on PATH
 - The AppImage does not ship every 3D model its footprints name

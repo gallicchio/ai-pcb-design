@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 64 | 36 KB (~9k tokens) | 2026-12-23 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 61 | 28 KB (~7k tokens) | 2026-12-23 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 62 | 29 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -165,10 +165,11 @@ the evidence and how to check it.
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
-**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (5 rules, newest 2026-12-23)
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (6 rules, newest 2026-12-23)
 
 - A synthesizer's stated output power belongs to its stated load
 - A synthesizer loop filter for two bands at once
+- A modulator's carrier leaks out as soon as its chain is switched on, before any signal
 - Before spending cells on a splitter, look for the output the chip already has
 - Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it
 - An unused differential output of a synthesizer is tied to its supply

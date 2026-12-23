@@ -187,6 +187,11 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
     `mfg/make_fab.py` does since build 34). The edge SMA
     reads differently on CostasLink because its footprint differs: see the table under
     "Per-footprint correction".
+  - **"Two pads and a tab" is not an unpolarized part.** The release refused parts of three or more pads without a prediction, but counted a TO-252 and a
+    SOT-89 as two-pad parts and sent both at KiCad's angle in silence. Ask for a prediction or a table entry for every part except a named list of
+    footprints that look the same after half a turn. (a private radar receiver board, 2026-12-23, found in the author's review; `mfg/make_fab.py`)
+  - **Compute the preview for both sides.** The check covered the top alone; 217 of 795 placements were on the back, where the mirror makes a wrong angle
+    likeliest. (the same board)
   - **Every correction lives in the file, made by the script, from a source of truth** (Jason,
     2026-10-08): never nudge or turn a part in JLCPCB's viewer. "I don't want to do that every
     time I upload the BOM and CPL", and every hand fix is lost on the next upload. A preview

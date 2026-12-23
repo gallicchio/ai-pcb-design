@@ -10,6 +10,9 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
   (`kicad-cli` is a subcommand). An extracted copy is at `~/.local/kicad10/AppDir`. Run
   its Python as `AppDir/AppRun python3.11 script.py`: calling `usr/bin/python3.11`
   directly with `LD_LIBRARY_PATH` set segfaults on `import pcbnew` (10.0.6).
+- **Two KiCad AppImages started together in one `TMPDIR` mount over each other, and one waits forever.** The mount's name is the same every time
+  (`.mount_kicadremp...`), so a script that reads the program's output never sees its end. Use the unpacked copy's `usr/bin/kicad-cli` in scripts, or give each
+  run its own `TMPDIR`. (KiCad 10.0.7, a private radar receiver board, 2026-12-23)
 - **The GUI under Wayland** (no middle-drag, layers not repainting until a zoom): it is
   the native Wayland canvas, not the file. Open boards with a `kicad-gui.sh` that sets
   `GDK_BACKEND=x11`.

@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 29 | 23 KB (~6k tokens) | 2026-12-23 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 30 | 23 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -39,9 +39,10 @@ the evidence and how to check it.
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
-**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (8 rules, newest 2026-12-23)
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (9 rules, newest 2026-12-23)
 
 - Check footprints at 1:1
+- A square pin needs a hole for its diagonal
 - A connector's pad row faces the way its rotation says, not the way its name suggests
 - Connectors point out: Check the 3D render, not the footprint's rotation (ECP5 P2: an RJ45 faced into the board; Icepi P16: SMAs sideways)
 - Flush at the edge, or a little past it

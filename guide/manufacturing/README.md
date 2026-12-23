@@ -34,8 +34,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 28 KB (~7k tokens) | 2026-12-22 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 29 | 28 KB (~7k tokens) | 2026-12-23 |
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 29 KB (~7k tokens) | 2026-12-23 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 32 | 29 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -66,7 +66,7 @@ the evidence and how to check it.
 - JLCPCB's LED drawings: the polarity mark decides, never the pad numbers
 - Rotation corrections read on top do not cover the back
 
-**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (3 rules, newest 2026-12-08)
+**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (3 rules, newest 2026-12-23)
 
 - Predict the corrections from JLCPCB's own drawings
 - Preview checkerboards: JLCPCB's preview shows an "unknown part" checkerboard where their library has no drawing, so those rotations cannot be read there
@@ -89,10 +89,13 @@ the evidence and how to check it.
 - Paste: check the paste layer
 - A library footprint can be right in copper and wrong in paste
 
-**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (2 rules, newest 2026-11-21)
+**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (5 rules, newest 2026-12-23)
 
 - Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm
 - JLCPCB counts panels, not boards
+- Compare what stands off the board's edges with where the notes put the rails
+- Every sentence of the notes that describes the board comes from the board file
+- Make the whole order package while the board is on hold, under names that cannot be uploaded by mistake
 
 **[Through-hole and hand-soldered parts](fab-package-and-order.md#through-hole-and-hand-soldered-parts)** (2 rules, newest 2026-12-22)
 

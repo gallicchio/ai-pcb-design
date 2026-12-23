@@ -5,6 +5,9 @@
 - **Check footprints at 1:1:** print the placed board at 1:1 (measure the outline with a
   ruler) and lay the real parts on it: the idiot-proof check for anything Jason buys in
   hand, especially connectors and mechanical parts. Ribbon cables mirror (Rosenberg).
+- **A square pin needs a hole for its diagonal.** A pluggable terminal's 0.8 mm square pins are 1.13 mm corner to corner; the library's 1.2 mm hole for a similar maker's
+  part leaves 0.03 mm a side after plating, and the drawing asks for 1.4 mm. Read the hole off the drawing of the part you buy, not off the footprint's name.
+  (a private radar receiver board, 2026-12-23, found in the author's review)
 - **A connector's pad row faces the way its rotation says, not the way its name suggests**: the HRO
   USB-C at rot 270 faces -x (GPiBridge's left edge); on a right edge it is rot 90.  Turned the wrong way
   its pads lie past the board edge, outside the routing grid, and the ground fan-out divides by zero.
