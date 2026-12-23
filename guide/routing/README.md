@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 28 | 16 KB (~4k tokens) | 2026-12-16 |
+| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 30 | 17 KB (~4k tokens) | 2026-12-23 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 50 | 27 KB (~7k tokens) | 2026-12-23 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-23 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 61 | 40 KB (~10k tokens) | 2026-12-23 |
@@ -51,7 +51,7 @@ the evidence and how to check it.
 
 ### [Tidy passes and checks on routed copper](cleanup-and-checks.md)
 
-**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (17 rules, newest 2026-12-16)
+**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (19 rules, newest 2026-12-23)
 
 - A radius-0 cell query on a line laid at pad coordinates finds no cell at all
 - Join a track that ends inside its own via, off the via's centre, to the centre
@@ -65,6 +65,8 @@ the evidence and how to check it.
 - Merging duplicates by a key of their position removes BOTH of two items at one point
 - A router can leave two vias of one net with their holes overlapping
 - A cleanup pass must not reshape frozen copper
+- Check every copy of a repeated block after routing, not one of each kind
+- A power lane is closed by a row of vias, each of which was allowed,
 - Read DRC's "unconnected" between two zones of one net as a pad joined to nothing, and find the pad
 - A clean-up pass must judge copper by its full width, as the router did
 - A via KiCad calls dangling may be the one joint between two items on its layer

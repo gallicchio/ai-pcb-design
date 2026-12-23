@@ -222,5 +222,13 @@
   - **To change the word:** write both ports while the latch holds, then release it. Otherwise a mixed word passes
     for about 90 us: stepping 511 to 512 passed 767.
 - **Leave the expander's pins as inputs at power-up (0xFF),** so nothing drives the part until firmware enables it. (DroneChirp-ECP5, 2026-11-26)
+- **"Off" must not hang on the bus that may have failed.** With its expander silent, an "off" command answered with an
+  error, the output stayed at 12 V, and the firmware's own table said OFF. When the write fails, pull the hardware line that
+  resets every expander, before the command answers. Ask a simulated board for it: make each chip on the bus go silent and
+  give every "off" again. (BenchPower, 2026-12-23)
+- **A limit kept in a chip's register has to be looked at again.** A current monitor that lost its registers read on
+  and stopped nothing, and the two that guard the whole board could be missing at power-up without a word. Compare the
+  configuration and the limit of each in turn, for ever, and switch nothing on while a shared guard does not answer. Do
+  not read a latched alarm's register for it: that read clears the alarm. (BenchPower, 2026-12-23)
 - **Test the write order in a host model** of the expander and the part, and check that breaking the order fails the
   test. (DroneChirp-ECP5, 2026-11-26)

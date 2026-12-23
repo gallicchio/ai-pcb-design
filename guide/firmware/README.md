@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 36 | 19 KB (~5k tokens) | 2026-12-23 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 38 | 20 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -91,9 +91,11 @@ the evidence and how to check it.
 - A safety check that runs only between transfers is not one
 - A rail-good gate must use readings taken after the rail came back
 
-**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (3 rules, newest 2026-11-26)
+**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (5 rules, newest 2026-12-23)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
+- "Off" must not hang on the bus that may have failed
+- A limit kept in a chip's register has to be looked at again
 - Test the write order in a host model
 <!-- index:end -->

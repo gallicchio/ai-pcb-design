@@ -79,6 +79,13 @@
     diagonal against a no-connect pad, and joined a signal's end diagonally against another net's via.
   - Once copper is planned and checked, every later pass (tidy, spread, prune) leaves it alone, or re-runs the checks
     that passed it.
+- **Check every copy of a repeated block after routing, not one of each kind.** The blocks are alike; the tracks the
+  router laid across them are not. The drop in one 12 V output of eight was solved as the example; another's 3 A went through
+  one via, 167 % of its rating, and DRC was clean. (BenchPower, 2026-12-23)
+- **A power lane is closed by a row of vias, each of which was allowed,** or parted by one signal track between a shunt and
+  its capacitor. KiCad then drops the pieces without a pad, so the gap looks 60 mm long. Refill with island removal off, and
+  print the narrowest place between the pieces with the vias and tracks there (`tools/lane_cuts.py`): those are the nets to
+  lift, and the place to bar. (BenchPower, 2026-12-23)
 - **Read DRC's "unconnected" between two zones of one net as a pad joined to nothing, and find the pad.** Three such
   lines had been on every board for two days. I took them for islands of fill and wrote a pass to stitch them. One
   was a regulator's ground pin: between its two input pins, a neighbour's fan-out vias in front of it, joined only

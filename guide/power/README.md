@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 73 | 42 KB (~11k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 74 | 43 KB (~11k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -57,7 +57,7 @@ the evidence and how to check it.
 - Size a rail's trunk by the rail's total current,
 - Check the short nets between two parts, not only the rails
 
-**[Rail current budgets](power.md#rail-current-budgets)** (8 rules, newest 2026-12-16)
+**[Rail current budgets](power.md#rail-current-budgets)** (9 rules, newest 2026-12-23)
 
 - Budget a rail in the board's worst state, not its working one
 - A part's maximum supply against the rail's tolerance, not its nominal
@@ -65,6 +65,7 @@ the evidence and how to check it.
 - Let the model compute the power tree, and expect the first total to be news
 - A DAC's internal reference at a gain of two needs a supply of twice the reference
 - An I2C expander with two supplies has an order
+- An ESD array's supply pin on a rail lets a live board feed a dead one
 - An MMIC's supply minimum can sit above a "5 V" LDO
 - Set a power-good threshold at the tolerance corners, not at the nominal
 

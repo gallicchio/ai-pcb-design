@@ -112,6 +112,11 @@ standards and app notes, with the arithmetic checked.
   On a mezzanine the carrier's auxiliary 3.3 V (and its I2C) is up long before the module's own rails, so a
   stuck SDA would also have hidden the identity EEPROM and left a ZCU102 unable to set VADJ. A hot-swap buffer
   (TCA4307) on the always-on rail, enabled by the module's logic rail, with the expanders wholly on that rail. (CostasLink-FMC, 2026-11-25)
+- **An ESD array's supply pin on a rail lets a live board feed a dead one.** On a debug or sensor socket the array's
+  steering diode leads from the other board's driven pin straight into the unpowered 3.3 V rail. Where the lines have no
+  resistance before the array, leave that pin open (the array's own Zener diode still clamps) or put the resistor on the
+  socket's side. A netlist check of back-powering knows no board beyond the connector: give it one, at the most a board may
+  put on each signal pin. (BenchPower, 2026-12-23)
 - **An MMIC's supply minimum can sit above a "5 V" LDO.** The PMA3-83LN+ wants 5.0 to 6.0 V; a 4.98 V low-noise
   rail is below it. They run from the 5.5 V switcher bus through beads. Read the minimum, not the nominal. (CostasLink-FMC, 2026-11-25)
 - **Set a power-good threshold at the tolerance corners, not at the nominal.** Each TPS7A94's PG was set at 94.7 %
