@@ -216,7 +216,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   - **Which outside reviewers, and how** (Jason asked for this to be written here, 2026-12-16, after
     CostasLink-FMC's round 1; the grading is that project's `design-reviews/EVALUATION.md`):
     - For other boards: run GPT-6.3 Astra first, and add Kimi K3.1 Pro or Grok 4.7 if the budget allows.
-    - Run two at a time, and check the remaining credits before starting. `/usage` shows the plan's credits only. When several boards'
+    - Run two at a time, and check the remaining credits before starting. `/usage` shows the plan's credits only. **The budget on GitHub's page is not
+      the only limit:** GitHub has its own, undisclosed one on unpaid additional usage. Three runs stopped at $120.77 of a $500 budget with "You've reached your
+      additional usage limit"; the owner pays what has accrued to go on, or upgrades. A stopped run goes on with `copilot --resume` (three boards, 2026-12-23). When several boards'
       sessions review in the same days they spend one account: agree on a total and a cap for each run first (three boards, 2026-12-23).
     - The brief tells each reviewer to write every finding into its report as soon as it is verified.
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
