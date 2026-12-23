@@ -196,6 +196,7 @@
   neighbour's cable nut 4.6 mm: 16 mm centre to centre between vertical jacks, 14 mm along an edge where the nuts
   turn past the board. At most two rows, so that every jack has an open side. Rev A's 11 mm "for the nuts and
   fingers" is too close. The generator refuses a board that breaks it (CostasLink-FMC gen/board.py verify_jacks).
+  A strong preference, not a law (Jason, 2026-12-22; "Weigh a rule by what it records" in `AGENTS.md`): closer is acceptable on a very tight board.
 - **A jack used in service is an SMA even when it is not an antenna** (the same prompts): detector inputs, trigger
   outputs, reference and 1 pps. Only bench monitors are MMCX; a jack in service is one only where an SMA will not
   fit ("Prefer SMA, then MMCX, to U.FL wherever one of them fits"). Ask what each jack

@@ -82,9 +82,11 @@ that, **and change the rule in the same session** so the next agent starts from 
 
 **Weigh a rule by what it records.** Where it records a fault or physics (a dead port, a stopped
 order, a hot via), break it only with evidence that its reason does not apply. Where it records
-what the owner prefers (connectors, labels, documents), it is a strong default, not a law: on a
-board where it costs too much, take the exception, write the reason in the board's log and tell
-him. U.FL connectors are the example: disliked, and accepted where nothing larger fits.
+what the owner prefers, it is a strong default, not a law. Break it when the board is very tight,
+or when squeezing out the last bit of performance or the last penny of cost; write the reason in
+the board's log and tell him. He has named these as preferences (2026-12-22): SMA or MMCX over
+U.FL, SMA jacks spaced for a torque wrench, a jack at every test point, JLCPCB soldering
+everything, and every header pin labelled beside itself.
 
 **Paths.** `guide/...` and `tools/pin_audit/...` are here. Any other path or list in a rule
 (`tools/x.py`, `gen/...`, `REVB 14`) is in the repository of the board the rule cites. Many boards

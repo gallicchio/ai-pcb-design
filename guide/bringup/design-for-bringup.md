@@ -135,6 +135,8 @@
   ("If they are there for brief, one off probing, they can stay as pads. If I would have
   to hold something for more than a few seconds, make them U.FL."): the hold-time test
   now only decides MMCX against U.FL where space is tight, never jack against pad.
+  A strong preference, not a law (Jason, 2026-12-22; "Weigh a rule by what it records" in `AGENTS.md`): on a very tight or very
+  cheap board a pad will do.
   - And anything a computer-controlled instrument will log is a jack even when a meter
     would do (CostasLink Prompt 35: the lock detects, the switch control, the log amp and
     the seven rails went from pads to U.FL / MMCX, the rails' pads kept "at least in

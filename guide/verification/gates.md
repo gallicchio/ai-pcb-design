@@ -176,8 +176,10 @@ numbers: they follow under "Gates added on DroneChirp".
     - **Under every relief window:** ground.
     - **Its cavity modes in the band:** listed.
 30. **Stitching measured on the filled pours.**
-    - **Within 10 mm of any RF net:** no pour point more than λ/20 from a ground via (1.25 mm at 5.8 GHz in FR4).
+    - **Within 10 mm of any RF net, and along every pour's edge:** ground vias no more than λ/10 apart, so no pour point more than λ/14 from one (1.8 mm at 5.8 GHz in FR4). This fails the board.
+    - **Reported, not failed:** pour there more than λ/20 from a via (1.25 mm), the goal.
     - **Elsewhere:** no point more than λ/6 (4 mm).
+    - The limit was λ/20 until 2026-12-22, and no board is known to have met it ("Stitch the pours", `guide/rf/lines-launches-and-layout.md`).
     - Rev A: 8.6 mm near the receive chain, 20.7 mm elsewhere.
 31. **The isolation budget:** each transmitter-to-receiver path estimated in dB, written beside the receiver's dynamic range and its attenuator's range, and measured at bring-up (`guide/bringup/`).
 32. **Every RF line segment measured on the filled board**, segment by segment:

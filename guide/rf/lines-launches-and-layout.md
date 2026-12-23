@@ -15,9 +15,7 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   6 GHz), the gap constant, no right-angle corners at multi-GHz (mitre or curve them).
   Match pad widths to the line, or void the plane under wide pads (U.FL, SMA, 0603). At
   one SMA launch, SyzygyRadioDrivers measured 70 % of the power reflected and got back
-  to 20 % with four changes that cost nothing to fabricate. Not settled: "EMC"
-  (`guide/fast-digital/fast-digital.md`) stitches a pour's edges with vias at λ/20, where
-  this fence allows λ/10; no board here has decided between them.
+  to 20 % with four changes that cost nothing to fabricate.
 
 **Numbers worth carrying** (0.2104 mm of 7628 to In1; JLCPCB's mask)
 
@@ -309,12 +307,15 @@ The faults this simulation, and the gates that measure their causes, should have
     - **The numbers:** the choke-to-plane-to-choke path models 20-40 dB under the measured leak, with the wrong shape against frequency (`CostasLink-PYNQ-Z2/sim/aslaid/REPORT.md`).
     - **The lesson:** the cavity that matters is the one each island forms with its nearest ground, which may not be the plane named in the stack-up. Simulate it (step 7 of "Simulate the circuit the copper makes", `guide/simulation/circuit-and-system.md`) before calling it the path.
   - **The rule still stands:** separate islands for transmit and receive, each through its own ferrite and capacitors. A stack with the supply far from any ground would have made rev A's plane a real path. The layer under a relief window is ground, not a supply.
-- **Stitch the pours.**
-  - **Near RF:** every point within λ/20 of a ground via, which is a via grid at λ/10 (2.5 mm at 5.8 GHz in FR4).
+- **Stitch the pours: ground vias no more than λ/10 apart near RF and along every pour's edge; λ/20 is the goal.**
+  (Jason, 2026-12-22, settling three rules that disagreed.)
+  - **The limit, which fails a board:** a via grid at λ/10 within 10 mm of any RF net and along the edges of pours:
+    2.5 mm at 5.8 GHz in FR4, 6 mm at 2.4 GHz. Measured on a filled pour, no point is then more than λ/14 from a
+    ground via (1.8 mm at 5.8 GHz), the half diagonal of the grid's square.
+  - **The goal, which is reported:** no point more than λ/20 from a via (1.25 mm at 5.8 GHz). That takes a grid at
+    about λ/14 and twice the vias. Use it where there is room.
   - **Everywhere else:** within λ/6, so that no via-free patch reaches the half wave that resonates.
   - **Rev A:** its fences ran along the lines only. 43 % of the top pour round the receive chain was more than 2.5 mm from a ground via, up to 8.6 mm. Elsewhere on the board it reached 20.7 mm.
-  - **Not settled:** "EMC" (`guide/fast-digital/fast-digital.md`) stitches a pour's edges with vias at λ/20 (about 3 mm at 2.4 GHz), not at λ/10; no board here has decided between them.
-  - **The arithmetic above does not close** (noticed 2026-12-22 when this guide was assembled; arithmetic, not a board's finding). A square grid at pitch p leaves points 0.71 p from the nearest via, so a grid at λ/10 leaves pour λ/14 from a via, not λ/20; λ/10 is the pitch of a fence along a line. Holding every point within λ/20, which is what gate 30 measures (1.25 mm at 5.8 GHz), takes a square grid at about λ/14: 1.8 mm at 5.8 GHz, 4.2 mm at 2.4 GHz. Rev A's 43 % counts pour more than 2.5 mm from a via, the looser figure. Decide which one the board's gate uses before quoting either.
 - **The isolation budget is a design number.**
   - **Before the order:** estimate each path from a transmitter to a receiver: rails, plane cavities, layout coupling. Write the leak beside the weakest signal the receiver must resolve and beside its attenuator's range.
   - **On the bench:** measure it first (`guide/bringup/`).

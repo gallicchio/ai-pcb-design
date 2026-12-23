@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 57 | 30 KB (~7k tokens) | 2026-12-02 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 57 | 30 KB (~8k tokens) | 2026-12-22 |
 
 ## Every rule, by file and heading
 
@@ -60,7 +60,7 @@ the evidence and how to check it.
 - How they were placed on CostasLink-FMC (2026-11-26, `gen/jack_labels.py`)
 - Writing a limit on the board checks the circuit behind it
 
-**[Header pin labels](silkscreen.md#header-pin-labels)** (4 rules, newest 2026-11-17)
+**[Header pin labels](silkscreen.md#header-pin-labels)** (4 rules, newest 2026-12-22)
 
 - Header pins: Every pin is labelled next to itself: the top row's labels above it, the bottom row's below
 - Every pin of every connector, even at 1.25 mm pitch

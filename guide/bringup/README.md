@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 37 | 20 KB (~5k tokens) | 2026-11-18 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 29 | 25 KB (~6k tokens) | 2026-11-16 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 29 | 26 KB (~6k tokens) | 2026-12-22 |
 
 ## Every rule, by file and heading
 
@@ -102,7 +102,7 @@ the evidence and how to check it.
 - For the meter, give a series resistor whose drop is a lesson a loop at each end
 - A board can measure its own analog chain, and found the slewing stage that way
 
-**[Test points and monitor taps](design-for-bringup.md#test-points-and-monitor-taps)** (4 rules, newest 2026-11-07)
+**[Test points and monitor taps](design-for-bringup.md#test-points-and-monitor-taps)** (4 rules, newest 2026-12-22)
 
 - Plug in; don't solder or hold
 - A monitor tap's series resistor is its divider and its load

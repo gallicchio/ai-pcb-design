@@ -92,7 +92,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   the BACK, alone there, makes the order two-sided (a second setup, a second stencil, its
   feeder: about $38 before duty, $51 with it), so it goes in `hand_solder_bom.csv` with its
   LCSC code to order loose, and the order is one-sided. Price it every time; when nothing
-  else is on the back and the saving is more than a few dollars, Jason solders it. The
+  else is on the back and the saving is more than a few dollars, Jason solders it.
+  A strong preference, not a law (Jason, 2026-12-22; "Weigh a rule by what it records" in `AGENTS.md`): to save the last
+  penny he will solder more. The
   same list carries what ships loose (jumper shunts, with each jumper's position).
 - **Through-hole parts: have JLCPCB fit them** (Jason, 2026-10-06, ECP5: "even if it costs
   extra"; the one exception is the back-side host socket of "Nothing hand-soldered, except a

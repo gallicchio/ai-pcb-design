@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 28 KB (~7k tokens) | 2026-12-22 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 28 | 27 KB (~7k tokens) | 2026-12-09 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 28 | 27 KB (~7k tokens) | 2026-12-22 |
 
 ## Every rule, by file and heading
 
@@ -93,7 +93,7 @@ the evidence and how to check it.
 - Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm
 - JLCPCB counts panels, not boards
 
-**[Through-hole and hand-soldered parts](fab-package-and-order.md#through-hole-and-hand-soldered-parts)** (2 rules, newest 2026-10-08)
+**[Through-hole and hand-soldered parts](fab-package-and-order.md#through-hole-and-hand-soldered-parts)** (2 rules, newest 2026-12-22)
 
 - Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
 - Through-hole parts: have JLCPCB fit them

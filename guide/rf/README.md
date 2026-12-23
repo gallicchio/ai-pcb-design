@@ -120,7 +120,7 @@ the evidence and how to check it.
 - An RF IC's supply pin sees an inductance the vendor chose
 - A bias choke's cold end gets its RF bypass on its own pad, before any via to a plane
 - One supply island per RF chain, and ground under the RF lines
-- Stitch the pours: Near RF: every point within λ/20 of a ground via, which is a via grid at λ/10 (2.5 mm at 5.8 GHz in FR4)
+- Stitch the pours: ground vias no more than λ/10 apart near RF and along every pour's edge; λ/20 is the goal
 - The isolation budget is a design number
 - RF matching, decoupling and bias parts are anchored by hand to the pad they serve, and the build measures the distance
 - Leave rework room on rev A

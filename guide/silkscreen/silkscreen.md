@@ -133,7 +133,8 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
   the bottom row's below. Never all on one side, which makes people probe the wrong pin
   (GPSDO P29, Icepi P30, and again ECP5-2ADC-2DAC rev A's J602 RAILS: the rail names
   above the all-ground row, the rails on the far row; several wrong readings on
-  2026-11-17, REVB 25).
+  2026-11-17, REVB 25). A strong preference, not a law (Jason, 2026-12-22; "Weigh a rule by what it records" in `AGENTS.md`):
+  where a very tight board has no room for the names, say where they are printed instead.
   - U.FL taps and test points go where a plug and its cable can't reach fine-pitch pins, with
     "power off to fit" beside them: fitting a pigtail to a powered ECP5-2ADC-2DAC board shorted something near
     its ADC and left both channels compressing at full scale (REVB 27, 2026-11-17).  Bring-up rule: the board

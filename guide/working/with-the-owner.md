@@ -63,11 +63,14 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - lock it: a git tag, a `<board>-revA.zip` of the project and `mfg/release/`, and
     SHA-256 sums;
   - start `REVB_CHANGES.md`, applied all at once (Lorenz P2, GPSDO P37, P42).
-- **Git.** In OpticsPCBs, the branch is shared with other agents and projects. Do not
-  commit or push unless Jason asks, and never commit another project's files. In a
-  project's own repository, where Jason says it is the agent's alone, **commit as you
-  go** (Halloween board, 2026-10-07: "Commit as you go. You are the only one on this
-  repo, so use git").
+- **Git: in a board's own repository, commit often and push at milestones** (Jason,
+  2026-12-22, making CostasLink-FMC's and DroneChirp's practice the default; before that,
+  Halloween board, 2026-10-07: "Commit as you go. You are the only one on this repo, so use
+  git"). A board's own `CLAUDE.md` or `AGENTS.md` may say otherwise, and it wins: GPiBridge
+  asks for neither unless asked, and on ECP5-2ADC-2DAC Jason pushes. Most of these repositories
+  are public, so a push publishes: check for private paths and names first. In a repository
+  shared with other projects (OpticsPCBs), do not commit or push unless he asks, and never
+  commit another project's files.
 - **Open source by default, permissive** (GPS adapters P2, 2026-10-08: "This is going to be
   an open source project with permissive license"). A new repository gets `LICENSE`
   (CERN-OHL-P-2.0 for the hardware, MIT for the scripts, the third-party notes) and

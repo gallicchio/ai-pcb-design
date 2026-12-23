@@ -211,11 +211,9 @@ Compact models (series L, then shunt C on the far side):
 - **EMC:** every cable is an antenna.
   - Keep fast lines away from connectors and board edges, and filter whatever leaves the
     board at its connector.
-  - Stitch the edges of ground pours with vias at λ/20 of the highest frequency of
-    concern (in FR4, about 3 mm at 2.4 GHz). Not settled: in
-    `guide/rf/lines-launches-and-layout.md`, "Stitch the pours" asks for every point
-    within λ/20 of a via, a grid at λ/10, and "Lines" for a fence at no more than λ/10;
-    no board here has decided whether a pour's edge needs the finer pitch.
+  - Stitch the edges of ground pours with vias no more than λ/10 apart at the highest
+    frequency of concern (in FR4, about 6 mm at 2.4 GHz); λ/20 is the goal where there is
+    room ("Stitch the pours", `guide/rf/lines-launches-and-layout.md`).
   - Plane-pair cavities resonate from c / (2·√εr·length) up: about 720 MHz on a 100 mm
     board. Stitching and decoupling along the edges damp them.
   - The "20H rule" (pulling a power plane back from the edge) shows little measured
