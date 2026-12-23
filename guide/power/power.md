@@ -173,6 +173,10 @@ standards and app notes, with the arithmetic checked.
   node small (`guide/routing/`), the feedback trace away from the inductor and the switch node, and
   the controller's ground at a quiet point of the plane. Exposed pads get via arrays to
   the inner planes.
+  - **Check that the loop closes on one layer.** In a generated layout every pad on a plane's net gets its via, so nothing
+    is unrouted when the switch and its input capacitors, 1.5 mm apart, meet only through vias and an inner plane.
+    BenchPower's four 60 W converters were so until the author looked at the front copper alone; a small pour closed them,
+    and `tools/check_board.py` (loops) now asks it of both ends of every converter's input. (2026-12-23)
 - **Current sensing:** a Kelvin (four-terminal) connection to the shunt, the two sense
   lines routed as a pair, an RC filter at the amplifier or ADC. A low-side shunt lifts
   the load's ground; a high-side one needs an amplifier with the common-mode range.

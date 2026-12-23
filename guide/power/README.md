@@ -78,7 +78,7 @@ the evidence and how to check it.
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 
-**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (4 rules)
+**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (4 rules, newest 2026-12-23)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
