@@ -176,6 +176,10 @@
   bits at the falling edge and its odd bits at the next rising edge; the FPGA's 1:4 input cell starts its word with a rising
   edge. The receiver compiled, met timing, and paired the bits of neighbouring samples. A page of test bench with a counter
   as the signal and plain models of the input cells showed 0 of 460 words right, and 460 after the fix. (a private radar receiver board, 2026-12-23)
+- **Demand that every placement seed meets the clock, not one.** A build that accepted "1 of 4 placements" passed a small,
+  correct change that had taken the design from 120 to about 103 MHz. Twelve seeds of the old and the new source showed that it was no bad luck.
+  The slow path was in untouched logic: one shared gate served a detector at the ADC's pins and a counter at the DAC's, and its net crossed the
+  chip twice. Two redundant clears in the counter had made the sharing possible; without them all 24 seeds met 117.5 MHz, at 125 to 144. (a private radar receiver board, 2026-12-23)
 
 ## Bring-up gateware
 
