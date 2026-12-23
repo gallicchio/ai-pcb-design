@@ -23,7 +23,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 10 | 24 KB | 2026-12-16 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 122 | 64 KB | 2026-12-23 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 203 | 123 KB | 2026-12-23 |
-| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 53 | 32 KB | 2026-12-15 |
+| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 55 | 33 KB | 2026-12-23 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 58 | 31 KB | 2026-12-23 |
 | [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 95 | 39 KB | 2026-12-23 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |

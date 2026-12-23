@@ -82,6 +82,15 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   Compare the new netlist with the old one, names and all; it came out identical. A bottom-edge sheet pin's name
   wants the left pin's justification, or KiCad draws it outside the box. (CostasLink-FMC, 2026-12-09)
 
+- **Draw a switch matrix's root sheet as its signal flow, from the plan that places the switches.** Boxes for the sheets, inside them the switches and
+  jacks as coloured shapes, and one colour an instrument from its jack to every port; the generator reads the throws from the same table as the board,
+  so the figure cannot drift. It serves as page 1 of the PDF and as the README's picture. Two equal circuits a page on A3 read better than four on
+  a half-empty A2, and the 50 ohm nets are drawn 0.5 mm wide. (BenchRF, 2026-12-23, the owner: "beautiful, easy to read, and ... appropriately
+  sized PDF pages")
+- **KiCad paints a sheet's filled shapes in an order of its own, and all lines after them.** A small filled dot on a white disc vanished on some jacks
+  and not on others: draw the dot as a circle with a stroke as wide as itself. A line that runs under a filled box shows through it: end it at the
+  edge. Plot a sheet at 400 dpi and scale it down, or thin and wide wires come out alike. (BenchRF, 2026-12-23, KiCad 10.0.7)
+
 ## Symbols and IC drawing
 
 - **Symbols the right way up.** No upside-down GND flags or `+3V3` arrows pointing down

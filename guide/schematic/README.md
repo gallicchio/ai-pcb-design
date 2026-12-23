@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 53 | 32 KB (~8k tokens) | 2026-12-15 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 33 KB (~8k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -36,7 +36,7 @@ the evidence and how to check it.
 
 ### [The schematic as a drawing and as a netlist](drawing-and-netlist.md)
 
-**[Flow, sheets and wires](drawing-and-netlist.md#flow-sheets-and-wires)** (10 rules, newest 2026-12-09)
+**[Flow, sheets and wires](drawing-and-netlist.md#flow-sheets-and-wires)** (12 rules, newest 2026-12-23)
 
 - Flow: Signals go left to right and power comes from the top
 - No disappearing labels: A label that vanishes and reappears elsewhere is allowed only for power and ground
@@ -48,6 +48,8 @@ the evidence and how to check it.
 - A schematic drawn from a model can still be drawn by hand
 - Finish a chip after wiring it, not before
 - A root sheet as a block diagram, eleven sheets
+- Draw a switch matrix's root sheet as its signal flow, from the plan that places the switches
+- KiCad paints a sheet's filled shapes in an order of its own, and all lines after them
 
 **[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (18 rules, newest 2026-12-01)
 

@@ -128,8 +128,10 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
   it, a value change on the routed board. (CostasLink-FMC, 2026-11-26)
 - **A printed limit must hold in every state the board can enter by itself, not only in the one it is used in.** BenchRF's jacks were to say
   "+30 dBm", the through rating of its switches. A fault, a reset, a new setting or a pulled USB cable turns every switch off, and the same signal
-  then ends in the chip's own 50 ohm (absolute maximum +22 dBm) or in a 1/16 W 0402 load. The board says +18 dBm, and +30 stands in the manual
-  with its conditions. Walk each limit through: idle, reset, fault, unplugged, every command. (BenchRF, 2026-12-23; an independent review found it after
+  then ends in the chip's own 50 ohm (absolute maximum +22 dBm) or in a 1/16 W 0402 load. The board said +18 dBm, and +30 stands in the manual
+  with its conditions. Walk each limit through: idle, reset, fault, unplugged, every command. **Then ask which part sets it, and which is next:**
+  the owner did, and a 0.105 W thin-film 0402 at 10 cents gave 2 dB more, up to the switches' own rating, where a stronger load gains nothing.
+  Print it from one constant: the lid still said +30 after the board had been corrected twice. (BenchRF, 2026-12-23; an independent review found it after
   the author had corrected the same text once)
 
 ## Header pin labels
