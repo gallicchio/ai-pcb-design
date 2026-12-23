@@ -41,8 +41,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 28 | 16 KB (~4k tokens) | 2026-12-16 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 49 | 27 KB (~7k tokens) | 2026-12-16 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 66 | 39 KB (~10k tokens) | 2026-12-16 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 58 | 37 KB (~9k tokens) | 2026-12-10 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-22 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 59 | 39 KB (~10k tokens) | 2026-12-10 |
 
 ## Every rule, by file and heading
 
@@ -156,8 +156,9 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (18 rules, newest 2026-12-16)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-22)
 
+- Look at KiCadRoutingTools before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse
 - A board at the router's limit fails one net at a time, and a different one each run
 - Join a net's short connections before routing any net whole
@@ -301,10 +302,11 @@ the evidence and how to check it.
 - Every back-layer polyline end is a via
 - Read the jack legs' real pad radius before threading a trace between them
 
-**[Pin order, swaps and crossings](stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)** (5 rules, newest 2026-12-08)
+**[Pin order, swaps and crossings](stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)** (6 rules, newest 2026-12-08)
 
 - Check that a pair's pins face each other before laying it
 - Let the board choose the swappable pins: river routing with late assignment
+- For an FPGA, start a river at each end and give out the balls where the two meet
 - Order reversals need a layer change
 - Two side-entry headers on one side of a board always meet in reverse pin order
 - Choose a connector's free pins by routing trials, then draw the symbol to match

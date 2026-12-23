@@ -227,6 +227,13 @@ which are in none of these repositories.
 | start a reviewer | Another model as a sandboxed reviewer in its own directory (Copilot CLI); the brief; a graded reconciliation | `CostasLink-FMC/design-reviews/start_reviewer.sh` | brief per board | gate: FMC round 1, fixes made |
 | review round | A dated directory per reviewer; write only there; read no other review before your own. A second round, reconciled: `ECP5-2ADC-2DAC/DESIGN_REVIEW_RESPONSE.md` | `op-amp-pcb/design_reviews/DESIGN_REVIEW_PROMPT.md` | brief per board | works |
 
+## Outside tools to watch
+
+- **[KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools)**: an open-source router for
+  KiCad with BGA fan-out and a bus planner. Not yet tried on one of these boards. What it can and
+  cannot do for an FPGA board is in
+  [guide/routing/router-and-closure.md](../guide/routing/router-and-closure.md#maze-router-and-rip-up).
+
 ## Tools that live here
 
 [`tools/pin_audit/`](pin_audit/README.md) is copied here because its original home is a private repository. It was

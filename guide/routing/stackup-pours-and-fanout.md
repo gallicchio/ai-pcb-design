@@ -383,6 +383,31 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   resistors, which the placer puts wherever the header pin pulls them: the assignment
   chased itself (14 moves, then 4 more) until the destinations were the comparators.
   Re-run the swap after the rebuild; it is right when it proposes nothing.
+- **For an FPGA, start a river at each end and give out the balls where the two meet.** This is
+  what got ECP5-2ADC-2DAC routed (Jason's Prompt 5, 2026-10-03). The grid router alone had
+  joined 357 of 412 nets. With the SDRAM, ADC and DAC laid as rivers first it was 388, with
+  Ethernet and HDMI too 393, and the finished board has all 412. The order of the work
+  (`pcb/escape.py`, `pcb/river.py`, `pcb/pinswap.py`):
+  1. Escape the FPGA outward first, spare balls included. Every ball gets an exit stub, with
+     its layer and its place on the package's rim.
+  2. Bring each chip's bus toward the FPGA as a nested bundle, its lanes in the order of the
+     chip's own pads, so nothing in it crosses.
+  3. Where the bundle nears the rim, each lane takes the nearest free exit on its own layer.
+     That exit's ball is the signal's ball.
+  4. Match the slow signals left over to the balls left over by least total distance, one pool
+     for each side of the package. Move a signal only if it gains 0.5 mm or more; otherwise
+     equal choices flip from run to run.
+  5. Write the schematic and the constraint file from the result, and plan again. It is done
+     when the second plan changes nothing.
+
+  **The balls are not all alike: hold these back before step 3.** Configuration and JTAG pins
+  stay fixed. Clocks need clock-capable balls (PCLK on an ECP5), and a corridor kept for them
+  through the river. Differential outputs need true pairs. Each bus may use only the banks at
+  its I/O voltage: ECP5-2ADC-2DAC ran every bank at 3.3 V, so its rivers could cross from one
+  bank to the next, and a board with mixed voltages cannot do that. A DDR memory's data must
+  also stay in its strobe groups (general practice: that board had none). Then build the
+  gateware with every pin and clock in it before routing (`gateware/test/build.sh`): the
+  FPGA's own tools are the only complete check of the rules.
 - **Order reversals need a layer change.** When a chip's pins leave it in the reverse
   of a connector's contact order (GPiBridge Lite: the RP2354A against the GPIB plug),
   no single-layer routing exists, however the lines bend. Find the one place where the

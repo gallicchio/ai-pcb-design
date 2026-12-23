@@ -7,7 +7,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 <!-- index:begin -->
 | topic | read it when | files | rules | size | newest lesson |
 |---|---|---|---|---|---|
-| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 29 | 12 KB | 2026-12-18 |
+| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 30 | 13 KB | 2026-12-22 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 17 | 8 KB | 2026-11-26 |
 | [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 66 | 45 KB | 2026-12-22 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 70 | 41 KB | 2026-12-10 |
@@ -22,7 +22,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 1 | 67 | 36 KB | 2026-12-16 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 10 | 24 KB | 2026-12-16 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 114 | 59 KB | 2026-12-22 |
-| [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 201 | 119 KB | 2026-12-16 |
+| [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 203 | 123 KB | 2026-12-22 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 53 | 32 KB | 2026-12-15 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 57 | 30 KB | 2026-12-22 |
 | [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 94 | 38 KB | 2026-12-15 |

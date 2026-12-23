@@ -30,7 +30,7 @@ Three ways to use it:
 | Choosing parts | [parts](guide/parts/README.md), [power](guide/power/README.md) |
 | Schematic | [schematic](guide/schematic/README.md), [bringup/design-for-bringup.md](guide/bringup/design-for-bringup.md), [standards](guide/standards/README.md) if a connector follows one, [firmware](guide/firmware/README.md) if there is a processor or an FPGA |
 | Placement | [placement](guide/placement/README.md), [mechanical](guide/mechanical/README.md) |
-| Routing | [routing](guide/routing/README.md) (four files, in the order of the work), [kicad](guide/kicad/README.md) |
+| Routing | [routing](guide/routing/README.md) (four files, in the order of the work), [kicad](guide/kicad/README.md). Before writing or extending a router, look at [KiCadRoutingTools](guide/routing/router-and-closure.md#maze-router-and-rip-up) |
 | Silkscreen | [silkscreen](guide/silkscreen/README.md) |
 | Any simulation | [simulation](guide/simulation/README.md) |
 | Before calling anything done | [verification](guide/verification/README.md), then [reviews](guide/reviews/README.md) |

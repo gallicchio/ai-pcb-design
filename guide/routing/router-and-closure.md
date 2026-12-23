@@ -4,6 +4,30 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
 
 ## Maze router and rip-up
 
+- **Look at KiCadRoutingTools before writing or extending a router of our own** (Jason, 2026-12-22).
+  <https://github.com/drandyhaas/KiCadRoutingTools> is an open-source (MIT) router for KiCad 9
+  and 10, under active development, with a command line and skills written for agents. Nobody
+  has run it on one of these boards yet. What follows was read in its documents and code at
+  version 0.24.19 (2026-12-22): read them again, and correct this rule.
+  - **What it offers:** a multi-layer grid router with rip-up, written in Rust; BGA and QFN
+    fan-out; planes; differential pairs; length matching; its own DRC and connectivity checks.
+    `route.py --bus` keeps a bus's nets side by side. `awx/route_bus.py` (experimental) plans
+    the fan-out at both ends of a bus and every lane between them before it lays any copper,
+    from one ball array to another or to a fine-pitch row of pins.
+  - **It does not choose FPGA balls the way our rivers do** ("For an FPGA, start a river at each
+    end", in [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)).
+    Its bus planner takes each net's ball as given. `--swappable-nets` does exchange the ends of
+    the nets you name, to reduce crossings, but before any routing, and only among the balls
+    those nets already have: a spare ball is never used. It knows nothing of banks, I/O voltages
+    or clock-capable balls, and it treats every net named in a run as one pool, so name only
+    signals that may all trade places.
+  - **Its swap can change the wrong chip.** For single nets it always moves the pins of the part
+    whose designator sorts second as text. With the FPGA as U1 and the SDRAM as U305 it would
+    exchange the SDRAM's pins, and `--schematic-dir` would write that into the SDRAM's symbol.
+    Try it on a copy, and read which part's pads it says it swapped.
+  - **How to try it:** assign the balls with our river planner, then give it the placed board
+    with the balls fixed. ECP5-2ADC-2DAC is a fair first trial, because its answer is known:
+    412 of 412 nets, DRC clean. Compare nets joined, vias and run time, and record the result here.
 - **Router.**
   - The Java autorouter (Freerouting) made things worse.
   - A simple maze router plus hand-planned routes worked (GPSDO). River-routing buses

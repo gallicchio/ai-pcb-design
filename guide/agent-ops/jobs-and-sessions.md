@@ -119,6 +119,13 @@ Running the agent's own machinery on a shared workstation.
   unpatched code. Run `git init` in the scratch tree first, or use `patch -p1`. Then compare the files' md5s with
   the patch author's before trusting any run.
 
+- **Before you edit a file in someone's working copy, check whether it already has changes that are not
+  committed.** `git status --short`, file by file, before the first edit: afterwards their lines and yours
+  look alike, and `git commit -- README.md` takes both. A one-paragraph note to op-amp-pcb's README also
+  published four lines of the owner's, which linked to files that were not on GitHub (2026-12-22). To commit
+  only your lines, apply your edit to `git show HEAD:<file>` in the index and leave the working file alone.
+  Afterwards compare the commit's line count with what you wrote: that is how this one was caught.
+
 ## Shell traps
 
 - **Don't pipe a launcher that starts a background job** (DroneChirp-TXR, 2026-12-10). `launch.sh ... | tail -3` never

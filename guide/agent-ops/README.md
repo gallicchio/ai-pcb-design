@@ -19,7 +19,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 29 | 12 KB (~3k tokens) | 2026-12-18 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 30 | 13 KB (~3k tokens) | 2026-12-22 |
 
 ## Every rule, by file and heading
 
@@ -55,7 +55,7 @@ the evidence and how to check it.
 - Keep every spec decision in one shared spec file
 - With several agents editing shared files, a parity gate is green for under a minute at a time
 
-**[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (7 rules, newest 2026-12-18)
+**[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (8 rules, newest 2026-12-22)
 
 - No tool writes over a shared default input
 - A scratch mirror built from symlinks writes into the repo it mirrors
@@ -64,6 +64,7 @@ the evidence and how to check it.
 - Absolute paths in every shell command
 - Keep frozen release folders in git, and never let a scratch tree symlink the real build folder
 - Apply a patch to a scratch tree only where the tree is its own git root
+- Before you edit a file in someone's working copy, check whether it already has changes that are not committed
 
 **[Shell traps](jobs-and-sessions.md#shell-traps)** (4 rules, newest 2026-12-10)
 
