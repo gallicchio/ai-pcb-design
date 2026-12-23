@@ -41,7 +41,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 28 | 16 KB (~4k tokens) | 2026-12-16 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 49 | 27 KB (~7k tokens) | 2026-12-16 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-22 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-23 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 59 | 39 KB (~10k tokens) | 2026-12-10 |
 
 ## Every rule, by file and heading
@@ -156,9 +156,9 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-22)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-23)
 
-- Look at KiCadRoutingTools before writing or extending a router of our own
+- Use KiCadRoutingTools for what the plan leaves, before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse
 - A board at the router's limit fails one net at a time, and a different one each run
 - Join a net's short connections before routing any net whole
