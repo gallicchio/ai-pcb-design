@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 70 | 40 KB (~10k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 71 | 41 KB (~10k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -43,7 +43,7 @@ the evidence and how to check it.
 
 ### [Power, current and heat](power.md)
 
-**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (10 rules, newest 2026-11-26)
+**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (11 rules, newest 2026-12-23)
 
 - Power: Distribute it in pours or wide traces
 - DC resistance of high-current paths
@@ -55,6 +55,7 @@ the evidence and how to check it.
 - Copper weight: order 2 oz outer copper when a coil or power path needs the conductance
 - A net that carries a rail's current is a power net, whatever it's called
 - Size a rail's trunk by the rail's total current,
+- Check the short nets between two parts, not only the rails
 
 **[Rail current budgets](power.md#rail-current-budgets)** (8 rules, newest 2026-12-16)
 

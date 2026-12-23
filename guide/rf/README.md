@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 64 | 36 KB (~9k tokens) | 2026-12-23 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 58 | 27 KB (~7k tokens) | 2026-12-23 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 61 | 28 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -182,7 +182,7 @@ the evidence and how to check it.
 - An antenna's outline is a loop
 - RF over a twisted pair
 
-**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (22 rules, newest 2026-11-26)
+**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (25 rules, newest 2026-12-23)
 
 - Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's sampling included
 - The decision SNR of a zero-IF arm is P / (kTF B), B its baseband noise bandwidth
@@ -206,4 +206,7 @@ the evidence and how to check it.
 - A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector
 - A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies
 - Two-way time transfer cancels only what is reciprocal
+- A limiting receiver needs a separate signal that says "there is a pulse"
+- Let a pulse detector's threshold follow the pulse's own peak
+- A log detector's output may fall only as fast as its load pulls it
 <!-- index:end -->

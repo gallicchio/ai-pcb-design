@@ -81,6 +81,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **Two mesh lines a millimetre apart cost a factor of 3-16 in run time.** The time step follows the smallest
   cell. Lines from neighbouring features (a tube edge 2 mm from a sheet edge) must be merged: keep the feature
   lines, drop any other line closer than the fill spacing, and drop feature lines closer than about 2 mm. (meteor-passive-radar, 2026-12-15)
+- **Print the smallest mesh step before the run, and end ports ON existing lines.** A port edge 0.3 um beside a mesh line set
+  the time step of the whole model: 0.56 fs, so 260,000 steps covered 0.15 ns of a 2.6 ns pulse and nothing came out. With
+  the port's edges moved to the nearest lines the step was 111 fs, and the same 1.5 million cells finished in 7 minutes. openEMS's hint is "the timestep seems to be
+  very small"; stop there. (openEMS, a private radar receiver board, 2026-12-23)
 
 ## Ports in a field solve
 

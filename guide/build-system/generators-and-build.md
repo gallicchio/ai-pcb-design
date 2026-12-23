@@ -348,6 +348,10 @@ pattern tools still had a superseded filter row. Its enclosure was still the fir
   both agents in the same turn. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **Where code must differ only in numbers,** split it into shared logic plus a per-board config, rather than copying
   and editing. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Make every shared step say which board it tested.** A second board built by the first one's scripts reported "every check
+  passed" while its FPGA timing step had placed the FIRST board's receiver on the FIRST board's pins: the script took its
+  files from the folder of the code, not of the board. Pass the board's folder to every step, print the board's name and
+  one fact only it has, and look for each step's input files by path before believing the first green build. (a private radar receiver board, 2026-12-23)
 
 ## Scripted edits and renames
 

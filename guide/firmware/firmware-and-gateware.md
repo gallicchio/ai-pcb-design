@@ -165,6 +165,13 @@
   for a USB device's D+ and D- (a host's 15 k pull-downs then sit against it) and for a hot-plug input. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
 - **Generate FPGA constraints for differential inputs from the pin plan.** Declare the P ball as LVDS, and give the N
   ball no port. One LPF declared an input's N side as a 3.3 V output that would have driven against a buffer's output. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Name the ECP5 multiplier yourself to get its input registers.** yosys leaves `MULT18X18D`'s own registers unused and puts
+  them in the fabric, 1-2 ns of wire away. An explicit instance with `REG_INPUTA_CLK("CLK0")` and `REG_INPUTB_CLK("CLK0")` took a correlator from
+  one placement in four at 117.5 MHz to four in four, at the same latency; keep a behavioural model under `ifndef SYNTHESIS` and
+  compare the two engines' answers. (yosys and nextpnr of oss-cad-suite, a private radar receiver board, 2026-12-23)
+- **A Verilog concatenation is unsigned, and makes the whole expression so.** `{i[7], i, 2'b0} - offset` extended a negative
+  offset with zeros and moved the answer by up to 190 MHz. Write `$signed({...})`. A simulation with a nonzero, negative offset found it; one with
+  zero offsets would not have. (a private radar receiver board, simulated, 2026-12-23)
 
 ## Bring-up gateware
 

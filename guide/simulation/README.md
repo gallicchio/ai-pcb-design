@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 58 | 23 KB (~6k tokens) | 2026-12-11 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 37 | 17 KB (~4k tokens) | 2026-12-23 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 60 | 24 KB (~6k tokens) | 2026-12-23 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 38 | 17 KB (~4k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -78,12 +78,14 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (4 rules, newest 2026-11-22)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (6 rules, newest 2026-12-23)
 
 - Simulate a feedback loop with its sensor's noise and quantisation before trusting its gains
 - Put the bench on the model before quoting a number in a handbook
 - Enumerate every switch setting in the model; it takes a tenth of a second
 - Every Monte Carlo varies the board as well as the parts
+- Play recorded signals through the model, not only made ones
+- Give a simulated event a random phase against every clock, and use causal filters
 
 **[Power integrity and DC drop models](circuit-and-system.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)
 
@@ -123,7 +125,7 @@ the evidence and how to check it.
 - Each solve takes 3-5 hours at 5 threads, so queue them
 - Solve a frozen copy of the board, and take a window's place from the plan, not from typed coordinates
 
-**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (6 rules, newest 2026-12-15)
+**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (7 rules, newest 2026-12-23)
 
 - The recipe that decayed monotonically to -90 dB
 - openEMS late-time growth, the usual causes
@@ -131,6 +133,7 @@ the evidence and how to check it.
 - Use `dc_free=True` for every run, and never read a DC-free run at low frequency
 - openEMS takes every core unless told
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
+- Print the smallest mesh step before the run, and end ports ON existing lines
 
 **[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (5 rules, newest 2026-12-23)
 

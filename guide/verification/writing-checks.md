@@ -113,6 +113,9 @@
   switch left all 32 routes possible, each through the other's throw, and the path walk passed it. Walking the board file and holding each of
   the 208 throws and 104 control lines against the table the firmware is built with caught it. Plant such a swap in a copy of the board before
   believing the check. (BenchRF, `tools/path_walk.py`, 2026-12-23)
+- **A step that only prints its numbers is not a check.** The build printed four placements' clock rates, three of them under the
+  clock needed, and ended with "every check passed". Give each step a condition and an exit code; print the numbers as
+  well. (a private radar receiver board, 2026-12-23)
 
 ## Gate inputs and frames
 

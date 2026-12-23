@@ -198,6 +198,15 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
     per part.
   - **Report:** each band's spread broken down by source (parts, laminate, etch, mask, registration). The breakdown is
     the evidence for or against paying for impedance control.
+- **Play recorded signals through the model, not only made ones.** Two different pulse receivers each passed thousands
+  of made pulses and then failed on recorded ones from a real source: a real pulse had a skirt 80 ns ahead of it and a
+  tail of 200 ns, both 25-35 dB down, which a strong signal lifts over a fixed threshold. One board needed a diode and an
+  RC in its schematic because of it, which made pulses would not have shown before the order. Also cut the middle out of
+  a long recording to get a short pulse with real edges. (a private radar receiver board, simulated, 2026-12-23)
+- **Give a simulated event a random phase against every clock, and use causal filters.** With every pulse at the same
+  point of the ADC's clock a setting passed that failed 11 of 720 once the start was random. A zero-phase (FFT mask)
+  filter shows a strong pulse before it arrives, and sent the search for the best timing the wrong way. Start each
+  filter and hold capacitor at its resting value, not at 0: a level that began at 0 V looked like an enormous pulse. (a private radar receiver board, simulated, 2026-12-23)
 
 ## Power integrity and DC drop models
 

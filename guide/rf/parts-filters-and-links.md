@@ -285,3 +285,14 @@
   frequencies, make reflections non-reciprocal: tens to hundreds of ps indoors with horns. One antenna per
   station (a T/R switch) and one carrier in turn (TDD) cancel them exactly. Time a step by the mean of its rising
   and falling crossings: the walk with level then cancels to first order. (CostasLink-FMC, docs/TIME_TRANSFER.md)
+- **A limiting receiver needs a separate signal that says "there is a pulse".** A limiter's output is as large on noise as
+  on a signal, so samples taken after it cannot show where a pulse starts or ends. Plan a log detector and a fast
+  comparator ahead of the limiter from the first block diagram; it was missing here until the schematic was complete and
+  routed. (a private radar receiver board, 2026-12-23)
+- **Let a pulse detector's threshold follow the pulse's own peak.** With a fixed one, the end of a pulse 50 dB over the
+  threshold comes when its tail at last sinks under it: up to 460 ns late, against 25 ns of spread with a Schottky diode from the
+  reference node to the log detector's output (negative-going) and 22 kilohm with 47 pF to forget it. (a private radar receiver board, simulated, 2026-12-23)
+- **A log detector's output may fall only as fast as its load pulls it.** The AD8319 drives its output one way and has
+  1.6 kilohm inside: with 12 pF of traces and comparator inputs that is about 20 ns, not the 6 ns of the table, which holds with 150 ohm.
+  Its output falls when the signal RISES, so the start of a pulse is what comes late. Read the condition beside the
+  number. (AD8319 data sheet, "Output Interface"; a private radar receiver board, 2026-12-23)

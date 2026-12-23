@@ -71,6 +71,11 @@ standards and app notes, with the arithmetic checked.
 - **Size a rail's trunk by the rail's total current,** up to its first branch, not by its largest single load. A
   router that sized each hop by its own load put 2.9 A on 0.6-0.8 mm (35-80 C rise). A narrow fallback width used at
   fine-pitch pins must be widened right after the pin, or it stays narrow for the whole run (113 mm at 0.4 mm). (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Check the short nets between two parts, not only the rails.** A solver of every rail's copper passed while the switch
+  nodes of three buck converters ran to their inductors on two 0.15 mm lines (1.5 A, 7.5 A/mm), and a 0.55 A supply left its
+  sense resistor on another: their nets are named after pins, so no list of rails had them. List every net on a
+  converter's switch, input, sense resistor, fuse and diode. Fail above about 5 A/mm on 35 um copper, measured on the
+  copper that is there: divided by the solver's cell instead, the same lines read 3.8 and passed. (`tools/ir_drop.py`, a private radar receiver board, 2026-12-23)
 
 ## Rail current budgets
 

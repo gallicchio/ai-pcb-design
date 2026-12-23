@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 70 | 41 KB (~10k tokens) | 2026-12-10 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 71 | 42 KB (~10k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -95,7 +95,7 @@ the evidence and how to check it.
 - Check that a generator change touched only what it meant to by comparing boards as sets of items, not by line diff
 - A committed generated file must come out the same on every run
 
-**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (13 rules, newest 2026-12-01)
+**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (14 rules, newest 2026-12-23)
 
 - A second board from the same pipeline
 - Board IDs: To tell variants apart in one firmware image, look first for a resistor that both boards already have in the same place, and fit i
@@ -110,6 +110,7 @@ the evidence and how to check it.
 - Add a check script to both boards' release gates
 - Number every cross-board change
 - Where code must differ only in numbers,
+- Make every shared step say which board it tested
 
 **[Scripted edits and renames](generators-and-build.md#scripted-edits-and-renames)** (5 rules, newest 2026-11-21)
 
