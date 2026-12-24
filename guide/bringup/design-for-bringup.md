@@ -202,6 +202,14 @@
     generator.  Measure the fixture (the pad chain with no device) before every de-embedded campaign, check a
     recalled calibration on a thru after a power cycle (S21 against S12), and let the plan quote the `.s2p`
     files by name: the pads' values are files too.
+- **List what a power cycle takes away, and give the software one command that puts it back with the cables in.** A timing board's plan asked for ten power
+  cycles: "does the output come back to the same place?" Its bring-up had measured the delay lines' best taps, set the DAC's range and the expanders' directions,
+  and could run only with every jack open. After a power cycle the taps were at 0, a threshold asked at 1.0 V came out wrong, and measuring the taps anew could land 25 ps
+  beside: the test would have shown moves of its own making. Now bring-up keeps what it measured in a file by the board's address, and `prepare` sets that again, never a
+  new measurement. Found by asking what the procedure's third line would meet. (ECP5-white-rabbit, 2026-12-24; simulated, never on hardware)
+- **Two boards that both stamp and send can measure each other: cross two equal cables and take half the difference.** The cables' delay drops out, no instrument
+  is needed, and a log says whether a power cycle moved anything. The boards' own delays stay in as a constant, so read changes, not sizes. (ECP5-white-rabbit,
+  2026-12-24, `software/wrpair.py`; tested on two simulated boards)
 
 ## The table of tests
 
