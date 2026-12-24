@@ -266,6 +266,10 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   (1.2 x 1.3 mm), with a patch of ground and no tracks on In2 below: 25.3 dB. Capacitor and tap alone: 14.0 to 32.1 dB with 1.5 x 1.6 mm.
   Capacitor alone: 20.1 to 38.5 dB with 0.7 x 1.6 mm. Two models by two agents agreed to 0.1 dB. Each solve took 3 to 8 minutes, so do it before the
   first routed board. (BenchRF, 2026-12-23; solved, not measured)
+- **Lay the joint between a tap and its RF line as fixed copper, and fail the build on thin track on an RF net.** A 1 M tap's pad stood 0.4 mm from
+  the capacitor's. A new rule that kept tracks away from RF lines sent the router round by the launch's pad: 1.5 mm of 0.15 mm track with the resistor's pad
+  on its end, resonant a little above 8 GHz. Jack to switch gave 11.9 dB of return loss up to 6 GHz, and 22.5 with the straight 0.4 mm (field solve, only that track
+  changed). DRC, the ground check and a cascade of ideal lines all passed it. More than 0.5 mm of narrow track on an RF net is now a fault. (BenchRF, 2026-12-23)
 - **Judge each element in the band its signal uses.** For example, a resistive tap's 0402 on the line
   adds about 0.08 pF (0.102 pF by field solve: "Pad capacitance to the plane"). It passes
   20 dB in a 1.875 GHz band, but 25 dB at 6 GHz would need under 0.03 pF. (DroneChirp, 2026-11-26)

@@ -43,7 +43,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 65 | 38 KB (~9k tokens) | 2026-12-23 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 66 | 39 KB (~10k tokens) | 2026-12-23 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 63 | 31 KB (~8k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
@@ -102,11 +102,12 @@ the evidence and how to check it.
 - Orient a receive chain so its input sits nearest the jack
 - Count the vendor's stabilization network in the noise budget
 
-**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (8 rules, newest 2026-12-23)
+**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (9 rules, newest 2026-12-23)
 
 - A test-point MMCX hangs on a resistive pick-off whose pad sits on the line
 - On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line
 - The parts behind a jack need the relief too, the ESD diode's pad included, and In2 can be the floor
+- Lay the joint between a tap and its RF line as fixed copper, and fail the build on thin track on an RF net
 - Judge each element in the band its signal uses
 - A tap's pad on its line beats any branch
 - A resistive pick-off costs more than it looks
