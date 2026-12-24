@@ -18,13 +18,15 @@ Running the agent's own machinery on a shared workstation.
     (BenchRF, 2026-12-24). A command that meant to stop four solves killed its own shell
     instead, exit 144 (CostasLink-FMC, 2026-11-25), and so did one on GPiBridge rev B
     (2026-11-21).
-  - **How often.** In one board's session and its 19 sub-agents, 32 of 3,738 Bash commands
-    stopped processes by a pattern, in 6 of the 20 transcripts, the main session's among them,
-    seven weeks after the rule below was written (BenchRF, counted on 2026-12-24 with the hook
-    named here). 14 named the board's own path or its scratch folder. 18 named a script by a
-    relative path or by its interpreter, which another clone could have been running as well;
-    one of those is known to have hit other sessions. A rule that has to be remembered is not
-    enough for this one.
+  - **How often.** In two weeks of one workstation's transcripts (to 2026-12-24: the sessions
+    and sub-agents of 21 projects, about 78,000 Bash commands) 138 commands stopped processes
+    by a name or by a search of the process table: one in 560, in 11 of the 21 projects, seven
+    weeks after the rule below was written (counted with the hook named here, each form read).
+    In one board's session and its sub-agents it was 30 of about 3,750, the main session's
+    among them: 12 named the board's own path or its scratch folder, 18 a script by a relative
+    path or by its interpreter, which another clone could have been running as well, and one
+    of those is known to have hit other sessions (BenchRF). A rule that has to be remembered is
+    not enough for this one.
   - **The handle,** in this order:
     1. Start anything long with the Bash tool's own background runner, and stop it with
        TaskStop and the task's id.
@@ -50,9 +52,23 @@ Running the agent's own machinery on a shared workstation.
     agent what to do instead. Switched on in the user's `~/.claude/settings.json` it holds in
     every session and, unlike this page, inside sub-agents. Tested with Claude Code 2.1.358 on
     2026-12-24: a session's `pkill` and its sub-agent's were both refused, and each said why. It
-    passes `kill 12345`, `kill "$(cat run.pid)"`, `kill -0` and `pkill -P PID`. It is a check,
-    not a fence: a kill inside a script file passes. On the owner's workstation it has been on
-    since 2026-12-24.
+    follows a number from the search to the kill, through variables, `for` and `read`, so it
+    passes what holds a handle: `kill 12345`, `kill "$(cat run.pid)"`, `kill -0`,
+    `pkill -P PID`, a loop over numbers you hold that looks at each before it stops it, and the
+    children, group or session of a known process (`pgrep -P PID`, `ps -o pid= -g PGID`). It
+    refuses a walk through the whole table even when each process is tested on the way
+    (`for p in $(pgrep ...); do [ ... ] && kill $p; done`): it cannot judge the test, so look in
+    one command and stop in the next. It is a check, not a fence: a kill inside a script file
+    passes. On the owner's workstation it has been on since 2026-12-24.
+  - **A hook that refuses is tried on everything that was really run, before anyone depends on
+    it.** The first version passed its own 93 cases and all 3,700 commands of the session that
+    wrote it. Two weeks of every session's commands, read through it afterwards, showed 20
+    careful ones it would have refused: kills of numbers the session held, each looked at first,
+    or of a known process's group, because a `ps | grep` stood in the same command. Reading for
+    those showed five ways past it as well: `pkill -HUP` and `-STOP` taken for `-P`, a `-s 5`
+    inside a quoted pattern taken for a session, `pkill -P 1`, `ps` with no `grep` after it, and
+    a variable given a harmless value after the search. A wrong refusal teaches agents to go
+    round the hook, and a wrong pass is the incident again (BenchRF, 2026-12-24; 141 cases now).
   - **A hook's command must not fail when its script is missing.** `python3 FILE` exits with 2
     for a file that is not there, and exit 2 from a PreToolUse hook means "refuse": with the
     plain command in the user's settings, every shell command of every session is refused on a

@@ -8,15 +8,18 @@ Refused:  pkill, killall, killall5                           wherever the shell 
                                                              ssh host '...', behind sudo, nice, timeout, xargs, env, nohup, setsid
                                                              (not pkill -P PID, -g PGID, -s SID, -F FILE: those name a handle;
                                                              nor pkill -0: a test)
-          kill of what pgrep, pidof, lsof or ps | grep found kill $(pgrep ...), pgrep ... | xargs kill, P=$(pgrep ...); kill $P,
-                                                             a loop over their output
+          kill of what pgrep, pidof, lsof or ps found        kill $(pgrep ...), pgrep ... | xargs kill, P=$(pgrep ...); kill $P,
+                                                             a loop over their output: a number is followed from the search
+                                                             through variables, for and read to the kill
           kill -9 -1 and the like                            every process of the user
 Passed:   kill 12345, kill "$(cat run.pid)", kill -- -"$(cat run.pgid)", kill $!, kill %1, kill -0 (a test, not a signal),
+          a number you hold that is looked at first: for p in 123 456; do ps -o args= -p $p | grep -q run.py && kill $p; done,
+          the children, group or session of one: pgrep -P PID, ps -o pgid= -s SID,
           pgrep, pidof and ps by themselves (looking is fine), and the words in grep, echo, a commit message or a here-document
 
-It is a check, not a fence: a kill inside a script file, in Python's os.kill, or spelled some other way passes. It refuses
-with the reason and with what to do instead, which the agent is shown (Claude Code's hooks reference, read 2026-12-24:
-`permissionDecision: "deny"`). Anything it cannot parse it lets through.
+It is a check, not a fence: a kill inside a script file, in Python's os.kill, of numbers that a search wrote to a file, or spelled
+some other way passes. It refuses with the reason and with what to do instead, which the agent is shown (Claude Code's hooks
+reference, read 2026-12-24: `permissionDecision: "deny"`). Anything it cannot parse it lets through.
 
 Switch it on for all of a user's sessions in ~/.claude/settings.json, or for one project in its .claude/settings.json:
 
@@ -36,7 +39,6 @@ import re
 import sys
 
 KILLERS = {"pkill", "killall", "killall5"}
-FINDER = re.compile(r"(?<![\w./-])(?:pgrep|pidof|lsof)\b|\bps\b[^\n;]*\|[^\n;]*\b(?:e?grep|awk|rg)\b")
 NOT_COMMANDS = {"for", "case", "select", "function", "in", "type", "which", "man", "whatis", "apropos", "alias", "export", "local", "declare",
                 "readonly", "unset"}
 RESERVED = {"if", "then", "elif", "else", "do", "while", "until", "!", "{", "}", "time", "coproc"}
@@ -45,7 +47,6 @@ WRAPPERS = {"sudo": ("ughpCDRTU", 0), "doas": ("uC", 0), "nice": ("n", 0), "ioni
             "xargs": ("nPILsdaE", 0), "env": ("uCS", 0), "nohup": ("", 0), "setsid": ("", 0), "command": ("", 0), "builtin": ("", 0),
             "exec": ("a", 0), "chrt": ("", 1), "taskset": ("c", 1), "flock": ("wE", 1), "strace": ("opePs", 0), "unbuffer": ("", 0)}
 SHELLS = {"bash", "sh", "zsh", "dash", "ksh", "su", "eval", "ssh", "watch", "parallel"}
-SAFE_VALUE = r"(?:\$\(\s*(?:cat\s|<)[^()|;&`]*\)|`\s*cat\s[^`|;&]*`|\$!|\$\$|\d+|\$\(\s*jobs\s[^()|;&]*\))"
 
 HOW = ("Stop only what you started, by the handle you took when you started it:\n"
        "  - a background task of the Bash tool: TaskStop with its task id;\n"
@@ -55,6 +56,106 @@ HOW = ("Stop only what you started, by the handle you took when you started it:\
        "`readlink /proc/PID/cwd` and `ps -o pid,ppid,lstart,args -p PID`, and `kill PID` only for a number that is yours.\n"
        "If you cannot tell whose it is, leave it running and say so. If the owner asked for exactly this command, they can\n"
        "run it themselves by typing `! <command>`. The rule and its incidents: ai-pcb-design, guide/agent-ops/jobs-and-sessions.md.")
+
+
+def known(w):
+    """Whether a word names a process that the command already holds: a number, a variable, a substitution. Not 1, whose children are
+    everybody's orphans."""
+    w = w.strip("\"'")
+    return bool(re.match(r"\d|\$", w)) and w != "1"
+
+
+def by_handle(name, words):
+    """Whether this pgrep, pkill or ps asks about a process that is already known (itself, its children, its group, its session, the one
+    in a PID file). The words are taken one by one, so a `-s 5` inside a quoted pattern is no handle, nor are the signals -HUP and -STOP."""
+    ps = name == "ps"
+    short = r"-[A-Za-z]*[pgsq]" if ps else r"-[a-z]*[Pgs]"
+    long_ = ("--pid", "--ppid", "--sid", "--quick-pid") if ps else ("--parent", "--pgroup", "--session")
+    skip = False
+    for k, w in enumerate(words):
+        nxt = words[k + 1] if k + 1 < len(words) else ""
+        if skip:
+            skip = False
+        elif re.fullmatch(short, w) or w in long_:
+            if known(nxt):
+                return True
+            skip = True
+        elif re.fullmatch(short + r"[\"']?[\d$].*", w) or (w.startswith(long_) and "=" in w):
+            if known(re.sub(r"^--[\w-]+=|^-[A-Za-z]+", "", w)):
+                return True
+        elif not ps and (re.fullmatch(r"-[a-z]*F", w) and nxt or w.startswith("--pidfile")):
+            return True
+        elif ps and (re.fullmatch(r"-[A-Za-z]*[oOuUCtGk]|[oOUtk]", w) or w in ("--format", "--sort", "--user", "--User", "--tty", "--group",
+                                                                              "--Group", "--cols", "--columns", "--width", "--lines", "--rows")):
+            skip = True                                # an option whose value is no process number
+        elif ps and re.fullmatch(r"[\"']?(?:\d+(?:,\d+)*|\$\$|\$\{?\w+\}?|\$\(.*\))[\"']?", w) and known(w):
+            return True                                # ps 1234
+    return False
+
+
+def finds(text):
+    """The search of the whole process table that this text makes, by a name, a pattern or a walk through it, or None. pgrep -P PID,
+    ps -p PID and their like ask about a process that is already known: no search."""
+    for words, _, _ in simple_commands(text):
+        name, args = command_of(words)
+        if name in ("pidof", "lsof") or (name in ("pgrep", "ps") and not by_handle(name, args)):
+            return " ".join(words)[:60]
+    return None
+
+
+def word_end(t, i):
+    """Where the shell word that begins at t[i] ends."""
+    n = len(t)
+    while i < n:
+        c = t[i]
+        if c == "\\":
+            i += 2
+        elif c == "'":
+            j = t.find("'", i + 1)
+            i = n if j < 0 else j + 1
+        elif c == '"':
+            i += 1
+            while i < n and t[i] != '"':
+                i = i + 2 if t[i] == "\\" else closing(t, i + 2) + 1 if t.startswith("$(", i) else i + 1
+            i += 1
+        elif t.startswith("$(", i):
+            i = closing(t, i + 2) + 1
+        elif c == "`":
+            j = t.find("`", i + 1)
+            i = n if j < 0 else j + 1
+        elif c in " \t\n;&|()<>":
+            break
+        else:
+            i += 1
+    return min(i, n)
+
+
+def flow(text, seeds):
+    """Every time a variable gets a value, in the order of the text: (where, its name, the search its value comes from or None, the
+    variables in its value). Assigned, looped over with for, or read (the seeds)."""
+    events = list(seeds)
+    for m in re.finditer(r"(?<![\w$])([A-Za-z_]\w*)\+?=", text):
+        value = text[m.end():word_end(text, m.end())]
+        events.append((m.start(), m.group(1), finds(value), re.findall(r"\$\{?([A-Za-z_]\w*)", value)))
+    for m in re.finditer(r"\bfor\s+([A-Za-z_]\w*)\s+in\s", text):
+        i = m.end()
+        while i < len(text) and text[i] not in ";\n":
+            i = max(word_end(text, i), i + 1)
+        events.append((m.start(), m.group(1), finds(text[m.end():i]), re.findall(r"\$\{?([A-Za-z_]\w*)", text[m.end():i])))
+    return sorted(events, key=lambda e: e[0])
+
+
+def found_before(events, where):
+    """The variables that hold what a search found, at this place in the text. Once found stays found: a later value does not clear it,
+    since one of the two may be the one that is used."""
+    bad = {}
+    for at, name, how, names in events:
+        if at > where:
+            break
+        how = how or next((bad[v] for v in names if v in bad), None)
+        if how:
+            bad[name] = how
+    return bad
 
 
 def strip_heredocs(text):
@@ -98,12 +199,12 @@ def closing(t, i, open_ch="(", close_ch=")"):
 
 
 def simple_commands(text):
-    """Every simple command of a shell text as (its words, the earlier stages of its pipeline), those inside $( ), backticks and bash -c too.
-    A word keeps its quotes and substitutions as they were written."""
-    todo = [text]
+    """Every simple command of a shell text as (its words, the earlier stages of its pipeline, where in the text it begins), those inside
+    $( ), backticks and bash -c too. A word keeps its quotes and substitutions as they were written."""
+    todo = [(text, 0)]
     while todo:
-        t = todo.pop()
-        n, i, words, word, before = len(t), 0, [], [], []
+        t, base = todo.pop()
+        n, i, words, word, before, start = len(t), 0, [], [], [], None
 
         def flush():
             if word:
@@ -111,6 +212,8 @@ def simple_commands(text):
                 del word[:]
         while i <= n:
             c = t[i] if i < n else "\n"
+            if start is None and c not in " \t\n;&|()#":
+                start = i
             if c == "\\":
                 if t[i + 1:i + 2] != "\n":
                     word.append(t[i + 1:i + 2])
@@ -127,12 +230,12 @@ def simple_commands(text):
                         j += 2
                     elif t.startswith("$(", j) and not t.startswith("$((", j):
                         k = closing(t, j + 2)
-                        todo.append(t[j + 2:k])
+                        todo.append((t[j + 2:k], base + j + 2))
                         j = k + 1
                     elif t[j] == "`":
                         k = t.find("`", j + 1)
                         k = n if k < 0 else k
-                        todo.append(t[j + 1:k])
+                        todo.append((t[j + 1:k], base + j + 1))
                         j = k + 1
                     else:
                         j += 1
@@ -145,7 +248,7 @@ def simple_commands(text):
                 i = k + 1
             elif t.startswith("$(", i) or (c in "<>" and t[i + 1:i + 2] == "("):
                 k = closing(t, i + 2)
-                todo.append(t[i + 2:k])
+                todo.append((t[i + 2:k], base + i + 2))
                 word.append(t[i:k + 1])
                 i = k + 1
             elif t.startswith("${", i):
@@ -155,7 +258,7 @@ def simple_commands(text):
             elif c == "`":
                 k = t.find("`", i + 1)
                 k = n if k < 0 else k
-                todo.append(t[i + 1:k])
+                todo.append((t[i + 1:k], base + i + 1))
                 word.append(t[i:k + 1])
                 i = k + 1
             elif c == "#" and not word:
@@ -168,11 +271,11 @@ def simple_commands(text):
                 flush()
                 pipe = c == "|" and t[i + 1:i + 2] != "|"
                 if words:
-                    yield words, list(before)
+                    yield words, list(before), base + (start or 0)
                     for w in inner_shell(words):
-                        todo.append(w)
+                        todo.append((w, base + i))     # after everything the outer command has set
                 before = before + [" ".join(words)] if pipe else []
-                words = []
+                words, start = [], None
                 i += 2 if t[i + 1:i + 2] == c and c in "&|;" else 1
             else:
                 word.append(c)
@@ -242,24 +345,31 @@ def kill_arguments(args):
     return False, a
 
 
-def by_handle(args):
-    """pkill -P PID, -g PGID, -s SID or -F FILE: the children, the group or the session of a process you can name, whatever else it says."""
-    a = " ".join(args)
-    return bool(re.search(r"(?:^|\s)(?:-[A-Za-z]*[PgsF]|--parent|--pgroup|--session|--pidfile)(?:[=\s]|\d|$)", a)) and not FINDER.search(a)
-
-
 def verdict(command):
     """Why this command is refused, or None."""
     text = strip_heredocs(command)
-    found = FINDER.search(text)
-    safe_vars = set(re.findall(r"(?<![\w$])([A-Za-z_]\w*)=\"?%s\"?(?=[\s;&|)]|$)" % SAFE_VALUE, text))
-    for words, before in simple_commands(text):
-        name, args = command_of(words)
-        if name in KILLERS and ("-0" in args or re.search(r"--signal[= ]0(?:\s|$)", " ".join(args))):
-            continue                                   # signal 0 asks whether there is such a process, and stops none
-        if name == "pkill" and by_handle(args):
-            continue
+    cmds = [(words, before, where) + command_of(words) for words, before, where in simple_commands(text)]
+    if not any(name == "kill" or name in KILLERS for _, _, _, name, _ in cmds):
+        return None
+    fed = next((how for words, _, _, name, _ in cmds if name == "done" for how in [finds(" ".join(words[1:]))] if how), None)
+    seeds = []
+    for words, before, where, name, args in cmds:      # read p, at the end of a pipe that searches or fed by one
+        if name in ("read", "mapfile", "readarray"):
+            how = (finds(" | ".join(before) + " |") if before else None) or finds(" ".join(args))
+            if how or fed:
+                names = [a for a in args if re.fullmatch(r"[A-Za-z_]\w*", a)] or ["REPLY", "MAPFILE"]
+                seeds += [(where if how else -1, a, how or fed, []) for a in names]
+    events = flow(text, seeds)
+
+    def from_search(x, where):
+        bad = found_before(events, where)
+        return finds(x) or next((bad[v] for v in re.findall(r"\$\{?([A-Za-z_]\w*)", x) if v in bad), None)
+    for words, before, where, name, args in cmds:
         if name in KILLERS:
+            if "-0" in args or "--signal=0" in args or any(a == "--signal" and args[k + 1:k + 2] == ["0"] for k, a in enumerate(args)):
+                continue                               # signal 0 asks whether there is such a process, and stops none
+            if name == "pkill" and by_handle(name, args) and not from_search(" ".join(args), where):
+                continue                               # the children, the group or the session of a process that is known
             return "`%s` stops every process that matches a name or a pattern, and on a shared machine that is other sessions' work too." % name
         if name != "kill":
             continue
@@ -268,19 +378,14 @@ def verdict(command):
             continue
         if any(re.fullmatch(r"[\"']?-1[\"']?", x) for x in whom):
             return "`kill ... -1` signals every process of the user: every session on the machine."
-        piped = " | ".join(before)
-        if not whom and FINDER.search(piped + " |"):
-            return "this `kill` takes its process numbers from `%s`: found by a pattern, and killed unseen." % piped[:80]
+        how = finds(" | ".join(before) + " |") if before else None
+        if how and any((unquote(w) or w).rsplit("/", 1)[-1] == "xargs" for w in words):
+            return "this `kill` takes its process numbers from `%s`: found by a search, and killed unseen." % how
         for x in whom:
-            x = x.strip("\"'")
-            if FINDER.search(x):
-                return "this `kill` takes its process numbers from `%s`: found by a pattern, and killed unseen." % x[:80]
-            if re.fullmatch(r"-?%s" % SAFE_VALUE, x) or re.fullmatch(r"-?\d+|%[\w%+-]*", x):
-                continue
-            var = re.fullmatch(r"-?\$\{?([A-Za-z_]\w*)\}?", x)
-            if found and (not var or var.group(1) not in safe_vars):
-                return ("this command finds processes by a pattern (`%s`) and signals `%s` in the same breath: nobody has looked at what was found."
-                        % (found.group(0)[:40], x[:40]))
+            how = from_search(x, where)
+            if how:
+                return ("this `kill` signals `%s`, which comes from a search of the process table (`%s`): nobody has looked at what it found."
+                        % (x[:40], how))
     return None
 
 
@@ -328,7 +433,6 @@ pass    pkill -P $$
 pass    pkill -TERM -P "$(cat run.pid)"
 pass    pkill -g 12345
 pass    pkill -F run.pid
-refuse  pkill -P $(pgrep -f run.py)
 refuse  pkill -9 python
 refuse  pkill -u "$USER" -f 'envs/em/bin/python chain.py'
 pass    pkill -0 -f "emu/cuts.py" && echo running
@@ -349,6 +453,52 @@ pass    P=$(pgrep -f run.py | head -1); while kill -0 $P 2>/dev/null; do sleep 2
 pass    kill -1 1234
 pass    kill -l
 pass    kill $PID
+pass    for p in 4111 4112; do ps -o pid=,args= -p $p | grep -q "usb.py solve" && kill -STOP $p && echo paused $p; done
+pass    for g in 596025 596058; do kill -- -$g; done; sleep 3; ps -eo pid,args | grep run.py
+pass    for g in $(ps -o pgid= -s 2086772 | sort -u); do kill -- -$g 2>/dev/null; done
+pass    for c in $(pgrep -P "$(cat run.pid)"); do kill $c; done
+pass    stop() { ps -o args= -p $1 | grep -q "$2" && kill -- -$1; }; stop 123 run.py
+pass    P=$(cat run.pid); G=$(ps -o pgid= -p $P | tr -d ' '); kill -- -$G
+pass    kill $(cat a.pid) $(cat b.pid); ps aux | grep run.py
+refuse  for p in $(pgrep -f 'tools/route.py'); do for c in $(pgrep -P $p); do kill $c; done; kill $p; done
+refuse  P=$(ps -eo pid,args | awk '$3=="./j12.sh" {print $1}'); [ -n "$P" ] && kill -- -$P
+refuse  A=$(pgrep -f run.py); B=$A; kill $B
+refuse  for p in $(ps -eo pid,args | grep "net.vvp" | grep -v grep | awk '{print $1}'); do kill $p; done
+refuse  ps -eo pid,args | grep "[o]penscad" | awk '{print $1}' | xargs -r kill 2>/dev/null
+refuse  pkill -P $(pgrep -f run.py)
+refuse  pkill -HUP -f run.py
+refuse  pkill -STOP "$NAME"
+refuse  pkill -f "openEMS -P 3"
+refuse  pkill -f "python3 run.py -s 5"
+refuse  pkill -P 1 -f run.py
+refuse  pkill -f "x --signal 0 y"
+refuse  kill $(pgrep -f "run.py -P 12")
+refuse  mapfile -t P < <(pgrep -f run.py); kill "${P[@]}"
+refuse  while read p; do kill $p; done < <(pgrep -f run.py)
+refuse  read p <<< "$(pgrep -f run.py)"; kill $p
+refuse  pgrep -f run.py | while read p; do q=$p; kill $q; done
+refuse  kill $(ps -u $USER -o pid=)
+refuse  ps -eo pid= | xargs kill
+refuse  kill $(ps -fu $USER | grep run.py | awk '{print $2}')
+refuse  kill $(ps -eF 2>/dev/null | grep run.py | awk '{print $2}')
+refuse  kill $(sudo lsof -ti :8080)
+pass    kill -- -$(ps -o pgid= $PID | tr -d ' ')
+pass    kill $(ps -o ppid= -p "$(cat run.pid)")
+pass    ps -o pid= --ppid $(cat run.pid) | xargs -r kill
+pass    pgrep -P $$ | xargs -r kill
+pass    pkill --signal 0 -f run.py
+pass    pkill -TERM -P "$(cat run.pid)"
+pass    while read p; do kill $p; done < run.pids
+pass    for p in $(cat a.pid) $(cat b.pid); do ps -o args= -p $p | grep -q run.py && kill $p; done
+pass    n=$(ps -e | wc -l); echo $n; kill 4123
+pass    for d in a b; do p=$(cat $d/pid); for c in $(ps -o pid= --ppid $p); do kill $c; done; kill $p; done; for p in $(ps -o pid= -u $(id -u)); do c=$(readlink /proc/$p/cwd); echo "left $p $c"; done
+pass    P=$(cat run.pid); kill $P; sleep 1; P=$(pgrep -f run.py); echo "left: $P"
+refuse  P=$(pgrep -f run.py); echo $P; P=$(cat run.pid); kill $P
+refuse  bash -c 'P=$(pgrep -f run.py); kill $P'
+refuse  P=$(pgrep -f run.py); bash -c "kill $P"
+refuse  PIDS=$(pgrep -f run.py) kill $PIDS
+refuse  for p in $(ps -o pid= -u $(id -u)); do [ "$(readlink /proc/$p/cwd)" = "$S/t" ] && kill $p; done
+refuse  echo "$(for p in $(pgrep -f run.py); do kill $p; done)"
 pass    PID=$(cat x.pid); kill $PID
 pass    PID=$(cat x.pid); kill $PID; sleep 1; pgrep -af run.py
 pass    pgrep -af run.py; kill 12345

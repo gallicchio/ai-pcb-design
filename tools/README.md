@@ -221,7 +221,7 @@ which are in none of these repositories.
 | job in a frozen tree | A long job in a frozen copy of the code, md5s and command kept; seeds gated by load; own process group | `DroneChirp-TXR/tools/rc3/launch.sh`, `campaign.sh` | tables | gate: every RC3 run |
 | ordered finish | 16 ordered steps, each step's board kept; `seeded.py` seeds KiCad's UUIDs | `DroneChirp-TXR/tools/rc3/finish.sh` | specific; `seeded.py` generic | gate: RC3, repeated byte for byte |
 | two repositories in step | Shared files identical, every file classed; `--diff`, `--push` | `DroneChirp-TXR/tools/parity_check.py` + manifest | tables | gate: daily, both DroneChirp boards |
-| no kill by pattern | A Claude Code hook: refuses `pkill`, `killall` and `kill` of what `pgrep` found, in sessions and sub-agents | See "Tools that live here" below | generic | written: 93 own cases, one session's 3,738 commands, a live refusal |
+| no kill by pattern | A Claude Code hook: refuses `pkill`, `killall` and `kill` of what `pgrep` found, in sessions and sub-agents | See "Tools that live here" below | generic | written: 141 own cases, two weeks of every session's commands (78,000), a live refusal |
 
 ## Design-review machinery
 
@@ -244,9 +244,11 @@ Claude Code PreToolUse hook that refuses a Bash command which stops processes by
 `kill $(pgrep ...)`, `pgrep ... | xargs kill`, `kill -9 -1`) and tells the agent what to do instead. Its head says what it
 refuses, what it passes, and the three lines of `settings.json` that switch it on.
 
-- **Proven by:** its own 93 cases (`--self-test`); every one of the 3,738 Bash commands of one board's session and its
-  sub-agents, read by hand where it refused (32) or where a kill passed; and a real session and a real sub-agent of
-  Claude Code 2.1.358, each refused a `pkill` (2026-12-24). On for every session on the owner's workstation since that day.
+- **Proven by:** its own 141 cases (`--self-test`); the Bash commands of two weeks of every session on one workstation
+  (about 78,000 in 21 projects): the 138 it refuses were read in each of their forms, and so was every command with a search
+  in it whose kill it passes, and every command that one version judged differently from the one before; and a real session
+  and a real sub-agent of Claude Code 2.1.358, each refused a `pkill` (2026-12-24). On for every session on the owner's
+  workstation since that day.
 - **Generic.** It reads no board. It lets through anything it cannot parse.
 
 The rule it serves: [agent-ops/jobs-and-sessions.md](../guide/agent-ops/jobs-and-sessions.md#background-jobs-and-pids).
