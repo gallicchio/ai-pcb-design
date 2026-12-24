@@ -126,6 +126,8 @@
   a swapped pin, a missing pull-up, a pulse too short or a wrong start. BenchPower's RP2354A binary ran on an emulated chip (BenchRF's) wired from
   KiCad's netlist, and showed six faults that 95 tests on the simulator had passed: old converter readings taken as new, expanders and a supply
   blamed while a shared stop line was still rising, a pin taken from the bus before its STOP was out (BenchPower, 2026-12-23, simulated).
+  Hertz to Heart's passed 5177 checks of its logic and then showed five faults in a day (2026-12-24). Run the new tests on the old program as well:
+  a test that passes there does not test the fix.
 - **Cut every wire of the netlist, one at a time, and ask whether anything notices.** 1536 cuts and left-out parts took six minutes on 8 processes. Each one
   that nothing notices is a missing test, a missing rule or a part that does nothing; the four that were left have their reason written beside
   them. Data-sheet rules looked up in the netlist (what must stand at each pin) found 1269 of them in a second (BenchPower `firmware/emu/cuts.py`,
@@ -147,6 +149,13 @@
 - **Two people holding hands move both pads; one person who touches something earthed moves one.** Judge a skin circuit by the lesser of the
   two readings, each against its own idle, and take a median over whole mains cycles: hum that clips at the rails drags an average
   exactly as a hand does. (Hertz to Heart, 2026-12-24, simulated; `firmware/src/touch.c`)
+- **Read a touch pad beside a transmitting coil at several points of the coil's wave, and average.** The coil's end carries some 15 V at 450 kHz, and
+  readings taken at chance moments turned 150 mV of it on a pad into hands that nobody had there. Eight readings, each an eighth of a period later than
+  the one before (timed by the PWM's own counter), cancel it: 600 mV did nothing. (Hertz to Heart, 2026-12-24, on the emulated board; the coupling itself
+  is not measured; `volts_round()` in `firmware/src/main.c`)
+- **Never learn a lower reading as the bare pad at once.** Somebody who also touches earth makes a pad that hangs from ground by 1 M discharge faster, which
+  reads as less than nobody there. Taken for the new baseline, it left the pad "touched" for five minutes after they let go. Ask that a lower reading
+  lasts 20 s, and call one below what the board's own capacitor gives a touch. (Hertz to Heart, 2026-12-24, on the emulated board; `firmware/test/test_people.c`)
 
 ## Protocols and host tools
 
@@ -199,13 +208,16 @@
   half of six lines did. Change the program's own picture only after the chip has been read back; if it cannot be, switch
   that output off. And test with the bus failing at the 1st, 2nd, ... nth transfer, well again before anyone looks: a
   chip that is dead for good hides this fault. (BenchPower, 2026-12-23)
+- **The Pico SDK's UART console blocks the loop, and its USB names are cut at 20 characters.** A 230-character status held a 1 ms loop for 20 ms at
+  115200 baud. Print to USB, and feed the UART from a buffer as its FIFO has room. For longer names define `USBD_DESC_STR_MAX`. (Pico SDK 2.1.1;
+  Hertz to Heart, 2026-12-24, on the emulated board)
 - **Emulating an RP2350 through a watchdog reset into BOOTSEL:** the ROM starts over for ever unless `PSM_WDSEL` keeps
   its value through that reset and `BOOTRAM.WRITE_ONCE0` is cleared by it. (Read from the ROM's code, 2026-12-23)
 - **Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own.** BOOT is the flash's chip select:
   joined, one chip reading its flash pulls the others' select. And a blank controller's pull-downs hold a RUN line
   at half level against the chip's weak pull-up. (BenchPower, found by a reviewing agent, 2026-12-23)
 - **The Pico SDK does not wait for the STOP after an I2C address that nobody answers.** `i2c_write_timeout_us()` returns, and code that then takes the
-  pins, or turns to the next chip, cuts the STOP off. Wait for the controller to be idle first (Pico SDK 2.1.1; BenchPower on the emulated board, 2026-12-23).
+  pins, or turns to the next chip, cuts the STOP off. A read returns before its STOP, too, when all is well (Hertz to Heart, 2026-12-24). Wait for the controller to be idle first (Pico SDK 2.1.1; BenchPower on the emulated board, 2026-12-23).
 - **To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP.** The usual nine clocks, given
   blindly, finish a write that the restart cut in the middle: the chip takes the ones on the open line as data. Of 64 restarts spread over one write to
   BenchPower's expander, one lost every output that was on (emulated board, 2026-12-23).

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 82 | 41 KB (~10k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 85 | 43 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -46,7 +46,7 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (20 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (22 rules, newest 2026-12-24)
 
 - A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
 - Run the host's driver against the RTL
@@ -68,6 +68,8 @@ the evidence and how to check it.
 - A simulated plant made of pure sines hides whatever lives in the edges
 - Whatever the firmware learns at start, learn twice and compare
 - Two people holding hands move both pads; one person who touches something earthed moves one
+- Read a touch pad beside a transmitting coil at several points of the coil's wave, and average
+- Never learn a lower reading as the bare pad at once
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (3 rules, newest 2026-11-19)
 
@@ -75,13 +77,14 @@ the evidence and how to check it.
 - A host tool must set every option of a shared adapter it relies on
 - A protocol copied from another product copies its dead ends
 
-**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (13 rules, newest 2026-12-23)
+**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (14 rules, newest 2026-12-24)
 
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
 - Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch
 - The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it
 - The boot ROM runs none of your safety code
 - A failed write to something live needs an answer of its own
+- The Pico SDK's UART console blocks the loop, and its USB names are cut at 20 characters
 - Emulating an RP2350 through a watchdog reset into BOOTSEL
 - Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own
 - The Pico SDK does not wait for the STOP after an I2C address that nobody answers
