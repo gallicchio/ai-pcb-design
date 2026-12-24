@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 74 | 38 KB (~9k tokens) | 2026-12-23 |
+| [kicad.md](kicad.md) | KiCad 10 | 75 | 39 KB (~10k tokens) | 2026-12-23 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -86,8 +86,9 @@ the evidence and how to check it.
 - Same-net vias whose pads touch keep their pads on every layer
 - KiCad removes a pour's islands only on a fill made after the connectivity knows the zone's fill
 
-**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (14 rules, newest 2026-12-13)
+**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (15 rules, newest 2026-12-23)
 
+- KiCad renames copper that touches another net's, and then its DRC finds no short
 - A ground-piece search must not walk through a zone object
 - A 'silk clipped by solder mask' warning names the nearest pad, not the cause
 - A pour can fill in pieces that every connectivity check calls whole

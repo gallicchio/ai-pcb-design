@@ -198,6 +198,11 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
 
 ## DRC, connectivity and net classes
 
+- **KiCad renames copper that touches another net's, and then its DRC finds no short.** A track laid by hand crossed a 5 V via
+  on an inner layer; `BuildConnectivity()` (a zone fill calls it too) gave the via the track's net, and all that DRC said was
+  "via dangling", a warning. The via's pour had quietly lost one of its fifteen. In a script that lays copper, keep every track and via
+  with the net it was laid for and compare just before saving: a difference is a short. Which of the two nets wins varies from run to run,
+  so a planted fault may come back as either. (BenchPower `gen/board.py` `renamed`, `planted_short`, 2026-12-23)
 - **A ground-piece search must not walk through a zone object** (DroneChirp-TXR RC3, 2026-12-09). KiCad's
   `GetConnectedItems(pad)` returns the pad's whole cluster, with each fill island counted separately. But
   `GetConnectedItems(zone)` returns every item touching any of that zone's islands. A flood fill that expanded from the

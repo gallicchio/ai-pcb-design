@@ -53,6 +53,11 @@
   - Take the final "nets in pieces" from KiCad's DRC on the finished board, not from the router.
   - KiCad 10 joins overlapping copper of one net, not only touching ends (a track ending 0.3 mm from a via's centre,
     two tracks crossing mid-span). Check such claims on a two-item test board before building a fix on them.
+- **Joined for KiCad is not joined for the fab: measure the copper across each joint.** The router ended 18 of 8,400 tracks one diagonal
+  step short of the next: round ends of 0.15 mm, 0.141 mm apart, leave a neck of 0.05 mm, and two ends 0.150 mm apart touch in a point. DRC has no
+  rule for it (`track_width` looks at each track alone). Bridge such a pair with a track between the two ends, from the end that is short and not from
+  the far end of its neighbour, which drew a stub past a pad on the first try. (BenchPower `gen/joints.py`, 2026-12-23; the guide's line extractor met the
+  same necks as opens: `guide/simulation/field-solves.md`)
 - **Finish every routed board with KiCad's own connectivity, not the router's grid.** A grid router
   calls two pieces joined when their cells meet, but their copper can stop 0.05-0.2 mm apart, or a
   stub can end just outside a pad's corner: DRC then reports dangling tracks and unconnected items
