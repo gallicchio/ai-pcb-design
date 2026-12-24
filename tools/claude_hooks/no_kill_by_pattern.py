@@ -19,9 +19,12 @@ with the reason and with what to do instead, which the agent is shown (Claude Co
 
 Switch it on for all of a user's sessions in ~/.claude/settings.json, or for one project in its .claude/settings.json:
 
-    {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [
-        {"type": "command", "command": "python3 <this repository>/tools/claude_hooks/no_kill_by_pattern.py", "timeout": 10}]}]}}
+    {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "timeout": 10, "command":
+        "f=\"$HOME/<where this repository is>/tools/claude_hooks/no_kill_by_pattern.py\"; [ -f \"$f\" ] && python3 \"$f\" || true"}]}]}}
 
+The command must not fail when this file is missing: `python3 FILE` alone exits with 2 then, and exit 2 from a PreToolUse hook
+refuses the call, so every shell command of every session would be refused on a computer without this repository (tried with
+Claude Code 2.1.358: `echo hello` was refused). Running sessions take the change up at once; `/hooks` shows what is set.
 Hooks from settings files also run inside sub-agents, which read no guide (the same documentation, "Sub-agents").
 
     python3 no_kill_by_pattern.py --self-test       its own cases: each must be refused or passed as listed

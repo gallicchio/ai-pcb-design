@@ -246,7 +246,7 @@ refuses, what it passes, and the three lines of `settings.json` that switch it o
 
 - **Proven by:** its own 93 cases (`--self-test`); every one of the 3,738 Bash commands of one board's session and its
   sub-agents, read by hand where it refused (32) or where a kill passed; and a real session and a real sub-agent of
-  Claude Code 2.1.358, each refused a `pkill` (2026-12-24). No session has yet run a day with it switched on.
+  Claude Code 2.1.358, each refused a `pkill` (2026-12-24). On for every session on the owner's workstation since that day.
 - **Generic.** It reads no board. It lets through anything it cannot parse.
 
 The rule it serves: [agent-ops/jobs-and-sessions.md](../guide/agent-ops/jobs-and-sessions.md#background-jobs-and-pids).

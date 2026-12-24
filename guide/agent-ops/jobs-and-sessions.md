@@ -51,7 +51,16 @@ Running the agent's own machinery on a shared workstation.
     every session and, unlike this page, inside sub-agents. Tested with Claude Code 2.1.358 on
     2026-12-24: a session's `pkill` and its sub-agent's were both refused, and each said why. It
     passes `kill 12345`, `kill "$(cat run.pid)"`, `kill -0` and `pkill -P PID`. It is a check,
-    not a fence: a kill inside a script file passes.
+    not a fence: a kill inside a script file passes. On the owner's workstation it has been on
+    since 2026-12-24.
+  - **A hook's command must not fail when its script is missing.** `python3 FILE` exits with 2
+    for a file that is not there, and exit 2 from a PreToolUse hook means "refuse": with the
+    plain command in the user's settings, every shell command of every session is refused on a
+    computer where this repository is not cloned, or while it is being moved (tried with a
+    missing file: `echo hello` was refused). Write
+    `f="$HOME/.../no_kill_by_pattern.py"; [ -f "$f" ] && python3 "$f" || true`, and pipe a
+    sample of the hook's input through the very string in the settings file, with the file there
+    and with it gone, before any session depends on it.
 - **Your own background processes: never find them by a pattern your command contains**
   (Jason, 2026-11-04: "a recurring problem"). The Bash tool runs each command as
   `bash -c '<the whole command>'`, so `pgrep -f X`, `pkill -f X` and `ps aux | grep X`
