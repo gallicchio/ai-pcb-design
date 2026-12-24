@@ -122,6 +122,12 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   that share a 1 mm gap. (DroneChirp-TXR rev B, 2026-11-23)
 - **Cross a shield's wall on an inner layer, not through a gap.** A continuous ring land is easy to solder and needs no
   mouse holes. The chain dives to In2 under the wall. (DroneChirp-TXR rev B, 2026-11-23)
+- **Count a fence side by side: the ground on each side of a line needs vias of its own, and a via across the line is none.** Between two parallel
+  lines the strip of top ground had 19 mm without a via. It rang at 4.1 GHz, half a wave: 12 % of the power gone, 0.6 dB of loss, and the two lines
+  coupled at -22 dB where they had -40. Three vias took all of it away (field solves). The fence pass had skipped the strip because a via stood near,
+  across the line, and the check "two ground vias within 3.5 mm" passed for the same reason. A search on the filled copper, from every millimetre beside
+  a line to the nearest via that this same copper leads to, found 18 such places on a finished board. Lay these vias before the router takes the room,
+  and keep parallel lines far enough apart for one: 1.3 mm for a 0.45 mm via at 0.25 mm. (BenchRF, 2026-12-23)
 - **Fence only the microwave lines.** Every "50 ohm" net was fenced, the trigger and reference jacks' among them: a
   via every 1.2 mm across the middle of the board, on every layer, for pulses under 1 GHz. (CostasLink-FMC, 2026-11-26)
 - **In a bus of switched RF lines, order the tracks by which two can be on at once, and count their vias too.** Lines of one
