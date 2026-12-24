@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 37 | 22 KB (~5k tokens) | 2026-12-23 |
+| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 37 | 22 KB (~5k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -38,7 +38,7 @@ the evidence and how to check it.
 
 ### [Boards for learners and children](teaching-boards.md)
 
-**[Toy safety](teaching-boards.md#toy-safety)** (7 rules, newest 2026-10-09)
+**[Toy safety](teaching-boards.md#toy-safety)** (7 rules, newest 2026-12-24)
 
 - Magnets: two swallowed neodymium magnets can pinch through the intestine
 - Small parts: nothing that fits the small-parts cylinder may come loose

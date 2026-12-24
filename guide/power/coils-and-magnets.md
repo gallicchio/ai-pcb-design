@@ -28,11 +28,35 @@ Spiral coils drawn in copper: their inductance, resistance and heat, and what th
   - **Void every plane under a coil, on every layer, with a margin.** A plane is a
     shorted turn: it cancels the coil's AC field (no wireless power through it),
     lowers the inductance, and brakes a magnet moving over it with eddy currents.
+    - The coil's empty middle counts: electronics on a ground plane inside the winding are a shorted turn too.
+      Put them beside the coil. A plane 4 mm outside the winding that never closes round it costs under 1 % of
+      the inductance and nothing of the field 20 mm up (Hertz to Heart, 2026-12-23, `sim/physics/plane.py`;
+      simulated, not built).
   - **A PCB coil's L/R is microseconds** (31.5 µH and 3.35 Ω is 9.4 µs on the
     Halloween board). Driven by an H-bridge at tens of kHz, its current follows the PWM
     square wave: amperes of ripple, and the heat that goes with it. Switch at hundreds
     of kHz, use 3-level PWM (ripple vanishes near zero mean current), or add series
     inductance.
+
+## Power through the air to small tuned boards
+
+All from Hertz to Heart (a 66 mm heart-shaped coil lighting battery-less 49 mm tokens), 2026-12-24; simulated in time with
+the coils as drawn, not built.
+
+- **Feed a series-resonant transmitter from a low rail, not through a resistor.** A half bridge on 5 V needed about 2 ohm
+  added to hold the coil to an ampere, and burnt most of the power there. A 1.5 V buck and the coil's own 0.9 ohm give
+  the same ampere, and no firmware can pass it: tank voltage, token current and heat are all bounded by the rail.
+- **Few turns keep the tank's voltage off a child's fingers.** For the same ampere-turns it goes as the number of turns:
+  155 V for 4 layers x 6, 18 V for 2 x 4, on the same outline. Make the worst tank voltage a check that fails the build.
+- **In the US, stay under 490 kHz.** FCC 15.209 allows 2400/f(kHz) uV/m at 300 m below it and 24000/f at 30 m above, about ten
+  times less field. Work out the highest resonance over the capacitor's and coil's tolerances, not only the nominal.
+- **Give the transmitter and the token the same capacitor, from the same reel** (five in parallel in one, one in the
+  other). Both are then off by the same share, and one sweep at the transmitter tunes for both.
+- **A clamp on a token is a heater on bare FR-4: check its surface, not its rating.** Two SOD-123 zeners side by side,
+  at 0.1 W each of an allowed 0.35 W, came to 65 C, because a part's rating is about its junction. Setting them 17 mm apart
+  and lowering the rail gave 42 C. A sheet model of the copper as drawn (0.25 mm cells, one sparse solve, 5 s a
+  panel) makes the 45 C limit a build check: `sim/physics/heat.py`. Do not spread the heat with a patch of copper
+  in the coil's field without working out its eddy loss: it goes as the fourth power of the patch's radius.
 
 ## What a PCB coil's field can move
 

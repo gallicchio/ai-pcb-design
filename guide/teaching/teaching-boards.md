@@ -29,7 +29,9 @@ The Halloween board is for a young child (2026-10-07).
   where a child's eye at 2 cm gets about a hundred times more.
 - **Heat:** anything a hand can reach stays below about 45 °C, coils and regulators
   included. Where the hardware could exceed it, a temperature sensor and the firmware
-  enforce it.
+  enforce it. Better, size the hardware so that it cannot, and check the surface of the smallest parts, not
+  only the big ones: on Hertz to Heart (2026-12-24) the offenders were two SOD-123 zeners well inside
+  their rating, and the resistor that sets an LED driver's current (`sim/physics/heat.py` there).
 - **Edges and finish:** rounded corners and no sharp tabs; a lead-free finish (ENIG or
   lead-free HASL) on a board that will be handled.
 - **Power:** a certified wall adapter at a safe extra-low voltage (12 V), a fuse on the

@@ -180,6 +180,10 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   - Draw copper inside a keep-out as a filled `PCB_SHAPE` polygon with the net set, not as a zone. Rule areas
     govern zones, not shapes.
   - Read DRC's unconnected list net by net on the RF nets before trusting any RF result.
+  - **When a track also joins the pads, nothing reports the empty zone at all.** 24 heat-spreading pours on Hertz to
+    Heart's tokens lay under their coil footprint's own no-fill area: DRC 0 items, and the plan and a commit both said the
+    copper was there. Fail the build on any zone with next to no fill (`GetFilledPolysList(layer).Area()`), as
+    `tools/board_check.py` there does. (KiCad 10.0.7, 2026-12-24)
 - **Same-net vias whose pads touch keep their pads on every layer** (KiCad 10, DroneChirp-TXR RC3, 2026-12-10).
   - With "remove unconnected layers" set, KiCad flashes a via on an inner layer only if something connects it there.
   - Two same-net through vias whose pads overlap count as connected to each other on every layer. So both keep their
@@ -281,6 +285,13 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   the dams yourself: for each pair of pads of different nets on a face, the copper shapes' distance less both mask
   expansions (a binary search on SHAPE.Collide's clearance); fail under 0.10 mm (green) or 0.13 (other colours).
   CostasLink-FMC's narrowest was 0.150 mm, on 0.5 mm-pitch QFNs. (CostasLink-FMC rev B, 2026-12-09)
+- **DRC slows with the square of the pieces on Edge.Cuts.** A panel of curved outlines drawn as 6,000 short lines
+  took it minutes; the same outlines thinned to a few hundredths of a millimetre of error take 13 s. (KiCad 10.0.7, Hertz to
+  Heart, 2026-12-23)
+- **DRC cannot see copper that shorts a net-tie coil to itself.** A winding drawn as one footprint whose two pads are a
+  net tie may be touched anywhere by either net, so a pour or track across its turns breaks no rule. Collide every other
+  piece of copper with the winding away from its ends, in a script (`tools/board_check.py` in Hertz to Heart,
+  2026-12-23).
 
 ## Schematic, symbols and ERC
 

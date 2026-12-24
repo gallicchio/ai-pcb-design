@@ -117,7 +117,9 @@
   makers' parts under the same name and unrelated parts, so every row is read before it is believed. (CostasLink-FMC, 2026-11-25)
 - **JLCPCB stocks hinged-lid microSD sockets** (Hirose DM3CS-SF). Search the listing text "Hinged Lid", not "hinge". (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **A JLCPCB listing's minimum order** (minPurchaseNum) can make a part look short. Keep an alternate listing of the
-  same part (LCSC_ALT). (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+  same part (LCSC_ALT). (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25) The end of a reel can carry it as well: a
+  27 ohm 0402 with 2,654 left asked for all 2,654. Compare the minimum with the need in the release script.
+  (Hertz to Heart, 2026-12-23)
 
 ## Codes, ratings, packages and footprints
 
@@ -169,6 +171,11 @@
 - **A current figure times the supply can already be the absolute maximum.** 175 mA at 8 V is 1.4 W, which was that
   amplifier's absolute-maximum dissipation. Multiply before the layout: such a part needs copper, vias and a
   temperature sensor planned around it. (CostasLink-FMC, 2026-11-25)
+- **Look at an LED's package drawing for a reverse mount.** A 1206 red in deep stock (P2-1206R) shines down, through a hole in
+  the board; its listing reads like any other 1206, and fitted normally it lights the solder mask. (Hertz to Heart, 2026-12-23,
+  read in the data sheet)
+- **"C0G" and "NP0" are one dielectric.** A release check that wants "C0G" in JLCPCB's description stops on a part listed as
+  NP0: accept either word. (Hertz to Heart, 2026-12-23)
 
 ## Data sheets
 

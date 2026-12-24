@@ -222,6 +222,9 @@ standards and app notes, with the arithmetic checked.
 - **Add up every capacitor on a small regulator's output and compare the sum with its maximum.** An LP5907 is stable with 0.7 to 10 uF; its
   own 1 uF, a chip's bulk 10 uF and six 100 nF came to 11.6. Each value was right on its own sheet, and only a sum over the net sees it:
   `ldo_caps()` in DroneSAR's `head/gen/circuit.py`. (DroneSAR-C, 2026-12-23, found in review)
+- **If a bridge's supply never gives up on a short, make the short impossible in hardware.** The TLV62569 buck limits at 3 A for
+  ever, with no hiccup. One PWM pin, an inverter for the lower switch, and a resistor, capacitor and diode in each leg
+  (1k, 100 pF: 81 to 127 ns) leave no firmware state that turns both on. (Hertz to Heart, 2026-12-23; not built)
 
 ## Regulators near a receiver
 

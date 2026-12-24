@@ -81,6 +81,9 @@
 - **Try an asynchronous event at many moments, and count how many of them catch a planted fault.** Forty presses of a stop button, 0.2 ms apart, caught
   a planted race by luck: a change elsewhere moved the timing and it slipped through. 160 presses at a step that is no multiple of the
   loop's period caught 24 of 24 (BenchPower `test_button_at_any_moment`, 2026-12-23).
+- **Give the simulated board every load the real one will meet before trusting a fault detector.** "Driven, but the tank's volts are
+  low: the supply is dead" also describes a token lying on the coil. The simulated board tripped it in the first run; the cure was
+  a lower threshold that counts only at high drive. (Hertz to Heart, 2026-12-23, `firmware/test/test_tank.c`)
 
 ## Protocols and host tools
 

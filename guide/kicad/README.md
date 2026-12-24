@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 75 | 39 KB (~10k tokens) | 2026-12-23 |
+| [kicad.md](kicad.md) | KiCad 10 | 77 | 40 KB (~10k tokens) | 2026-12-24 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -77,7 +77,7 @@ the evidence and how to check it.
 - Prove the move token by token, not with a line diff
 - Don't move a loaded board in memory and then refill it
 
-**[Zone fills and rule areas](kicad.md#zone-fills-and-rule-areas)** (6 rules, newest 2026-12-10)
+**[Zone fills and rule areas](kicad.md#zone-fills-and-rule-areas)** (6 rules, newest 2026-12-24)
 
 - The filler joins a via to a fill only if the via's centre lies outside every no-fill rule area
 - Antipads can be added as no-fill rule areas at refill time,
@@ -86,7 +86,7 @@ the evidence and how to check it.
 - Same-net vias whose pads touch keep their pads on every layer
 - KiCad removes a pour's islands only on a fill made after the connectivity knows the zone's fill
 
-**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (15 rules, newest 2026-12-23)
+**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (17 rules, newest 2026-12-23)
 
 - KiCad renames copper that touches another net's, and then its DRC finds no short
 - A ground-piece search must not walk through a zone object
@@ -103,6 +103,8 @@ the evidence and how to check it.
 - Write DRC exclusions from the generator, with their reasons, and list them apart
 - KiCad's `edge_clearance (min 0mm)` still reports a pad that ends on the edge
 - KiCad's solder-mask bridge check finds only openings that overlap
+- DRC slows with the square of the pieces on Edge.Cuts
+- DRC cannot see copper that shorts a net-tie coil to itself
 
 **[Schematic, symbols and ERC](kicad.md#schematic-symbols-and-erc)** (12 rules, newest 2026-12-01)
 
