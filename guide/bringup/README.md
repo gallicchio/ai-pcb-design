@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 37 | 20 KB (~5k tokens) | 2026-11-18 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 32 | 29 KB (~7k tokens) | 2026-12-24 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 33 | 29 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -109,8 +109,9 @@ the evidence and how to check it.
 - Every test point is an MMCX jack; U.FL only where there really is no room for MMCX
 - Tap the node nothing else reaches
 
-**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (5 rules, newest 2026-10-24)
+**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (6 rules, newest 2026-12-24)
 
+- Before the step that joins two boards of one kind, ask what must differ between them
 - A picture beside every place a bring-up step names
 - Read the DNP flag before saying what is fitted
 - Bring-up order in a `HANDBOOK.md`: current-limited bench supply first, then each rail, then the programmer, then the first firmware, then the int

@@ -16,6 +16,12 @@
   centre: it lies inside the via's pad. Moving the end instead dragged 346 tracks at an
   angle into their neighbours (18 clearance errors, 7 crossings) and collapsed short
   tracks to nothing. A 0.5 mm rail-width segment stood out of the via's pad: 2 more.
+- **A pass that deletes copper counts each net's pieces before and after, and puts back what parted a net**
+  (ECP5-white-rabbit, 2026-12-24). The rule above, met again in a tool written in an hour: its stub pruner called a via
+  loose because the track into it ended 0.1 mm off the centre, and ate the net back to both pads; over the whole board
+  it would have parted 18 nets. It now prunes only nets it sees as one piece, counts again after, and restores on any
+  rise. KiCad also calls a segment loose whose two ends both touch the same neighbour, such as a 0.05 mm piece where a
+  branch leaves a line: draw the branch as one segment.
 - **Ask KiCad which pads nothing reaches, and join them** (CostasLink Response 15). A grid router
   can count a line that runs past a pad as joined to it; KiCad wants the copper on the pad.
   TX_EN's line passed R227's pad 0.05 mm clear of its rounded corner, both of the line's ends

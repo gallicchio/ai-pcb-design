@@ -150,6 +150,12 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
 
 ## Supply trunks and supply-pin vias
 
+- **A grounded pin too narrow for a via gets a stub and a via of its own in the plan: the fill is no connection once
+  other nets' pours surround the chip** (ECP5-white-rabbit, 2026-12-24). A TPS2121's ground pin and its two inputs
+  strapped to ground are 0.2 mm pads between 3 A pours. The via-in-pad pass skipped them as too narrow, the ground fill
+  could not reach them, and "unconnected: GND 3" stood in the DRC for hours beside the router's faults, taken for more
+  of the same. Read every unconnected item by its pad's name before blaming the router.
+
 - **Measure what the rails cost the router.** Laid as searched tracks they were 27 % of the routed length and 35 % of
   its area. Lay the buses first, wide, on the power layer, before the fan-out vias; and keep them out from under every
   fine-pitch chip's fan-out band while they are laid, because a via is a through via (straight buses took 37 pins'

@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 54 | 25 KB (~6k tokens) | 2026-12-24 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 55 | 25 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -90,8 +90,9 @@ the evidence and how to check it.
 - Simultaneous switching: spread a wide bus over banks with enough ground pins, and terminate it
 - EMC: every cable is an antenna
 
-**[FPGA outputs and banks](fast-digital.md#fpga-outputs-and-banks)** (6 rules, newest 2026-12-23)
+**[FPGA outputs and banks](fast-digital.md#fpga-outputs-and-banks)** (7 rules, newest 2026-12-24)
 
+- The attributes of an FPGA's hard blocks are part of the schematic: list each against the circuit at its pins
 - An output's "standard" does not tell you what kind of source it is
 - Put each latency path in one FPGA bank, and time the crossing where it cannot be
 - An LVDS output was no slower than a single-ended one

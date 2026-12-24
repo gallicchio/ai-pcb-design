@@ -229,6 +229,13 @@ Compact models (series L, then shunt C on the far side):
 
 ## FPGA outputs and banks
 
+- **The attributes of an FPGA's hard blocks are part of the schematic: list each against the circuit at its pins**
+  (ECP5-white-rabbit, 2026-12-24). The board brings both reference clocks to the ECP5's EXTREF pins through 100 nF; the
+  bitstream had `REFCK_DCBIAS_EN` off, carried over from a build made before the board existed. Every clock met its
+  timing, every port was on its ball, and the inputs would have had no level of their own at first light. A reviewer
+  who read board and gateware together found it; the earlier board of the same family sets the bit for the same
+  circuit. Coupling, termination, bias and reference selection go in one table that the pin check reads.
+
 - **An output's "standard" does not tell you what kind of source it is.** The FPGA maker's own IBIS models show its
   LVDS outputs to be 40 ohm voltage sources, not current sources. That turned a doubtful idea (several pairs joined
   as a multi-level driver) into a plain resistor network that could be solved, and it also showed that joining them

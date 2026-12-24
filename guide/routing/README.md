@@ -39,9 +39,9 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 33 | 19 KB (~5k tokens) | 2026-12-24 |
-| [planned-copper.md](planned-copper.md) | Planned copper | 57 | 30 KB (~8k tokens) | 2026-12-24 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 42 KB (~11k tokens) | 2026-12-24 |
+| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 34 | 19 KB (~5k tokens) | 2026-12-24 |
+| [planned-copper.md](planned-copper.md) | Planned copper | 58 | 31 KB (~8k tokens) | 2026-12-24 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 43 KB (~11k tokens) | 2026-12-24 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 64 | 42 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -51,10 +51,11 @@ the evidence and how to check it.
 
 ### [Tidy passes and checks on routed copper](cleanup-and-checks.md)
 
-**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (22 rules, newest 2026-12-24)
+**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (23 rules, newest 2026-12-24)
 
 - A radius-0 cell query on a line laid at pad coordinates finds no cell at all
 - Join a track that ends inside its own via, off the via's centre, to the centre
+- A pass that deletes copper counts each net's pieces before and after, and puts back what parted a net
 - Ask KiCad which pads nothing reaches, and join them
 - A near-miss join is bounded by its own length, not by its target's box, and is tested for clearance
 - A rail routed wider than its fan-out stub leaves a sliver the tidy re-makes
@@ -131,8 +132,9 @@ the evidence and how to check it.
 - A fly-by pair past chips whose P and N pins lie side by side needs a second layer
 - Run the design-rule check on the planned copper alone, before the router
 
-**[Supply trunks and supply-pin vias](planned-copper.md#supply-trunks-and-supply-pin-vias)** (9 rules, newest 2026-12-24)
+**[Supply trunks and supply-pin vias](planned-copper.md#supply-trunks-and-supply-pin-vias)** (10 rules, newest 2026-12-24)
 
+- A grounded pin too narrow for a via gets a stub and a via of its own in the plan: the fill is no connection once other nets' pours surround the chip
 - Measure what the rails cost the router
 - A keep-out on one layer moves the copper to the next
 - A via at every supply pad of a passive, planned
@@ -169,7 +171,7 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-23)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-24)
 
 - Use KiCadRoutingTools for what the plan leaves, before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse

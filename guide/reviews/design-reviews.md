@@ -40,6 +40,13 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 
 ## Outside review rounds
 
+- **Before the order, give one fresh reader the questions above the board: is this the right architecture, will it work
+  with what it must join, could it pass its standard, could it be published** (Jason, ECP5-white-rabbit Prompt 8,
+  2026-12-24). Hand it the gateware and the partner's requirements with the board. It asked for no change of copper and
+  found what the board-level reviews could not see: a one-bit fault at first light ("The attributes of an FPGA's hard
+  blocks", in [fast-digital](../fast-digital/fast-digital.md)), a bring-up step that could not tell its two causes apart,
+  and a licence notice that the released bitstream had outrun.
+
 - **Before ordering a board that follows a published design, hold a review from first principles: one agent designs from the
   requirements alone, one lists what was taken over with the reason on record.** Six agents on a drone radar's RF head, each
   with one question and no sight of the others: a clean-sheet design, forbidden to open the repository or the published

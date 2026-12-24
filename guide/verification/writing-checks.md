@@ -2,6 +2,13 @@
 
 ## Checks that can fail
 
+- **Exempt by size or by role, never by reference letter** (ECP5-white-rabbit, 2026-12-24). The check that every pad
+  carrying amperes hangs on its pour skipped references that start with R or C, to leave out feedback dividers. The
+  5 V converter's 3.2 A shunt is an R: its pad stood outside the pour (the pour's own part list had left resistors out
+  for the same reason) and was joined by 4 mm of 0.3 mm router track, through three clean runs. The check now counts a
+  resistor's pad over 0.9 mm as in the current's way. Two tables that exempt the same thing for the same reason pass
+  the same fault together.
+
 - **Prove every release gate can fail, and tie the proof to the checker's own md5** (DroneChirp-TXR RC2.1, 2026-12-01).
   - For each gate, copy the repository to scratch and run the gate twice: unbroken, where it must pass, and with one
     fault of its kind planted, where it must fail with a line that names that fault. Examples: a track segment deleted,

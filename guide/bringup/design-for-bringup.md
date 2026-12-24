@@ -155,6 +155,11 @@
 
 ## Bring-up plans and documents
 
+- **Before the step that joins two boards of one kind, ask what must differ between them** (ECP5-white-rabbit,
+  2026-12-24). Both would wake with the firmware's default Ethernet address; a PTP clock's identity is made from it, and
+  a port throws away a frame that carries its own identity. The pair would not have locked, and the simulated pair hid
+  it because its start-up script set two addresses. The step now begins with `mac set` on one board.
+
 - **A picture beside every place a bring-up step names** (Jason, 2026-10-10: "include a
   thumbnail around the 3D render so that I can easily find the reference on a crowded
   board, which sits on a crowded desk. Double check that the reference is actually next

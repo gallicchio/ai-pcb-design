@@ -20,6 +20,13 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
     0.15 mm track, so its tracks in a net that owns a pour are the sign.
   - **Repair, do not start over.** The last stage took 20 minutes and left one net open and two pours cut. A repair stage
     that lifts only the nets crossing a keep-out and those named, and lays them with the rest free to move, took 5.
+  - **After its last stage, run every check of the earlier stages again, and keep the routes from before it.** The last
+    stage must be free to move earlier loose copper (with the ball stubs locked 16 to 22 nets failed, loose 4), and that
+    freedom re-laid small supplies, cut three supply pours and three converters' input loops that had passed two hours
+    before, and gave two jack lines vias. What it broke was put back from the file kept before it; what only crossed a
+    pour was lifted and laid again one net at a time by a maze router that moves nothing unless told to
+    (ECP5-white-rabbit `tools/onenet.py` and `tools/ROUTER.md`, 2026-12-24). Its "plane finalize" ran half an hour after
+    the copper was written and rewired pours that our own checks judge: `KICAD_PLANE_FINALIZE=0`.
   - **Flags that mattered:** `KICAD_PYTHON` naming a Python with `pcbnew` (exact zone fills), `--max-iterations 3000000` (the
     default gives up on a 20 mm way on a 0.05 mm grid), `--escalation board` (the default narrows tracks to 0.089 mm, below
     the board's own rules). Hand it the board without its `.kicad_dru`: a rule for one area was applied everywhere.
