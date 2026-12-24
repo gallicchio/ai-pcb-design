@@ -222,7 +222,11 @@
   are stocked in quantity: **Amphenol RF 132322** (C42394535: DC-18 GHz, VSWR 1.3, the maker's land pattern, a
   0.76 mm pin; JLCPCB lists it for SMT) and **Samtec SMA-J-P-H-ST-EM1** (C5199907: 20 GHz, a 1.27 mm pin, wave
   soldered). Flat-tab versions (Amphenol 132357-11, 901-10309) are better launches but were out of stock. `guide/rf/` has the
-  launch.
+  launch. The same trap with MMCX: BWMMCX-KEF, listed as "SMD", lies on the board's edge with its body 4.5 mm over it; the
+  vertical one is BWMMCX-KE, four legs on a 2.54 mm square. It was in the circuit until its drawing was opened to write the
+  footprint (DroneSAR-C, 2026-12-23).
+- **LCSC's PDF for an Analog Devices part may be a stub: take the maker's own.** The file under the part's code was a short
+  stand-in, not the data sheet (DroneSAR-C, 2026-12-23). `tools/adi_datasheet.py` in that repository fetches the maker's.
 - **A slide switch's travel can be read from the data sheet's section.**  The MSK12C02
   drawing shows the handle carrying the moving contact onto the terminal on its own side,
   with the common in the middle: the slider toward pin 1 closes pin 1.  Still an ohmmeter

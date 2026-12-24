@@ -138,6 +138,19 @@
   output divider sits outside the loop, so each band sees the loop through Kvco / N at the VCO.  Search the stocked
   values with the open-loop model over the Kvco spread and every N in use, and keep the phase unwrapped (a margin of
   350 degrees is a wrapping bug, not a stable loop). (RF-MOD and the Icepi Pmod adapter, 2026-10-25)
+- **A synthesizer with its oscillator inside cannot make a wide, unbroken sweep.** The LMX2594 and its kind divide their range into
+  many narrow tuning bands and recalibrate at each border, a jump in the middle of the sweep. For 265 MHz at 5.8 GHz, a separate
+  one-band oscillator and a ramping synthesizer do it (HMC431 with LMX2491). Look then at the tuning voltage over temperature: 5.5 V
+  hot, more than a 5 V charge pump gives, so the loop filter is an op amp on 9 V. (DroneSAR-C, 2026-12-23, from data sheets and a
+  loop model; not yet built)
+- **An FMCW radar's calibration path on its own board has to be chopped.** 2 ns of board and 265 MHz in 1 ms make a beat of 530 Hz, and
+  the baseband's high-pass filters, there to stop the transmitter's leakage, take 89 dB off it. A switch chopping the sample at some
+  500 kHz moves it into the middle of the echoes' band. Read the switch's settling time: two of the three candidates took over 1 us.
+  (DroneSAR-C, 2026-12-23, computed)
+- **In a homodyne radar, more transmitted power can buy only more noise.** The leakage carries the oscillator's phase noise, and the mixer
+  cancels it by 4 sin^2(pi f tau) only, tau being the leakage's delay. At 28 dBm, 50 dB of isolation and -117 dBc/Hz at 1 MHz the floor
+  rises 1.6 dB at 3 ns and 7.9 dB at 10 ns. Compute it before choosing the amplifier, and keep antenna leads short.
+  (DroneSAR-C, 2026-12-23, computed)
 - **A modulator's carrier leaks out as soon as its chain is switched on, before any signal.** -35 dBm at 1.9 GHz (ADL5385, unadjusted) and 35 dB of gain after it put
   0 dBm on the transmit jack; with 40 to 60 dB between the antennas that is as strong as the weakest pulse being measured. In a transponder, enable the transmit
   chain after the last sample of the received pulse, not at detection, and null the carrier with a constant in the DAC. Work out what the transmitter emits when

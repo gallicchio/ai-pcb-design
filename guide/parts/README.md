@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 48 | 26 KB (~6k tokens) | 2026-12-23 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 49 | 26 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -72,11 +72,12 @@ the evidence and how to check it.
 - Datasheets go in `datasheets/`, gitignored for copyright
 - Documents the user drops in are sorted the same day
 
-**[Connectors and parts worth knowing](sourcing-and-choosing.md#connectors-and-parts-worth-knowing)** (4 rules, newest 2026-11-26)
+**[Connectors and parts worth knowing](sourcing-and-choosing.md#connectors-and-parts-worth-knowing)** (5 rules, newest 2026-12-23)
 
 - Connectors JLCPCB stocks only in part
 - Parts to know for a teaching board
 - An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF connector
+- LCSC's PDF for an Analog Devices part may be a stub: take the maker's own
 - A slide switch's travel can be read from the data sheet's section
 
 **[Capacitor types and their limits](sourcing-and-choosing.md#capacitor-types-and-their-limits)** (8 rules, newest 2026-10-24)

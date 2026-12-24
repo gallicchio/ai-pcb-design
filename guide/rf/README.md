@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 67 | 39 KB (~10k tokens) | 2026-12-23 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 64 | 32 KB (~8k tokens) | 2026-12-23 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 67 | 33 KB (~8k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -169,10 +169,13 @@ the evidence and how to check it.
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
-**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (6 rules, newest 2026-12-23)
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (9 rules, newest 2026-12-23)
 
 - A synthesizer's stated output power belongs to its stated load
 - A synthesizer loop filter for two bands at once
+- A synthesizer with its oscillator inside cannot make a wide, unbroken sweep
+- An FMCW radar's calibration path on its own board has to be chopped
+- In a homodyne radar, more transmitted power can buy only more noise
 - A modulator's carrier leaks out as soon as its chain is switched on, before any signal
 - Before spending cells on a splitter, look for the output the chip already has
 - Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it
