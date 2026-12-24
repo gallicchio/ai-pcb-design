@@ -124,6 +124,10 @@
 - **A step that only prints its numbers is not a check.** The build printed four placements' clock rates, three of them under the
   clock needed, and ended with "every check passed". Give each step a condition and an exit code; print the numbers as
   well. (a private radar receiver board, 2026-12-23)
+- **An input that floats only in some states passes every netlist check.** 24 expander inputs hung on USB-C CC lines that have a pull-up only while the port offers
+  something. An emulated board that asks at every moment who drives each input found them; 100 k to ground on each (BenchPower, 2026-12-23).
+- **Processes that share a cache file must write it whole or not at all:** to a name of their own, then `os.replace`. Twice in one day a reader met half a file
+  and a test failed that had nothing wrong with it (BenchPower, 2026-12-23).
 
 ## Gate inputs and frames
 

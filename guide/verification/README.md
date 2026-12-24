@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 53 | 21 KB (~5k tokens) | 2026-12-23 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 42 | 23 KB (~6k tokens) | 2026-12-23 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 44 | 23 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -115,7 +115,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (21 rules, newest 2026-12-23)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (23 rules, newest 2026-12-23)
 
 - Prove every release gate can fail, and tie the proof to the checker's own md5
 - A check that skips itself when its tool is missing has never run on that machine
@@ -138,6 +138,8 @@ the evidence and how to check it.
 - Mutation-test the checkers: Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a path, route a path through a DNP part
 - "Every jack can reach every jack" does not check a switch matrix: compare every throw with the firmware's table
 - A step that only prints its numbers is not a check
+- An input that floats only in some states passes every netlist check
+- Processes that share a cache file must write it whole or not at all
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-15)
 

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 49 | 25 KB (~6k tokens) | 2026-12-23 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 59 | 29 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -43,7 +43,7 @@ the evidence and how to check it.
 - A reset must clear every valid bit of a pipeline, and a test must try it at every clock
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (9 rules, newest 2026-12-23)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (12 rules, newest 2026-12-23)
 
 - Run the host's driver against the RTL
 - Test the pin layer against the datasheets on a PC
@@ -54,6 +54,9 @@ the evidence and how to check it.
 - Run a unit's PC driver against the firmware's simulator from its first second
 - Give a detector a second event on the heels of the first
 - Two converters, each with its own clock into the FPGA, need their words lined up, not only their bits
+- Run the compiled program, not only its logic, against the netlist before ordering
+- Cut every wire of the netlist, one at a time, and ask whether anything notices
+- Try an asynchronous event at many moments, and count how many of them catch a planted fault
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (3 rules, newest 2026-11-19)
 
@@ -61,12 +64,16 @@ the evidence and how to check it.
 - A host tool must set every option of a shared adapter it relies on
 - A protocol copied from another product copies its dead ends
 
-**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (6 rules, newest 2026-12-23)
+**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (10 rules, newest 2026-12-23)
 
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
 - Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch
 - The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it
 - Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own
+- The Pico SDK does not wait for the STOP after an I2C address that nobody answers
+- To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP
+- After a multiplexer has switched, throw away what the ADC's queue already holds
+- Give an SPI converter's wires the controller's weakest drive that still meets its timing
 - Test every way in that the documents name, on the board as it runs
 - Open-drain on an RP2350
 
@@ -96,7 +103,7 @@ the evidence and how to check it.
 - A safety check that runs only between transfers is not one
 - A rail-good gate must use readings taken after the rail came back
 
-**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (11 rules, newest 2026-12-23)
+**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (14 rules, newest 2026-12-23)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
@@ -107,6 +114,9 @@ the evidence and how to check it.
 - A command that waits has to ask, before it switches on, whether everything was stopped meanwhile
 - A power budget counts the higher of where a supply is and where it is told to go
 - A sensor that is broken counts as over its limit
+- Blame no part while a shared stop or reset line is low, or was a moment ago
+- Make a stop latch, and let it be cleared only with the number of the stop that was seen
+- An over-temperature limit has to let the permitted load through
 - Check the CRC and the status word that a converter sends anyway
 - Test the write order in a host model
 <!-- index:end -->

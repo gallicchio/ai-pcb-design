@@ -12,7 +12,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 67 | 47 KB | 2026-12-22 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 71 | 42 KB | 2026-12-23 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 49 | 22 KB | 2026-12-23 |
-| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 1 | 49 | 25 KB | 2026-12-23 |
+| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 1 | 59 | 29 KB | 2026-12-23 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 2 | 81 | 41 KB | 2026-12-23 |
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 55 | 58 KB | 2026-12-23 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 31 | 24 KB | 2026-12-23 |
@@ -25,9 +25,9 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 208 | 126 KB | 2026-12-23 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 56 | 34 KB | 2026-12-23 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 58 | 31 KB | 2026-12-23 |
-| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 103 | 43 KB | 2026-12-23 |
+| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 110 | 45 KB | 2026-12-23 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 36 | 20 KB | 2026-10-28 |
-| [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail. | 2 | 95 | 43 KB | 2026-12-23 |
+| [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail. | 2 | 97 | 44 KB | 2026-12-23 |
 | [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 33 | 12 KB | 2026-12-22 |
 <!-- index:end -->

@@ -70,6 +70,18 @@
   test still passes. Plan a whole-word delay, a training pattern common to both, and an output that stays silent until they
   agree. (a private radar receiver board, the same review, 2026-12-23; found by reading, not yet tried on a board)
 
+- **Run the compiled program, not only its logic, against the netlist before ordering.** A simulator that replaces the hardware layer cannot see
+  a swapped pin, a missing pull-up, a pulse too short or a wrong start. BenchPower's RP2354A binary ran on an emulated chip (BenchRF's) wired from
+  KiCad's netlist, and showed six faults that 95 tests on the simulator had passed: old converter readings taken as new, expanders and a supply
+  blamed while a shared stop line was still rising, a pin taken from the bus before its STOP was out (BenchPower, 2026-12-23, simulated).
+- **Cut every wire of the netlist, one at a time, and ask whether anything notices.** 1536 cuts and left-out parts took six minutes on 8 processes. Each one
+  that nothing notices is a missing test, a missing rule or a part that does nothing; the four that were left have their reason written beside
+  them. Data-sheet rules looked up in the netlist (what must stand at each pin) found 1269 of them in a second (BenchPower `firmware/emu/cuts.py`,
+  `rules.py`, 2026-12-23).
+- **Try an asynchronous event at many moments, and count how many of them catch a planted fault.** Forty presses of a stop button, 0.2 ms apart, caught
+  a planted race by luck: a change elsewhere moved the timing and it slipped through. 160 presses at a step that is no multiple of the
+  loop's period caught 24 of 24 (BenchPower `test_button_at_any_moment`, 2026-12-23).
+
 ## Protocols and host tools
 
 - **A bus adapter's write must wait as long as a busy instrument does** (GPiBridge firmware 0.4.2 on
@@ -116,6 +128,16 @@
 - **Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own.** BOOT is the flash's chip select:
   joined, one chip reading its flash pulls the others' select. And a blank controller's pull-downs hold a RUN line
   at half level against the chip's weak pull-up. (BenchPower, found by a reviewing agent, 2026-12-23)
+- **The Pico SDK does not wait for the STOP after an I2C address that nobody answers.** `i2c_write_timeout_us()` returns, and code that then takes the
+  pins, or turns to the next chip, cuts the STOP off. Wait for the controller to be idle first (Pico SDK 2.1.1; BenchPower on the emulated board, 2026-12-23).
+- **To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP.** The usual nine clocks, given
+  blindly, finish a write that the restart cut in the middle: the chip takes the ones on the open line as data. Of 64 restarts spread over one write to
+  BenchPower's expander, one lost every output that was on (emulated board, 2026-12-23).
+- **After a multiplexer has switched, throw away what the ADC's queue already holds.** Waiting for the input to settle is not enough: a converter that
+  runs freely still hands out the conversions it finished before the wait (BenchPower, 2026-12-23, simulated).
+- **Give an SPI converter's wires the controller's weakest drive that still meets its timing.** At the RP2350's
+  4 mA setting four wires to an ADS131M08 rang to 3.94 V and -1.2 V with the strongest pads (3.6 V and 10 mA allowed); at 2 mA all stay inside, with 24 ns to
+  spare (BenchPower `sim/spice/digital.py`, 2026-12-23, computed with estimated pad resistances).
 - **Test every way in that the documents name, on the board as it runs** (GPiBridge,
   2026-11-19). The docs said `picotool reboot -f -u` reaches the board; it had never been
   run. It needed the board's own USB IDs (`--vid 0x1209 --pid 0x0001`, picotool looks only
@@ -272,6 +294,12 @@
   at 20 V and 3 A was allowed 5 A at once: 100 W of a 60 W converter. (BenchPower, the same review, 2026-12-23)
 - **A sensor that is broken counts as over its limit.** An open thermistor gave NaN, and `NaN > 95` is false. Test it with the
   sensor broken off and shorted. (BenchPower, the same review, 2026-12-23)
+- **Blame no part while a shared stop or reset line is low, or was a moment ago.** The line rises by an RC, and each chip calls it high at another
+  voltage: chip A is awake and answers while chip B is still in reset. Count from the first moment at which the slowest must see it (BenchPower, 2026-12-23, simulated).
+- **Make a stop latch, and let it be cleared only with the number of the stop that was seen.** Otherwise a script that clears errors before each step
+  clears the stop that somebody pressed a second ago (BenchPower `:STOP:CLEar n`, 2026-12-23).
+- **An over-temperature limit has to let the permitted load through.** A thermistor limit of 65 C was a guess; a heat model put the
+  sensor at 82 C with every output inside its rating, so the unit would have shut down in normal use (BenchPower, 2026-12-23, computed).
 - **Check the CRC and the status word that a converter sends anyway.** An ADC whose data line hangs on a pull-up reads -1
   count in every channel, a good 0.0000 V on a live input. (ADS131M08; BenchPower, the same review, 2026-12-23)
 - **Test the write order in a host model** of the expander and the part, and check that breaking the order fails the

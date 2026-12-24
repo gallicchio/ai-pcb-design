@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 64 | 25 KB (~6k tokens) | 2026-12-23 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 39 | 18 KB (~4k tokens) | 2026-12-23 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 67 | 27 KB (~7k tokens) | 2026-12-23 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 43 | 19 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -78,7 +78,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (10 rules, newest 2026-12-23)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (12 rules, newest 2026-12-23)
 
 - Simulate a feedback loop with its sensor's noise and quantisation before trusting its gains
 - Put the bench on the model before quoting a number in a handbook
@@ -90,15 +90,18 @@ the evidence and how to check it.
 - Judge a stimulus by what it was made into, and print the limit beside the error
 - Build the model from the finished netlist, or compare the two before quoting a result
 - Run down the single wild result in thousands
+- Work out each converter's loop with what a user may hang on it, not only with its own capacitors
+- Short each outlet in SPICE with the copper that feeds its fuse
 
 **[Power integrity and DC drop models](circuit-and-system.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)
 
 - A PDN model that finds each pad's ground via by distance hides island ground pads
 - Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net
 
-**[Thermal models](circuit-and-system.md#thermal-models)** (1 rule, newest 2026-11-22)
+**[Thermal models](circuit-and-system.md#thermal-models)** (2 rules, newest 2026-12-23)
 
 - Take a thermal model's copper from the routed board, not from fixed tables
+- Hold a thermal model to the maker's figure for the maker's own board before believing it for yours
 
 **[Second-opinion SI/PI checker: kisi (not yet tried)](circuit-and-system.md#second-opinion-sipi-checker-kisi-not-yet-tried)** (11 rules, newest 2026-12-01)
 
@@ -139,7 +142,7 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (6 rules, newest 2026-12-23)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (10 rules, newest 2026-12-23)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -147,6 +150,10 @@ the evidence and how to check it.
 - Read the impedance of the model's own line before believing a small reflection, and state every S-parameter in 50 ohm
 - Check every result for passivity
 - Lines extruded side by side out of the model window become a semi-infinite coupled pair
+- openEMS's lumped port measures the current through its own cross-section only, so a port one cell thick misses about half of it
+- Copper of two nets meets in one mesh cell when the gap is under half the cell
+- A window with metal walls shorts every pour that reaches them
+- Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run
 
 **[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (5 rules, newest 2026-11-26)
 

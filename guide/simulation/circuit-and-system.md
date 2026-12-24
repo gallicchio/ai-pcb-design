@@ -220,6 +220,13 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
 - **Run down the single wild result in thousands.** One pulse in 3300 was answered 26 MHz off, all others within 0.5 MHz. It was no noise: a hole in the
   pulse's leading skirt was taken for its end, at one level and one gain. One added condition cured it, and nothing else moved. (a private radar receiver board, simulated, 2026-12-23)
 
+- **Work out each converter's loop with what a user may hang on it, not only with its own capacitors.** With 10 nF in its compensation a TPS55288 had 62 degrees
+  alone and 29 with 2200 uF at the jack; 47 nF brought that to 51. An adaptive-on-time buck leaned on the resistance of its two electrolytics: write on the
+  schematic that no polymers go there (BenchPower `sim/spice/loops.py`, 2026-12-23, computed).
+- **Short each outlet in SPICE with the copper that feeds its fuse.** An eFuse at the end of 165 mm of track (15 nH) with 1 uF at its input saw 32 to 46 V at 20 V when its
+  output was shorted (28 V absolute); 22 uF beside it held 26 V. The output pin goes some volts under ground for microseconds, past the sheet's limit, in the maker's own
+  circuit too: only repeated shorts on the bench can clear that (BenchPower `sim/spice/short.py`, 2026-12-23, computed).
+
 ## Power integrity and DC drop models
 
 - **A PDN model that finds each pad's ground via by distance hides island ground pads** (DroneChirp-TXR RC3,
@@ -245,6 +252,9 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   - Put no-fill rule areas on F and B over every thermal bridge, keeping the tracks.
   - Keep crossing signals on the layers next to the plane that stays whole across the bridge.
   - Extract each bridge's per-layer copper fraction from the board before judging thermal.
+- **Hold a thermal model to the maker's figure for the maker's own board before believing it for yours.** Model TI's evaluation board with the same code and compare
+  its junction-to-air resistance with the data sheet's (29 against 30 K/W); two errors of the first version, heat fed into signal pads and
+  a loss remembered instead of read, showed at once (BenchPower `sim/thermal.py`, 2026-12-23).
 
 ## Second-opinion SI/PI checker: kisi (not yet tried)
 
