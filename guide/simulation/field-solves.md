@@ -93,6 +93,9 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **Keep it off every pad.** A line port 1.0 mm in landed inside a filter's pad 0.45 mm away. The port measured a
   negative line impedance, and the S-matrix gained 3 dB. The tool now refuses a port plane off its track or within
   0.15 mm of a pad. Where a part's model attaches at its pad, use a lumped port there instead. (DroneChirp, 2026-11-26)
+- **Check that both ends of every port touch copper, and look at every line's loss before joining anything.** A SOT-89's ground tab is
+  T-shaped; the script took the edge of its bounding box, so the port ended 0.4 mm short of the ground leg. The solve ran without complaint and the amplifier's output
+  line came out 22 dB down, 0.09 pF where a line should be. A direct line that loses more than a decibel or two is a wrong model until shown otherwise. (a private radar receiver board, 2026-12-23)
 - **Terminate each undriven port in its own impedance,** not an assumed 50 ohm. Use the solved line's (53.7 ohm here)
   as the reference. (DroneChirp, 2026-11-26)
 - **Read the impedance of the model's own line before believing a small reflection, and state every S-parameter in

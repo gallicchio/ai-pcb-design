@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 84 | 32 KB (~8k tokens) | 2026-12-23 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 47 | 20 KB (~5k tokens) | 2026-12-23 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 48 | 21 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -162,10 +162,11 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (11 rules, newest 2026-12-23)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (12 rules, newest 2026-12-23)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
+- Check that both ends of every port touch copper, and look at every line's loss before joining anything
 - Terminate each undriven port in its own impedance,
 - Read the impedance of the model's own line before believing a small reflection, and state every S-parameter in 50 ohm
 - Check every result for passivity
