@@ -263,10 +263,16 @@
   apart: -16 dB from port to port, cross-polarization 17 dB down, and a patch whose size no longer mattered. Dog-bone
   slots (a bar with a cross-bar at each end: 8 mm with 3.5 mm bars did what 12 mm plain did) fit under the patch when
   moved a little off the centre line as well, at the cosine of pi d / L in field; the resonance then followed the patch
-  (390 MHz per mm), with 14 dB of return loss over 5 % and 92 % radiated. The ports were still joined at -18 to -20 dB:
-  an arrangement with a mirror plane, or mirrored neighbours in the array, has to do the rest. Also from the same day: two tuning stubs whose ends came within 0.45 mm joined the ports at
-  -15 dB before the patch did anything. Look at the coupling between the ports far from resonance: what is left there is
-  the feed's own. (DroneSAR, `antenna/sim/element.py`, 2026-12-24; solved, nothing built)
+  (390 MHz per mm), with 14 dB of return loss over 5 % and 92 % radiated. The ports were still joined at -18 to -20 dB,
+  and moving the slots 1 mm farther apart changed that by 0.5 dB: each slot sat off the other polarization's centre line
+  and coupled to it through the patch's electric field. **Give the pair a mirror plane**: one slot along the patch's
+  centre line, the other across that line (a "T"). The first solve gave -44 dB between the ports and 5 dB less
+  cross-polarization, and with the patch board misplaced 0.2 mm across the plane it was still -47 dB. Also from the same
+  day: two tuning stubs whose ends came within 0.45 mm joined the ports at -15 dB before the patch did anything; look at
+  the coupling far from resonance, where what is left is the feed's own. And arithmetic on a solved impedance, moved from
+  the port to the slot along 14 mm of line with a guessed permittivity, had a stub's effect backwards (160 MHz the wrong
+  way): put the port's plane at the element, or change one dimension at a time in the solver.
+  (DroneSAR, `antenna/sim/element.py`, 2026-12-24; solved, nothing built)
 - **Choose an array's size from the feed as well as from the beam.** Three columns of patches gave the asked-for 25 degrees,
   but a feed that splits one to three needs a 106 ohm line 0.22 mm wide on 0.5 mm laminate, at a maker's 20 % of track
   width, and its three paths are equal only by arithmetic. Two and four columns split in two each time: equal by symmetry

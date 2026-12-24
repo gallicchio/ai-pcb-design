@@ -179,6 +179,13 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   along themselves to keep the two polarizations' slots apart, reached 3 mm out from under the patch and were radiating by
   themselves. The match looked excellent (14 dB over 5 %). Vary the dimension that should set the resonance before tuning
   anything else, and draw the copper from the solver's own primitives before a long run. (DroneSAR, 2026-12-24)
+- **Move the structure a fraction of a cell before tuning to a percent: the mesh may be what moves the answer.** A patch's
+  match at 5.8 GHz missed two straight-line estimates by 50 MHz each, then moved 90 MHz when the patch was displaced
+  0.2 mm, which no patch does. Every metal edge had its two lines (a third of a cell inside, two thirds outside), but
+  `SmoothMeshLines` had put a third between them in some cases and not in others, and with one there the metal is in
+  effect larger. With such lines taken out, the same copper matched 80 to 150 MHz away from where it had. So print the
+  lines within a cell of each resonant edge for every case, and solve one case on a finer mesh before spending solves on
+  the last 1 to 2 % of a frequency. (DroneSAR, `antenna/sim/element.py`, 2026-12-24)
 
 ## Whole-chain S-parameter cascade
 
