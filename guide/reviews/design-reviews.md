@@ -272,7 +272,7 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
         host and its cache. Make that id random: BenchRF's first launcher put the repository's name into it, and a header goes to the provider. BenchRF's `design_reviews/start_reviewer.sh` does all this when the model's name has a slash.
       - **The key is in `~/.config/openrouter/key`, mode 600.** Pass `COPILOT_PROVIDER_API_KEY_COMMAND="cat <that file>"`, never the key itself: the reviewer's
         shell inherits the variables. The sandbox hides the file. Never print the key or put it in a repository.
-      - `--max-ai-credits` counts Copilot's credits, not these: the cap is the key's own limit and the prepaid deposit. One review at a time on one deposit.
+      - `--max-ai-credits` counts Copilot's credits, not these: the cap is the key's own limit and the prepaid deposit. One review at a time on one deposit. A launcher that waits for the deposit to be free does not keep it free: another session's review began two minutes after one of DroneSAR's (2026-12-24), each watcher then counted both, and a $10 cap meant for one run would have stopped it at about half. If it happens, restart your own watcher with what is left of your cap from that moment, and write the change into the run's spend log.
       - Tested with Kimi K3.1 Pro on BenchRF: shell, files, search and pictures worked, writes outside its directory and the key were refused, and repeated
         input was billed at the cached rate. The whole review took 70 minutes and about $9 (53.2 M tokens in, 48.7 M of them cached) for 19
         findings, 6 of them major (2026-12-23). On EGGdy Currents, a board of 141 parts, Kimi took 22 minutes and $2.65 for 5 findings; GPT-6.3 Astra at

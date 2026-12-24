@@ -15,11 +15,26 @@
   reset but not two flags already on their way: they set the key a clock later, with the engine idle, and the transmitter stayed on for good.
   44 of 254 reset times did it. The test loops the time of a one-clock reset, and of the real reset's length, over a whole event and its answer, and wants everything
   silent two clocks later; it takes 2 s. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **A reset does not recall what was commanded just before it.** A sweep controller that was reset within 20 us of
+  triggering its synthesizer sent its first serial word just as the synthesizer raised its flag, which forbids serial
+  words: the reset had forgotten the trigger and the synthesizer had not. 101 of 2400 reset times did it, found by the
+  test of the rule above. After a reset, wait out the longest answer of everything the logic may have asked for before
+  doing what that answer forbids; here, no word until the flag has been low for 82 us. (DroneSAR's head controller,
+  2026-12-24; simulated, no board)
 - **Write the experiment's gateware before ordering too, and read its reset state against the
   board** (CostasLink Response 15). Writing the safe state (`safe()`: TX muted, loop held,
   receive) is what found that the board's own idle was not safe (`guide/fast-digital/`, "rests where an
   absent host leaves it"). Keep a REVA_CHANGES list while writing it, each entry found / what /
   change / state.
+- **Logic clocked by the board it controls needs a second clock that watches the first.** A radar head sends its own
+  50 MHz to the FPGA, so that triggers keep step with its synthesizer. When the head loses its supply that clock stops,
+  and logic without a clock keeps its outputs: the amplifier's enable stays high into a board without power, and is
+  still high when the power comes back to a synthesizer that has forgotten its registers. Reading the reset state
+  against the interface found it; no reset test can, because a reset needs the clock. A watcher on the FPGA board's
+  own oscillator now holds every line low while the other clock is still, and the controller in reset until it has run
+  again for half a millisecond. Compare the two clocks through a divided square wave, not edge by edge: 50 and 25 MHz a
+  few parts in a million apart show a sampler the same level for seconds. Ask of every clock a design is given: what
+  do my outputs do when it stops? (DroneSAR, 2026-12-24; simulated with the supply cut in mid-sweep, no board)
 
 ## Host tests of firmware and gateware
 
@@ -41,6 +56,25 @@
   so the Python that will run the experiments drives the simulated core with a loopback model.
   End every command on a falling edge: a model knob changed between commands otherwise races the
   model's own rising-edge process, and a flipped bit or a trigger lands a clock off.
+- **Let someone who has not seen the controller write the chips' models, and make every silence of a data sheet a
+  parameter.** For a radar head's controller a second agent wrote the synthesizer and the attenuator from their data
+  sheets, the wiring from the netlist and 25 monitors of the interface's rules, without the controller's source. Where
+  a data sheet did not say (on which clock edge read-back data moves, which bit comes first, whether clocks count while
+  the latch is high, the trigger's latency) the model took a parameter, and the host's whole test runs twice, once
+  with each reading. The driver had to learn to find the edge and the bit order by itself: the part's fixed ID, 0x18,
+  reads the same from both ends, so a register that does not is read as well. The first run against these models
+  found an edge of the chopper on the wrong switch throw and a frequency jump with the ramp enabled, both of which the
+  author's own bench had passed. (DroneSAR, 2026-12-24)
+- **Put the reset first in a clocked block that a behavioural model listens to.** With the reset written last, as
+  "the last assignment wins", a register set earlier in the same clock is assigned twice, and Icarus shows the first
+  as an edge of no width: a model's `@(posedge trigger)` took a trigger that the reset had cancelled, and answered it.
+  Hardware has no such edge; the test failed for the simulator's reason and hid nothing, but it cost a trace to see.
+  `if (rst) ... else ...` gives each register one assignment a clock. (DroneSAR, 2026-12-24)
+- **A path into another module's signals simulates and synthesizes to nothing.** A top level lit two LEDs from
+  `u_ctrl.running` and `u_ctrl.fault`. Icarus resolved the paths; yosys declared two new wires of those names "used
+  but has no driver", as warnings among the rest, and the bitstream would have had two dead LEDs. Give the module a
+  port, and read a first synthesis for "implicitly declared" and "no driver" before the first simulation is believed.
+  (DroneSAR, 2026-12-24)
 - **Test the pin layer against the datasheets on a PC** (GPiBridge `test_wire.c`). Stub
   the SDK's GPIO calls and model the chips on the other side from their function
   tables. Then check, after every pin change, that no wire has two drivers and nothing

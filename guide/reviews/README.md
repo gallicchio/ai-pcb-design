@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 16 | 36 KB (~9k tokens) | 2026-12-24 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 16 | 37 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
