@@ -18,7 +18,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 31 | 24 KB | 2026-12-23 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 48 | 26 KB | 2026-12-23 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |
-| [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 27 | 14 KB | 2026-12-23 |
+| [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 28 | 14 KB | 2026-12-23 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 2 | 86 | 50 KB | 2026-12-23 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 11 | 30 KB | 2026-12-23 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 131 | 71 KB | 2026-12-23 |

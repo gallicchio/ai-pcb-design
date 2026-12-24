@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 27 | 14 KB (~3k tokens) | 2026-12-23 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 28 | 14 KB (~4k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -40,7 +40,7 @@ the evidence and how to check it.
 
 - Think five steps ahead
 
-**[Writing a plan](before-the-schematic.md#writing-a-plan)** (8 rules, newest 2026-12-23)
+**[Writing a plan](before-the-schematic.md#writing-a-plan)** (9 rules, newest 2026-12-23)
 
 - "Copy it from the other board" cites that board's schematic, not a description of it
 - Every number in a plan has its row, or it is not in the plan
@@ -49,6 +49,7 @@ the evidence and how to check it.
 - A schematic published as a PDF with outlined text can still be read in full: render it, tile it, and have agents transcribe it under a printed-or-inferred rule
 - Say what replaces a thing in the same line that drops it
 - "None found" after one search is a count, not a finding: search for the products that contain the block
+- Ask how hard a date is before planning round it
 - Rate each idea by the hours a person must spend at the bench to make it work, beside its cost and its odds
 
 **[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (3 rules, newest 2026-11-25)

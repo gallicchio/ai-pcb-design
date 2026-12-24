@@ -69,6 +69,14 @@ Requirements, architecture and budgets settled before any part is placed.
     summary drop it.
   (planning a bench switch matrix, 2026-12-22; from planning, before any board)
 
+- **Ask how hard a date is before planning round it.** Three holiday boards were planned with
+  the nearest holiday as a deadline: one plan was "kept small on purpose" and two of its
+  features were to be dropped "the moment either costs a day". The owner had set no deadline,
+  and said so unasked when he answered the first questions (Jason, 2026-12-23): "If these are
+  late for the holiday, that's not the end of the world." A date in a request is a target
+  until the owner calls it a deadline. Ask with the first questions, write the order date as
+  a target, and trade no check, review or data sheet for it. (three holiday boards,
+  2026-12-23; the plans were corrected the same evening)
 - **Rate each idea by the hours a person must spend at the bench to make it work, beside its
   cost and its odds.** The Halloween board's ideas table gave difficulty, cost and the chance of
   working first time. Its levitation worked, after bench sessions from 2026-11-06 to 11-11 with
