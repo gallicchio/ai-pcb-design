@@ -216,6 +216,13 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   - Write the RAM layer only, never global settings, and re-apply after any reset. Log MON-COMMS as proof.
 - **Near radio telescopes, nothing radiates without an explicit command.** No power-up self-test that transmits; run it
   as a commanded pre-flight check. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **A second band means reading its rules from the text again: the list of emissions changes with the band.** A C-band
+  amateur radar blanks its amplifier for 0.1 ms between sweeps, which is fine at 5 cm, where 47 CFR 97.305(c) lists "pulse".
+  The 3 cm row does not, and footnote US128 forbids pulsed emissions at 10 to 10.5 GHz to all but the military; whether a
+  sweep with gaps is a pulse, no ruling says. The X-band head therefore sweeps up and down with its carrier on, which also
+  removed the fly-back its loop would have had to settle. Read the allocation table's footnotes and the emission row for
+  each band from the regulator's own text, not from a summary of the neighbouring band, before the block diagram: here it
+  changed the waveform. (DroneSAR-X, survey of 2026-12-24; a reading, not advice)
 
 ## Boards for an optics lab
 

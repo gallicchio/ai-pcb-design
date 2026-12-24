@@ -202,6 +202,15 @@
   inside every 5 GHz ceramic filter's passband, as strong as the signal. The first version of the requirements page sent
   to the sibling board's agent had listed 3.75 as working; a simulation of an hour later withdrew it. (wireless-white-rabbit,
   2026-12-23; simulated, not measured.)
+- **Before paying for a quiet oscillator, ask the loop model which part is largest at the offsets that matter.** For a
+  10 GHz sweep two sources were compared: an oscillator at 10 GHz (-110 dBc/Hz at 100 kHz, 1.75 W) and one at 5 GHz with
+  a doubler (-97, a quarter of a watt). With the 42 kHz loop of the 5.8 GHz board, the total at 1 MHz was -112 against
+  -110: both were under the reference's and the synthesizer chip's noise, which rise by 20 log N, 5 dB from 5.8 to 10 GHz.
+  With the loop three times narrower the quiet oscillator gave -122 at 1 MHz and -135 at 3 MHz, the doubled one -117 and
+  -128, and the largest term became the oscillator's regulator through its pushing. So the oscillator, the loop's
+  bandwidth, the reference and the regulator are one choice, and the order to look in is the reverse of the price. Have
+  the model print the largest contributor at each offset, not only the total. (DroneSAR-X, `sim/pll_sweep.py` with the
+  oscillators' curves put in, 2026-12-24; computed)
 
 ## Antennas, harmonics and regulation
 
@@ -247,6 +256,23 @@
   two pairs is not harmless to an Ethernet device: its "Bob Smith" 75 ohm terminations join the centre taps, so
   check a port's current before leaving it powered. Amplify before the cable: then 25 m of Cat6A (3.5-5 dB at 54-108 MHz) adds
   about 2 K. (meteor-passive-radar, 2026-12-15)
+- **Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving.** A
+  patch over 3 mm of air needs a slot about a fifth of a wavelength long to couple (11 to 12 mm at 5.8 GHz); the patch is
+  18 mm. Each slot must lie under the patch, and couples best on the centre line that the other slot's also crosses. Slid
+  along themselves until they cleared each other, plain slots reached 3 mm past the patch's edge with their ends 1 mm
+  apart: -16 dB from port to port, cross-polarization 17 dB down, and a patch whose size no longer mattered. Dog-bone
+  slots (a bar with a cross-bar at each end: 8 mm with 3.5 mm bars did what 12 mm plain did) fit under the patch when
+  moved a little off the centre line as well, at the cosine of pi d / L in field; the resonance then followed the patch
+  (390 MHz per mm), with 14 dB of return loss over 5 % and 92 % radiated. The ports were still joined at -18 to -20 dB:
+  an arrangement with a mirror plane, or mirrored neighbours in the array, has to do the rest. Also from the same day: two tuning stubs whose ends came within 0.45 mm joined the ports at
+  -15 dB before the patch did anything. Look at the coupling between the ports far from resonance: what is left there is
+  the feed's own. (DroneSAR, `antenna/sim/element.py`, 2026-12-24; solved, nothing built)
+- **Choose an array's size from the feed as well as from the beam.** Three columns of patches gave the asked-for 25 degrees,
+  but a feed that splits one to three needs a 106 ohm line 0.22 mm wide on 0.5 mm laminate, at a maker's 20 % of track
+  width, and its three paths are equal only by arithmetic. Two and four columns split in two each time: equal by symmetry
+  at every frequency, and mirrored pairs cancel each other's cross-polarization. And put the feed lines' loss in the gain
+  before choosing the laminate: to eight patches at 5.8 GHz, 2.2 dB on 0.8 mm FR-4 and 0.8 dB on 0.5 mm RO4350B, each
+  counted twice in a radar. (DroneSAR, `sim/antenna_plan.py`, 2026-12-24; textbook models)
 
 ## Latency links and decision thresholds
 

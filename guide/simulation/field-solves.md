@@ -158,6 +158,27 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   to lose (CostasLink's rule above applies here too). (DroneChirp, 2026-11-26)
 - **Model the copper as the CAD will build it:** removed unused pads, the fill clearances, and KiCad's via-join rule.
   An 0.85 mm ground via inside a 0.9 mm antipad can't be built. (DroneChirp, 2026-11-26)
+- **openEMS's far-field centre is in metres, whatever the mesh's unit, and it is more than a phase reference.** A patch
+  antenna's model gave `center=[0, 0, 3]` meaning 3 mm. The radiated power came out negative, the directivity with it, and
+  the efficiency as -73 %: each face of the near-field box takes its outward side from that centre, and a centre 3 m above
+  the box turned the top face, where a patch sends nearly everything, inside out. The patterns computed from it were wrong
+  too, and looked plausible. Given in metres: 10.6 dBi and 89 %. A negative power or an efficiency over 100 % is a fault of
+  the model, never something to take the absolute value of. (DroneSAR, `antenna/sim/element.py`, 2026-12-24)
+- **The absorbing layer is inside the box: count the air from its inner face.** `PML_8` takes the outer eight cells of the
+  mesh. A model with "22 mm of air to the boundary" and coarse cells of 2.1 mm had 5 mm of air between its boards and the
+  absorber, a tenth of a wavelength, and the absorber took reactive energy: the ports reflected only -1.1 to -1.5 dB far from
+  any resonance, where nothing should be absorbed. Make the box the air you want (a quarter wavelength at the lowest
+  frequency of interest) plus eight coarse cells, and print the distance from the structure to the absorber's inner face in
+  the dry run. (DroneSAR, 2026-12-24)
+- **Ask for the far field at all frequencies in one call.** `CalcNF2FF` writes its result to one file in the run's folder and
+  reads it back next time; a second call for another frequency stops with "Frequency array does not match", after an
+  eleven-minute solve. Pass the list, with `read_cached=False`. And split a solve script so that its working-up can be run
+  again on the kept fields: the three runs that died there were saved by a ten-second second pass. (DroneSAR, 2026-12-24)
+- **If a dimension changes nothing, the model is not doing what the drawing says.** A slot-fed patch was solved at 18.0 and
+  18.6 mm and gave the same match, coupling and impedance to an ohm across 1.8 GHz. The slots, 11.5 mm long and slid 6.5 mm
+  along themselves to keep the two polarizations' slots apart, reached 3 mm out from under the patch and were radiating by
+  themselves. The match looked excellent (14 dB over 5 %). Vary the dimension that should set the resonance before tuning
+  anything else, and draw the copper from the solver's own primitives before a long run. (DroneSAR, 2026-12-24)
 
 ## Whole-chain S-parameter cascade
 

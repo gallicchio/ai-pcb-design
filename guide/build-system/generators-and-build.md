@@ -88,6 +88,13 @@ Boards here are generated: Python writes the KiCad files and one command rebuild
   source, everything was rebuilt, every check passed, and the board still had the paste: the library was written by a step that nobody had run. A comparison that said "nothing
   gone, nothing new" showed it. Let the board build write its own library first. And look at the paste layer of every part that is soldered later by hand: domes of
   solder keep an edge jack off the board. (wireless-white-rabbit, 2026-12-24.)
+- **A file the generators read is made by the build, not by a tool somebody ran once.** Two cases in one change of one
+  resistor. The placement read a table of footprint sizes written by a separate tool; the first 0603 resistor on the board
+  was not in it and the build stopped with a KeyError three steps later. And the table of JLCPCB codes for passives was
+  filled by a tool that reads the built model, so the order was build, pick, build again: the release, made between the
+  second and third, found a capacitor "without a code" that had one. A build step for each table, placed before its first
+  reader; and when a tool reads the build's output to write the build's input, say so at its top.
+  (DroneSAR-C, `head/build.py`, 2026-12-24)
 
 ## One source of truth per fact
 

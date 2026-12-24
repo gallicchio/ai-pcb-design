@@ -404,6 +404,15 @@ standards and app notes, with the arithmetic checked.
 - **Work out what a P-FET on the USB path does at plug-in.** With its gate simply pulled to ground it put 66 uF on the port at
   once: 5.8 A in simulation. USB 2.0 allows 10 uF. 100 nF from gate to source, against the pull-down that is there, makes it
   0.54 A over about 3 ms. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **A supply pin that draws milliamps should take the battery as it is; do not name it by a voltage the other board must
+  make.** A radar head's interface had "12 V, 10.5 to 13 V" on one pin, for a 9 V regulator drawing 5 mA. The owner's supply
+  is a 4S to 6S pack, 12.0 to 25.2 V: a linear regulator cannot make 12 V from 12 V, so the pin as written would have cost
+  the other board a step-up converter beside a receiver. Made to take 10.5 to 26 V instead: 100 ohm in series, then the
+  suppressor (26 V stand-off), then 50 V capacitors, then a regulator good to 35 V. The resistor goes before the suppressor so
+  that it, not the suppressor, takes a ringing lead; it drops 0.5 V, filters the motor controllers' ripple with the
+  capacitors, and is the fuse if the pack is reversed. Rate the capacitors at the full pack (1.9 x 26 V here), and
+  remember what bias does to them: 4.7 uF at 50 V was chosen to leave the 2.2 uF the regulator asks at 25 V (an estimate).
+  Ask "what does the user plug in?" before writing any supply's range. (DroneSAR-C, 2026-12-24; computed, nothing built)
 
 ## Fail-safe enables and cut-offs
 

@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 89 | 34 KB (~9k tokens) | 2026-12-24 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 51 | 23 KB (~6k tokens) | 2026-12-24 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 55 | 25 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -184,13 +184,17 @@ the evidence and how to check it.
 - Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run
 - Cut a window where the line is plain: not through an opening in the plane, and with every layer that joins its nets
 
-**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (5 rules, newest 2026-11-26)
+**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (9 rules, newest 2026-12-24)
 
 - Model a coupled pair by its coupled impedance, not as two single lines
 - A constant-conductivity dielectric has the right loss at one frequency only
 - A nearly lossless lumped inductor can make an FDTD run unstable
 - A shield can's walls drawn as zero-thickness sheets between mesh lines are silently dropped
 - Model the copper as the CAD will build it
+- openEMS's far-field centre is in metres, whatever the mesh's unit, and it is more than a phase reference
+- The absorbing layer is inside the box: count the air from its inner face
+- Ask for the far field at all frequencies in one call
+- If a dimension changes nothing, the model is not doing what the drawing says
 
 **[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (9 rules, newest 2026-12-24)
 

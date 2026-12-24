@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 41 KB (~10k tokens) | 2026-12-24 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 73 | 39 KB (~10k tokens) | 2026-12-24 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 76 | 42 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -171,7 +171,7 @@ the evidence and how to check it.
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
-**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (12 rules, newest 2026-12-24)
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (13 rules, newest 2026-12-24)
 
 - A synthesizer's stated output power belongs to its stated load
 - A synthesizer loop filter for two bands at once
@@ -185,8 +185,9 @@ the evidence and how to check it.
 - Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it
 - An unused differential output of a synthesizer is tied to its supply
 - Before fixing the line rate of a one-bit pattern that serves as an RF source, find where every copy of its spectrum falls against the filters' real passbands
+- Before paying for a quiet oscillator, ask the loop model which part is largest at the offsets that matter
 
-**[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (7 rules, newest 2026-12-23)
+**[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (9 rules, newest 2026-12-24)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
@@ -195,6 +196,8 @@ the evidence and how to check it.
 - Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
 - An antenna's outline is a loop
 - RF over a twisted pair
+- Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving
+- Choose an array's size from the feed as well as from the beam
 
 **[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (27 rules, newest 2026-12-24)
 

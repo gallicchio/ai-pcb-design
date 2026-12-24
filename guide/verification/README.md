@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 56 | 22 KB (~5k tokens) | 2026-12-24 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 49 | 27 KB (~7k tokens) | 2026-12-24 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 50 | 27 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -118,7 +118,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (24 rules, newest 2026-12-24)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (25 rules, newest 2026-12-24)
 
 - Prove every release gate can fail, and tie the proof to the checker's own md5
 - Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
@@ -144,6 +144,7 @@ the evidence and how to check it.
 - A step that only prints its numbers is not a check
 - An input that floats only in some states passes every netlist check
 - Processes that share a cache file must write it whole or not at all
+- A table of names inside a check is itself checked: a key that matches nothing fails
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-15)
 

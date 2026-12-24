@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 17 | 12 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 16 | 8 KB (~2k tokens) | 2026-12-24 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 3 | 2 KB (~1k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 77 | 42 KB (~11k tokens) | 2026-12-24 |
+| [power.md](power.md) | Power, current and heat | 78 | 43 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -165,7 +165,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (28 rules, newest 2026-12-23)
+**[Input protection and mains](power.md#input-protection-and-mains)** (29 rules, newest 2026-12-24)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -195,6 +195,7 @@ the evidence and how to check it.
 - A second source on a buck's output can stop the buck from starting
 - A USB device with its own supply must know whether the host's port is on
 - Work out what a P-FET on the USB path does at plug-in
+- A supply pin that draws milliamps should take the battery as it is; do not name it by a voltage the other board must make
 
 **[Fail-safe enables and cut-offs](power.md#fail-safe-enables-and-cut-offs)** (5 rules, newest 2026-12-23)
 

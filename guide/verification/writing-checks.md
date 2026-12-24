@@ -135,6 +135,12 @@
   something. An emulated board that asks at every moment who drives each input found them; 100 k to ground on each (BenchPower, 2026-12-23).
 - **Processes that share a cache file must write it whole or not at all:** to a name of their own, then `os.replace`. Twice in one day a reader met half a file
   and a test failed that had nothing wrong with it (BenchPower, 2026-12-23).
+- **A table of names inside a check is itself checked: a key that matches nothing fails.** A release script held the highest
+  voltage of each supply as a dictionary keyed by net name, with 5.25 V for anything not listed, and its 9 V rail was written
+  "V9" where the net is "9V0". From the day it was written the 9 V rail's capacitors were tested against 5.25 V, and a 10 uF
+  16 V part on 9 V, under the script's own rule of 1.9 times, passed. It was found only when a new rail was added beside it. Every key of such
+  a table must be the name of something that exists, and every rail must have a row: the default belongs to no rail.
+  (DroneSAR-C, `head/mfg/make_release.py`, 2026-12-24)
 
 ## Gate inputs and frames
 
