@@ -223,14 +223,13 @@ standards and app notes, with the arithmetic checked.
   own 1 uF, a chip's bulk 10 uF and six 100 nF came to 11.6. Each value was right on its own sheet, and only a sum over the net sees it:
   `ldo_caps()` in DroneSAR's `head/gen/circuit.py`. (DroneSAR-C, 2026-12-23, found in review)
 - **If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is
-  split.** The TLV62569 buck limits at 3 A for ever, with no hiccup. Two switches fed from one pin through an inverter for the lower one
-  and a resistor, capacitor and diode in each leg (1k, 100 pF) are safe only while the pin has clean edges. **Let go of the pin on paper, again and
-  again:** each release is a slow edge, on which an inverter of one family and a driver of another disagree for up to 1.05 us. A stronger
-  pull-down (100k to 1k) only made it shorter. Two Schmitt inverters in one SN74LVC2G14, the first feeding the second and one leg, leave at least 38 ns between
-  the commands in 160 corners and 254 waveforms. (Hertz to Heart, 2026-12-24, GPT-6.3 Astra's review; `sim/physics/bridge.py`; not built)
-- **Take the voltage of a resonant tank from ground, not across its capacitor.** What a finger, a pad or a detector's diode meets is the
-  coil's end: the capacitor's swing plus the supply's step, 26.2 V where the check had passed 21.8. Take it over the parts' tolerances too.
-  (Hertz to Heart, 2026-12-24, both outside reviewers)
+  split.** An inverter for the lower switch and an RC and diode in each leg are safe only
+  while the pin has clean edges. **Let go of the pin on paper, again and again:** on each slow release an inverter and a driver of
+  different families disagreed for up to 1.05 us, and a stronger pull-down only made it shorter. Two Schmitt inverters in one
+  SN74LVC2G14, the first feeding the second and one leg, leave at least 38 ns. (Hertz to Heart,
+  2026-12-24, GPT-6.3 Astra's review; `sim/physics/bridge.py`; not built)
+- **Take the voltage of a resonant tank from ground, not across its capacitor.** A finger meets the capacitor's swing
+  plus the supply's step: 26.2 V where the check had passed 21.8. (Hertz to Heart, 2026-12-24, both reviewers)
 
 ## Regulators near a receiver
 
