@@ -112,12 +112,15 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
     quadrature to it, so take the imaginary part of (far wave / through wave) and divide by the length. BenchRF's pair read a flat -36.5 dB at
     every frequency until this was done; the true far end grew with frequency, 0.00144 a mm at 6 GHz. (BenchRF, 2026-12-23)
 
-- **openEMS's lumped port measures the current through its own cross-section only, so a port one cell thick misses about half of it.** Ports lying in the
-  copper's 0.035 mm, from pad to pad of a capacitor, gave S13 twice S31. Put a current probe of your own around the port, one cell larger on
-  each side, and let the script print the asymmetry of S (openEMS of 2026-12; BenchPower `sim/field/window.py`, 2026-12-23).
-- **Copper of two nets meets in one mesh cell when the gap is under half the cell.** With 0.35 mm cells away from the parts, a supply pour and the ground pour
-  0.15 mm beside it were one conductor, and the loop looked like a plain 0.95 nH to ground. Keep the coarse cell under twice the least gap wherever both
-  nets matter, and check at the lowest frequency that a floating net floats (BenchPower, 2026-12-23).
+- **Put a capacitor's port above the board, where the capacitor is, not between its pads in the copper's own layer.** Pour runs under a part to within a
+  clearance of the far pad, so a 50 ohm port laid there was bridged by metal and measured 6 to 23 ohm, and the supply it stood on looked shorted. Two ends
+  on the pads, a plate 0.2 mm above the copper and the port across a gap in it gave 50 ohm, and holds the body's own inductance (BenchPower
+  `sim/field/window.py`, 2026-12-23, openEMS).
+- **Let the script find every node of the mesh that two nets share, and stop.** Copper of two nets becomes one when the gap is under half a cell: with
+  0.35 mm cells away from the parts, a third net's via joined 12 V to ground and nothing in the result said so. The check takes a second
+  (BenchPower `Window.meets()`, 2026-12-23).
+- **Before believing a loop's inductance, solve it with the supply's port alone:** the pour has to look like a capacitor. If it does not, take things out one at a time;
+  each coarse window ran in 20 s and three of them found the cause that an hour of reasoning had missed (BenchPower, 2026-12-23).
 - **A window with metal walls shorts every pour that reaches them.** Good for ground, wrong for a supply: end all other copper half a millimetre before the wall
   (BenchPower `Window(trim=...)`, 2026-12-23).
 - **Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run.** Stop by time, and write the tail at the driven port

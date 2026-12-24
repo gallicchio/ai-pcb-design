@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 67 | 27 KB (~7k tokens) | 2026-12-23 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 43 | 19 KB (~5k tokens) | 2026-12-23 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 44 | 19 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -142,7 +142,7 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (10 rules, newest 2026-12-23)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (11 rules, newest 2026-12-23)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -150,8 +150,9 @@ the evidence and how to check it.
 - Read the impedance of the model's own line before believing a small reflection, and state every S-parameter in 50 ohm
 - Check every result for passivity
 - Lines extruded side by side out of the model window become a semi-infinite coupled pair
-- openEMS's lumped port measures the current through its own cross-section only, so a port one cell thick misses about half of it
-- Copper of two nets meets in one mesh cell when the gap is under half the cell
+- Put a capacitor's port above the board, where the capacitor is, not between its pads in the copper's own layer
+- Let the script find every node of the mesh that two nets share, and stop
+- Before believing a loop's inductance, solve it with the supply's port alone
 - A window with metal walls shorts every pour that reaches them
 - Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run
 
