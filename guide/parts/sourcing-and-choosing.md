@@ -279,6 +279,15 @@ Choose the part that does the least, at a sensible price.
   neighbours are sensitive. For RF matching and filters, simulate with the maker's model
   including Q, and keep the SRF well above the frequency of use, or the inductor is a
   capacitor.
+- **A coil has to hold the converter's own current limit, not only the load's peak.** In an overload or a short the chip
+  runs the coil up to its limit's *maximum*, and a coil that has saturated below that no longer slows the current. TI
+  asks for it in words ("ideally, the saturation current is at least the high-side limit"). BenchPower's 3.3 V coil held
+  2.35 A at the least, enough for a load of 2.2, behind a chip that limits at up to 5.8 A: 4 mm became 7 mm after
+  routing. Take the column that every piece holds, not the typical one. (Found by Kimi, 2026-12-23)
+- **Compare every limit a program may set with the worst of the part that backs it up.** Three electronic fuses were
+  checked against the outlets' *ratings* and passed; at the low end of their spread they opened 1 to 5 % under the
+  highest limit that a *command* could set, so the wrong part would have tripped. Keep those limits in one place, which
+  the arithmetic and the firmware both read. (BenchPower, found by Kimi, 2026-12-23)
 - **Linear regulators:** dissipation is (Vin max - Vout) x I max, at the highest ambient
   inside the enclosure. ECP5's ADC LDO was 0.36-0.45 W in a SOT-23-5 (187 °C/W): 110-129 °C
   in a 45 °C box. A resistor ahead of it shares the drop and filters the input (2.2 Ω

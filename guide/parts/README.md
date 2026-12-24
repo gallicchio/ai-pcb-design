@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 45 | 24 KB (~6k tokens) | 2026-12-23 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 47 | 25 KB (~6k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -89,10 +89,12 @@ the evidence and how to check it.
 - Tantalum (MnO2) is mostly replaced by polymer
 - Film: stable, accurate, low loss, high voltage; polypropylene has the lowest loss
 
-**[Resistors, inductors and semiconductors](sourcing-and-choosing.md#resistors-inductors-and-semiconductors)** (4 rules)
+**[Resistors, inductors and semiconductors](sourcing-and-choosing.md#resistors-inductors-and-semiconductors)** (6 rules, newest 2026-12-23)
 
 - Resistors: check dissipation at the worst case and the voltage rating (typically 50-75 V for 0603, 150 V for 0805)
 - Inductors: for a DC-DC converter, the type its datasheet asks for, with a saturation current above the peak current (not the average), shield
+- A coil has to hold the converter's own current limit, not only the load's peak
+- Compare every limit a program may set with the worst of the part that backs it up
 - Linear regulators: dissipation is (Vin max - Vout) x I max, at the highest ambient inside the enclosure
 - Semiconductors: compute dissipation and junction temperature at the highest ambient
 <!-- index:end -->

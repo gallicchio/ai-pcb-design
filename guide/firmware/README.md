@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 59 | 29 KB (~7k tokens) | 2026-12-23 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 62 | 30 KB (~7k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -64,11 +64,14 @@ the evidence and how to check it.
 - A host tool must set every option of a shared adapter it relies on
 - A protocol copied from another product copies its dead ends
 
-**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (10 rules, newest 2026-12-23)
+**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (13 rules, newest 2026-12-23)
 
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
 - Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch
 - The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it
+- The boot ROM runs none of your safety code
+- A failed write to something live needs an answer of its own
+- Emulating an RP2350 through a watchdog reset into BOOTSEL
 - Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own
 - The Pico SDK does not wait for the STOP after an I2C address that nobody answers
 - To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP

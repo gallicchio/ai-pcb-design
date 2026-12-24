@@ -125,6 +125,16 @@
   no picotool; pack the .uf2 yourself. The FreeRTOS submodule needs its own Community-Supported-Ports submodule.
 - **The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it.** On a board where every pin
   controls something, set `PICO_STDIO_USB_RESET_BOOTSEL_FIXED_ACTIVITY_LED=1` and name no pin. (BenchRF, found by an outside reviewer, 2026-12-23)
+- **The boot ROM runs none of your safety code.** Whatever the program watches (the PC gone, heat, an unplugged board)
+  is not watched from the jump on, and there are three ways in: your command, the SDK's reset interface (`picotool
+  reboot -f -u`), and a "three hangs" failsafe. Bring them together with the linker, `--wrap=rom_reset_usb_boot_extra`,
+  and decide there what stays on. (BenchPower, found by two reviewers, 2026-12-23)
+- **A failed write to something live needs an answer of its own.** "The command failed, nothing changed" is false when
+  half of six lines did. Change the program's own picture only after the chip has been read back; if it cannot be, switch
+  that output off. And test with the bus failing at the 1st, 2nd, ... nth transfer, well again before anyone looks: a
+  chip that is dead for good hides this fault. (BenchPower, 2026-12-23)
+- **Emulating an RP2350 through a watchdog reset into BOOTSEL:** the ROM starts over for ever unless `PSM_WDSEL` keeps
+  its value through that reset and `BOOTRAM.WRITE_ONCE0` is cleared by it. (Read from the ROM's code, 2026-12-23)
 - **Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own.** BOOT is the flash's chip select:
   joined, one chip reading its flash pulls the others' select. And a blank controller's pull-downs hold a RUN line
   at half level against the chip's weak pull-up. (BenchPower, found by a reviewing agent, 2026-12-23)

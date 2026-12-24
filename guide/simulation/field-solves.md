@@ -167,6 +167,11 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   makers' circuit at the pins less the path's own line loss (0.034 dB/mm at 5.8 GHz for 0.30 / 0.25 mm CPWG on
   0.21 mm of 7628), across the band. Report flatness beside it: a chain flatter than its amplifiers (it misses their
   gain peak by a mild mismatch) is not a fault where there is gain to spare. (CostasLink-FMC, 2026-11-26)
+- **An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance.** BenchPower's
+  USB eyes had 5 pF at every chip and said "all parts at their worst". The isolator's sheet gives 19 pF at 240 MHz (14 at
+  6), the switch's has a maximum beside its typical, and the standard lets a hub have 10. With those, a port with 20 mV
+  to spare was 4 mV short. Judge each link by its own template (at a plug, or at a receiver, which needs half), and
+  write "usual" and "all at their limit" as two results. (Found by Kimi, 2026-12-23)
 - **A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts** (an amplifier's 0.3 pF
   output match reads as 8 dB return loss between two 50 Ω ports). Use it to find copper faults (a 30 mm detour at
   67 Ω, a pad), and the cascade with the measured files to judge the chain. (CostasLink-FMC, 2026-11-26)
