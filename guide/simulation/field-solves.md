@@ -211,7 +211,7 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation.**
   BenchRF's chain of 82 windows held one jack each and gave 48 dB between the worst two routes at 6 GHz. Two edge-launch SMA jacks
   14 mm apart, solved together and driven at one coax: -47 dB out of the other's coax at 6 GHz, -60 dB at 3 GHz, -70 dB at 1 GHz,
-  whatever is routed: 20 dB above what the chain gave for a middling pair of routes, and it halves the setting to which a link through
+  whatever is routed (two apart, 28 mm, with the jack between them in the window: 8 to 12 dB less): 20 dB above what the chain gave for a middling pair of routes, and it halves the setting to which a link through
   attenuators between two neighbouring ports is good. Twelve what-if ground vias between the two jacks moved it by 0.3 dB in the mean
   (two such solves differ by up to 2 dB at one frequency, 60 dB down: say so), so it goes through the air above the board and no copper cures it:
   spacing or a wall does. Add it to the chain as amplitudes in the
