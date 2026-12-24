@@ -235,10 +235,13 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   from 0.30 to 0.55 mm from the edge (a strip 0.25 mm wide, joined at both ends) is the 0.1 pF that does: 28 dB or better
   from 1 to 6 GHz on two meshes. To 0.75 mm it is too much, 20 dB, so read the strip's width back from the filled plane. No track moves.
   (BenchRF, Amphenol 132322 on JLC06161H-7628, openEMS, computed and not measured, 2026-12-23)
+  - **Not above the band it was solved for.** The same jack and stack at 9.4 GHz: a strip of the same 0.25 mm took the return
+    loss from 16.4 dB to 6.3, and at 12 GHz it was nearly a short (4.7 mm between the ground vias at its ends: it
+    resonates). A circuit fitted to the solve without the strip had asked for it; only the solve with it said no. Solve
+    each change by itself before it goes into a board. (a private radar receiver board, 2026-12-23)
   - **The strip starts where your planes start.** Copied as "to 0.55 mm from the edge" onto a board whose planes begin at
-    0.50, not 0.30, the strip was 0.05 mm wide, under the zone's least width, and the fill left it out without a word.
-    Measure its width in the filled polygon and fail the build when it is not 0.25 mm. The same strip is what a 9.4 GHz
-    launch wants (a circuit fitted to its solve read -0.09 pF there without it). (a private radar receiver board, 2026-12-23)
+    0.50, not 0.30, it was 0.05 mm wide, under the zone's least width, and the fill left it out without a word: read
+    its width back from the filled polygon. (a private radar receiver board, 2026-12-23)
 - **Every RF jack gets launch voids, the receive inputs included.** The GNSS SMAs had none (inner planes 0.2 mm from
   the hole): about 2 pF, roughly 1 dB of noise figure at L1. Every RF net, the receive chain included, goes in the RF
   class, so its CPWG gap rule applies. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
