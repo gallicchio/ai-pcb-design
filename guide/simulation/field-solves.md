@@ -95,6 +95,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   0.15 mm of a pad. Where a part's model attaches at its pad, use a lumped port there instead. (DroneChirp, 2026-11-26)
 - **Terminate each undriven port in its own impedance,** not an assumed 50 ohm. Use the solved line's (53.7 ohm here)
   as the reference. (DroneChirp, 2026-11-26)
+- **Read the impedance of the model's own line before believing a small reflection, and state every S-parameter in
+  50 ohm.** A coarse mesh made a 50 ohm line 53 to 55 ohm, and that mismatch hid part of the launch in front of it: 22.5 dB
+  of return loss was reported where a solve against a true 50 ohm gave 17, and the board was routed on the better figure. The
+  model's coax is not 50 ohm either (48.3 here): the same solve read 33 dB in its own reference and 28 in 50 ohm. (BenchRF, 2026-12-23)
 - **Check every result for passivity** (no |S| over 1, no gain) **and reciprocity** (S21 = S12 within about 1e-3)
   before anyone uses it. (DroneChirp, 2026-11-26)
 - **Lines extruded side by side out of the model window become a semi-infinite coupled pair.** Their backward

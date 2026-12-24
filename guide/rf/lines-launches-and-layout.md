@@ -229,6 +229,12 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 - **An end launch's taper lies beyond the voids, over the first plane, and is a capacitance: make it short.** On the
   eight-layer stack a 1.5 mm pad to a 0.30 mm line: taper 1.5 mm -11.8 dB, 1.0 mm -14.9, 0.5 mm -19.2, 0.25 mm
   -23.1 dB worst in 4.9 to 6.0 GHz. The void's width (2.6, 3.0, 4.0 mm) moved it half a decibel. (CostasLink-FMC, 2026-11-27)
+- **Leave a strip of the first inner ground across an end launch's void, right at the board's edge.** The planes stop
+  0.3 mm short of the edge and reach the jack's flange only through its legs: about 0.35 nH in series with the pin. With
+  every inner plane open under the pad nothing answers it, and the launch gives 17 dB of return loss at 6 GHz. In1 kept
+  from 0.30 to 0.55 mm from the edge (a strip 0.25 mm wide, joined at both ends) is the 0.1 pF that does: 28 dB or better
+  from 1 to 6 GHz on two meshes. To 0.75 mm it is too much, 20 dB, so read the strip's width back from the filled plane. No track moves.
+  (BenchRF, Amphenol 132322 on JLC06161H-7628, openEMS, computed and not measured, 2026-12-23)
 - **Every RF jack gets launch voids, the receive inputs included.** The GNSS SMAs had none (inner planes 0.2 mm from
   the hole): about 2 pF, roughly 1 dB of noise figure at L1. Every RF net, the receive chain included, goes in the RF
   class, so its CPWG gap rule applies. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
