@@ -116,7 +116,8 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   `mfg/draft/`, puts DRAFT_DO_NOT_ORDER in every file name and heads the notes with the reason. Rotations, stock and cost were then settled before the last blocker
   was, and four faults came out of it. (the same board)
 - **A small plug-in board with parts on both sides and gold contacts has to be ordered as a panel, and the panel decides whether it can be bevelled.** JLCPCB assembles both
-  sides only from 70 x 70 mm, bevels only a piece of 50 mm or more, and cannot bevel contacts that stand inside a V-cut panel. Put the contacts of all boards on one
+  sides only from 70 x 70 mm, bevels only a piece of 50 mm or more, and cannot bevel contacts that stand inside a V-cut panel. "Panel by JLCPCB" does not
+  serve: "we panel those PCB with rectangle and round shape only", with V-cuts (their page Instructions for ordering, read 2026-12-24). Put the contacts of all boards on one
   open outer edge, rails on the other three, mouse bites where no pad is within 1 mm. Two boards on a panel make the smallest assembled order four. The
   board file can be copied at text level (KiCad 10 names nets by string), so nothing is filled or routed again: `wireless-white-rabbit/gen/panel.py`.
   (wireless-white-rabbit, 2026-12-24; not ordered yet.)
