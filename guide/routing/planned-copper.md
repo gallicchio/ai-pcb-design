@@ -279,3 +279,10 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   the library's own 0402 the gap was too narrow, KiCad filled the pour in two pieces, and the router joined them with
   0.15 mm tracks and two vias: no unconnected item, and the regulator's worst layout. For every copied pour check that
   its fill alone, without tracks and vias, joins the pads it is for. (BenchPower, layout review, 2026-12-23)
+- **Copied regulator copper on a two-layer board says nothing about the inner layers of yours.** The RP2350's data sheet (6.3.8.1, figure 27)
+  asks for the next layer to be cut away under the VREG_LX node on four layers or more. Raspberry Pi's minimal board has two, so
+  every board made from its copper lacks the cutout, and no check says so. A rule area on that layer, the node's outline and 0.1 mm,
+  clear of the ground vias beside it. (EGGdy Currents, outside review, 2026-12-24, `gen/routes.py`)
+- **A new supply line on a plane's layer cuts the plane.** A 0.8 mm line through the 5 V plane left two LED pads on an island in one routing
+  variant after another, though the router counted every net whole: it takes a plane for granted. Judge variants by DRC, not by the router's count.
+  (EGGdy Currents, 2026-12-24)

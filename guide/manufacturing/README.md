@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 29 KB (~7k tokens) | 2026-12-23 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 34 | 31 KB (~8k tokens) | 2026-12-23 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 35 | 31 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -84,10 +84,11 @@ the evidence and how to check it.
 - A hole under another part's body: tent its ring on that side
 - JLCPCB's slot rules: no unplated slot under 1.0 mm wide, and a plated slot should be at least twice as long as it is wide
 
-**[Paste layer](fab-package-and-order.md#paste-layer)** (2 rules, newest 2026-11-25)
+**[Paste layer](fab-package-and-order.md#paste-layer)** (3 rules, newest 2026-12-24)
 
 - Paste: check the paste layer
 - A library footprint can be right in copper and wrong in paste
+- A part marked do-not-fit still has paste in KiCad 10's gerbers
 
 **[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (5 rules, newest 2026-12-23)
 

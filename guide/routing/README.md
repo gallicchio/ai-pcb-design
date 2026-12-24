@@ -40,7 +40,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 31 | 18 KB (~4k tokens) | 2026-12-23 |
-| [planned-copper.md](planned-copper.md) | Planned copper | 50 | 27 KB (~7k tokens) | 2026-12-23 |
+| [planned-copper.md](planned-copper.md) | Planned copper | 52 | 28 KB (~7k tokens) | 2026-12-24 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-23 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 61 | 40 KB (~10k tokens) | 2026-12-23 |
 
@@ -146,7 +146,7 @@ the evidence and how to check it.
 - ...and it must cover the sensitive net's pads, in the router and in the check
 - Give the sensitive net its place before anything that must keep off it is planned, and class the aggressors by what they do
 
-**[Joins that KiCad recognises](planned-copper.md#joins-that-kicad-recognises)** (9 rules, newest 2026-12-23)
+**[Joins that KiCad recognises](planned-copper.md#joins-that-kicad-recognises)** (11 rules, newest 2026-12-24)
 
 - A planned via and its join must stand or fall together
 - Search for a ground pad's path to ground, not only for a via spot beside it
@@ -157,6 +157,8 @@ the evidence and how to check it.
 - A tie to a generator's via needs its own via
 - A net can pass DRC whole and be held together by two shapes' edges
 - A pour copied from a reference design needs that design's land patterns as well
+- Copied regulator copper on a two-layer board says nothing about the inner layers of yours
+- A new supply line on a plane's layer cuts the plane
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 

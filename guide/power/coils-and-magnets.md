@@ -110,7 +110,7 @@ the coils as drawn, not built.
   phases come out within 2 % of each other in ohms and field, with through vias only. (EGGdy Currents, 2026-12-24,
   `sim/stator/winding.py`; calculated, not built)
 - **Time the field from a Hall sensor under the magnet; do not just turn it.** A 14 g egg with a magnet across it stands
-  on its end in 27 of 27 simulated runs with the field a quarter turn ahead of the sensed magnet, and in 1 to 4 of 27 open
+  on its end in 27 of 27 simulated runs with the field a quarter turn ahead of the sensed magnet, and in none of 27 open
   loop: it falls out of step as it tilts. Take the coils' own field off the reading first (1.9 mT per amp beside 5 mT of
   magnet). (EGGdy Currents, 2026-12-24, `sim/egg/`; simulated)
 - **One three-axis Hall sensor cannot say which side a magnet is on.** A north pole to the left and a south pole to the right make
@@ -120,6 +120,16 @@ the coils as drawn, not built.
 - **Choose a small bridge's PWM frequency from its blanking and dead times.** The DRV8833 ignores its current limit for the
   first 3.75 us of a pulse and loses 0.45 us of every pulse to dead time. At 90 kHz a 0.33 A crest in 71 uH and 5 ohm needs
   4.6 us, so a chip at the low end of its limit (160 mV of 160 to 240) would clip it to 0.23 A; at 130 kHz the pulse is
-  3.4 us and never trips, while a stuck or wrong duty is still held to 0.44 A. The dead time costs about a seventh of the drive unless the duty adds it back.
+  3.4 us and never trips. **That same blindness means the limit bounds no heat** (the next rule). The dead time costs about a seventh of the drive unless the duty adds it back.
   Its inputs also swallow pulses under 0.45 us. (EGGdy Currents, 2026-12-24, `sim/power/power.py`; from the data sheet's
   typical times, not measured)
+- **A chopper's current limit is not a heat limit; a small resettable fuse in the motor's own supply is.** The limit does not look
+  for the first 3.75 us of a pulse, so firmware that went wrong at 200 kHz could put 4.2 W into coils "limited" to 2.1 W. A 0.125 A
+  1206 PTC between the 5 V and the bridge bounds it at 1.2 to 1.5 W whatever the pins do. Its ohms (1.5 to 6) then belong in the
+  duty, its hold current in the check of normal running, and the tripped part is itself hot (0.6 W). Two outside reviewers found
+  the claim false. (EGGdy Currents, 2026-12-24, `sim/power/heat.py`; calculated from data sheets)
+- **A magnet free to roll must be simulated from every roll.** The egg stood in 27 of 27 runs, all begun with its magnets level; laid with
+  them upright, 3 to 14 of 27, because a level field cannot turn an upright magnet. Rocking it first, pushing against its swing, brought random
+  starts from 82 to 95 %. The first rocking law made things worse: near a flat coil the pull from the field's weakening with height acts about the point of
+  contact against the twist, and was 1.4 times as strong. Take the sign of a push from the whole model. (EGGdy Currents,
+  2026-12-24, found by an outside reviewer, `sim/egg/starts.py`; simulated)

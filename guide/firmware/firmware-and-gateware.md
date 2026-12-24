@@ -306,7 +306,13 @@
 - **A power budget counts the higher of where a supply is and where it is told to go.** Told 5 V at 0.1 V a second, a supply
   at 20 V and 3 A was allowed 5 A at once: 100 W of a 60 W converter. (BenchPower, the same review, 2026-12-23)
 - **A sensor that is broken counts as over its limit.** An open thermistor gave NaN, and `NaN > 95` is false. Test it with the
-  sensor broken off and shorted. (BenchPower, the same review, 2026-12-23)
+  sensor broken off and shorted. (BenchPower, the same review, 2026-12-23) Test it **while hot** as well: a fallback of "no thermometer: half current"
+  gave half the current back to a board that had just shut down for heat. Keep the last limit until a cool reading, and believe the first
+  reading after a restart whole, not through a filter that begins at 25 C. (EGGdy Currents, outside review, 2026-12-24)
+- **A touch pad that never rises is shorted, not touched.** The timeout of the timing loop went on as a very long time, so a pad bridged to ground
+  started a motor. Drop readings at the timeout. (EGGdy Currents, outside review, 2026-12-24)
+- **A timed output ends by the clock of the core that makes it.** "On for 1 s" was counted in frames of the other core, which a blocking
+  UART reply of 26 ms slowed: it could last 6 s. (EGGdy Currents, outside review, 2026-12-24)
 - **A sensor can answer and have stopped measuring.** A Hall sensor that acknowledged with an old reading would have held a motor's coils at
   full current for ten minutes. Read the chip's conversion counter with the data (TMAG5273: the top bits of CONV_STATUS, the next byte), and
   add a check that needs no sensor: pushing for 10 s with nothing turning means rest. (EGGdy Currents, 2026-12-24, simulated)

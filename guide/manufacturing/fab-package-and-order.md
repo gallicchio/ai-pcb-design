@@ -73,6 +73,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **A library footprint can be right in copper and wrong in paste.** KiCad's Samtec FMC footprint matches the
   drawing but has pad-sized paste apertures; Samtec asks for larger ones so the solder charge touches paste.
   Check the paste layer of every connector with solder charges or balls against the maker's stencil drawing. (CostasLink-FMC, 2026-11-25)
+- **A part marked do-not-fit still has paste in KiCad 10's gerbers.** 32 LED lands meant for a hand and an iron would have come back
+  with solder humps. Plot the paste from a copy of the board with those openings removed, and give the variant that fits them its own gerbers.
+  (EGGdy Currents, outside review, 2026-12-24, `without_paste` in `mfg/make_release.py`)
 
 ## Panels and two-sided assembly
 

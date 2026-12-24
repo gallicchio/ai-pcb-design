@@ -244,7 +244,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - `--max-ai-credits` counts Copilot's credits, not these: the cap is the key's own limit and the prepaid deposit. One review at a time on one deposit.
       - Tested with Kimi K3.1 Pro on BenchRF: shell, files, search and pictures worked, writes outside its directory and the key were refused, and repeated
         input was billed at the cached rate. The whole review took 70 minutes and about $9 (53.2 M tokens in, 48.7 M of them cached) for 19
-        findings, 6 of them major (2026-12-23).
+        findings, 6 of them major (2026-12-23). On EGGdy Currents, a board of 141 parts, Kimi took 22 minutes and $2.65 for 5 findings; GPT-6.3 Astra at
+        max effort took 77 minutes and 2,709 Copilot credits for 36, among them all of Kimi's but the bare supply pads underneath (2026-12-24).
       - **Forbid helper agents: `--excluded-tools task`.** BenchPower's run started five and cost $16.77 (2026-12-23). Add a watcher that reads the key's usage and stops the run at a sum the owner has agreed to.
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 65 | 31 KB (~8k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 67 | 32 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -107,7 +107,7 @@ the evidence and how to check it.
 - A safety check that runs only between transfers is not one
 - A rail-good gate must use readings taken after the rail came back
 
-**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (16 rules, newest 2026-12-24)
+**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (18 rules, newest 2026-12-24)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
@@ -118,6 +118,8 @@ the evidence and how to check it.
 - A command that waits has to ask, before it switches on, whether everything was stopped meanwhile
 - A power budget counts the higher of where a supply is and where it is told to go
 - A sensor that is broken counts as over its limit
+- A touch pad that never rises is shorted, not touched
+- A timed output ends by the clock of the core that makes it
 - A sensor can answer and have stopped measuring
 - State a limit on light in each LED's own range
 - Blame no part while a shared stop or reset line is low, or was a moment ago
