@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 71 | 34 KB (~8k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 73 | 36 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -37,14 +37,16 @@ the evidence and how to check it.
 
 ### [Firmware and gateware](firmware-and-gateware.md)
 
-**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (3 rules, newest 2026-12-23)
+**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (4 rules, newest 2026-12-24)
 
+- A check that the data sheet leaves in doubt must not stop the rest of a self-test
 - Firmware is part of the design
 - A reset must clear every valid bit of a pipeline, and a test must try it at every clock
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (16 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (17 rules, newest 2026-12-24)
 
+- A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
 - Run the host's driver against the RTL
 - Test the pin layer against the datasheets on a PC
 - Check the protocol with somebody else's decoder

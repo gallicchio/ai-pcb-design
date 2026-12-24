@@ -34,6 +34,12 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 
 ## Outside review rounds
 
+- **Give the order's files to a reviewer of their own, with the release folder and the data sheets and nothing of the design's
+  history.** After five reviews of a board (the author's, two agents', two other models'), a sixth by a newer model split the work
+  in three for agents that had seen none of it: the order's files and land patterns, the firmware against the data sheets, the
+  layout region by region from pictures. They brought 15 findings, no blocker; the two that could have cost boards were both in
+  the order's files (paste printed onto holes that the remark did not ask to fill; paste on hand-fitted jacks), where no earlier
+  reviewer had looked, because every brief had pointed at the design. (BenchRF, 2026-12-24)
 - **Outside reviews.** When the board is ready, write a brief for other LLMs and keep
   everything about the reviews under one `design_reviews/` directory at the project's
   root (op-amp board, 2026-10-24, Jason: "make a new directory called design_reviews

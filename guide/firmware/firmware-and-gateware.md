@@ -2,6 +2,11 @@
 
 ## Firmware before ordering
 
+- **A check that the data sheet leaves in doubt must not stop the rest of a self-test.** A self-test broke off when a
+  synthesizer's die number did not read back through its MUX pin, the one sequence in which the data sheet's figure leaves a clock
+  in doubt. On the first board the whole test would have measured nothing, with nothing wrong. Now it says that the number did not
+  read and goes on, as long as an independent proof holds (a detector hears the source). Found by a reviewer that read the firmware
+  against the data sheets; tested on the simulated board and on the emulated chip. (BenchRF, 2026-12-24)
 - **Firmware is part of the design.** A board with an MCU or FPGA needs its first
   firmware written and building before the board is ordered. That shakes out pin and
   clock choices: the GPSDO's I²C driver could not *read* until bring-up (GPSDO r30
@@ -18,6 +23,19 @@
 
 ## Host tests of firmware and gateware
 
+- **A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command
+  arrives.** With a load of 30 to 50 on a 32-thread machine, three full runs of 365 tests each failed one or two tests, never the
+  same: a supply that rises in 1 ms, a bit that breaks within 31 us, a dip in a supply just before a command.
+  - One looked like a safety fault: a route made right after a dip. It was the firmware's own look of once a second falling between
+    the test's fault and its command: the firmware had seen the dip, said so and recovered, and then connected a port it had read
+    properly. Shown by putting a second between the two on purpose. Do that before calling a failure a flake, and before calling it
+    a bug.
+  - The cure there: a side command `at_command X`, which the simulator runs as the next command's line ends, with none of the
+    firmware's tasks between (60 runs under the same load, no failure). For a test that only has to meet a moment, try again; what
+    it asserts of the board stays strict.
+  - Better, and not done: a clock of the simulator's own, which moves only with the firmware's delays.
+
+  (BenchRF, 2026-12-24, `firmware/test/sim_main.c`)
 - **Run the host's driver against the RTL** (CostasLink `gateware/driver/test_sim.py`). Icarus
   reads commands from one named pipe and answers on another (`$fscanf`, `$fwrite`, `$fflush`),
   so the Python that will run the experiments drives the simulated core with a loopback model.

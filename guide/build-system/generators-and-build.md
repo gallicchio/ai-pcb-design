@@ -4,6 +4,10 @@ Boards here are generated: Python writes the KiCad files and one command rebuild
 
 ## Reproducible one-command build
 
+- **Every generator is a step of the one build command: `grep` the build script for each script in `gen/`.** A footprint generator
+  had been run by hand once and `build.py` never called it. An edit to it (paste off 120 pads) left the library and the board as they
+  were, and the build passed. It was caught only because the board's diff was read and showed no pad changed, after a route of 27
+  minutes. (BenchRF, 2026-12-24)
 - **One command makes everything:** schematic, PCB, checks, manufacturing files,
   renders, documents and cost estimate. `--clean` removes exactly what it generates, so
   it is obvious what lives in git (Lorenz P1, P2).

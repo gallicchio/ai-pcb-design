@@ -73,6 +73,17 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **A library footprint can be right in copper and wrong in paste.** KiCad's Samtec FMC footprint matches the
   drawing but has pad-sized paste apertures; Samtec asks for larger ones so the solder charge touches paste.
   Check the paste layer of every connector with solder charges or balls against the maker's stencil drawing. (CostasLink-FMC, 2026-11-25)
+- **No paste on the lands of a part that goes on by hand after the oven.** An end-launch SMA jack's five lands carried paste, 120
+  lands a board. Reflowed with no part on it, the paste stands as a dome on each land, on an edge that must enter the jack's 1.73 mm
+  slot at up to 1.70 mm of board. Take the paste layer off those pads in the footprint; copper and mask stay. Found in a review of
+  the order's files, not at the fab. (BenchRF, 2026-12-24)
+- **Where paste is printed onto holes in a pad, the order's remark names those holes by diameter and count.** A QFN-24's centre pad
+  had nine 0.25 mm holes under its nine paste windows. They are pads of the footprint, so the drill file listed all 252 as component
+  holes (`ComponentDrill`), apart from the 3,231 vias, and the remark asked to fill "the vias". Left open, each drinks part of its
+  paste. The remark now says "every plated hole of 0.20 and 0.25 mm, 3,483", and the order's notes say to look for the centre pads'
+  holes among the filled ones in the production file. By eye: lay the paste layer on the drill file. Found in the same review.
+  (BenchRF, 2026-12-24)
+
 - **A part marked do-not-fit still has paste in KiCad 10's gerbers.** 32 LED lands meant for a hand and an iron would have come back
   with solder humps. Plot the paste from a copy of the board with those openings removed, and give the variant that fits them its own gerbers.
   (EGGdy Currents, outside review, 2026-12-24, `without_paste` in `mfg/make_release.py`)

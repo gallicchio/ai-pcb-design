@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 11 | 31 KB (~8k tokens) | 2026-12-24 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 12 | 32 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -37,8 +37,9 @@ the evidence and how to check it.
 - A figure in a review comes from the data, not from memory
 - Give the author's review two fresh readers for the tables
 
-**[Outside review rounds](design-reviews.md#outside-review-rounds)** (2 rules, newest 2026-12-24)
+**[Outside review rounds](design-reviews.md#outside-review-rounds)** (3 rules, newest 2026-12-24)
 
+- Give the order's files to a reviewer of their own, with the release folder and the data sheets and nothing of the design's history
 - Outside reviews: When the board is ready, write a brief for other LLMs and keep everything about the reviews under one `design_reviews/` directory
 - A reviewer can misname itself
 

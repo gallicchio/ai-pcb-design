@@ -27,7 +27,10 @@ Running the agent's own machinery on a shared workstation.
   3. **Wait on a verified PID** (`tail --pid=<pid> -f /dev/null`, or `while kill -0 <pid>`),
      never on a `pgrep` loop.
   4. **Never `pkill -f` or `killall` by pattern:** kill the one PID `ps` has just shown; a
-     task the harness started is stopped with TaskStop.
+     task the harness started is stopped with TaskStop. **Write this into every sub-agent's
+     brief:** a reviewing sub-agent that had not been told stopped a script of its own with
+     `pkill -f` and its interpreter's path, and killed one field solve in each of three
+     sessions' queues on the shared machine (BenchRF, 2026-12-24).
 - **Several solves at once, each with its solver's own PID recorded.** A backgrounded `nohup ... &` inside a `&&`
   chain takes the whole chain with it, and `$!` is then the wrapper shell; find the solver by `ps --ppid`, never by
   name. (CostasLink-FMC, 2026-11-26)

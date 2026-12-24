@@ -19,7 +19,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 31 | 14 KB (~3k tokens) | 2026-12-22 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 31 | 14 KB (~4k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -28,7 +28,7 @@ the evidence and how to check it.
 
 ### [Background jobs, long campaigns and several agents](jobs-and-sessions.md)
 
-**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (6 rules, newest 2026-12-15)
+**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (6 rules, newest 2026-12-24)
 
 - Your own background processes: never find them by a pattern your command contains
 - Several solves at once, each with its solver's own PID recorded
