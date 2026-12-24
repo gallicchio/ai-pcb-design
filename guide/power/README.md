@@ -34,12 +34,24 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 84 | 48 KB (~12k tokens) | 2026-12-23 |
+| [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 3 | 4 KB (~1k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 83 | 45 KB (~11k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
+
+### [PCB coils and magnets](coils-and-magnets.md)
+
+**[PCB coils](coils-and-magnets.md#pcb-coils)** (1 rule)
+
+- PCB coils: Inductance of a planar spiral, from the current-sheet formula of Mohan et al
+
+**[What a PCB coil's field can move](coils-and-magnets.md#what-a-pcb-coils-field-can-move)** (2 rules, newest 2026-12-23)
+
+- For a given outline and copper, the power a coil needs for a given field does not depend on its track pitch
+- An air-core PCB coil moves a magnet easily and plain steel hardly at all
 
 ### [Power, current and heat](power.md)
 
@@ -152,8 +164,4 @@ the evidence and how to check it.
 - Trace every path from a switched rail back to its own enable
 - Pull-ups that hang on a power-good load it: work out its level with every branch pulled low
 - A TVS diode's stand-off voltage is not what it lets through
-
-**[PCB coils](power.md#pcb-coils)** (1 rule)
-
-- PCB coils: Inductance of a planar spiral, from the current-sheet formula of Mohan et al
 <!-- index:end -->

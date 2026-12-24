@@ -101,6 +101,15 @@
     turn out; `check_rotations.py` caught it on the rebuilt BOM.
 - **Check the stock of every specialised chip before committing a new revision to it, and again on the day of the
   order.** Every SOIC-20 listing of the SN75161B at JLCPCB showed 0 on the day rev B's release was made. (GPiBridge rev B, 2026-11-21)
+- **A parts list copied from the last board is a list of candidates: query every code again
+  before the new plan names it.** Eleven weeks after a board's order, three of its parts
+  had no stock at JLCPCB and were oversold (DRV8874PWPR, TMAG5273A2, with the MAX30102 the
+  next plan wanted), its controller had gone from 16,231 to 3,260 with 1,452 free
+  (RP2354A), and one inductor had gone the other way, from 667 to 6,039. The siblings in
+  stock were not drop-ins: the TMAG5273A1 has other ranges and costs four times as much;
+  the DRV8876 shares a package name and nothing checked. (three holiday boards planned
+  from OWLternatingCurrent's BOM, 2026-12-23; JLCPCB's parts API, `stockCount` and
+  `canPresaleNumber`)
 - **Run the parts survey before the plan names parts.** The plan carried a PA chosen three weeks earlier and an
   ADC named from memory. JLCPCB's shelf on the day had none of that PA, one of that ADC (and 393 of its sibling),
   and ten of the demodulator the whole receiver is built round. A survey is a script over a table of candidates

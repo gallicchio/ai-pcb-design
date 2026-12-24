@@ -35,6 +35,29 @@ The Halloween board is for a young child (2026-10-07).
 - **Power:** a certified wall adapter at a safe extra-low voltage (12 V), a fuse on the
   board, and nothing exposed where a dropped hairpin could short the supply.
 
+## Parts left for a child to solder
+
+Asked for while three holiday boards were planned (2026-12-23). A request and a plan: none of
+these boards is built yet, so the how-to below is untried.
+
+- **Leave a set of big LEDs unfitted for the child and the parent to solder, and keep every one
+  of them a part JLCPCB could have fitted.** Jason (2026-12-23): "Part of the design should be
+  large surface mount LEDs (at least 0603) that we can solder together ... Most of each board
+  should be assembled by JLCPCB, and all of it should be capable of being assembled by them,
+  but we'll mark some set of LEDs as 'do not populate'". This is the one standing exception to
+  "Nothing hand-soldered" (`guide/manufacturing/`): the soldering is the point. So:
+  - every such LED has its order code and footprint like any other part, is marked do-not-fit,
+    and is listed in a hand-solder list that is ordered with the boards (loose LEDs come in cut
+    tape: buy three times the count);
+  - 0603 is the floor, not the target: 1206 or a PLCC-2 (3.5 x 2.8 mm) is easier to hold with
+    tweezers and to see, and its polarity mark can be printed 2 mm tall beside it;
+  - the board works with none of them fitted, and the checks run both ways ("check the board
+    as built, with every DNP part off", `guide/verification/gates.md`);
+  - drive each from a constant-current output, one LED an output, so that any colour may go on
+    any pad and a reversed LED stays dark and harms nothing;
+  - keep them away from fine-pitch parts and tall parts, on the side with the art, and give the
+    iron room: no part within 3 mm that a slipped tip would lift.
+
 ## Silkscreen as the schematic
 
 - **SOT-23 geometry decides the transistor's rotation** (op-amp board, 2026-10-24). KiCad's SOT-23

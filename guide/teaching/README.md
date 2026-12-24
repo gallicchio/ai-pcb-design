@@ -21,6 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Before spending cells on a splitter, look for the output the chip already has: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#synthesizers-and-lo-outputs)
 - The back of a board of building blocks is its manual: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#back-side-as-a-manual)
 - Give a family of boards one letter each, and name a tile by its letter and a number, in lower case: [working/with-the-owner.md](../working/with-the-owner.md#naming-boards-and-tiles)
+- Rate each idea by the hours a person must spend at the bench to make it work: [planning/before-the-schematic.md](../planning/before-the-schematic.md#writing-a-plan)
 - Put the bench on the model before quoting a number in a handbook: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#model-the-bench-and-every-setting)
 
 <!-- index:begin -->
@@ -28,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 36 | 20 KB (~5k tokens) | 2026-10-28 |
+| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 37 | 22 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -46,6 +47,10 @@ the evidence and how to check it.
 - Heat: anything a hand can reach stays below about 45 °C, coils and regulators included
 - Edges and finish: rounded corners and no sharp tabs; a lead-free finish (ENIG or lead-free HASL) on a board that will be handled
 - Power: a certified wall adapter at a safe extra-low voltage (12 V), a fuse on the board, and nothing exposed where a dropped hairpin could short the supply
+
+**[Parts left for a child to solder](teaching-boards.md#parts-left-for-a-child-to-solder)** (1 rule, newest 2026-12-23)
+
+- Leave a set of big LEDs unfitted for the child and the parent to solder, and keep every one of them a part JLCPCB could have fitted
 
 **[Silkscreen as the schematic](teaching-boards.md#silkscreen-as-the-schematic)** (14 rules, newest 2026-10-28)
 

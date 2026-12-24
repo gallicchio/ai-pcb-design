@@ -31,8 +31,27 @@ Requirements, architecture and budgets settled before any part is placed.
 - **When a term is the same in every option, say so first.** The cable between a roof and a lab is crossed twice
   whatever it carries: RF, a trigger or a detector pulse. The options differ in what else they add. Finding the
   common term turns a five-way comparison into a short one. (CostasLink-FMC, 2026-11-25)
-- **A research agent's facts go into the repository as a document with its sources, the same hour.** Its report
-  lives only in the conversation otherwise. (CostasLink-FMC, 2026-11-25)
+- **A research agent's facts go into the repository as a document with its sources, the same hour, each marked
+  with how far it was checked.** Its report lives only in the conversation otherwise. (CostasLink-FMC, 2026-11-25)
+  Ask the agent to mark every item *opened* (it read the page or PDF), *snippet* (search-result text only) or
+  *memory*, and keep the marks in the document. In a survey of some fifty drone radars, tools and courses, the one
+  finding that argued against the planned chirp source (another group's report of fractional-N spurs in its
+  images) was a snippet from a repository that was down; without the mark it would have read as settled as the
+  items around it. (DroneSAR, 2026-12-23)
+- **A schematic published as a PDF with outlined text can still be read in full: render it, tile it, and have
+  agents transcribe it under a printed-or-inferred rule.** `pdftotext` returned nothing from a 20-sheet KiCad PDF
+  whose text is drawn as outlines, and a fetch tool returned binary. What worked:
+  - `pdftoppm -r 300` for each page, then six overlapping 1400 px tiles a page with ImageMagick, so that small
+    text is legible to an agent reading images;
+  - four agents with five sheets each, told to write only what is printed (reference, value, pin, net, the
+    author's notes word for word), to begin anything else with "Inference:", and to end with what they could not
+    read;
+  - a cross-check worth copying from one of them: the 463 ball numbers transcribed from the units of a 484-ball
+    part were all valid and all different, which a misread would normally break.
+  The result is 2,100 lines that later sessions search instead of looking at images again, and the author's own
+  errata on the root sheet (a bank on the wrong voltage, a part he could not buy) came out with it. The PDF stays
+  in the ignored `reference/`: the transcription is ours, the drawing is not. Not checked against the source
+  files, which are not published. (DroneSAR, 2026-12-23)
 - **Say what replaces a thing in the same line that drops it.** The plan listed "the I2C ADC and DACs" among what
   was dropped from rev A, meaning the slow bus. Jason read it as losing the threshold DACs and the telemetry
   (2026-11-25: "Wasn't it useful to have DACs to set the comparator thresholds and ADCs to measure telemetry?").
@@ -49,6 +68,15 @@ Requirements, architecture and budgets settled before any part is placed.
   - Carry the number of searches with the claim ("one search, negative") until more are made, and do not let a
     summary drop it.
   (planning a bench switch matrix, 2026-12-22; from planning, before any board)
+
+- **Rate each idea by the hours a person must spend at the bench to make it work, beside its
+  cost and its odds.** The Halloween board's ideas table gave difficulty, cost and the chance of
+  working first time. Its levitation worked, after bench sessions from 2026-11-06 to 11-11 with
+  the owner at the bench for every step, three printed owls and a bat that had to be weighed
+  again. Jason, choosing features for the next boards (2026-12-23): "The
+  balancing bat was great, but on the high end of the 'human effort' scale for bring-up and
+  debugging." Add a column: what the owner must do with his hands and eyes before the feature
+  works, and whether an agent with a camera or an instrument could do it instead. (three holiday boards, 2026-12-23; a request, not yet carried through a board)
 
 ## Reading every data sheet
 

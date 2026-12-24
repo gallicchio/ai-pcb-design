@@ -115,6 +115,7 @@ Went to: `guide/analog/accurate-analog.md` (5).
 ## 15. Power, current and magnetics
 
 Went to: `guide/power/power.md` (30), `guide/simulation/circuit-and-system.md` (2), `guide/placement/placement.md` (1).
+The "PCB coils" rule of those 30 moved on 2026-12-23 to `guide/power/coils-and-magnets.md`, when `power.md` outgrew its budget.
 
 - Power integrity after layout (DroneChirp, 2026-11-26) → `guide/power/power.md` (12), `guide/placement/placement.md` (1), `guide/simulation/circuit-and-system.md` (1)
 

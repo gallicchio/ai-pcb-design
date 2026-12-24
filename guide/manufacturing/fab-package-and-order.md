@@ -205,6 +205,22 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 
 ## Order-form options
 
+- **A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is
+  three weeks of calendar, not four days.** Its notices of 2024, 2025 and 2026 follow one
+  pattern. The factory and the couriers stop from the day before Chinese New Year to two
+  days after. For about a week before and a week after, options are withdrawn (ENIG in
+  2026, leaving HASL only; purple, red and yellow mask and 2 oz copper in 2025;
+  multi-colour silkscreen and parts pre-order in 2026). The last "confirm" date with a
+  stated ship date for Standard PCBA was 15 to 16 days before New Year. "Confirm" is the day
+  the order's data is complete and in production, after review, payment and any questions,
+  not the day of upload. Count back from the day the board is wanted: 3 to 5 working days
+  of courier, the last ship date, 15 days, then a week for questions. For New Year on
+  2027-02-06 that is an order placed by about 2027-01-14. The notice itself has come out 5
+  to 26 days before New Year, too late to plan by: look at https://jlcpcb.com/news in the
+  first week of January, and plan by last year's. (read from JLCPCB's three notices while
+  planning three holiday boards, 2026-12-23; the 2027 dates are a projection, to be
+  corrected here when the order has been placed)
+
 - **The order form, spelled out in the form's own order** (Jason, 2026-10-09: "To minimize
   error when I upload (over and over as we make changes)"). `FABRICATION_NOTES.txt` opens
   with JLCPCB's order form as a list, field by field in the order the web form shows them,

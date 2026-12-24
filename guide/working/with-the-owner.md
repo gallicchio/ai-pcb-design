@@ -33,6 +33,23 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
 - **When a project starts from earlier work in the same session,** log the prompts that led to it as a prologue above
   Prompt 1, with pointers to where their answers live. (DroneChirp-TXR, 2026-11-25)
 - **Check the log against the transcript** now and then: each typed message should match a logged prompt. (DroneChirp-TXR, 2026-11-25)
+- **One conversation that plans several boards is kept whole in a `shared/` directory that is byte for byte the same in
+  each board's repository.** Jason (2026-12-23, three holiday boards planned together and then designed in parallel):
+  "Where do we log this 'high level for 3 boards' stuff, and where do the logs for the individual board start? I'll
+  let you decide". What was decided:
+  - `shared/CHAT.md` holds the planning conversation, prompts and responses, numbered S1, S2 and so on. `shared/`
+    also holds what the boards have in common (the family plan, research they share) and `check_shared.py`, which
+    fails when the copies differ.
+  - Only the coordinating session, started in the parent directory, writes to `shared/`, in one repository, and
+    copies it to the others at once. A board's own session never edits it.
+  - Each board's `CLAUDE_CODE_CHAT.md` opens with a pointer to `shared/CHAT.md` and starts at Prompt 1, the first
+    prompt typed in that board's own session. A later prompt that concerns all the boards goes to the coordinating
+    session and into `shared/CHAT.md`.
+  - The day before, two bench boards had the planning prompts quoted as a prologue in each board's log, with the
+    answers in a private directory. That still suits a plan that cannot be published. When every board is public,
+    one shared file keeps the answers with the prompts.
+
+  (three holiday boards, 2026-12-23; a convention chosen at the start, not yet tested by a hand-off)
 
 ## Figures that outlive the conversation
 

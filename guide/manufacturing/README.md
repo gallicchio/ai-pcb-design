@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 29 KB (~7k tokens) | 2026-12-23 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 33 | 29 KB (~7k tokens) | 2026-12-23 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 34 | 31 KB (~8k tokens) | 2027-02-06 |
 
 ## Every rule, by file and heading
 
@@ -111,8 +111,9 @@ the evidence and how to check it.
 - What an 8-layer, impedance-controlled order costs at JLCPCB (a real quote, DroneChirp-ECP5, 2026-12-01)
 - A release script that skips parts with no LCSC code silently drops consigned parts
 
-**[Order-form options](fab-package-and-order.md#order-form-options)** (8 rules, newest 2026-12-01)
+**[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2027-02-06)
 
+- A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is three weeks of calendar, not four days
 - The order form, spelled out in the form's own order
 - Keep the order notes in the form's exact order, and re-read the form each time Jason sends a screenshot
 - Surface finish: ENIG, 1 U" gold
