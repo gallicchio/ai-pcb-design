@@ -28,8 +28,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 85 | 44 KB (~11k tokens) | 2026-12-24 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 17 | 12 KB (~3k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 88 | 46 KB (~11k tokens) | 2026-12-24 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -48,7 +48,7 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (31 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (34 rules, newest 2026-12-24)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -81,6 +81,9 @@ the evidence and how to check it.
 - Two people holding hands move both pads; one person who touches something earthed moves one
 - Read a touch pad beside a transmitting coil at several points of the coil's wave, and average
 - Never learn a lower reading as the bare pad at once
+- A block that keeps something beside the system's time follows the time's number, not a count of its pulses, and stops with a flag when the number jumps
+- Test a LiteX part through a real register bank, by the registers' names, not by writing its signals
+- Generate the design at its real size in the same sitting as the scaled-down test
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (6 rules, newest 2026-12-24)
 
@@ -143,7 +146,7 @@ the evidence and how to check it.
 
 ### [FPGA tools and bring-up gateware](fpga-tools.md)
 
-**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (15 rules, newest 2026-12-24)
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (17 rules, newest 2026-12-24)
 
 - Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
 - The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference
@@ -158,6 +161,8 @@ the evidence and how to check it.
 - A Verilog concatenation is unsigned, and makes the whole expression so
 - Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge"
 - Demand that every placement seed meets the clock, not one
+- Give the placement and routing step a time limit, and let its message say "try another seed"
+- Place and route a new block alone, on the real part, before it goes into the big build
 - Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed
 - A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all
 

@@ -75,6 +75,14 @@
   correct change that had taken the design from 120 to about 103 MHz. Twelve seeds of the old and the new source showed that it was no bad luck.
   The slow path was in untouched logic: one shared gate served a detector at the ADC's pins and a counter at the DAC's, and its net crossed the
   chip twice. Two redundant clears in the counter had made the sharing possible; without them all 24 seeds met 117.5 MHz, at 125 to 144. (a private radar receiver board, 2026-12-23)
+- **Give the placement and routing step a time limit, and let its message say "try another seed".** nextpnr has none: one seed of a design stood at
+  30,000 unrouted arcs with the number rising, after twenty minutes of routing, where a design 70 look-up tables smaller routes in two and a half. The next seed
+  was placed, routed and met every clock in eight minutes. Look at the "remaining" column of the log: a healthy run falls steadily. (ECP5-white-rabbit, 2026-12-24)
+- **Place and route a new block alone, on the real part, before it goes into the big build.** A time-code encoder passed its simulation and
+  then missed 125 MHz in the full design (117.5), after twenty minutes. The block alone, behind a small register bank, takes half a minute a turn, and
+  its slowest path names the logic: three 32-bit compares feeding the calendar's carries in one cycle. Deciding in one cycle and acting in
+  the next took the block from 160 to about 205 MHz. Expect the full design to be slower than the block alone, by a quarter here.
+  (ECP5-white-rabbit, 2026-12-24, `gateware/g6/irig_fmax.py`)
 - **Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed.** A dummy design with one
   of each (both transceivers, their reference inputs, every clock input with its PLL or edge clock, every DDR input and output, every pull) placed at the
   planned balls takes minutes to place. It refused a plan that every table had allowed: one edge clock had to reach pins on both sides of an ECP5, which works only through

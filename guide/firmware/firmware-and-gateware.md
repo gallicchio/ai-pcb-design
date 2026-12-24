@@ -208,6 +208,20 @@
 - **Never learn a lower reading as the bare pad at once.** Somebody who also touches earth makes a pad that hangs from ground by 1 M discharge faster, which
   reads as less than nobody there. Taken for the new baseline, it left the pad "touched" for five minutes after they let go. Ask that a lower reading
   lasts 20 s, and call one below what the board's own capacitor gives a touch. (Hertz to Heart, 2026-12-24, on the emulated board; `firmware/test/test_people.c`)
+- **A block that keeps something beside the system's time follows the time's number, not a count of its pulses, and stops with a flag when the number
+  jumps.** A time-code encoder moved its calendar on each start of the node's second. That second can start twice (the local count ends, and the
+  master's pulse comes a few cycles later), and when a slave takes its master's time the number jumps by years: the code would have gone on, wrong, with
+  nothing to say so. Now the calendar moves only when the second's number is the one after its own; any other number stops the code and sets a bit that the
+  PC's program reports. Plant both in the block's test: a second a few cycles long, and a jump. The test also showed that the jump reaches the block one second
+  late, because the number is taken in the middle of the second before. (ECP5-white-rabbit, 2026-12-24; simulated, never on hardware)
+- **Test a LiteX part through a real register bank, by the registers' names, not by writing its signals.** In Migen's simulator a part's first test wrote the
+  registers' storage and saw nothing happen: the fields had not followed. A bank made in the test (`csr_bus.CSRBank(dut.get_csrs())`) and written by address,
+  as the PC writes it, tests what the software will see as well: a register wider than the bus is several addresses, its upper part first.
+  (ECP5-white-rabbit, 2026-12-24, `gateware/g6/simbus.py`)
+- **Generate the design at its real size in the same sitting as the scaled-down test.** A block was simulated with a second of 2000 clock cycles. A width
+  written as "27 less the counter's width" was right there and zero at 125,000,000, so the real build stopped; and a time stamp built from the short
+  counter put its fields where the software did not read them. Give a field that software reads one fixed width, whatever the scale.
+  (ECP5-white-rabbit, 2026-12-24)
 
 ## Protocols and host tools
 
