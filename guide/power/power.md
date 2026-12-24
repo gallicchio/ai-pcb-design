@@ -413,6 +413,10 @@ standards and app notes, with the arithmetic checked.
     VCC + 0.3 V, and VCC is made inside, only while it is enabled: four of them, off by default, could have held two
     I2C buses down. A 2N7002 in each line, gate on that converter's VCC, source at the converter, lets go of the bus by
     itself. (BenchPower, found by a reviewing agent from the netlist, 2026-12-23)
+- **An interlock on a depletion-mode stage must wait for the gate, not only for the negative rail.** The drain switch opened as soon as -4 V
+  was there, but the op amp that drives the gate had only just got its supply: 2.6 mJ in the stage, worst when the rail was
+  still at -2.2 V from the last time. 1 uF on the switch's gate node (10 ms late) made it zero. Simulate switch-on from
+  every state the negative rail can be left in, from the netlist, with the thresholds at both ends. (a private radar receiver board, 2026-12-23)
 - **To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down.**
   The trip acts in a millisecond, the converter's loop in several: set together, a healthy load trips when its limit is
   lowered. A bench table run against the simulated board found it. (BenchPower, 2026-12-23)

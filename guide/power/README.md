@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 83 | 47 KB (~12k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 84 | 48 KB (~12k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -115,7 +115,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (26 rules, newest 2026-12-23)
+**[Input protection and mains](power.md#input-protection-and-mains)** (27 rules, newest 2026-12-23)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -135,6 +135,7 @@ the evidence and how to check it.
 - A protective clamp sets the highest input, not just the output
 - Set a current limiter for faults, and measure the current for everything else
 - Gate a part's supply and you must also gate whatever drives its inputs
+- An interlock on a depletion-mode stage must wait for the gate, not only for the negative rail
 - To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down
 - On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are
 - Buffer a cable to a separately powered board with a hot-swap I2C buffer

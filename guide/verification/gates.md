@@ -204,6 +204,13 @@ numbers: they follow under "Gates added on DroneChirp".
     - print every stretch over a supply, with the supply's name and the length.
 
     Not yet run on any board (added 2026-11-04).
+34. **The plotted copper laid over the copper that was simulated**, all layers, whole board. Read the gerbers with a small parser of your own
+    (flashes, strokes, regions), read the board file with the field solver's reader, subtract both ways, forgive 20 um: target 0 places. Only
+    fiducials, copper lettering and unplated holes are excused, each by its place. The first run found the solver drawing no pad on inner layers for vias that
+    keep theirs: right for the board the solver came from, wrong for this one. It replaces measuring each launch by hand (gate 22) and takes 50 s. (a private radar receiver board, 2026-12-23)
+35. **Open every copper neck under 0.1 mm and join the nets again.** KiCad's connection_width warning does not say whether it matters: most such
+    necks close a ring whose other side holds. Erode the fills by half the width, rebuild the connections with tracks, vias and pads, and
+    list any net that falls apart (target 0). Run it once at 0.5 mm as well, to see it fail. (a private radar receiver board, 2026-12-23)
 
 ## Gates added on DroneChirp
 

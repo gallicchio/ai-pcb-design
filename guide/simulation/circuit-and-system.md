@@ -240,6 +240,30 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
 - **Look at the gates when a simulated change lowers an overshoot.** 1 ohm in both gates of a buck pair took the peak from 34 to 30 V, but only because the lower
   gate had risen to its threshold: the two conducted together. In the upper gate alone 1 ohm gives 33 V and 4.7 ohm 30 (the same file).
 
+## The whole board, run by its real gateware and firmware
+
+What each of these found was a fault of the board, the firmware or the bench that no block's own test had shown. (a private radar receiver board, 2026-12-23)
+
+- **Generate the bench from KiCad's netlist:** every chip a model on its own pins, the FPGA by its balls, series resistors as wires,
+  pull-ups as weak drives. A part with no model stops the run. The image that runs is the one that will be flashed.
+- **Give every rail its regulator's own rise and its own voltage.** Rise from the soft-start or noise capacitor in the netlist
+  (100 nF on one LDO is 13 ms, 19 at worst), voltage from the feedback resistors, then all of them 3 % low and 3 % high. Found:
+  a monitor's limit that refused a healthy 3.15 V rail, and fixed waits that were too short.
+- **Firmware polls a rail's monitor up to a time limit; it does not wait a fixed time.** Test off and on again too: a
+  negative rail with 10 uF and no load took over a second to go away, and the second start began from there.
+- **Run the corners of the converters' and memories' timing as whole-board runs,** and let the bench check setup and hold at the
+  chip's pins. A phase that depends on the FPGA's own routing is measured on the board by reading the pads back, not calculated.
+- **A PLL's feedback goes through a real clock buffer in the model,** or the phase it reports is not the board's.
+- **Block RAM that the configuration loads starts at zero on the chip and undefined in a simulator.** Say which in the bench: a false alarm
+  there hides the true ones.
+- **A model that watches for overspeed complains after several short periods, not one edge.** Reconfiguration cuts a clock anywhere.
+- **Strip the bench's progress marks before searching the console:** one fell inside the word a test looked for.
+- **A shortened wait shortens everything.** If the bench runs the firmware's delays five times faster, the rails must still be real: print
+  the simulated time at each step and read it once against the data sheets.
+
+- **An I/Q path's image is set by the tolerance of its two filters, so run the Monte Carlo on the pair.** Two fifth-order filters of 2 and 5 % parts gave -35 dB
+  at half the band and -22 at its edge, -8 for the worst of 300. Then ask what the image does to the result, not whether it looks good. (a private radar receiver board, 2026-12-23)
+
 ## Power integrity and DC drop models
 
 - **A PDN model that finds each pad's ground via by distance hides island ground pads** (DroneChirp-TXR RC3,
