@@ -175,6 +175,13 @@
 - **A current figure times the supply can already be the absolute maximum.** 175 mA at 8 V is 1.4 W, which was that
   amplifier's absolute-maximum dissipation. Multiply before the layout: such a part needs copper, vias and a
   temperature sensor planned around it. (CostasLink-FMC, 2026-11-25)
+- **An LED with one large and one small pad: prove which pad is the cathode, on a loose part with a meter, before the footprint is trusted.**
+  A data sheet's outline shows the top and then the pads from below, often without saying so, and the two mirror each other. XL-2835SURC-05
+  (C2843878): the marked corner is pin 1, the cathode; the large pad seems to sit under it, and is the anode. JLCPCB's library had the cathode
+  on the large pad in October 2026, our footprint was that drawing, and the placement check compared the two and passed. Board A's LED never lit.
+  Its unequal lands also rule out the easy repair: turned round in place, the 1.98 mm pad bridges both lands by 0.56 mm. By December JLCPCB had
+  redrawn the part with pin 1 on the small pad, so a part's drawing is read again at every order. (ECP5-2ADC-2DAC rev A: the anode found by
+  meter 2026-11-18, the pad read from a photo of the lead frame through the lens 2026-12-24)
 - **Check that an LED is not taped face down.** The data sheet of a 1206 red in deep stock (P2-1206R, C2827254) is titled
   反编, reverse-taped, for shining through a hole in the board. The body is ordinary and the listing says nothing, but a
   machine would place it upside down. Look for 反编, "reverse mount" or "R" in the title and the taping drawing. (Hertz to
