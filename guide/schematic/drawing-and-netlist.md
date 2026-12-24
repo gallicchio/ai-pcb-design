@@ -217,8 +217,12 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   - Check it in code and by looking at the exported PDF (Lorenz P1, GPSDO P5, P6).
   - The usual offenders: references on vertical R/C, GND flags on decoupling caps,
     notes next to GND symbols.
-  - A text's real extent is not its anchor. KiCad snaps a field's anchor to the 1.27 mm
-    grid and draws a reference's glyphs from 0.76 x size before the anchor to 0.23 x
+  - A text's real extent is not its anchor, and the anchor is where the file puts it, not where the generator was
+    asked to. `tools/kisch.py` snapped every field to the 1.27 mm grid on writing (an earlier version of this rule blamed
+    KiCad, which draws fields off the grid if the file says so: 10.0.7). A reference at -0.6 mm and a value at +0.6 mm so
+    landed on one point and touched on every vertical part, while the overlap check read the unsnapped numbers and passed. Write
+    text unsnapped, and ask for a gap of 0.2 mm rather than allow an overlap of 0.2 mm (Hertz to Heart, 2026-12-24).
+    KiCad draws a reference's glyphs from 0.76 x size before the anchor to 0.23 x
     size after it, a value's from 0.38 x size after the anchor to 1.37 x size after,
     whatever the symbol's rotation (measured on a calibration sheet, ECP5 P26). Model
     that in the generator's overlap check, and test wires against text boxes and text
@@ -238,10 +242,6 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
     half a line before calling two lines of a note overlapping.
   - Hide every field but reference and value: a footprint suffix ("K1A2") printed in the
     middle of a BAV99 is a question Jason will ask (ECP5 P26).
-  - **Measure text where the file puts it, not where the generator asked.** `tools/kisch.py` (OWLternatingCurrent's copy too) snapped
-    every field to the 1.27 mm grid on writing, so a reference at -0.6 mm and a value at +0.6 mm landed on one point and
-    touched on every vertical part, while the overlap check read the unsnapped numbers and passed. Text needs no grid. Ask for a gap of
-    0.2 mm between texts, not a tolerance of 0.2 mm of overlap. (Hertz to Heart, 2026-12-24, seen in the render)
 - **Every IC's box opens with what the part is**: "PE43711, RF digital step attenuator: 0
   to -31.75 dB in 0.25 dB steps", "THS4541, fully differential amplifier", "MAX2871, PLL
   frequency synthesizer (23.5 MHz to 6.0 GHz)", then the detail of its use.  A student
