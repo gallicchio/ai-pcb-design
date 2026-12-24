@@ -223,6 +223,19 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   removed the fly-back its loop would have had to settle. Read the allocation table's footnotes and the emission row for
   each band from the regulator's own text, not from a summary of the neighbouring band, before the block diagram: here it
   changed the waveform. (DroneSAR-X, survey of 2026-12-24; a reading, not advice)
+- **An instrument with a return date puts what only it can measure first, and that is usually the cheap passive hardware.**
+  A 20 GHz network analyzer was the owner's for four more months, and the plan had the 10 GHz head last, behind a 5.8 GHz
+  head not yet ordered. What needs that analyzer is the antenna panel and the board's lines, launches, divider and filter
+  lands, and none of those needs the head, a chip or a missing data sheet. They became two boards at the front of the
+  order, a panel and a coupon of the head's stack-up, and the head kept its place. Ask of each borrowed instrument what
+  only it can measure, and whether that can be built without the rest. (DroneSAR-X, 2026-12-24; a plan, nothing built)
+- **Before taking a part on a risk, put the risk in the system's own units and look for a sibling on the same pads.** A
+  receiver chip's noise below 5 MHz was in no data sheet, and the owner chose not to buy its evaluation board. Two things
+  made that a fair bet. The budget script, given noise corners of 0.3 to 10 MHz, said the far swath loses 1 dB at 1 MHz
+  and 6 dB at 10 MHz, and the near swath has 20 dB to spare. And the maker's part for the neighbouring band, whose sheet
+  does show its outputs flat from 1 Hz, has the same 32 terminals at the same numbers: a land pattern drawn from both
+  drawings and one regulator set by a resistor (4 V or 5 V) keep the second chip open. The board then measures the unknown
+  itself, with its input on a load. (DroneSAR-X, HMC1113LP5E and HMC908A, 2026-12-24; data sheets compared, nothing built)
 
 ## Boards for an optics lab
 
