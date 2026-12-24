@@ -10,6 +10,13 @@
   - Record the proof with the checker's md5, and have the release refuse a gate whose proof is missing or older than
     its checker. Shared checkers change under a release: tools/launch_check.py changed three times in one hour that
     evening, and each change was re-proved before the release ran (DroneChirp's mfg/gate_proofs.py).
+- **Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows.**
+  A reviewer planted six faults blind in the model of a generated board: a diode turned, a shunt halved, a monitor's inputs exchanged, two
+  enables exchanged, a dual diode's pins exchanged, and 1 uF for 0.1 uF on an isolator's regulator pin. The first five stopped the build,
+  because the drawing is written apart from the model and KiCad's netlist of it must equal the model. The capacitor passed every stage: the
+  ADuM3165 asks for 0.1 uF there and says that more "can disrupt" its regulator, and the netlist rule for that pin allowed up to 1 uF. Where a
+  sheet requires a value or forbids a range, the rule states the sheet's own window and gets a planted fault just outside it.
+  (BenchPower `firmware/emu/rules.py` and `test/test_rules.py`, second review, 2026-12-24)
 - **A check that skips itself when its tool is missing has never run on that machine**
   (GPiBridge, 2026-11-15). `sigrok_check.py` said "skipped (no sigrok-cli)" and passed on the
   bench PC; installed, sigrok 0.6 named the VCD's channels `gpib.DIO1` where 0.5 said `DIO1`,

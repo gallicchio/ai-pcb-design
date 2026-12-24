@@ -264,6 +264,10 @@
     must pass and each fault (no 5 V, a switch stuck on, an open joint, a bridge, a connector
     turned round) must fail the step that is there to catch it, by name. A step that has never
     failed in simulation will not be believed when it fails at the bench.
+    **And take each step's tolerance from the data sheets' spread, not from the simulated board, which is exact.** Two steps would have failed
+    a good board and stopped the bring-up: a self-test that took a 5 V rail from 4.9 V while its ADC's reference, the 3.3 V rail, may be 4 %
+    high (a good rail reads 4.79 V), and one that asked a converter whose limit is good to 0.2 A to hold 0.3 A within 0.1.
+    (BenchPower, second review, 2026-12-24)
   - **Several simulated boards on one simulated cable, counting bus fights.** Two adapters,
     both started by USB, drove IFC against each other before the test had begun: the firmware
     now looks for another controller before it takes the bus. Count every moment two drivers

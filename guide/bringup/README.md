@@ -126,7 +126,7 @@ the evidence and how to check it.
 - Every connector gets a test before the order, not a line saying "later gateware"
 - A test runs where its part is in specification, and the plan names the supply it runs from
 
-**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (6 rules, newest 2026-11-16)
+**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (6 rules, newest 2026-12-24)
 
 - Bring the board up on a PC before it has power
 - The first bugs a board finds are in the code no simulator runs

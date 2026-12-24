@@ -273,6 +273,12 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
 - **Preview checkerboards.** JLCPCB's preview shows an "unknown part" checkerboard where
   their library has no drawing, so those rotations cannot be read there. The Lorenz RGB
   LED went in right from the plain CPL; say so in the notes (Lorenz P8, P9, MANUFACTURING).
+  - **Where the assembler has no drawing and a turned part still powers up, say its pin 1 in the assembly remark, written from the BOM.**
+    Eight 12-ball, 0.4 mm DSBGA switches (TS5USBC402, C2872261) have no drawing at JLCPCB as of 2026-12: nothing before the order can
+    compare their rotation, and turned they leave every port's power working and its data dead. The release script writes "ball A1 at
+    the silkscreen dot; please X-ray these" with their references into the remark, fails if the part has left the BOM, and names them
+    as the first thing to look at in the preview. The same line carries the polarity dot of three coils whose 180 degrees rest on one
+    reading of JLCPCB's drawing. (BenchPower `mfg/make_release.py`, second review, 2026-12-24; not yet seen in a preview)
 - **A footprint's rotation reading is not a part's: simulate every part with JLCPCB's own drawing** (same day). Rev
   B's release used the SOT-23-5 footprint's 180-degree correction, read on another board's parts. One regulator
   there (TPS7A2018, C963430) is drawn by JLCPCB as a TSOT-23-5 a quarter turn from KiCad's, so its pin 3 would have

@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 29 KB (~7k tokens) | 2026-12-23 |
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 30 KB (~7k tokens) | 2026-12-24 |
 | [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 35 | 31 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -66,7 +66,7 @@ the evidence and how to check it.
 - JLCPCB's LED drawings: the polarity mark decides, never the pad numbers
 - Rotation corrections read on top do not cover the back
 
-**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (3 rules, newest 2026-12-23)
+**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (3 rules, newest 2026-12-24)
 
 - Predict the corrections from JLCPCB's own drawings
 - Preview checkerboards: JLCPCB's preview shows an "unknown part" checkerboard where their library has no drawing, so those rotations cannot be read there

@@ -297,6 +297,12 @@
   and stopped nothing, and the two that guard the whole board could be missing at power-up without a word. Compare the
   configuration and the limit of each in turn, for ever, and switch nothing on while a shared guard does not answer. Do
   not read a latched alarm's register for it: that read clears the alarm. (BenchPower, 2026-12-23)
+- **A read from a chip that the stop switches off can be torn: look at the stop again before believing what was read.** When the button came
+  down in the middle of a converter's status byte, its enable went with the expander's reset, the rest of the byte read as ones, and one of
+  those is the flag for "more than 22 V on the output": the firmware reported that beside the button. It happened at one press in 160 on the
+  emulated board, and only when the sweep of the button's moment ran a second time with other steps; the fast simulator, whose bus reads are
+  whole, cannot show it without a press planted inside the read. Sweep an asynchronous event at more than one step, on the model that has the
+  pins. (BenchPower, second review, 2026-12-24; `test_a_press_while_a_converter_answers` and its planted fault)
 - **After a restart with outputs on, switch off what cannot be read back whole; never fill the gap with a default.** The
   firmware takes over what a watchdog reset left on. Six ways to get that wrong, all in one image, all found by an outside
   reviewer with the board's own simulator (BenchPower, GPT-6.3 Astra, 2026-12-23):

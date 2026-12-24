@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 57 | 35 KB (~9k tokens) | 2026-12-24 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 58 | 36 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -107,7 +107,8 @@ the evidence and how to check it.
 - Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6
 - Tie a strap to the supply its limit is written against
 
-**[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (1 rule, newest 2026-11-15)
+**[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (2 rules, newest 2026-12-24)
 
 - Every host line needs a level of its own when the host is not there
+- A pull-up on a wire that a controller's pad can pull down is divided against the pad's strongest pull-down, for the controller in reset
 <!-- index:end -->

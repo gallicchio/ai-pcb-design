@@ -35,6 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 17 | 12 KB (~3k tokens) | 2026-12-24 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 3 | 2 KB (~1k tokens) | 2026-12-24 |
 | [power.md](power.md) | Power, current and heat | 87 | 47 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -69,6 +70,14 @@ the evidence and how to check it.
 - Choose a small bridge's PWM frequency from its blanking and dead times
 - A chopper's current limit is not a heat limit; a small resettable fuse in the motor's own supply is
 - A magnet free to roll must be simulated from every roll
+
+### [Fuses, limits and what acts first](fuses-and-limits.md)
+
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (3 rules, newest 2026-12-24)
+
+- An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
+- A converter's programmable current limit has an error in millivolts, not in percent: at a small setting it is the whole setting
+- A limit in firmware beside a limit in a chip: compare the firmware's number with the chip's least, not its typical
 
 ### [Power, current and heat](power.md)
 
