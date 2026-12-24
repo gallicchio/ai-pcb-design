@@ -140,6 +140,9 @@
   came within 10 mm of their jacks, and the old end's own parts drew in (worst 16 mm to 11). (CostasLink-FMC D+2, 2026-12-15)
 - **The smallest decoupling capacitor goes within 1 mm of the pin it serves.** At 4-10 mm the flip-flops' VCC pins saw
   12-29 ohm at 1 GHz, where 1-2 ohm was available. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+  - **Near is not joined.** Where the supply is an area on an inner layer and every pad gets a via of its own, a pin and its capacitor 1 mm apart can meet only through both vias, about
+    twice the inductance. Measuring distances does not show it: ask whether they share copper on the parts' own layer. Draw that piece before the fan-out. On one receiver board it
+    also saved 22 vias, and the drop on the supply fell by a third. (DroneSAR-C, found in review, 2026-12-24)
 
 ## Courtyards and clearances
 

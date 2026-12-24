@@ -229,6 +229,9 @@
     the jack open, with a 50 ohm source at 0 V, and with a high-impedance source.
   - **Print each input's resistance beside its jack.** A generator set "into 50 ohm" puts twice its setting on a jack
     that is not terminated.
+- **Put the bench's own test signal through the filters on paper first.** An FMCW radar's first test is a cable as its target. Its receivers have a high-pass filter at 90 kHz to silence near
+  things, and 20 m of coax beat at 21 kHz: 26 dB down, which looks like a dead receiver. The plan now sweeps five times faster for that test, and a simulation of the synthesizer's loop
+  shows that it can. In the same way a 50 ohm analyzer on a jack made for a high impedance reads 6.6 dB low; write the expected reading, not the expected level. (DroneSAR-C, `docs/BRINGUP.md`, 2026-12-24)
 - **Every connector gets a test before the order, not a line saying "later gateware".** This board's first plan left
   HDMI, the second USB port, the microSD socket and the Ethernet data lines untested. Writing those tests took an
   evening and found two things the order could have used: the generated constraints pull the USB lines up inside the FPGA,

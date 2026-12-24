@@ -9,7 +9,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 |---|---|---|---|---|---|
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 31 | 14 KB | 2026-12-22 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 20 | 9 KB | 2026-12-23 |
-| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 67 | 47 KB | 2026-12-22 |
+| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 68 | 48 KB | 2026-12-24 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 72 | 43 KB | 2026-12-23 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 52 | 24 KB | 2026-12-23 |
 | [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 1 | 70 | 33 KB | 2026-12-24 |
@@ -17,14 +17,14 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 57 | 60 KB | 2026-12-24 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 35 | 25 KB | 2026-12-24 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 51 | 27 KB | 2026-12-24 |
-| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |
+| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-24 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 30 | 17 KB | 2026-12-23 |
-| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 2 | 104 | 60 KB | 2026-12-24 |
+| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 2 | 104 | 59 KB | 2026-12-24 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 11 | 31 KB | 2026-12-24 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 135 | 74 KB | 2026-12-24 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 213 | 129 KB | 2026-12-24 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 57 | 35 KB | 2026-12-24 |
-| [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 59 | 31 KB | 2026-12-24 |
+| [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 59 | 32 KB | 2026-12-24 |
 | [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 138 | 56 KB | 2026-12-24 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 38 | 22 KB | 2026-12-24 |

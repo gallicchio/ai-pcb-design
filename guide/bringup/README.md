@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 37 | 20 KB (~5k tokens) | 2026-11-18 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 30 | 27 KB (~7k tokens) | 2026-12-22 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 31 | 28 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -117,11 +117,12 @@ the evidence and how to check it.
 - Say exactly what to buy and what plugs where
 - A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk
 
-**[The table of tests](design-for-bringup.md#the-table-of-tests)** (5 rules, newest 2026-12-22)
+**[The table of tests](design-for-bringup.md#the-table-of-tests)** (6 rules, newest 2026-12-24)
 
 - One table of tests, read by everything
 - Give every jack its limits as data, beside the table of tests
 - Working each block's expected numbers out of its netlist is a design review; do it before the order
+- Put the bench's own test signal through the filters on paper first
 - Every connector gets a test before the order, not a line saying "later gateware"
 - A test runs where its part is in specification, and the plan names the supply it runs from
 

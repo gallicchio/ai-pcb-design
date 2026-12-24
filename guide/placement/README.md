@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 80 | 41 KB (~10k tokens) | 2026-12-23 |
+| [placement.md](placement.md) | Placement | 80 | 41 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -49,7 +49,7 @@ the evidence and how to check it.
 - When two rows of pins meet in opposite order, every line changes layer once: find the side where they meet in the same order before choosing the floorplan
 - The tallest part that cannot go on the back sets the height: list what cannot go where before drawing
 
-**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-15)
+**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-24)
 
 - Decoupling at the pins: straight to a ground via, on the back if that is closer (ECP5 P9, Icepi P28)
 - Place an amplifier's feedback, gain and shunt resistors at its pins, by hand, and check the pair order first

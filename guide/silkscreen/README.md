@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 59 | 31 KB (~8k tokens) | 2026-12-24 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 59 | 32 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -52,7 +52,7 @@ the evidence and how to check it.
 - Ports named for the student
 - A tap's name says what it carries, and sits tight against the jack
 
-**[RF connector labels](silkscreen.md#rf-connector-labels)** (6 rules, newest 2026-12-23)
+**[RF connector labels](silkscreen.md#rf-connector-labels)** (6 rules, newest 2026-12-24)
 
 - "Cosmetic silk screen issues are fine on this tight board
 - Derive each limit from the parts (DC blocks, bias tees, the first active part's absolute maximum, attenuator ratings)

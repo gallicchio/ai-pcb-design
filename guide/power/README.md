@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 17 | 12 KB (~3k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 87 | 48 KB (~12k tokens) | 2026-12-24 |
+| [power.md](power.md) | Power, current and heat | 87 | 47 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 

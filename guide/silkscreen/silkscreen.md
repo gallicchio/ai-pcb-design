@@ -104,6 +104,8 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
   SMAs: what they are, whether they are inputs or outputs, and what voltage or power limits they need to respect." (Jason, DroneChirp, 2026-11-26)
 - Derive each limit from the parts (DC blocks, bias tees, the first active part's absolute maximum, attenuator
   ratings). Keep the label table with its sources in the harness document. (DroneChirp, 2026-11-26)
+  - **The limit is the lowest along the chain, each referred back to the jack, not the first part's.** A receive jack was marked +20 dBm because its amplifier survives 30. The mixer two
+    parts on takes 15, with 19.6 dB of gain before it: -4.6 dBm at the jack, and the label now says -10. An outside review found it. (DroneSAR-C, 2026-12-24)
 - If an enclosure hides the silk, emboss the same labels on the enclosure beside each opening. (DroneChirp, 2026-11-26)
 - **How they were placed on CostasLink-FMC (2026-11-26, `gen/jack_labels.py`).** Eleven SMAs, seven of them in a
   grid with ICs packed between.
