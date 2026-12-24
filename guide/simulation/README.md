@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 87 | 33 KB (~8k tokens) | 2026-12-24 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 48 | 21 KB (~5k tokens) | 2026-12-23 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 49 | 22 KB (~5k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -188,7 +188,7 @@ the evidence and how to check it.
 - A shield can's walls drawn as zero-thickness sheets between mesh lines are silently dropped
 - Model the copper as the CAD will build it
 
-**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (8 rules, newest 2026-12-23)
+**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (9 rules, newest 2026-12-24)
 
 - A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
 - Clip the solved region out of the extraction
@@ -196,6 +196,7 @@ the evidence and how to check it.
 - Gate a whole chain on absolute gain, not on a difference of ripples
 - An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance
 - A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts
+- Calibrate the solver on the maker's own evaluation board before you let it move a power stage's match
 - The 50 Ω copper is laid first and never moved, so check it before the routing finishes
 - The as-laid chain's shortfall, localised by sections
 

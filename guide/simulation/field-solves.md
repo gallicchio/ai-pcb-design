@@ -178,6 +178,11 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts** (an amplifier's 0.3 pF
   output match reads as 8 dB return loss between two 50 Ω ports). Use it to find copper faults (a 30 mm detour at
   67 Ω, a pad), and the cascade with the measured files to judge the chain. (CostasLink-FMC, 2026-11-26)
+- **Calibrate the solver on the maker's own evaluation board before you let it move a power stage's match.** A stage that wants 2 to 5 Ω sees 0.2 nH as a shift of 5 to 8 % in frequency, and a
+  lumped port at its pin adds about that much. A solve of a board as laid put a 3.0 GHz match (TQP7M9103, SOT-89) at 2.7 GHz and 10 dB of gain at the band's end, against 15 dB from the line
+  model that had placed the parts. The data sheet has the maker's stack-up, line, land pattern, part distances and measured results for two bands: drawn from it and solved with the same ports (half a
+  million cells, 23 s a port), both came out 0.2 GHz low too. One number, 0.2 to 0.26 nH taken off at the input pin, brought both to within 1.3 dB of the measured gain, and with it the board's
+  match was at 2.93 GHz: one capacitor from 0.6 to 0.5 pF, no copper moved (a private radar receiver board, 2026-12-24).
 - **The 50 Ω copper is laid first and never moved, so check it before the routing finishes.** Pour the planned copper's
   ground fills into a copy (`rf_board.py`) and run the cascade: a placement change is checked in five minutes, not
   after a three-hour routing. It found the demodulator 25 mm from its chain's end, the lines into fine-pitch pins
