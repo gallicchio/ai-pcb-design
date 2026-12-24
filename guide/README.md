@@ -16,7 +16,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 2 | 85 | 43 KB | 2026-12-24 |
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 56 | 60 KB | 2026-12-23 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 31 | 24 KB | 2026-12-23 |
-| [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 51 | 27 KB | 2026-12-23 |
+| [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 51 | 27 KB | 2026-12-24 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 30 | 17 KB | 2026-12-23 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 2 | 97 | 56 KB | 2026-12-24 |
