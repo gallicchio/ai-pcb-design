@@ -250,7 +250,13 @@
 - **A driver empties the unit's error queue before it sends, not only after.** BenchRF lets a connection go by itself when the DC at a port
   moves, and queues an error. The driver read the queue after each command, so the next command, whichever it was, was raised as the one that
   failed, and it had been carried out. Now what is in the queue beforehand is raised as the unit's own doing and the command is not sent
-  (the exception says so, `.before`). (BenchRF, 2026-12-24)
+  (the exception says so, `.before`). **Not for what switches off:** for four hours that rule also held back `reset()` in a `finally` block, just when the
+  unit had something to report. Off, clear and reset are sent first and raise afterwards. (BenchRF, 2026-12-24)
+- **Press Ctrl-C at a thousand moments of a driver's query, and look at the hardware after the `finally` block.** BenchRF's driver, interrupted while a
+  reply was on its way, read that reply as the answer to its next question: `reset()` failed on it, was never sent, and the route stayed up. A late reply
+  after a timeout does the same. Remember that an exchange is open; when the next one begins, send a marker query (`*IDN?`) and drop everything up to its
+  reply; send what switches off before reading anything. Three moments picked by hand passed; a timer swept in steps of 3 us over the simulator then
+  found the case where the bytes just read are lost, so that no count of replies is right. After that 3650 presses left nothing on. (BenchRF, 2026-12-24)
 - **A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it.** BenchRF's driver, a
   day old and written before two reviews' fixes, said an empty jack reads 0.95 to 1.55 V (the firmware: 1.11 to 1.39), gave a path's loss as
   12 to 22 dB (11 to 14 dB at 1 GHz, 20 to 24 at 6 GHz), and did not say that RF must be off while switching below 100 MHz. All its tests

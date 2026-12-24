@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 88 | 46 KB (~11k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 89 | 47 KB (~12k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -85,12 +85,13 @@ the evidence and how to check it.
 - Test a LiteX part through a real register bank, by the registers' names, not by writing its signals
 - Generate the design at its real size in the same sitting as the scaled-down test
 
-**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (6 rules, newest 2026-12-24)
+**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (7 rules, newest 2026-12-24)
 
 - A bus adapter's write must wait as long as a busy instrument does
 - A host tool must set every option of a shared adapter it relies on
 - A protocol copied from another product copies its dead ends
 - A driver empties the unit's error queue before it sends, not only after
+- Press Ctrl-C at a thousand moments of a driver's query, and look at the hardware after the `finally` block
 - A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it
 - Where the firmware keeps its own files in the store the user writes to, the user's commands refuse those names, and a test tries them
 
