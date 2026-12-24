@@ -23,7 +23,7 @@
   silent two clocks later; it takes 2 s. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
 - **A reset does not recall what was commanded just before it.** A sweep controller that was reset within 20 us of
   triggering its synthesizer sent its first serial word just as the synthesizer raised its flag, which forbids serial
-  words: the reset had forgotten the trigger and the synthesizer had not. 101 of 2400 reset times did it, found by the
+  words: the reset had forgotten the trigger and the synthesizer had not. 100 of 2400 reset times did it, found by the
   test of the rule above. After a reset, wait out the longest answer of everything the logic may have asked for before
   doing what that answer forbids; here, no word until the flag has been low for 82 us. (DroneSAR's head controller,
   2026-12-24; simulated, no board)
