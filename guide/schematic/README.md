@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 56 | 34 KB (~9k tokens) | 2026-12-23 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 57 | 35 KB (~9k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - Draw a switch matrix's root sheet as its signal flow, from the plan that places the switches
 - KiCad paints a sheet's filled shapes in an order of its own, and all lines after them
 
-**[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (18 rules, newest 2026-12-01)
+**[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (19 rules, newest 2026-12-23)
 
 - Symbols the right way up
 - Hierarchical and global arrows
@@ -71,6 +71,7 @@ the evidence and how to check it.
 - Take a pin's direction from the side of the symbol it was put on, not from its position
 - Render every sheet and look at it at a readable zoom before showing it to anyone
 - A box symbol's corner is where its texts collide
+- A label whose foot stands where two wires cross joins the two nets
 
 **[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (17 rules, newest 2026-12-15)
 

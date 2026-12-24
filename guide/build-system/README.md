@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 71 | 42 KB (~10k tokens) | 2026-12-23 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 72 | 42 KB (~11k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -35,11 +35,12 @@ the evidence and how to check it.
 
 ### [Generators, sources of truth and the build](generators-and-build.md)
 
-**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (9 rules, newest 2026-11-27)
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (10 rules, newest 2026-12-23)
 
 - One command makes everything
 - Reproducible from a fresh clone
 - All paths are relative
+- A stage refuses an input whose own check failed
 - A stage that reads another stage's output must make it if it is missing
 - "Laid by the same generator code" does not mean "the same copper" as a board that went through reworks
 - When agents build from their own copies of the generator, rebuild the release board from the repo itself before calling it reproducible

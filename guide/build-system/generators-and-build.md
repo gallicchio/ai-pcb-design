@@ -46,6 +46,10 @@ Boards here are generated: Python writes the KiCad files and one command rebuild
     - The root `.gitconfig`'s diff driver in someone's `/home/<user>/.venv`.
     - Caches committed by mistake: `fp-info-cache`, `temp-freerouting.dsn`, STM32Cube's
       `.mxproject`.
+- **A stage refuses an input whose own check failed.** The drawing's comparison with the model failed and said so, but the commands were chained by hand through
+  `| tail -4`, which hides both the exit code and the reason, and the router spent half an hour on a netlist with two nets joined. The board's
+  generator now compares the netlist with the model itself, in under a second, and stops; and the finished board's pads are held against the model
+  too (BenchPower `gen/board.py`, `tools/check_board.py nets`, 2026-12-23). In a chain typed by hand: `set -e -o pipefail`.
 - **A stage that reads another stage's output must make it if it is missing**: the sim ran
   before the schematic and read `out/*.net`, which is not committed, so a fresh clone fell
   back to the committed results with a misleading message. (PID motor board)

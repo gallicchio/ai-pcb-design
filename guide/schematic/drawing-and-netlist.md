@@ -177,6 +177,11 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   rows clear of the vertical names' reach (empty space above the first row or below the last), computed from the
   names' widths, not guessed. (CostasLink-FMC rev B, 2026-12-01)
 
+- **A label whose foot stands where two wires cross joins the two nets.** A net's name moved 1.27 mm along its wire, off a pin's number, landed on the
+  crossing with the coil's wire: KiCad then had the converter's switching node and its gate drive as one net, and ERC gave only a warning
+  ("multiple_net_names"). Compare the exported netlist with the model after every move of a text too, and treat that warning as an error
+  (BenchPower, 2026-12-23).
+
 ## Notes, labels and text overlap
 
 - **Notes at the node.**
