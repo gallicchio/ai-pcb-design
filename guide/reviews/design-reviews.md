@@ -25,7 +25,10 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   answered it, and passed an enable that holds itself on. Two sub-agents of the same model, given only the netlist, the
   placed board, the data sheets and one table each to fill (every power pin and every state; every pair, connector and
   pad 1), and told not to read the author's notes, found two receivers that would probably have been dead, two supply faults and an exchanged bit order in
-  about 25 minutes. The task was a table to complete, not "look for problems". (a private radar receiver board, 2026-12-23)
+  about 25 minutes. The task was a table to complete, not "look for problems". (a private radar receiver board, 2026-12-23) Again on Hertz to
+  Heart (2026-12-24): in 13 minutes two such readers disproved the author's "no firmware can short the bridge" (4 us at a reset),
+  found the 24 empty pours, and a buck with more output capacitance than its data sheet allows. Give them copies in a scratch
+  directory, so that they cannot read the repository by accident.
 
 ## Outside review rounds
 

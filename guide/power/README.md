@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 11 | 9 KB (~2k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 86 | 47 KB (~12k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 86 | 47 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -103,7 +103,7 @@ the evidence and how to check it.
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 
-**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (9 rules, newest 2026-12-23)
+**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (9 rules, newest 2026-12-24)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout

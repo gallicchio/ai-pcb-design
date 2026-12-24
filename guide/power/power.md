@@ -224,7 +224,9 @@ standards and app notes, with the arithmetic checked.
   `ldo_caps()` in DroneSAR's `head/gen/circuit.py`. (DroneSAR-C, 2026-12-23, found in review)
 - **If a bridge's supply never gives up on a short, make the short impossible in hardware.** The TLV62569 buck limits at 3 A for
   ever, with no hiccup. One PWM pin, an inverter for the lower switch, and a resistor, capacitor and diode in each leg
-  (1k, 100 pF: 81 to 127 ns) leave no firmware state that turns both on. (Hertz to Heart, 2026-12-23; not built)
+  (1k, 100 pF: 81 to 127 ns) leave no waveform that turns both on. **Then let go of the pin on paper:** a reset while it is
+  high leaves TX to its pull-down, and through 100k it crossed the inverter's threshold 4 us before the driver's. With 1k both are
+  on for 0.1 us at most. (Hertz to Heart, 2026-12-24, found by a fresh reader; `tools/net_check.py`; not built)
 
 ## Regulators near a receiver
 

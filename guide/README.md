@@ -20,10 +20,10 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 30 | 17 KB | 2026-12-23 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 2 | 97 | 56 KB | 2026-12-24 |
-| [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 11 | 30 KB | 2026-12-23 |
+| [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 11 | 30 KB | 2026-12-24 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 134 | 73 KB | 2026-12-23 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 209 | 127 KB | 2026-12-23 |
-| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 57 | 35 KB | 2026-12-23 |
+| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 57 | 35 KB | 2026-12-24 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 58 | 31 KB | 2026-12-23 |
 | [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 132 | 52 KB | 2026-12-23 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
