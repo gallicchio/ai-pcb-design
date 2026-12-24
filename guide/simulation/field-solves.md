@@ -128,6 +128,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   (BenchPower `Window(trim=...)`, 2026-12-23).
 - **Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run.** Stop by time, and write the tail at the driven port
   into the result (BenchPower, 2026-12-23).
+- **Cut a window where the line is plain: not through an opening in the plane, and with every layer that joins its nets.** Two "faults" were the window's own. A cut
+  through the opening under a resistor made the port's line 70 ohm, and a switch's pad seemed to reflect -15 dB at 1 GHz; cut 0.2 mm further on it was -39. A
+  window without the third layer left a pull-up supply in two pieces, and the synthesizer's pin seemed 7 dB mismatched. Look at the port's own impedance and
+  at every net's pieces inside the window before believing a bad figure. (BenchRF, 2026-12-24, openEMS)
 
 ## What the solver gets wrong
 

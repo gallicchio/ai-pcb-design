@@ -25,7 +25,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 209 | 127 KB | 2026-12-23 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 57 | 35 KB | 2026-12-24 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 59 | 31 KB | 2026-12-24 |
-| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 136 | 54 KB | 2026-12-24 |
+| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 137 | 55 KB | 2026-12-24 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 37 | 22 KB | 2026-12-24 |
 | [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail. | 2 | 99 | 45 KB | 2026-12-23 |

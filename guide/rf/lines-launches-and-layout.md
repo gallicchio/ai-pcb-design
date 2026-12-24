@@ -123,7 +123,7 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 - **Cross a shield's wall on an inner layer, not through a gap.** A continuous ring land is easy to solder and needs no
   mouse holes. The chain dives to In2 under the wall. (DroneChirp-TXR rev B, 2026-11-23)
 - **Count a fence side by side: the ground on each side of a line needs vias of its own, and a via across the line is none.** Between two parallel
-  lines the strip of top ground had 19 mm without a via. It rang at 4.1 GHz, half a wave: 12 % of the power gone, 0.6 dB of loss, and the two lines
+  lines the strip of top ground had 19 mm without a via. It rang at 4.1 GHz, half a wave (about 78 GHz divided by the mm between the vias, on FR-4 with a 0.21 mm prepreg, from two solves): 12 % of the power gone, 0.6 dB of loss, and the two lines
   coupled at -22 dB where they had -40. Three vias took all of it away (field solves). The fence pass had skipped the strip because a via stood near,
   across the line, and the check "two ground vias within 3.5 mm" passed for the same reason. A search on the filled copper, from every millimetre beside
   a line to the nearest via that this same copper leads to, found 18 such places on a finished board. Lay these vias before the router takes the room,
