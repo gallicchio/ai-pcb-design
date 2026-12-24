@@ -8,7 +8,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | topic | read it when | files | rules | size | newest lesson |
 |---|---|---|---|---|---|
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 31 | 14 KB | 2026-12-22 |
-| [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 19 | 9 KB | 2026-12-23 |
+| [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 20 | 9 KB | 2026-12-23 |
 | [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 67 | 47 KB | 2026-12-22 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 72 | 43 KB | 2026-12-23 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 52 | 24 KB | 2026-12-23 |
@@ -19,7 +19,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 49 | 26 KB | 2026-12-23 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 30 | 17 KB | 2026-12-23 |
-| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 2 | 90 | 53 KB | 2026-12-23 |
+| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 2 | 91 | 53 KB | 2026-12-23 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 11 | 30 KB | 2026-12-23 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 134 | 73 KB | 2026-12-23 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 209 | 127 KB | 2026-12-23 |

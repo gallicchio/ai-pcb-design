@@ -219,6 +219,10 @@ standards and app notes, with the arithmetic checked.
   taken before a 5 mohm shunt: 40 mV at 8 A, and 47 mV of copper, neither in the sum that said "4.77 V, enough for USB-C's
   4.75": it was 4.73 V. With 0.1 % resistors in the feedback it holds, for $0.05. (BenchPower, the same review, 2026-12-23)
 
+- **Add up every capacitor on a small regulator's output and compare the sum with its maximum.** An LP5907 is stable with 0.7 to 10 uF; its
+  own 1 uF, a chip's bulk 10 uF and six 100 nF came to 11.6. Each value was right on its own sheet, and only a sum over the net sees it:
+  `ldo_caps()` in DroneSAR's `head/gen/circuit.py`. (DroneSAR-C, 2026-12-23, found in review)
+
 ## Regulators near a receiver
 
 - **A buck converter's suffix letter can decide whether it belongs near a receiver.** The plain part of one family

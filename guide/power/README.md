@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 6 | 6 KB (~2k tokens) | 2026-12-23 |
-| [power.md](power.md) | Power, current and heat | 84 | 46 KB (~12k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 85 | 47 KB (~12k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -95,7 +95,7 @@ the evidence and how to check it.
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 
-**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (7 rules, newest 2026-12-23)
+**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (8 rules, newest 2026-12-23)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
@@ -104,6 +104,7 @@ the evidence and how to check it.
 - Before drawing a converter, read the maker's evaluation board (circuit, parts list, layout) and its forum
 - Read when a converter's "output discharge" works: often only while it is enabled
 - Count the regulator's own shunt and the copper after its feedback point in the drop to a connector
+- Add up every capacitor on a small regulator's output and compare the sum with its maximum
 
 **[Regulators near a receiver](power.md#regulators-near-a-receiver)** (3 rules, newest 2026-11-25)
 

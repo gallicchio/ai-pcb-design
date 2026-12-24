@@ -24,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [accurate-analog.md](accurate-analog.md) | Accurate analog | 19 | 9 KB (~2k tokens) | 2026-12-23 |
+| [accurate-analog.md](accurate-analog.md) | Accurate analog | 20 | 9 KB (~2k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -44,11 +44,12 @@ the evidence and how to check it.
 - Every amplifier in a converter's path must slew its full swing across the band it is sold for
 - The rest, from elsewhere in this guide
 
-**[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (4 rules, newest 2026-11-15)
+**[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (5 rules, newest 2026-12-23)
 
 - Every op amp's supply range and input common-mode range against the rail it is on
 - A class-B output stage needs diodes in its current limiter
 - A lesson about budgets
+- A capacitor across the feedback resistor can make a fast amplifier oscillate
 - Look for instability at more than one DC level
 
 **[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (7 rules, newest 2026-12-23)

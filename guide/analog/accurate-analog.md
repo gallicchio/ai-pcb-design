@@ -60,6 +60,12 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
 - **A lesson about budgets**: adding six parts to a finished 100 x 100 mm layout cost a whole
   re-plan of the right-hand third (feed, return, switch, divider, loops) and raised the hop count
   from three to nine. Decide the protection before the floorplan. (op-amp board)
+- **A capacitor across the feedback resistor can make a fast amplifier oscillate.** It takes the high-frequency noise gain to
+  1 + C(input)/C(feedback), and a decompensated part is not stable there. A THS4541 with 5.1 k and 5.6 pF for a 5.6 MHz low-pass had a noise
+  gain of 2.3 dB where its loop reaches -180 degrees with 7 dB of its own gain left: +4.6 dB round the loop. 10 pF across the two inputs
+  gave 93 degrees and changed the band by under 0.1 dB. Read the data sheet for "decompensated" and a minimum gain, take gain and phase off
+  its curves, and make the sum a build step that reads the values from the circuit. Every level, supply and pin check had passed. (DroneSAR-C,
+  2026-12-23, found by an independent review; computed, not measured)
 - **Look for instability at more than one DC level.** A class-B output's loop gain is lowest inside its dead band. In
   the model the uncompensated amplifier is quiet with the output at 0 V and oscillates at 10 V p-p with it at 3 V. A
   stability test at rest, or a handbook exercise that says "watch it ring" without saying where the output sits, sees
