@@ -250,7 +250,7 @@
 - **A driver empties the unit's error queue before it sends, not only after.** BenchRF lets a connection go by itself when the DC at a port
   moves, and queues an error. The driver read the queue after each command, so the next command, whichever it was, was raised as the one that
   failed, and it had been carried out. Now what is in the queue beforehand is raised as the unit's own doing and the command is not sent
-  (the exception says so, `.before`). **Not for what switches off:** for four hours that rule also held back `reset()` in a `finally` block, just when the
+  (the exception says so, `.before`). **Not for what switches off:** for two hours that rule also held back `reset()` in a `finally` block, just when the
   unit had something to report. Off, clear and reset are sent first and raise afterwards. (BenchRF, 2026-12-24)
 - **Press Ctrl-C at a thousand moments of a driver's query, and look at the hardware after the `finally` block.** BenchRF's driver, interrupted while a
   reply was on its way, read that reply as the answer to its next question: `reset()` failed on it, was never sent, and the route stayed up. A late reply
