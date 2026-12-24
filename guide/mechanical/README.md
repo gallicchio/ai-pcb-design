@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 31 | 24 KB (~6k tokens) | 2026-12-23 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 35 | 25 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -90,4 +90,11 @@ the evidence and how to check it.
 
 - Aluminium bolted to a pad outdoors wants a tin finish
 - Wind on a flat antenna: two cases
+
+**[Printed parts](mechanical.md#printed-parts)** (4 rules, newest 2026-12-24)
+
+- Print a shallow bowl standing on its edge
+- Weigh the mesh and give its numbers back to the simulation
+- Split a printed shell away from its widest circle,
+- OpenSCAD 2021 takes minutes over 3D differences of finely curved bodies and seconds over flat ones
 <!-- index:end -->

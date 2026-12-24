@@ -291,7 +291,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
 - **DRC cannot see copper that shorts a net-tie coil to itself.** A winding drawn as one footprint whose two pads are a
   net tie may be touched anywhere by either net, so a pour or track across its turns breaks no rule. Collide every other
   piece of copper with the winding away from its ends, in a script (`tools/board_check.py` in Hertz to Heart,
-  2026-12-23).
+  2026-12-23). Tell the autorouter too: give it the winding's copper as an obstacle, links and leads included, or it
+  shorts a track into them and DRC stays silent. And check the winding against itself, each turn against the next and
+  each spiral against its own via (EGGdy Currents, 2026-12-23: `gen/stator.py`, `gen/routes.py`).
 
 ## Schematic, symbols and ERC
 

@@ -268,6 +268,16 @@ What each of these found was a fault of the board, the firmware or the bench tha
 
 - **An I/Q path's image is set by the tolerance of its two filters, so run the Monte Carlo on the pair.** Two fifth-order filters of 2 and 5 % parts gave -35 dB
   at half the band and -22 at its edge, -8 for the worst of 300. Capacitors of 1 % and coils of 2 % on the same pads, a few cents, gave 10 dB. Then ask what the image does to the result, not whether it looks good. (a private radar receiver board, 2026-12-23)
+- **Fly the physics model with the firmware's own C, through a model of the real sensor.** Compile the control law's file into
+  the simulation, read its limits from the firmware's own header, and give it the sensor where it sits, with its noise, offset,
+  gain error and delay. A law that worked from the magnet's true angle then has to work from what the chip reads: here up to
+  8 degrees wrong in the middle and useless 10 mm off it. Sweep each error alone and count successes out of 27 starts, not
+  one run. (EGGdy Currents, 2026-12-24, `sim/egg/egg_fw.py`)
+- **Take a coil's sign from the solved field, never from a typed constant.** Moving the winding's terminals reversed a phase, and a
+  simulation with the signs typed in went on turning the right way in a world that no longer existed. The same solved numbers
+  now write the firmware's header. (EGGdy Currents, 2026-12-24, `gen/firmware_field.py`)
+- **Start a contact simulation resting on the surface.** Bodies put down off the middle of a dish began 0.6 mm inside it, and the
+  stiff contact threw them out: it looked like physics. Solve for the height at which it just touches. (EGGdy Currents, 2026-12-24)
 
 ## Power integrity and DC drop models
 

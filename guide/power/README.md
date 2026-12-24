@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 11 | 9 KB (~2k tokens) | 2026-12-24 |
+| [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 15 | 11 KB (~3k tokens) | 2026-12-24 |
 | [power.md](power.md) | Power, current and heat | 86 | 47 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -56,13 +56,17 @@ the evidence and how to check it.
 - Give the transmitter and the token the same capacitor, from the same reel
 - A clamp on a token is a heater on bare FR-4: check its surface, not its rating
 
-**[What a PCB coil's field can move](coils-and-magnets.md#what-a-pcb-coils-field-can-move)** (5 rules, newest 2026-12-23)
+**[What a PCB coil's field can move](coils-and-magnets.md#what-a-pcb-coils-field-can-move)** (9 rules, newest 2026-12-24)
 
 - For a given outline and copper, the power a coil needs for a given field does not depend on its track pitch
 - An air-core PCB coil moves a magnet easily and plain steel hardly at all
 - Limit the average power of each pixel of a coil array, not only of the array
 - An 8 x 8 array of four-layer spirals routes with no spare layer
 - A spare disc magnet and a ruler are a calibrated field source
+- Two crossed pairs of D-shaped spirals make a turning field on an ordinary four-layer board
+- Time the field from a Hall sensor under the magnet; do not just turn it
+- One three-axis Hall sensor cannot say which side a magnet is on
+- Choose a small bridge's PWM frequency from its blanking and dead times
 
 ### [Power, current and heat](power.md)
 

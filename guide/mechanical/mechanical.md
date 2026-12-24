@@ -305,3 +305,18 @@
 - **Wind on a flat antenna: two cases.** Face-on (Cd 1.2) is the upper bound. A horizontal plate in a gust 10
   degrees off horizontal sees about half of it (low-aspect-ratio lift slope 2 pi AR / (AR + 2)). Check the
   spine's bending stress for both before choosing the section. (meteor-passive-radar, 2026-12-15)
+
+## Printed parts
+
+- **Print a shallow bowl standing on its edge.** Lying flat, a dish of 80 mm radius comes out as steps 0.2 mm high, the first
+  5.7 mm from the middle; on edge its layers are fine ripples across it. Give it a flat side to stand on, no wider an overhang
+  than 45 degrees, and a brim. (EGGdy Currents, 2026-12-24, `print/eggdy.scad`; not printed yet)
+- **Weigh the mesh and give its numbers back to the simulation.** Mass, middle and inertia come from the STL's triangles in a
+  few lines of numpy; add the magnets and the glue. The simulation then stands up the part that will be printed.
+  (EGGdy Currents, 2026-12-24, `print/build.py`)
+- **Split a printed shell away from its widest circle,** so that whatever must sit in the middle lies whole in one half, and make
+  the joint a cone: it centres itself. Cut the assembly open in a picture before printing: ribs that ran past the cone
+  would have kept the halves apart, and every mesh check passed. (EGGdy Currents, 2026-12-24)
+- **OpenSCAD 2021 takes minutes over 3D differences of finely curved bodies and seconds over flat ones.** Draw round bodies as half
+  profiles, combine those in 2D and turn them once: the build went from over five minutes to 25 s. Its pictures need a
+  display; a z-buffer in numpy with a cutting plane does not (`print/picture.py`). (OpenSCAD 2021.01, EGGdy Currents, 2026-12-24)

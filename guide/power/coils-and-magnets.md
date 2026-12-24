@@ -104,3 +104,22 @@ the coils as drawn, not built.
   is 20 mT at 10 mm, 3 mT at 21 mm and 1 mT at 31.5 mm, good to about 3 % from the grade alone. It measures a
   film's or a sensor's threshold with no coil, supply or bench. (Happy B-Field Day, 2026-12-23, `docs/FILM_TEST.md`;
   calculated, not yet tried)
+- **Two crossed pairs of D-shaped spirals make a turning field on an ordinary four-layer board.** Phase A on the outer
+  two layers, phase B on the inner two, each spiral following the current sheet that makes a level field in the
+  middle: 0.14 mT per root watt 18 mm up from an 84 mm disc, against 0.064 for a ring of four round coils. The two
+  phases come out within 2 % of each other in ohms and field, with through vias only. (EGGdy Currents, 2026-12-24,
+  `sim/stator/winding.py`; calculated, not built)
+- **Time the field from a Hall sensor under the magnet; do not just turn it.** A 14 g egg with a magnet across it stands
+  on its end in 27 of 27 simulated runs with the field a quarter turn ahead of the sensed magnet, and in 1 to 4 of 27 open
+  loop: it falls out of step as it tilts. Take the coils' own field off the reading first (1.9 mT per amp beside 5 mT of
+  magnet). (EGGdy Currents, 2026-12-24, `sim/egg/`; simulated)
+- **One three-axis Hall sensor cannot say which side a magnet is on.** A north pole to the left and a south pole to the right make
+  the same field, so a display that "points at the magnet" is wrong half the time. Show a needle with a north and a south end,
+  which is right for both. A test that brought either pole to eight sides found it. (EGGdy Currents, 2026-12-24,
+  `firmware/test/test_board.c`)
+- **Choose a small bridge's PWM frequency from its blanking and dead times.** The DRV8833 ignores its current limit for the
+  first 3.75 us of a pulse and loses 0.45 us of every pulse to dead time. At 90 kHz a 0.33 A crest in 71 uH and 5 ohm needs
+  4.6 us, so a chip at the low end of its limit (160 mV of 160 to 240) would clip it to 0.23 A; at 130 kHz the pulse is
+  3.4 us and never trips, while a stuck or wrong duty is still held to 0.44 A. The dead time costs about a seventh of the drive unless the duty adds it back.
+  Its inputs also swallow pulses under 0.45 us. (EGGdy Currents, 2026-12-24, `sim/power/power.py`; from the data sheet's
+  typical times, not measured)
