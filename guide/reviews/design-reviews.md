@@ -233,13 +233,14 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - Copilot's CLI stays the program, so the launcher and the sandbox stay too. Set `COPILOT_PROVIDER_BASE_URL=https://openrouter.ai/api/v1`,
         `COPILOT_PROVIDER_WIRE_API=responses`, `COPILOT_PROVIDER_MODEL_ID=kimi-k3.1-pro`, `COPILOT_PROVIDER_WIRE_MODEL=moonshotai/kimi-k3.1-pro:floor`
         (`:floor` takes the cheapest host), `COPILOT_PROVIDER_VISION=true`, and an `x-session-id` header in `COPILOT_PROVIDER_HEADERS` to stay with one
-        host and its cache. BenchRF's `design_reviews/start_reviewer.sh` does all this when the model's name has a slash.
+        host and its cache. Make that id random: BenchRF's first launcher put the repository's name into it, and a header goes to the provider. BenchRF's `design_reviews/start_reviewer.sh` does all this when the model's name has a slash.
       - **The key is in `~/.config/openrouter/key`, mode 600.** Pass `COPILOT_PROVIDER_API_KEY_COMMAND="cat <that file>"`, never the key itself: the reviewer's
         shell inherits the variables. The sandbox hides the file. Never print the key or put it in a repository.
       - `--max-ai-credits` counts Copilot's credits, not these: the cap is the key's own limit and the prepaid deposit. One review at a time on one deposit.
       - Tested with Kimi K3.1 Pro on BenchRF: shell, files, search and pictures worked, writes outside its directory and the key were refused, and repeated
         input was billed at the cached rate. The whole review took 70 minutes and about $9 (53.2 M tokens in, 48.7 M of them cached) for 19
         findings, 6 of them major (2026-12-23).
+      - **Forbid helper agents: `--excluded-tools task`.** BenchPower's run started five and cost $16.77 (2026-12-23). Add a watcher that reads the key's usage and stops the run at a sum the owner has agreed to.
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
     - **Install (Jason approved it):** Node from nodejs.org's Linux tarball, unpacked in
