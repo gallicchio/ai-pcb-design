@@ -14,7 +14,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 50 | 23 KB | 2026-12-23 |
 | [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 1 | 62 | 30 KB | 2026-12-23 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 2 | 83 | 42 KB | 2026-12-23 |
-| [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 56 | 60 KB | 2027-02-06 |
+| [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 56 | 60 KB | 2026-12-23 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 31 | 24 KB | 2026-12-23 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 48 | 26 KB | 2026-12-23 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |

@@ -215,7 +215,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   the order's data is complete and in production, after review, payment and any questions,
   not the day of upload. Count back from the day the board is wanted: 3 to 5 working days
   of courier, the last ship date, 15 days, then a week for questions. For New Year on
-  2027-02-06 that is an order placed by about 2027-01-14. The notice itself has come out 5
+  6 February 2027 that is an order placed by about 14 January. The notice itself has come out 5
   to 26 days before New Year, too late to plan by: look at https://jlcpcb.com/news in the
   first week of January, and plan by last year's. (read from JLCPCB's three notices while
   planning three holiday boards, 2026-12-23; the 2027 dates are a projection, to be
