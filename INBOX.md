@@ -59,3 +59,15 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
   the PLL's oscillator divider; two SGMII designs multiply the reference to 1.25 GHz with that divider at 2, which its rule would
   call half the rate. `gh search code` on one parameter's name (`D_TX_VCO_CK_DIV`) found the designs in a minute. (ECP5-white-rabbit,
   2026-12-23; read in settings, not measured.) Topic: fpga, under "Transceivers".
+
+- **A current read through a PWM is right only as a mean over whole periods, so choose the two rates together, and never average "the samples since
+  the last tick".** An 8 kHz PWM sampled 16,000 times a second is seen at two phases only, and at a quarter strength the reading was 0.002 A
+  for 1.2 A. At 9 kHz, 16 samples cover nine periods evenly. Then a tick that came early averaged a few samples, all in the on-time: a coil at
+  48 % looked like one that takes 2.6 A, was called shorted and was not used again. Take the last 16 samples whatever the tick brought, and do not judge
+  below about a tenth, where all 16 can miss the on-time. (HappyBFieldDay, 2026-12-24; found on an emulated RP2354A, `firmware/emu/`, not
+  measured.) Topic: firmware, under "RP2350 and Pico SDK" or the host tests.
+
+- **Timing a touch pad's rise in a loop: read the pin first, then the clock.** The other way round, an interrupt between the two reads gives a rise
+  that is too short. A pad that learns its untouched state from the shortest rise then feels a finger that is not there, and keeps feeling it. Do not
+  relearn from one reading either. (HappyBFieldDay, 2026-12-24; seen within half a second of starting on an emulated chip, not measured.)
+  Topic: firmware.

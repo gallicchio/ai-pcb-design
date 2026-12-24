@@ -112,6 +112,11 @@ Requirements, architecture and budgets settled before any part is placed.
   of his four had been repeated. Keep a table in the plan, one row a choice: the reference's, ours, the reason on record. An
   empty last cell is a task. (DroneSAR, review of 2026-12-24; computed, nothing built)
 
+- **Write the firmware against a simulated board before the schematic is drawn: it reviews the circuit.** On a board with an 8 x 8 array of coils it changed five
+  things while they were still a paragraph in the plan: the comparator that ends a pulse could not guarantee one 50 ms dot at the worst corner; one
+  decoder for the rows made a second limiter unnecessary; each active-low gate needed its own pull-up, since an RP2350's pins wake with a pull-down;
+  the PWM's rate had to miss a multiple of the converter's; and the moving piece needed a smoother foot. (HappyBFieldDay, 2026-12-24; simulated)
+
 ## Reading every data sheet
 
 Forty-eight data sheets were read into checked part definitions before any block was designed. A parts survey made

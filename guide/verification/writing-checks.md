@@ -162,6 +162,12 @@
   a table must be the name of something that exists, and every rail must have a row: the default belongs to no rail.
   (DroneSAR-C, `head/mfg/make_release.py`, 2026-12-24)
 
+- **Start a simulated board as a person does: cold, and at once. Make its readings as late and as few as the chip's.** A walking magnet's test let the
+  board rest for 60 s before each walk, and so never showed that a child would wait 70 s for the coils' pulse limit after plugging in, and 92 s
+  between walks. The same board handed the firmware one perfect current reading per tick. With readings a tick old, or a few samples long, the
+  firmware called good coils shorted and never used them again. The compiled program on an emulated chip showed both; the host's tests now check the wait itself, and mix each
+  reading with the one before. (HappyBFieldDay, 2026-12-24; simulated and emulated, not measured)
+
 ## Gate inputs and frames
 
 - **Pad checks.** Check pad positions against KiCad's own pcbnew
