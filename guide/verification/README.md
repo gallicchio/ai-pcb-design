@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 56 | 22 KB (~5k tokens) | 2026-12-24 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 48 | 26 KB (~7k tokens) | 2026-12-24 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 49 | 27 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -163,7 +163,7 @@ the evidence and how to check it.
 - What the second witness found
 - Check every copper pad on the PCB for a net,
 
-**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (9 rules, newest 2026-12-24)
+**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (10 rules, newest 2026-12-24)
 
 - A pin held only by resistors is a level nobody drives, so somebody must compute it
 - A rule that fails correct circuits will be switched off, so make it right
@@ -173,6 +173,7 @@ the evidence and how to check it.
 - A parts list checked against itself passes whatever it says
 - Outputs that share a line with their own selects are not two drivers
 - A supply-state check must model what the other board drives, and the milliseconds in which this board's own supply is still rising
+- Give the model a state for each moment of power-up: "3.3 V is up and the supplies it switches on are not yet",
 - Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one
 
 **[Rail resistance tool](writing-checks.md#rail-resistance-tool)** (3 rules, newest 2026-12-23)

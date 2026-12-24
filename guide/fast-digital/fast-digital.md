@@ -277,6 +277,12 @@ Compact models (series L, then shunt C on the far side):
   enable across domains with an open-drain gate and a pull-up to the pin's own supply. (CostasLink-FMC, 2026-11-25)
 - **A line that must rest off needs its pull-down on both sides of a translator**: before it, to beat an unconfigured
   FPGA's pull-up (2.2 k here), and after it, for when the translator is disabled. (CostasLink-FMC, 2026-11-25)
+- **A logic chain between an unconfigured FPGA and a jack needs its own off state.** A flip-flop on a running 250 MHz clock retimed the FPGA's LVDS. Before
+  configuration its two inputs sit at one bias voltage, so it would clock noise out of a jack meant for a Pockels cell. DONE now enables the buffer behind it.
+  Then read what "disabled" means: this buffer (LMK00105) lets its output float, so the next input needs a pull-down, and it swallows the first two pulses after
+  it is enabled, so the gateware sends two short ones first. (ECP5-white-rabbit, found by an outside review, 2026-12-24; by the sheet, not measured)
+- **A strap resistor's limit is in the configuration guide, not in the pin's logic levels.** An ECP5's CFG pins want less than 500 ohm to ground
+  (TN-02039, 4.6.1); 1 k had passed every check of levels. Put each strap's limit in a table the build reads. (ECP5-white-rabbit, 2026-12-24)
 
 ## SD and eMMC storage
 

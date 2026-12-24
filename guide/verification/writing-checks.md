@@ -227,6 +227,10 @@
   adding the state "plugged in, load switch still rising" found the pin at fault (an ADC input rated to its supply + 0.3 V;
   10 k in series limits the current and does not bring the voltage within the rating, as an outside review pointed out: the connection was removed), and showed that the bus pins of three other parts are rated to 5.5 V or more whatever their supply.
   Test such a check by giving it a known fault. (wireless-white-rabbit, 2026-12-23.)
+- **Give the model a state for each moment of power-up: "3.3 V is up and the supplies it switches on are not yet",** and let an input with no stated limit take 1 mA
+  there, not 10. Two oscillators' I2C pull-ups went to the system's 3.3 V, which rises before the oscillators' own regulators; their sheet wants the pull-ups on
+  the part's own supply. The model had seven states, none of them this one, and its default of 10 mA hid the 1.5 mA in another. With the state and the lower
+  default the rule finds the fault when it is planted. (ECP5-white-rabbit, found by an outside review, 2026-12-24)
 - **Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one.** Two links that choose a
   regulator's voltage (one fitted, one not) stopped the build four times, each at a check that had never met one: the passive
   picker had no code for 0R; the circuit model called the net that only the not-fitted part completes a one-pin net; the
