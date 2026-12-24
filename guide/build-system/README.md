@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 72 | 42 KB (~11k tokens) | 2026-12-23 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 72 | 43 KB (~11k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
