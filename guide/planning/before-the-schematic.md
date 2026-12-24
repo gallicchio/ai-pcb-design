@@ -52,6 +52,22 @@ Requirements, architecture and budgets settled before any part is placed.
   errata on the root sheet (a bank on the wrong voltage, a part he could not buy) came out with it. The PDF stays
   in the ignored `reference/`: the transcription is ours, the drawing is not. Not checked against the source
   files, which are not published. (DroneSAR, 2026-12-23)
+- **Cut a system into boards only where no fast signal crosses, and give each cut its reason in the plan.** A
+  radar's plan said "an RF head and a digitizer" and "small boards" without saying where the cut was or what it
+  bought, and the owner had to ask (Jason, 2026-12-23: "Where would you break up the 'one board'? The more it's
+  broken up, the more likely things are to cause problems on the drone, and the more expensive the connectors
+  become, etc. But I'm not opposed to reasonable modularity if it makes sense."). What the plan says now, and what
+  a plan should say for every cut:
+  - what crosses it (here four differential IF pairs below 5 MHz, a reference clock, slow logic and one supply, on
+    one board-to-board connector; nothing at microwave frequency, so no coax and no RF connector between boards);
+  - what it buys, in the owner's terms (the risky half is proven on a board he already has; a second try at it
+    does not carry the FPGA, converters and GNSS module: about $2,000 a try by a comparable board's draft order,
+    against an estimated $700);
+  - what it costs (a connector pair, standoffs, grams, millimetres, one more thing to shake loose);
+  - what is deliberately not cut, and what is separate only because it must be (antennas, a bought computer);
+  - the merged board as the alternative, and when it would be chosen.
+  The owner's default is fewer boards. "A large board once failed to route" is not a reason by itself: a later
+  board of his with RF, converters and an FPGA on 198 by 119 mm did route. (DroneSAR, planning, 2026-12-23)
 - **Say what replaces a thing in the same line that drops it.** The plan listed "the I2C ADC and DACs" among what
   was dropped from rev A, meaning the slow bus. Jason read it as losing the threshold DACs and the telemetry
   (2026-11-25: "Wasn't it useful to have DACs to set the comparator thresholds and ADCs to measure telemetry?").
@@ -150,6 +166,14 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
 
 ## Payload safety and radio silence
 
+- **List everything else on the airframe that transmits, against the payload's band.** A radar was planned for
+  5650 to 5925 MHz and the owner then named 5-inch and 7-inch FPV quadcopters as its airframes: their analog and
+  digital video links use that same band, and so do Wi-Fi channels 149 to 165 on a companion computer. A video
+  transmitter of 25 mW to 1 W, tens of centimetres from the receive antenna and inside the receiver's band-pass,
+  would swamp it, and the radar's sweep would cross the video channel 900 times a second. The plan now says: no
+  5.8 GHz video on a radar flight, the recorder's Wi-Fi on 2.4 GHz or off, the autopilot flies the line. Check
+  control, telemetry, video, Wi-Fi, remote ID and their harmonics the same way for any payload that receives.
+  (DroneSAR, planning, 2026-12-23; from the band plans as remembered, nothing measured.)
 - **Never route flight-critical wiring through a payload board.** Read a GNSS receiver on a port the autopilot doesn't
   use. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
   - A u-blox receiver's per-port message rates and its I2C port's 1.5 s timeout mean the payload can't disturb the

@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 34 | 13 KB (~3k tokens) | 2026-12-23 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 35 | 14 KB (~3k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -25,7 +25,7 @@ the evidence and how to check it.
 
 ### [Working with the owner](with-the-owner.md)
 
-**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (9 rules, newest 2026-12-23)
+**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (10 rules, newest 2026-12-23)
 
 - Log everything: Each prompt goes verbatim, with minor typos fixed, into the project's `CLAUDE_CODE_CHAT.md`, followed by your response
 - Questions: Ask in the chat and in a temporary `QUESTIONS.md`; he answers in `ANSWERS.md`
@@ -36,6 +36,7 @@ the evidence and how to check it.
 - When a project starts from earlier work in the same session,
 - Check the log against the transcript
 - One conversation that plans several boards is kept whole in a `shared/` directory that is byte for byte the same in each board's repository
+- In a repository that will be public, a prompt that names a private project is logged with the name replaced, and the owner is told
 
 **[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (7 rules, newest 2026-12-10)
 

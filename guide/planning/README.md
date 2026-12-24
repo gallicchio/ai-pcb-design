@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 28 | 14 KB (~4k tokens) | 2026-12-23 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 30 | 17 KB (~4k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -40,13 +40,14 @@ the evidence and how to check it.
 
 - Think five steps ahead
 
-**[Writing a plan](before-the-schematic.md#writing-a-plan)** (9 rules, newest 2026-12-23)
+**[Writing a plan](before-the-schematic.md#writing-a-plan)** (10 rules, newest 2026-12-23)
 
 - "Copy it from the other board" cites that board's schematic, not a description of it
 - Every number in a plan has its row, or it is not in the plan
 - When a term is the same in every option, say so first
 - A research agent's facts go into the repository as a document with its sources, the same hour, each marked with how far it was checked
 - A schematic published as a PDF with outlined text can still be read in full: render it, tile it, and have agents transcribe it under a printed-or-inferred rule
+- Cut a system into boards only where no fast signal crosses, and give each cut its reason in the plan
 - Say what replaces a thing in the same line that drops it
 - "None found" after one search is a count, not a finding: search for the products that contain the block
 - Ask how hard a date is before planning round it
@@ -74,8 +75,9 @@ the evidence and how to check it.
 - An estimate given to the user is a file with each piece's source
 - Mass can be estimated from the netlist
 
-**[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (2 rules, newest 2026-11-25)
+**[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (3 rules, newest 2026-12-23)
 
+- List everything else on the airframe that transmits, against the payload's band
 - Never route flight-critical wiring through a payload board
 - Near radio telescopes, nothing radiates without an explicit command
 

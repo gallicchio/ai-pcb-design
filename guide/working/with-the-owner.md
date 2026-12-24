@@ -50,6 +50,12 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     one shared file keeps the answers with the prompts.
 
   (three holiday boards, 2026-12-23; a convention chosen at the start, not yet tested by a hand-off)
+- **In a repository that will be public, a prompt that names a private project is logged with the name replaced,
+  and the owner is told.** "Verbatim" and "nothing private in a public tree" met when a prompt gave the path of a
+  private board as a source of lessons. Both words of the path were on the private overlay's deny list: read
+  `private/denylist.txt` whenever a prompt names a project you have not seen in a public place. The log got "[a private project]" in the path's place, the response called it "the private board
+  you pointed to", and the real path went into the agent's own private notes for the next session. Nothing had
+  been pushed, so the owner could still choose otherwise. (DroneSAR, 2026-12-23)
 
 ## Figures that outlive the conversation
 

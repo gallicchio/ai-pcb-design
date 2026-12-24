@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 67 | 39 KB (~10k tokens) | 2026-12-23 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 63 | 31 KB (~8k tokens) | 2026-12-23 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 64 | 32 KB (~8k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -178,11 +178,12 @@ the evidence and how to check it.
 - Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it
 - An unused differential output of a synthesizer is tied to its supply
 
-**[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (6 rules, newest 2026-12-15)
+**[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (7 rules, newest 2026-12-23)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
 - Regulatory (US): a certified module keeps its FCC ID only with its own or its listed antennas
+- For a transmitter that is not a certified module, find the rule that authorizes the transmission before choosing the band, and read the rule's own text
 - Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
 - An antenna's outline is a loop
 - RF over a twisted pair

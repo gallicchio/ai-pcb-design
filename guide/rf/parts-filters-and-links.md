@@ -172,6 +172,18 @@
   listed antennas. A bare-chip radio with a custom antenna is uncertified: FCC §15.23
   lets a hobbyist build up to five, not from a kit and not for sale, for personal use. A
   board that radiates says this in its README.
+- **For a transmitter that is not a certified module, find the rule that authorizes the transmission before
+  choosing the band, and read the rule's own text.** A drone radar was first planned at 5.8 GHz because a published
+  one used it. In the US: the unlicensed rule for field disturbance sensors (47 CFR 15.245) gives 30 MHz there at
+  about 75 mW EIRP; ultra-wideband may not operate on an aircraft (15.521); the one unlicensed rule for a radar on a
+  drone is 60 to 64 GHz at 20 dBm (15.255, since 2023). The amateur 5 cm band lists the emission (97.305(c)), which
+  search summaries made look like the whole answer. The sections themselves add that a one-way transmission needs
+  its own authorization (97.111(b), 97.113(b)) and that test emissions are "for brief periods for experimental
+  purposes" (97.305(b)): a question for ARRL or the FCC that only fetching the text turned up.
+  - Ask the owner what licences he holds at the same time as the band: the answer decides it.
+  - The board's repository keeps a page with each rule, how it was read (text, search result, memory) and what is
+    unconfirmed (`docs/reference/REGULATORY.md` in DroneSAR).
+  (DroneSAR, 2026-12-23; a reading of the rules, not legal advice; nothing has been transmitted.)
 - **Buy the dish.** Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort
   and risk. (CostasLink-FMC, 2026-11-25)
 - **An antenna's outline is a loop.** A bowtie arm made of tube round the triangle's edge resonates where the
