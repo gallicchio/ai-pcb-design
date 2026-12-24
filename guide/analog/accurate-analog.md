@@ -29,6 +29,12 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   climbed from -45 dBc at 6 MHz to -26 dBc at 11 MHz.  Check SR against the largest signal at the Nyquist frequency
   for every stage, the low-noise one included; where low noise matters more, say in the design notes what band is
   clean at full scale.
+- **Set a converter driver's gain by the source's rails, not by its full-scale signal.** The signal that breaks an input is the overload, and it
+  need not lie in the band. A 4 V source was first matched to a 14-bit converter's 2 V with a gain of a half; the source's amplifiers can reach
+  +-2.3 V a leg, and the anti-alias filter peaks above the band, which put 2.5 V on a pin rated 1.93 V at the lowest supply. A gain of a quarter
+  keeps the worst pin at 1.90 V with no clamp, and cost 0.14 dB of noise, because the converter's own noise lay 20 dB under the source's.
+  Compute the pin's extremes with the common mode's tolerance and the filter's largest gain at any frequency the source can make.
+  Computed, not measured. (DroneSAR-D `sim/digitizer_frontend.py`, 2026-12-24)
 - **The rest, from elsewhere in this guide:**
   - the analog rails as planes or patches, measured in milliohms, not traces (`guide/routing/`, ECP5 P30);
   - analog apart from digital and switch nodes; aggressors and victims: distance first, then a can (`guide/placement/`);

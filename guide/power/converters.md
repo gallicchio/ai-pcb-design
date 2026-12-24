@@ -72,6 +72,12 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
 
 ## Regulators near a receiver
 
+- **Where the signal's band is the switching converters' own band, lock them to the sampling clock and to the measurement's period.** An FMCW
+  radar's echoes lie at 0.15 to 3.6 MHz, where every converter of sensible size switches. Each converter of the digitizer takes the sampling
+  clock over a whole number (50 MHz over 100 and over 50), and one sweep of 1100 us holds a whole number of its cycles (550 and 1100): the ripple
+  is the same in every sweep and leaves with the average sweep. Three conditions: a converter with a clock input and no spread spectrum; a
+  resistor or divider that runs it before the FPGA does; a clock pin that may be driven while the FPGA has no supply. Filters are then only for the
+  time before lock. Computed, not measured. (DroneSAR-D `sim/digitizer_power.py`, 2026-12-24)
 - **A buck converter's suffix letter can decide whether it belongs near a receiver.** The plain part of one family
   skips pulses below a peak inductor current that this board's load sat on, and dithers its frequency; its F version
   runs at one frequency in continuous conduction at every load. Read the variant table, and compare the load with

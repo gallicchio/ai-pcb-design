@@ -33,6 +33,12 @@
   sense, a header's pin was whatever net was put on it. A rule now derives each from the netlist and the data sheets' tables, and the planting is a
   script run with the other proofs. The circuit itself had no such fault: three reviewers had read it pin by pin.
   (DroneSAR-C `tools/prove_circuit.py`, `circuit.settings()`, 2026-12-24)
+  - **Then let a loop choose the faults, because the author's own list flatters the check.** The next board's first clean pass (431 parts, no
+    errors) missed 17 of 45 planted faults: a USB pair, a clock and an Ethernet line on the wrong pin are all electrically legal. A second
+    description of the wiring, by pin number from the data sheets, found all 45, which proves nothing, since it was written knowing them.
+    Exchanging every two neighbouring pins of every chip and leaving out every resistor, coil and bead (725 cases, 14 s) was the fair test:
+    390 of 521 and 157 of 204 at first, 512 and all 204 after. It also found a hole in the model both boards share: a ground pin on a signal, and
+    a supply pin on ground, passed in silence. (DroneSAR-D `tools/prove_digitizer.py sweep`, `digitizer/gen/wires.py`, 2026-12-24)
 - **Measure the width of every controlled-impedance line on the finished board against the stack-up's own table; design rules only know a minimum.** A reviewer narrowed all 50 ohm lines of a 5.8 GHz board from
   0.32 to 0.20 mm (62 ohm) and the generator, KiCad's rule check and the release all passed. The generator now reads the tracks back from the board file, looks their width up in the field solver's
   table, and fails when a net has more than 1.6 mm off 50 ohm; short necks at the parts' pads are printed. Proved on the narrowed copy (3 faults) and on the real one (none).
