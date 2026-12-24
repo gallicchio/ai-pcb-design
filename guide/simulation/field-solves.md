@@ -182,6 +182,13 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 
 ## Part files and extraction traps
 
+- **An amplifier's S-parameter file may already hold the parts of its application circuit.** The maker measures the part on
+  its test board, with the trim capacitors and bias coils fitted (the header or a footnote names the board). Joining it
+  to a solve of your layout with those same parts in counts them twice: 0.7 dB too low here. Leave the trims out of the
+  solve you cascade, keep them in the one you judge alone. (a private radar receiver board, 2026-12-23)
+- **Compare copper, not hashes, after a rebuild.** A refill starts its polygons at another corner, so a hash of the
+  coordinates calls every window new. Carry a solved window over when the symmetric difference of the copper is nil on
+  every layer and the vias are the same: 21 of 25 windows were. (a private radar receiver board, 2026-12-23)
 - **Use the makers' measured passive files, and look at them before using them.** Murata's (SimSurfing: series-through,
   fixture removed, 50 MHz-20 GHz) showed: the LQW15AN 39 nH self-resonates at 5.0 GHz and the 27 nH at 5.6 (kilohms
   in band: good chokes); the LQW18AN 33 nH and the LQG15HS 18 nH are capacitive throughout 5-6.5 GHz; a GJM 1.5 pF

@@ -23,6 +23,11 @@ vendors' PCB guides (AMD/Xilinx UG583, Lattice's ECP5 notes).
 - **Edges, not clocks, set the bandwidth:** BW ≈ 0.35 / t_rise. A 10 MHz clock with 1 ns
   edges has content past 350 MHz. **Give every FPGA and MCU output the slowest slew rate
   and lowest drive strength that meet timing.**
+- **Sweep the drive strength of every unterminated bus before ordering, with the routed copper.** A DAC's 28 data lines,
+  24 to 47 mm without series resistors at 235 MS/s: at 8 mA up to 1.7 V beyond the rails (rated 0.3 V) and settled
+  anywhere from 0.8 to 2.5 ns between a strong and a weak driver; at 4 mA 0.4 V and 1.8 to 2.3 ns. The gentler driver
+  was better in *both*, and the change is one word in the pin file. With no IBIS file at hand, bound the driver by its
+  data sheet (0.4 V at the rated current is its highest resistance; take 0.45 of that as the strong one). (a private radar receiver board, 2026-12-23)
 - **A trace is a transmission line** once its one-way delay exceeds about a sixth of the
   rise time. FR4 delays are about 6 ps/mm for outer-layer microstrip and 7 ps/mm for
   stripline, so with 1 ns edges anything over about 25 mm is a line. A line gets a

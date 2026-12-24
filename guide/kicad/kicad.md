@@ -357,6 +357,11 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
 - **A PCB coupler or other copper-only element is a net-tie part**, not a label: a symbol with the
   line's two pins and the coupled line's two, a footprint whose own copper joins each pair
   (`net_tie_pad_groups`), `in_bom` off. Then ERC, the netlist walk and the board all know it.
+- **The pour runs straight over copper drawn inside a net-tie footprint, and the DRC says nothing.** An `fp_poly` has
+  no net, so the filler does not keep away from it, and a net tie is exempt from the check that would complain. Two
+  printed quarter-wave stubs were shorted to ground that way 0.4 mm from their lines, 4.4 dB at 9.4 GHz, past the DRC
+  and two design reviews; the field solve of the *filled* board found it. Draw a keep-out (copper pour only) round such
+  copper, and check the filled board: intersect every drawn shape with every fill (`pcbnew`, `SHAPE_POLY_SET`). (a private radar receiver board, 2026-12-23)
 - **Footprint items keep the library's uuids in every copy** (GPSDO rev B, 2026-10-09).
   A generator that copies a `.kicad_mod`'s text into the board gives every instance's
   pads, graphics and keep-outs the same uuids: 97 of them on 1491 items. KiCad 10's

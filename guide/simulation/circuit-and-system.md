@@ -164,6 +164,13 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
 
 ## Model the bench and every setting
 
+- **Put the bench in the setting the firmware uses, and tune no constant on another.** A test bench ran an ADC in its
+  16-clock test-pattern mode; the firmware runs it in the 10-clock one. A capture tap tuned on the bench (13) answered
+  every X-band pulse in the S band on the board simulated whole; the right one is 10. Any constant tuned on a block's
+  bench is checked again on the whole board with the real firmware. (a private radar receiver board, 2026-12-23)
+- **A bench that reads a clocked model at the very clock edge races it.** Logging a DAC's outputs at the edge that changes
+  them mixed old and new words: "every second sample lost" and "117 MHz off", twice, in a design that was right. Read
+  `#1` later. Suspect the bench before the design when a fault is exactly half a sample rate. (a private radar receiver board, 2026-12-23)
 - **Simulate a feedback loop with its sensor's noise and quantisation before trusting
   its gains.** The Halloween board's levitation loop held the bat at the first tuning,
   but with 0.6 A rms of chatter (1.4 W) from Hall-sensor noise through the derivative

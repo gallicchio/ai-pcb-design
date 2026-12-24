@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 67 | 27 KB (~7k tokens) | 2026-12-23 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 44 | 19 KB (~5k tokens) | 2026-12-23 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 69 | 28 KB (~7k tokens) | 2026-12-23 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 46 | 20 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -78,8 +78,10 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (12 rules, newest 2026-12-23)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (14 rules, newest 2026-12-23)
 
+- Put the bench in the setting the firmware uses, and tune no constant on another
+- A bench that reads a clocked model at the very clock edge races it
 - Simulate a feedback loop with its sensor's noise and quantisation before trusting its gains
 - Put the bench on the model before quoting a number in a handbook
 - Enumerate every switch setting in the model; it takes a tenth of a second
@@ -174,8 +176,10 @@ the evidence and how to check it.
 - The 50 Ω copper is laid first and never moved, so check it before the routing finishes
 - The as-laid chain's shortfall, localised by sections
 
-**[Part files and extraction traps](field-solves.md#part-files-and-extraction-traps)** (4 rules, newest 2026-11-26)
+**[Part files and extraction traps](field-solves.md#part-files-and-extraction-traps)** (6 rules, newest 2026-12-23)
 
+- An amplifier's S-parameter file may already hold the parts of its application circuit
+- Compare copper, not hashes, after a rebuild
 - Use the makers' measured passive files, and look at them before using them
 - Coilcraft's files end just above each part's self-resonance; its SPICE note says how to go on
 - Never fill a missing part file with a self-resonance from memory

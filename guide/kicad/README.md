@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 73 | 37 KB (~9k tokens) | 2026-12-23 |
+| [kicad.md](kicad.md) | KiCad 10 | 74 | 38 KB (~9k tokens) | 2026-12-23 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -118,13 +118,14 @@ the evidence and how to check it.
 - KiCad snaps a field's anchor to the 1.27 mm grid
 - ERC's "power pin not driven" is a list of the nets made through something KiCad cannot see a source in
 
-**[Footprints, net ties and 3D models](kicad.md#footprints-net-ties-and-3d-models)** (12 rules, newest 2026-12-10)
+**[Footprints, net ties and 3D models](kicad.md#footprints-net-ties-and-3d-models)** (13 rules, newest 2026-12-23)
 
 - Renders of parts with no 3D model
 - easyeda2kicad footprints are in the old format (run `kicad-cli fp upgrade`), and their courtyards exclude the pads
 - PCB coils as net-tie footprints
 - A stock 3D model's axes are the stock footprint's
 - A PCB coupler or other copper-only element is a net-tie part
+- The pour runs straight over copper drawn inside a net-tie footprint, and the DRC says nothing
 - Footprint items keep the library's uuids in every copy
 - KiCad's share ships no STEP file for some library footprints
 - A stand-in VRML body is drawn in mm and VRML's unit is 2.54 mm

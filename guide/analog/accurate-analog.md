@@ -73,6 +73,11 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   CostasLink receiver as first drawn was deaf 17 dB above its noise.  Balance the two with RF gain (a
   second gain block is 0.3 ns) and give a sensitive path its own baseband gain; then every range table
   takes the shorter of the noise limit and the floor.
+- **An output that drives one way only is held up by its own monitor capacitor.** A log detector's follower (AD8319) can
+  push up, but falls only through its internal 1.6 k. A 1 k resistor from there to the 10 nF at a slow ADC held it at
+  1.04 V through every pulse, so two detectors compared for "which band is louder" both sat at 1.04 V for strong
+  pulses. 10 k in place of 1 k cures it. Read the data sheet's *output interface* paragraph and simulate the two
+  levels at the comparator over the whole range of inputs, not at the weakest alone. (a private radar receiver board, 2026-12-23)
 - **A divider to the negative rail is a level shift.**  A current amplifier's output centred on 1.65 V reaches 0 V
   through R1 from the output and R2 to -5 V with R2 x 1.65 = R1 x 5 (3.3 k and 10 k): gain 0.75, a 2.5 k source, read at
   an ADC's or a scope's high impedance.  It fitted where a difference amplifier did not. (AMOD-C, AMOD-M and AMOD-B, 2026-10-28)
