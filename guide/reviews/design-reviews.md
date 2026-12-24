@@ -369,6 +369,17 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 
 ## Acting on review findings
 
+- **A review package says what it leaves out.** A package of text files had the order's Gerber archive and the bitstream missing, because binaries were left out
+  to keep it small; the reviewer rightly reported "the release has no Gerbers and no bitstream" as a major finding. The package now carries a list of every file of
+  the release with its size and hash, the archive's members by name, and "not in this copy" beside each one left out. (ECP5-white-rabbit, Kimi K3.1 Pro's second
+  review, 2026-12-24)
+- **A reason why a limit may be passed is itself a sum: do it.** A table of design rules let a shorted output carry 52 mA where the driver's maximum is 50,
+  with the note "a short pulls the supply down first". The reviewer did the sum: the supply's switch limits at 129 mA at the least, the short draws 105. The note was
+  wrong and had stood through the author's own reviews, because it read like a reason. The cure was a resistor's value. Search the rules table for every
+  limit set above the data sheet's and for every "except", and compute each. (ECP5-white-rabbit, 2026-12-24)
+- **A threshold row is checked at its worst corner, not at its typical value.** A converter's enable divider started it at 5.94 V typical for a 6 V input; with
+  the threshold's own tolerance (5 % in the table, 8 % in the text of the same data sheet) the start moved to 6.3 or 6.5 V. The row had passed because it was
+  written with the typical figure. Each row for a threshold now has three numbers: typical, latest, and the input it must start from. (ECP5-white-rabbit, 2026-12-24)
 - **A review finding about an RF part's placement is a change, not a bench item.** (CostasLink rev A, 2026-10-29)
   - **Rev A:** reviewers flagged the decoupling distances before the order (REVA_CHANGES 35). They were carried as "to confirm", and the bench confirmed them.
 - **Redo a reviewer's sum before using its number: the doubt can be right where the number is wrong.** A reviewer saw

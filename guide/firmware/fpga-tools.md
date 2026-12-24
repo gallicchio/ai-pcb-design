@@ -102,4 +102,17 @@
   - **The rule:** keep the bring-up design's global count low, and keep an echo and a minimal design beside the full
     one. Simulation and co-simulation passed this design every time. Only "load it and read the ID on the board"
     shows this class of fault.
+  - **Make the build count them and fail above eight.** A second board had "at most eight" in its plan, and its
+    larger bitstream was built with eleven: the build printed the number, nothing compared it, and every clock met.
+    An outside reviewer caught it, counting nine from the clock domains; the tool's own log ("promoting clock net",
+    the DCCA line of the utilisation table) said eleven. Read the count from the log, never from the source.
+    (ECP5-white-rabbit, 2026-12-24; nothing built, so the eleven were never loaded)
+  - **In Migen and LiteX the attribute is a tuple on the signal:** `sig.attr.add(("noglobal", 1))`. A plain string
+    that is not in LiteX's own table is dropped without a word. Put it on every name the net has (the pad's signal
+    and the clock domain's), then look for `(* noglobal = 1 *)` in the Verilog and for the net's absence from the
+    promoted list.
+  - **A transceiver's recovered clock may have no local way out.** With `noglobal` on the receive clock of an ECP5
+    DCU channel, nextpnr-ecp5 failed in routing ("Failed to find a route for arc 2") after thirteen minutes: one
+    build, one seed. A clock that only a frequency counter wanted was given up instead. Count a DCU's clocks as
+    globals when the eight are shared out.
 

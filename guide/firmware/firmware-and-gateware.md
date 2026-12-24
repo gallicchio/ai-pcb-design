@@ -44,6 +44,19 @@
 
 ## Host tests of firmware and gateware
 
+- **Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins.** Each block's own test
+  passes with the block's own idea of its neighbours. For a White Rabbit node the hard blocks (transceiver, PLLs, I/O cells, the flash's clock) got stand-ins of a few
+  lines each, written by a script that reads every parameter and port the generated Verilog names, so that a renamed port fails the build. Verilator with `--timing`
+  ran 97 ms of board time in three minutes, the soft processor's firmware included. (ECP5-white-rabbit, 2026-12-24; simulated, no board)
+  - **Plant what the bench will be asked to find.** A phase of 1234 ps on one clock, a delay line whose length moves by 20 bits at each reset: the phase meter and
+    the loop test had to report those numbers, through the same program and the same arithmetic the bench will use. The design's own share of the loop delay came
+    out as a number (380 bits) that the bench reading can be compared with.
+  - **What it found:** the loop test's delay depended on when the pattern player had started, so that two runs, or two power cycles, could not be compared: the
+    very thing the test is for (a register now keeps the player's place at the moment a capture starts). And in the test's own link, a byte of rubbish from the
+    serial pin's fall before reset shifted every reply: a real adapter may do the same, so drop what arrived before the question.
+  - **What it cannot find:** anything about the real transceiver, the pins' timing or the count of global clocks. Say so beside the result.
+  - A shorter reset and a shorter gate for the frequency counters, from one switch in the environment, made it fit. Build that variant into its own folder so
+    that it can never be taken for the bitstream's source.
 - **Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against.** For a radio module, 109 faults
   (each pin of the control parts open, each control net stuck low or high) took two and a half minutes on six cores. (RabbitEars, 2026-12-24; simulated, no board)
   - Four faults left the transmitter on after the program had noticed something wrong: it raised the alarm and stopped, but did not take back what it had armed. Now one function shuts everything, and every alarm calls it.

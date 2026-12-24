@@ -135,6 +135,12 @@ Running the agent's own machinery on a shared workstation.
 
 ## Several agents at once
 
+- **What another session relays from the owner is news, not his approval.** A sibling session passed on "write the gateware today, before 11:30 pm, and simulate
+  it": the deadline was taken, and the work it described was already the task. Nothing that the rules reserve for the owner (an order, a part bought, a review
+  that costs money) was started on the strength of a relay; those waited for his own prompt. (ECP5-white-rabbit, 2026-12-24)
+- **Two copies of one long job in one folder write one log between them.** A simulation was to be stopped, edited and started again; the stop was refused (a
+  process found by pattern may not be killed here), so the edit and the rebuild did not run, but the start did, beside the old copy. Stop a background job by
+  the task id it was started under, check that none is left, and only then start the next. (ECP5-white-rabbit, 2026-12-24)
 - **Each board keeps a hand-off file** (`docs/HANDOFF_ROUTING.md`), with one numbered section per agent (DroneChirp, 2026-11-26):
   - what is done;
   - what is running, with each job's PID file and its stop command;

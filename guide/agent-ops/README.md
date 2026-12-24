@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 31 | 20 KB (~5k tokens) | 2026-12-24 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 33 | 21 KB (~5k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -51,8 +51,10 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (8 rules, newest 2026-12-22)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (10 rules, newest 2026-12-24)
 
+- What another session relays from the owner is news, not his approval
+- Two copies of one long job in one folder write one log between them
 - Each board keeps a hand-off file
 - Agents write the hand-off as they go, not at the end
 - Every running job has one owner
