@@ -34,8 +34,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 23 | 30 KB (~8k tokens) | 2026-12-24 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 39 | 34 KB (~8k tokens) | 2026-12-24 |
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 23 | 31 KB (~8k tokens) | 2026-12-24 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 40 | 35 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -75,7 +75,7 @@ the evidence and how to check it.
 
 ### [The JLCPCB package and the order](fab-package-and-order.md)
 
-**[JLCPCB capabilities and limits](fab-package-and-order.md#jlcpcb-capabilities-and-limits)** (2 rules, newest 2026-12-23)
+**[JLCPCB capabilities and limits](fab-package-and-order.md#jlcpcb-capabilities-and-limits)** (2 rules, newest 2026-12-24)
 
 - JLCPCB options that constrain a design
 - Count holes per square metre before the order
@@ -85,13 +85,14 @@ the evidence and how to check it.
 - A hole under another part's body: tent its ring on that side
 - JLCPCB's slot rules: no unplated slot under 1.0 mm wide, and a plated slot should be at least twice as long as it is wide
 
-**[Paste layer](fab-package-and-order.md#paste-layer)** (5 rules, newest 2026-12-24)
+**[Paste layer](fab-package-and-order.md#paste-layer)** (6 rules, newest 2026-12-24)
 
 - Paste: check the paste layer
 - A library footprint can be right in copper and wrong in paste
 - A part marked do-not-fit still has paste in KiCad 10's gerbers
 - No paste on the lands of a part that goes on by hand after the oven
 - Where paste is printed onto holes in a pad, the order's remark names those holes by diameter and count
+- Make the hand-solder list from the circuit, not from the position file
 
 **[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (6 rules, newest 2026-12-24)
 

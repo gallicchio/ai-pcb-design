@@ -35,6 +35,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     within about 0.02 mm of the minimum make the lands solder-mask-defined (a negative pad mask
     margin, the paste margin to match) down to the part's own terminal size. That leaves the
     copper, and any EM-verified line into it, unchanged. The B8666 went from 0.1025 to 0.125 mm.
+    From the board file, before anything is plotted: each pad's shape grown by its own mask margin, and the distance between every
+    two neighbours of different nets. DroneSAR-C's narrowest is 0.130 mm, at a 1 x 1 mm switch of 0.35 mm pitch whose pads carry
+    0.03 mm; at 0.08 mm its pins stand in one opening, which is the fault the check is proved with (`tools/mask_check.py`, 2026-12-24).
   - **Lead time:** a 4-layer board takes 2-5 days, Standard PCBA at least 4 more, and
     parts not in stock 9-15 days of global sourcing. To the US, DHL and FedEx Express
     are for corporate accounts; individuals get UPS Express Saver (DDP, 4-5 business
@@ -80,12 +83,19 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   lands a board. Reflowed with no part on it, the paste stands as a dome on each land, on an edge that must enter the jack's 1.73 mm
   slot at up to 1.70 mm of board. Take the paste layer off those pads in the footprint; copper and mask stay. Found in a review of
   the order's files, not at the fab. (BenchRF, 2026-12-24)
+  - The same for a part that is not fitted. An unfitted 0 ohm that selects a regulator's 1.6 V step had paste on both lands: bridged,
+    the amplifier's 5.0 V rail is 6.6 V. Two reviewers of the order's files found the paste; neither could know what the resistor did.
+    The generator takes the paste off every part that is marked not fitted or left out of the position file, and a check fails on any
+    that has it (`tools/mask_check.py`, proved by putting the paste back). (DroneSAR-C, 2026-12-24)
 - **Where paste is printed onto holes in a pad, the order's remark names those holes by diameter and count.** A QFN-24's centre pad
   had nine 0.25 mm holes under its nine paste windows. They are pads of the footprint, so the drill file listed all 252 as component
   holes (`ComponentDrill`), apart from the 3,231 vias, and the remark asked to fill "the vias". Left open, each drinks part of its
   paste. The remark now says "every plated hole of 0.20 and 0.25 mm, 3,483", and the order's notes say to look for the centre pads'
   holes among the filled ones in the production file. By eye: lay the paste layer on the drill file. Found in the same review.
   (BenchRF, 2026-12-24)
+- **Make the hand-solder list from the circuit, not from the position file.** KiCad leaves a footprint marked "exclude from position
+  files" out of its export, so a list filtered from that export held the header and not the three shield frames, which were then in no
+  list of the release. Both reviewers of the order's files missed them there. (DroneSAR-C, 2026-12-24)
 
 ## Panels and two-sided assembly
 
@@ -354,6 +364,10 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - Send it three ways: one paragraph in the Assembly remark, the text in the Gerber zip, and a drawing. Then check the
     production file's panel against the drawing before confirming. DroneChirp's mfg/fab_notes.py panel_plan() computes
     it from the courtyards.
+  - Jacks past two **adjacent** edges leave no pair of opposite edges free. JLCPCB's help pages (read 2026-12-24) put 5 mm rails on
+    two opposite sides by default, and add them to a board under 70 x 70 mm for Standard PCBA. "Rails on the south and west edges
+    only" was a request outside the form, on a 100 x 58 mm board. Its four end-launch jacks now go on by hand, and the release stops
+    if a placed part's pad comes within 0.2 mm of the outline. (DroneSAR-C, 2026-12-24, found in a review of the order's files)
 
 ## Release folder and upload files
 

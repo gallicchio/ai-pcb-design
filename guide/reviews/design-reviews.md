@@ -65,6 +65,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   layout region by region from pictures. They brought 15 findings, no blocker; the two that could have cost boards were both in
   the order's files (paste printed onto holes that the remark did not ask to fill; paste on hand-fitted jacks), where no earlier
   reviewer had looked, because every brief had pointed at the design. (BenchRF, 2026-12-24)
+  On DroneSAR-C two such reviewers (Claude Opus as a subagent, 7 minutes; Kimi K3.1 Pro, 28 minutes) each found the one blocker that every
+  gate and four earlier reviews had passed: a regulator a quarter turn off its pads in the placement file. (2026-12-24)
 - **Outside reviews.** When the board is ready, write a brief for other LLMs and keep
   everything about the reviews under one `design_reviews/` directory at the project's
   root (op-amp board, 2026-10-24, Jason: "make a new directory called design_reviews
@@ -284,6 +286,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - **A larger RF board at max effort does not finish under $10** (DroneSAR's head, 333 parts, 2026-12-24): Kimi K3.1 Pro reached the cap after 40 minutes with
         four findings written (three called major: each true in part, one led to a fifth case) and 5 of its 33 questions marked "not reached"; the write-up on a
         resume cost $0.87. The key paid $14.79 for it and another board's run together: started two minutes apart on one deposit, they cannot be told apart.
+      - **A review of the order's files alone finishes at high effort for a few dollars** (the same board, the same day): Kimi K3.1 Pro filled all five tables
+        of its brief in 28 minutes for $3.95 under a cap of $8, on a made copy that held the release, the board, JLCPCB's drawings and the data sheets.
       - **An empty account cuts a run off without a word in its report** (RabbitEars, 135 parts, 2026-12-24): Kimi's stopped with HTTP 402, three sections still "in progress".
         Resumed once with the order only to write up what it had, it finished for a twelfth of the first run's cost. Read the balance before starting, not only the cap. Astra took 64
         minutes and 2,730 credits for 52 findings, nearly all true; Kimi's 11 held one that was wrong and none that mattered and that Astra had missed.
@@ -413,3 +417,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   unpublished projects go to the model's host with it. `ECP5-white-rabbit/design_reviews/make_package.py` copies the committed files, the data sheets and the build logs,
   replaces names without moving a line, and refuses to finish if one is left. Started in a folder outside every repository, Copilot's sandbox could not write to the
   project, its `.git` or a sibling (tested), with no entry added to `~/.copilot/settings.json`. The smallest `--max-ai-credits` is 30. (ECP5-white-rabbit, 2026-12-24.)
+- **Tell an order's reviewer how its files are written where one has misread them, and check a claim about a Gerber in the Gerber.** Of Kimi's two
+  blockers on DroneSAR-C's release one was real and one was not: it counted the 1140 pad shapes in the legend file as ink, though each follows `%LPC*%`
+  (clear polarity: KiCad's subtract-soldermask takes ink away there), and it cited a layer picture that draws the pads behind the legend. It also read
+  `(size 0.8 0.6)` as text 0.6 mm high; KiCad writes the height first. Both reviewers spent a finding on hashes that did not match, because names had
+  been replaced in their copy: the package now lists the hashes of the copies it holds. The brief names all three. (DroneSAR-C, 2026-12-24)

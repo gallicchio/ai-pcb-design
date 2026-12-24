@@ -24,6 +24,15 @@
   ADuM3165 asks for 0.1 uF there and says that more "can disrupt" its regulator, and the netlist rule for that pin allowed up to 1 uF. Where a
   sheet requires a value or forbids a range, the rule states the sheet's own window and gets a planted fault just outside it.
   (BenchPower `firmware/emu/rules.py` and `test/test_rules.py`, second review, 2026-12-24)
+- **Plant faults in the circuit model itself and count what its own check sees: what the model takes on trust, it cannot find wrong.** Where one
+  generator writes the model, the drawing and the board, no second description exists to compare with, and the model's check is the only gate on a
+  wrong wire. Eleven faults were planted in memory in DroneSAR-C's circuit; of the ten it had to find, the check found two. Unseen: both supply
+  suppressors reversed, both regulators' enables on ground, a 9 V divider set for 12 V, the clock's LVDS legs exchanged at the header, a switch's
+  two control lines exchanged, an amplifier's enable tied to its supply. In each the model had been told the answer: a rail's voltage was declared
+  and not derived from the regulator's pins and resistors, "rests low" was asked of a net's name and not of the pin, a diode's two pins had no
+  sense, a header's pin was whatever net was put on it. A rule now derives each from the netlist and the data sheets' tables, and the planting is a
+  script run with the other proofs. The circuit itself had no such fault: three reviewers had read it pin by pin.
+  (DroneSAR-C `tools/prove_circuit.py`, `circuit.settings()`, 2026-12-24)
 - **Measure the width of every controlled-impedance line on the finished board against the stack-up's own table; design rules only know a minimum.** A reviewer narrowed all 50 ohm lines of a 5.8 GHz board from
   0.32 to 0.20 mm (62 ohm) and the generator, KiCad's rule check and the release all passed. The generator now reads the tracks back from the board file, looks their width up in the field solver's
   table, and fails when a net has more than 1.6 mm off 50 ohm; short necks at the parts' pads are printed. Proved on the narrowed copy (3 faults) and on the real one (none).

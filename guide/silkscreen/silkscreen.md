@@ -273,6 +273,11 @@ Jason read the five boards' renders and could not tell what most tiles did or wh
   **and** the library prints nothing. A second dot next to the library's triangle is one
   more dot to confuse with JLCPCB's purple one (Lorenz P5, Icepi jlcbuild). Oscillators
   and crystals with only an "L" for a cue need a big dot (GPSDO P35).
+- **Where a generator drops a footprint's mark for lack of room, it tries a dot for every part left with none, not only for those it dropped
+  one from.** DroneSAR-C's replaced a filled mark that lay over a neighbour's pad and searched 1 mm round pin 1. Nine parts in the densest RF
+  corners went out with no mark: a 1 x 1 mm switch, two amplifiers, two baluns, an RF switch, three diodes. Some footprints never had one; a
+  diode's cathode bar is a line, not a filled shape, and was not counted as a mark lost. Searched to 1.5 mm, and taking a place only where
+  pin 1 is the nearest pad of the part, all nine found room. Found by an outside review of the order's files. (DroneSAR-C `gen/silk.py`, 2026-12-24)
 
 Jason asked for enough pin-1 and diode-direction marks on the silkscreen to avoid rotation trouble at assembly. The
 audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`, a release gate) (CostasLink-FMC, 2026-11-27):

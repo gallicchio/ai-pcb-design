@@ -237,6 +237,14 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
     for all 14 part numbers that use them on the Icepi, GPSDO and ECP5 boards.
   - It must be **per part, not per footprint**: JLCPCB draws the SN75160B lying down and
     the SN75161B upright, on the same SOIC-20W.
+    A reading kept per footprint must not outrank the fit of the part's own code. DroneSAR-C's
+    table held SOT-23-5 at 180, "sure", from 59 placements on an earlier board, so its script
+    never asked the drawing. JLCPCB draws the LP5907-3.0 (C475492) lying down and the LP5907-3.3
+    (C80670) upright: the 3.0 V regulator went into the upload a quarter turn off, every pad
+    nearest a wrong one, and was listed as "read right in a preview already". Two outside
+    reviewers of the order's files each found it by laying the drawings down. The release now
+    compares the correction it will use with the fit of every code of three pads or more, and
+    stops (`laid_down()` in DroneSAR's `mfg/make_release.py`, 2026-12-24; not ordered yet).
   - For two-pad polarized parts, use the **polarity mark** in their drawing, not the pad
     numbers. JLCPCB's KT-0805 LEDs call the cathode pad 2, and their AOTA inductor has
     its dot at pad 2 where Raspberry Pi's has it at pad 1.
