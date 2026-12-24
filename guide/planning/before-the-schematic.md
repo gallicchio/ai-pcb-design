@@ -236,6 +236,15 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   does show its outputs flat from 1 Hz, has the same 32 terminals at the same numbers: a land pattern drawn from both
   drawings and one regulator set by a resistor (4 V or 5 V) keep the second chip open. The board then measures the unknown
   itself, with its input on a load. (DroneSAR-X, HMC1113LP5E and HMC908A, 2026-12-24; data sheets compared, nothing built)
+- **A power amplifier's headline figures have a duty cycle: find the row for yours, and plan at that row.** An X-band
+  amplifier was chosen from its product page for 28.5 dBm at 50 % efficiency, for a radar whose carrier never goes off.
+  Its data sheet gives those figures "pulsed VD", 0.1 ms at 10 %, on every table and curve. One row of the thermal table
+  is for a continuous carrier: 26.4 dBm at 10 dBm in, 260 mA, a third of the supply into the load. That row became the
+  design point, and it happened to be what the level plan asked. The same sheet showed what no product page does: a
+  -5 V rail for its bias network, an enable that is on at -5 V and off at 0 V, and an order of supplies, which are a
+  rail, a level shifter and a drain switch on the schematic. Read the test conditions under each table before the
+  figures in it, and write down which of them your use breaks. (DroneSAR-X, QPA0813 Rev. C, 2026-12-24; read, nothing
+  built)
 
 ## Boards for an optics lab
 

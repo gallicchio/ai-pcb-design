@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 38 | 23 KB (~6k tokens) | 2026-12-24 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 39 | 24 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -79,7 +79,7 @@ the evidence and how to check it.
 - An estimate given to the user is a file with each piece's source
 - Mass can be estimated from the netlist
 
-**[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (7 rules, newest 2026-12-24)
+**[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (8 rules, newest 2026-12-24)
 
 - List everything else on the airframe that transmits, against the payload's band
 - In a band shared with Wi-Fi, put a number on the other users before choosing where to fly
@@ -88,6 +88,7 @@ the evidence and how to check it.
 - A second band means reading its rules from the text again: the list of emissions changes with the band
 - An instrument with a return date puts what only it can measure first, and that is usually the cheap passive hardware
 - Before taking a part on a risk, put the risk in the system's own units and look for a sibling on the same pads
+- A power amplifier's headline figures have a duty cycle: find the row for yours, and plan at that row
 
 **[Boards for an optics lab](before-the-schematic.md#boards-for-an-optics-lab)** (2 rules, newest 2026-11-25)
 
