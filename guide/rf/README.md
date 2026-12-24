@@ -45,7 +45,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 41 KB (~10k tokens) | 2026-12-24 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 77 | 43 KB (~11k tokens) | 2026-12-24 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 79 | 46 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -159,7 +159,7 @@ the evidence and how to check it.
 - Ask of every RF pin what it sees at DC, and check it with a script
 - Solve the copper as laid before ordering a radio board, even where every match was computed
 
-**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (10 rules, newest 2026-12-22)
+**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (12 rules, newest 2026-12-24)
 
 - Make a multi-throw switch pair's geometry do the decoding
 - A filter switched between bands has to be refitted with the switch in it
@@ -170,6 +170,8 @@ the evidence and how to check it.
 - A row's arms set the rows' spacing
 - An RF switch's control pins can face into its own bank
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
+- Every throw of a switch that follows a power amplifier ends in a part that can take the amplifier's power, or the logic refuses that state
+- A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and maximum before a limit is a number in the firmware
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
 **[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (13 rules, newest 2026-12-24)

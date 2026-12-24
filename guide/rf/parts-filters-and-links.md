@@ -129,6 +129,26 @@
   on every route (PE42482 data sheet, typical). The check is that trace: from the instrument, the signal must reach
   the standard through commons and selected throws only, never from one throw to another. (planning a bench switch
   matrix, 2026-12-22; from planning, before any board)
+- **Every throw of a switch that follows a power amplifier ends in a part that can take the amplifier's power, or the
+  logic refuses that state.** A four-throw transmit switch had two antennas, a dummy load of two 0805 resistors, and a
+  spare throw ended in one 49.9 ohm 0402 "so that it is terminated". An 0402 is a sixteenth of a watt; the amplifier
+  puts 0.12 W into it at the setting the dummy load was allowed, and 0.30 W at the lowest setting allowed anywhere.
+  The interface called the state "a spare throw, 50 ohm" and no rule named it, so the controller would have switched
+  the amplifier on there if asked. Size the termination for the power (0805 or larger), or leave the throw out of
+  every table of states; on a laid-out board the cure is one term in the gate that enables the amplifier, the same
+  refusal in the driver, and the rule in the model the controller is tested against. Show the test failing first:
+  asked for sweeps on that throw, the logic sent eight before the change and none after. For each state of each
+  switch ask what it connects and what that may dissipate, the unused states too.
+  (DroneSAR-C, 2026-12-24; found by a walk of every path, simulated, nothing built)
+- **A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and
+  maximum before a limit is a number in the firmware.** "4 dB is 250 mW" came from typical gains. The amplifier's
+  data sheet gives 29.5 to 36 dB at 5.8 GHz, the driver before it a minimum 1.5 dB under its typical and the
+  oscillator 3 dB: the same setting is 15 to 30 dBm from board to board. At the high end the dummy load takes four
+  times its rating, the amplifier is at its compression point and its regulator at its limit; at the low end the
+  radar is 9 dB short and nothing says why. The limit belongs to the board: measured at bring-up with an analyzer or
+  the amplifier's own detector, stored in the board's memory, written to the controller by the driver. Until it is
+  measured, a margin of the whole spread is kept on anything that can be damaged.
+  (DroneSAR-C `docs/HEAD_INTERFACE.md` and step 7 of its bring-up, 2026-12-24; computed from data sheets, not measured)
 - **A 6.35 mm ceramic notch in a filter row needs the arms on one side.** The rows hang their arms on one side (A and B
   toward the switch column, C and D away from it), so each wide part has the gap between rows to itself. Start a row a
   few mm lower (bank.ROW_Y0) when its wide part would otherwise meet the neighbour row's last arm. (DroneChirp-TXR rev B, 2026-11-23)

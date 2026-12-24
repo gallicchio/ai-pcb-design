@@ -14,6 +14,15 @@ The author's own review and rounds of reviews by other LLMs.
   the hops so nothing is from memory.  Walking the paths this way is what found the ADC filters drawn
   capacitor-first and the balun with no blocks (Prompt 31), which five reviewers reading the sheets had
   missed.
+  **Give the walk to a reader who has the netlist, the board, the interface and the data sheets, and none of the
+  design's history, and ask two things more of it: every state of every switch, with what stands on each throw and
+  what that part may dissipate; and every level at each stage's minimum and maximum, not only its typical.** On
+  DroneSAR-C such a reader (60 paths, 487 pins of 52 parts, 40 minutes) found no wiring error after three reviewers
+  and every gate, and five things none of them had: a switch state no rule named, a power table that was one
+  typical amplifier's, a level that leaves its window when three parts are at their minimums together, two jacks
+  with no path to ground for DC, and two parts whose data sheets were in another board's folder. None changed the
+  board; one became a term in the controller's logic and four became rules of the interface and the bring-up.
+  (DroneSAR-C `design_reviews/2026-12-24_Claude-Fable_paths/`, 2026-12-24; computed from data sheets, nothing built)
 
 Two days of gates had passed a board with five faults in the one part of it no gate looked at: the circuit between
 the demodulator and the comparators, and between the connector and the modulator. All five were found by reading the
