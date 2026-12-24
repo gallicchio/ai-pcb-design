@@ -17,6 +17,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
+- Two jacks side by side couple through the air (-47 dB at 6 GHz at 14 mm), and a cascade of windows with one jack each does not show it: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
 - An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF connector: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#connectors-and-parts-worth-knowing)
 - A control whose idle must be safe rests where an absent host leaves it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
 - And every RF net's length against the shortest path through its pads: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#net-length-and-detour-checks)

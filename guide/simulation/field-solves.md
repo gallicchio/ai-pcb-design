@@ -208,6 +208,13 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 
 ## Whole-chain S-parameter cascade
 
+- **A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation.**
+  BenchRF's chain of 82 windows held one jack each and gave 48 dB between the worst two routes at 6 GHz. Two edge-launch SMA jacks
+  14 mm apart, solved together and driven at one coax: -47 dB out of the other's coax at 6 GHz, -60 dB at 3 GHz, -70 dB at 1 GHz,
+  whatever is routed: 20 dB above what the chain gave for a middling pair of routes, and it halves the setting to which a link through
+  attenuators between two neighbouring ports is good. Twelve what-if ground vias between the two jacks moved it by less than 1.5 dB,
+  so it goes through the air above the board and no copper cures it: spacing or a wall does. Add it to the chain as amplitudes in the
+  worst phase, and call that row an upper bound. (BenchRF, 2026-12-24)
 - **A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11.** A solve fed from
   the coax gives S11 and S21; for a reciprocal, nearly lossless 2-port, S22 = −S11*·S21/S21*. Taking S22 = S11 put
   the coax plane's phase on the line's side, and the launch's reflection met the LNA's at the wrong angle: 1.85 dB of

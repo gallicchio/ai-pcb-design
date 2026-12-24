@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 82 | 42 KB (~10k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 85 | 44 KB (~11k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 17 | 12 KB (~3k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -82,11 +82,14 @@ the evidence and how to check it.
 - Read a touch pad beside a transmitting coil at several points of the coil's wave, and average
 - Never learn a lower reading as the bare pad at once
 
-**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (3 rules, newest 2026-11-19)
+**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (6 rules, newest 2026-12-24)
 
 - A bus adapter's write must wait as long as a busy instrument does
 - A host tool must set every option of a shared adapter it relies on
 - A protocol copied from another product copies its dead ends
+- A driver empties the unit's error queue before it sends, not only after
+- A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it
+- Where the firmware keeps its own files in the store the user writes to, the user's commands refuse those names, and a test tries them
 
 **[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (15 rules, newest 2026-12-24)
 

@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 89 | 34 KB (~9k tokens) | 2026-12-24 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 58 | 28 KB (~7k tokens) | 2026-12-24 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 59 | 29 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -199,8 +199,9 @@ the evidence and how to check it.
 - If a dimension changes nothing, the model is not doing what the drawing says
 - Move the structure a fraction of a cell before tuning to a percent: the mesh may be what moves the answer
 
-**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (9 rules, newest 2026-12-24)
+**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (10 rules, newest 2026-12-24)
 
+- A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation
 - A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
 - Clip the solved region out of the extraction
 - De-embed a vendor amplifier file's test-board shunts when the board has its own

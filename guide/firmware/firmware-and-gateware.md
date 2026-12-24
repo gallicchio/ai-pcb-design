@@ -149,7 +149,9 @@
   moved that bit. Both polarities can go through without a latch pulse, so nothing at the outputs moves. (BenchRF, 2026-12-23; found on the simulated board)
 - **Run a unit's PC driver against the firmware's simulator from its first second.** BenchRF's driver failed only there: for the first second
   the temperature sensor has no reading, so the status command that a person types right after plugging in raised an error. A stand-in written with
-  the driver never showed it. (BenchRF, 2026-12-23)
+  the driver never showed it. (BenchRF, 2026-12-23) Say in the driver's notes how the simulator ends: this one ends when its standard input closes, so
+  started in the background of a shell it was gone at once, a stand-in's pseudo-terminal took its number, and the driver's test "failed" against
+  that. Start it from the test with a pipe that stays open. (2026-12-24)
 
 - **Give a detector a second event on the heels of the first.** A pulse detector's clear had two nonblocking assignments in
   one always block, `clr <= start;` and further down `clr <= 0;` under another condition. The last one wins, so a stronger
@@ -230,6 +232,23 @@
   behaviour for every program that worked before: here, input sent after a read began ends
   it, but not input already waiting when it began (commands sent in one write). Put a
   "never stops" instrument in the simulator, and test both cases.
+
+- **A driver empties the unit's error queue before it sends, not only after.** BenchRF lets a connection go by itself when the DC at a port
+  moves, and queues an error. The driver read the queue after each command, so the next command, whichever it was, was raised as the one that
+  failed, and it had been carried out. Now what is in the queue beforehand is raised as the unit's own doing and the command is not sent
+  (the exception says so, `.before`). (BenchRF, 2026-12-24)
+- **A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it.** BenchRF's driver, a
+  day old and written before two reviews' fixes, said an empty jack reads 0.95 to 1.55 V (the firmware: 1.11 to 1.39), gave a path's loss as
+  12 to 22 dB (11 to 14 dB at 1 GHz, 20 to 24 at 6 GHz), and did not say that RF must be off while switching below 100 MHz. All its tests
+  passed against the new simulator: tests hold calls, not the figures in a docstring. The author of a layer built on top found it by reading
+  both. Have the board's generator write the figures another program needs as a file, checked against the reference in the build
+  (`gen/jacks.py`, `bringup/jacks.json`), and put "read the driver against the reference" in the hand-off for every change to the
+  reference. (BenchRF, 2026-12-24)
+- **Where the firmware keeps its own files in the store the user writes to, the user's commands refuse those names, and a test tries them.**
+  BenchRF keeps its DC zeros and what its self-test learned as files beside the user's calibration files. A user's "create" and "finish" with
+  the zeros' set and name replaced them without an error: the zeros would have been gone at the next start. Found on the simulator while
+  checking whether a second program's file names could clash. The file commands now refuse the two sets in any case of letters, still list
+  them, and "delete" stays, as the documented way to forget what was learned. (BenchRF, 2026-12-24)
 
 ## RP2350 and Pico SDK
 
