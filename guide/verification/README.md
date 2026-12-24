@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 55 | 22 KB (~5k tokens) | 2026-12-23 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 45 | 24 KB (~6k tokens) | 2026-12-24 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 46 | 25 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -162,7 +162,7 @@ the evidence and how to check it.
 - What the second witness found
 - Check every copper pad on the PCB for a net,
 
-**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (6 rules, newest 2026-11-25)
+**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (7 rules, newest 2026-12-24)
 
 - A pin held only by resistors is a level nobody drives, so somebody must compute it
 - A rule that fails correct circuits will be switched off, so make it right
@@ -170,6 +170,7 @@ the evidence and how to check it.
 - Test the rules with faults wired in on purpose
 - A split-supply part's ranges are across two pins
 - Outputs that share a line with their own selects are not two drivers
+- Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one
 
 **[Rail resistance tool](writing-checks.md#rail-resistance-tool)** (3 rules, newest 2026-12-23)
 

@@ -101,6 +101,16 @@ Requirements, architecture and budgets settled before any part is placed.
   balancing bat was great, but on the high end of the 'human effort' scale for bring-up and
   debugging." Add a column: what the owner must do with his hands and eyes before the feature
   works, and whether an agent with a camera or an instrument could do it instead. (three holiday boards, 2026-12-23; a request, not yet carried through a board)
+- **When a design follows a published one, mark every number and part class that came from it, and ask of each what the
+  requirement alone would have chosen.** A drone radar planned after a well-documented one was reviewed from first principles
+  before ordering. The architecture stood. Six inputs had no reason on record but "his": antennas of 10 dBi, 50 dB between
+  them, 110 m and 5 m/s, a sweep rate of four per wavelength of travel, and a linear 1 W Wi-Fi amplifier for a steady 0.1 to
+  0.25 W. The amplifier makes 2.3 to 2.8 W of heat whatever it sends and put its junction at 186 C in the stack against a limit
+  of 170; antennas of 14 dBi give 8 dB of image where the I/Q receivers that had been argued over gave 3; the sweep rate an
+  image needs was 243 Hz, not 386. His flying site, open fields, came along too: ours is among houses, and Wi-Fi in 240 of
+  the sweep's 265 MHz had no number. The author's own regrets in the write-ups are the best list of what to question, and two
+  of his four had been repeated. Keep a table in the plan, one row a choice: the reference's, ours, the reason on record. An
+  empty last cell is a task. (DroneSAR, review of 2026-12-24; computed, nothing built)
 
 ## Reading every data sheet
 
@@ -123,6 +133,13 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   board outvote the eval table.** The ADL5380's ENBL is active low by its pin table and its description ("grounded
   or left open, the part is fully enabled"); its evaluation-board table says the device is active "when connected
   to VS". Rev A grounded it and worked. Tied to the supply as first drawn, the demodulator would have been half off. (CostasLink-FMC, 2026-11-25)
+- **A data sheet whose pages are pictures answers no text search: look at its pages before writing "not given".** `pdftotext`
+  returns nothing from an oscillator's data sheet (YXC YSO110TR), and the notes said "no phase noise in it". Page 1, rendered
+  and read, gave what the loop model needed: jitter 0.7 ps at most from 12 kHz to 20 MHz (-149 dBc/Hz if flat, 6 dB worse
+  than had been assumed), 12 mA where the model had 5, and a duty cycle of 45 to 55 % that sets the synthesizer's lock window.
+  The same review found an amplifier's current against power, also "not given", in its plot of efficiency against power. For
+  each "not in the data sheet", say what was searched and how: the text, the tables, or the curves by eye.
+  (DroneSAR-C, review of 2026-12-24)
 
 ## Parts the board plugs into
 
@@ -174,6 +191,16 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   5.8 GHz video on a radar flight, the recorder's Wi-Fi on 2.4 GHz or off, the autopilot flies the line. Check
   control, telemetry, video, Wi-Fi, remote ID and their harmonics the same way for any payload that receives.
   (DroneSAR, planning, 2026-12-23; from the band plans as remembered, nothing measured.)
+- **In a band shared with Wi-Fi, put a number on the other users before choosing where to fly.** A burst of power P at the
+  receive jack, on while an FMCW sweep crosses its channel, multiplies that sweep's noise by 1 + w P / (N0 B), B the whole
+  sweep and w the window's weight there; the channel's width cancels. For 265 MHz at 5.8 GHz from 110 m, with published duty
+  factors and an airborne measurement as the check, the image's noise rises 2 to 7 dB over a suburb, up to 13 dB over a
+  campus with outdoor access points, and 0.2 dB over open country. Antenna gain raises the echoes and leaves a field of
+  emitters where it was. Two more points from the same review. The part of the band offered as a refuge (5650 to 5725 MHz) is
+  where access points must vacate for radar, and a 1 ms chirp is inside their test waveform: it is the worst place. And cutting
+  a burst out of a sweep works only behind a real anti-alias filter: with one pole a fold was 14 dB down and the cut cost 16
+  to 18 dB, with four poles 0.5 to 2.3 dB. A listen-only flight measures all of it and transmits nothing.
+  (DroneSAR, review of 2026-12-24; a model from the literature, nothing measured)
 - **Never route flight-critical wiring through a payload board.** Read a GNSS receiver on a port the autopilot doesn't
   use. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
   - A u-blox receiver's per-port message rates and its I2C port's 1.5 s timeout mean the payload can't disturb the

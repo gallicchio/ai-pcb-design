@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 88 | 33 KB (~8k tokens) | 2026-12-24 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 89 | 34 KB (~9k tokens) | 2026-12-24 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 50 | 22 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -122,10 +122,11 @@ the evidence and how to check it.
 - A PDN model that finds each pad's ground via by distance hides island ground pads
 - Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net
 
-**[Thermal models](circuit-and-system.md#thermal-models)** (2 rules, newest 2026-12-23)
+**[Thermal models](circuit-and-system.md#thermal-models)** (3 rules, newest 2026-12-24)
 
 - Take a thermal model's copper from the routed board, not from fixed tables
 - Hold a thermal model to the maker's figure for the maker's own board before believing it for yours
+- Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies
 
 **[Second-opinion SI/PI checker: kisi (not yet tried)](circuit-and-system.md#second-opinion-sipi-checker-kisi-not-yet-tried)** (11 rules, newest 2026-12-01)
 

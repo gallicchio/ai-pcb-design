@@ -147,10 +147,35 @@
   the baseband's high-pass filters, there to stop the transmitter's leakage, take 89 dB off it. A switch chopping the sample at some
   500 kHz moves it into the middle of the echoes' band. Read the switch's settling time: two of the three candidates took over 1 us.
   (DroneSAR-C, 2026-12-23, computed)
-- **In a homodyne radar, more transmitted power can buy only more noise.** The leakage carries the oscillator's phase noise, and the mixer
-  cancels it by 4 sin^2(pi f tau) only, tau being the leakage's delay. At 28 dBm, 50 dB of isolation and -117 dBc/Hz at 1 MHz the floor
-  rises 1.6 dB at 3 ns and 7.9 dB at 10 ns. Compute it before choosing the amplifier, and keep antenna leads short.
-  (DroneSAR-C, 2026-12-23, computed)
+- **In a homodyne radar, more transmitted power can buy only more noise, so the isolation to ask for follows the power.** The
+  leakage raises the noise twice over. It carries the oscillator's phase noise, which the mixer cancels by 4 sin^2(pi f tau)
+  only, tau being the leakage's delay. And the mixer is noisier beside a strong signal, which its headline figure does not
+  say (ADL5380, figure 40: 15.5 dB up to -17 dBm at its input, 18.9 dB at -5 dBm). With 50 dB between the antennas, 5 ns and
+  -115 dBc/Hz at 1 MHz, a receiver of 2.9 dB becomes 4.6, 6.3 and 8.8 dB at 20, 24 and 28 dBm: the last 4 dB of power buy
+  1.5 dB of image. Ask for isolation of the power in dBm plus 32 dB, not a flat figure; keep antenna leads short; print the
+  noise figure against power before writing that power is or is not the limit. The noise that counts is 0.3 to 3 MHz from the
+  carrier, so put the fractional modulator's own noise in the loop model: -128 dBc/Hz at 3 MHz (third order, 100 MHz
+  comparison), the largest part there, and left out of the first model.
+  (DroneSAR-C, 2026-12-23 and the review of 2026-12-24, computed)
+- **A fractional-N sweep that crosses integer boundaries draws lines at one Doppler frequency, and the start frequency chooses
+  which.** Near each boundary the fraction's spur passes through the loop's band for a few microseconds. Beside an echo that
+  is nothing (-77 dBc for -40 dBc assumed in band). On the leakage it is 14 dB under one sweep's noise but the same in every
+  sweep, so a pass of some thousands of sweeps lifts it 20 dB over the image's noise, at the frequency set by the phase the
+  fraction gathers from one trigger to the next. Make that sum a whole number and the lines fall at zero Doppler, where
+  subtracting the mean sweep removes them with the leakage: for 5655 to 5920 MHz, a 100 MHz comparison and 1.1 ms between
+  triggers, a start of 5654.2160 MHz and not 5655.0000. Trigger from the synthesizer's own clock or the sum does not hold.
+  The other cures: a comparison frequency that leaves fewer boundaries in the sweep, and a narrower loop, which must still
+  settle in the gap (a fifth of the width did not). (DroneSAR-C `sim/boundary_spurs.py`, 2026-12-24; simulated with an assumed
+  spur level, to be measured)
+- **LMX2491: five things its register map settles before any firmware is written.** (1) MUXout, TRIG1, TRIG2 and MOD wake
+  tri-stated and the part wakes powered down, so nothing reads back until R2 and the pin's own register (R39) are written:
+  "read a register first" is no bring-up step, and the host's inputs want pull-downs. (2) A ramp segment has 65,536 steps at
+  most: 1 ms at 100 MHz needs the delay bit (a step every second cycle), and the increment rounds, 264.9426 MHz for 265
+  asked. (3) The way back is a ramp too: a jump undershot the start by 16 MHz, out of the band, and 30 us did not (loop
+  model). (4) The doubler wants a 50 % clock; an oscillator of 45 to 55 % moves every second edge by up to 1 ns, so the lock
+  detector takes its wide window. (5) Lock is a pin, not an interlock: gate the amplifier's enable with it in logic. And
+  write every register: the reset values in the map and in the field descriptions do not all agree.
+  (DroneSAR-C, a review against SNAS711A, 2026-12-24; read and computed, not tried on a part)
 - **A modulator's carrier leaks out as soon as its chain is switched on, before any signal.** -35 dBm at 1.9 GHz (ADL5385, unadjusted) and 35 dB of gain after it put
   0 dBm on the transmit jack; with 40 to 60 dB between the antennas that is as strong as the weakest pulse being measured. In a transponder, enable the transmit
   chain after the last sample of the received pulse, not at detection, and null the carrier with a constant in the DAC. Work out what the transmitter emits when
@@ -227,6 +252,10 @@
   rates script used the textbook form, and every coherent range was 3 dB optimistic. An
   RF-level simulation (carrier, white noise, ideal mixer, brick-wall B) settles it in ten
   lines.
+  The same factor sets what a bench reads. One output of an I/Q demodulator carries 2 kT F G, both sidebands: a bring-up
+  plan promised 324 nV/rtHz at the header as "the 2.9 dB noise figure" where 495 is right, and a healthy board would have
+  read as 6.6 dB. Its gain is into the data sheet's load as well (ADL5380: 5.8 dB into 450 ohm; 0.9 dB more nearly
+  unloaded). (DroneSAR-C, review of 2026-12-24, derived, not measured)
 - **A link that idles counts false events per hour, not errors per decision.** Noise
   carries the idle point over a threshold u σ away at Rice's rate, ν0·exp(−u²/2), with
   ν0 ≈ the filter's corner. For one false event an hour at 100 MHz, u = 7.3. A wrong

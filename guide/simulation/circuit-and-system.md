@@ -311,6 +311,14 @@ What each of these found was a fault of the board, the firmware or the bench tha
 - **Hold a thermal model to the maker's figure for the maker's own board before believing it for yours.** Model TI's evaluation board with the same code and compare
   its junction-to-air resistance with the data sheet's (29 against 30 K/W); two errors of the first version, heat fed into signal pads and
   a loss remembered instead of read, showed at once (BenchPower `sim/thermal.py`, 2026-12-23).
+- **Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies.**
+  A linear 1 W amplifier (QPA9501) was modelled at one estimated current. Its efficiency curve gives 0.35 A with nothing sent,
+  0.50 A at 100 mW and 0.66 A at 250 mW: 1.75, 2.3 and 2.8 W of heat, so the plan's "back it off for the sake of heat" was
+  wrong. The model had also blown air on both faces of a board that flies with another board 11 mm under it: 156 C became
+  186 C with air on the top face only, against a limit of 170, and a part at the top of its current range did the same by
+  itself. With the amplifier asleep the board still made 5 W and settled at 83 C in still air. Cases a model prints, each
+  with the limit it must meet: every power setting, the maker's worst current, each face with and without air, the hot part
+  off and all else on. (DroneSAR-C `sim/thermal.py`, review of 2026-12-24; a model, nothing built)
 
 ## Second-opinion SI/PI checker: kisi (not yet tried)
 

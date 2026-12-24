@@ -34,6 +34,18 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 
 ## Outside review rounds
 
+- **Before ordering a board that follows a published design, hold a review from first principles: one agent designs from the
+  requirements alone, one lists what was taken over with the reason on record.** Six agents on a drone radar's RF head, each
+  with one question and no sight of the others: a clean-sheet design, forbidden to open the repository or the published
+  design; the band's other users; the receive side; the source, transmitter and heat; the comparison with the published
+  design, choice by choice; one programmable part against its data sheet to the register bit. The clean sheet arrived at the
+  same skeleton, which is evidence no reader of the design can give, and at three figures the design had taken over
+  unexamined. The comparison found six. The data-sheet reader found no wrong pin and five rules the firmware needed. The
+  physics reviewers found two errors in what the bench was told to expect (a noise density 3.7 dB low, a gain 0.9 dB low).
+  One board change followed, two 0402 positions. Two cautions. The "blind" agent reported that it had been shown the
+  repository's AGENTS.md all the same (Claude Code, 2026-12): start such an agent in an empty directory and have it say what
+  it was shown. And check each finding before acting on it: a filter's table and one rule's wording could not be confirmed
+  in the hour, and the review's file says so. (DroneSAR, 2026-12-24)
 - **Give the order's files to a reviewer of their own, with the release folder and the data sheets and nothing of the design's
   history.** After five reviews of a board (the author's, two agents', two other models'), a sixth by a newer model split the work
   in three for agents that had seen none of it: the order's files and land patterns, the firmware against the data sheets, the

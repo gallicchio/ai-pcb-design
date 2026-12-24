@@ -218,6 +218,12 @@
   "relative_to" pin; without it every such part is a false error or, worse, a waived one. (CostasLink-FMC, 2026-11-25)
 - **Outputs that share a line with their own selects are not two drivers.** The rule allows several outputs on a
   net when each is declared released by a different select (a DAC chain's and an ADC's data-out on one MISO). (CostasLink-FMC, 2026-11-25)
+- **Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one.** Two links that choose a
+  regulator's voltage (one fitted, one not) stopped the build four times, each at a check that had never met one: the passive
+  picker had no code for 0R; the circuit model called the net that only the not-fitted part completes a one-pin net; the
+  silkscreen check found the board's title over the new pad; the release's value check divided the ordered value by the
+  asked one. The model now holds a net completed only by a not-fitted part to be an option, and the release compares by
+  difference. (DroneSAR-C, 2026-12-24; `gen/model.py` is BenchRF's, so its next user meets the same)
 
 ## Rail resistance tool
 
