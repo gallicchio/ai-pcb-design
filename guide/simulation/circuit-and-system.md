@@ -266,6 +266,10 @@ What each of these found was a fault of the board, the firmware or the bench tha
   the simulated time at each step and read it once against the data sheets.
 - **Slowing one clock in the bench to save time breaks the models that watch it.** With the converters' clock at a hundredth of its speed a PLL model with a fixed limit lost lock, and the board
   "failed". Such a limit belongs in periods of the clock, with a floor in time.
+- **A bench that stops or speeds up a block during start-up hides how that block recovers.** To save time a bench held the receiver's clock until the firmware
+  said "ready". On the board the receiver runs through the converters' training, its offset tracker follows the constant test patterns, and it then hears nothing for 6 ms. Only a second start,
+  without the shortcut, showed it. Run every start-up shortcut's scenario once more with the shortcut off, or start twice. The same run showed a time that lay after "now" taken from it unsigned: a job due in half an
+  hour ran at once, at every restart. (a private radar receiver board, 2026-12-24)
 - **Drive the net, not a name for it.** The bench pressed a button by writing to an alias made for reading, so the button was never pressed and the test waited for ever. After every press check that the
   board saw it.
 - **Take every power stage through every loss of supply:** button off, watchdog, blank FPGA, input lost and back, each with that stage on. Most runs had been made with it switched off to save time.

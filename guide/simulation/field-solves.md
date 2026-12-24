@@ -155,6 +155,9 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   0.45 mm mesh, gave 50.0). Then take the forward and backward waves from voltage and current on the line, not from
   the port, and print in every run the power on the line against the power the port reports: 0.998 to 1.000 is right.
   (a private radar receiver board, 2026-12-24)
+- **Solve every corner before writing a tolerance or a correction rule down.** An antenna's probe was to be cut to the measured depth of its guide. Six of the eight corners (depth, slot, cut) gave -12 dB
+  or better and the rule was written up; the seventh gave -9, as bad as no rule. Following 0.6 of the depth error gave -13 in all eight. The corners already solved showed it: thin guides
+  preferred the longer cut, thick ones the shorter. (a private radar antenna, 2026-12-24; simulated, nothing built)
 
 ## What the solver gets wrong
 

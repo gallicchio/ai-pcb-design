@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 89 | 34 KB (~9k tokens) | 2026-12-24 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 59 | 29 KB (~7k tokens) | 2026-12-24 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 90 | 35 KB (~9k tokens) | 2026-12-24 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 60 | 30 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -98,7 +98,7 @@ the evidence and how to check it.
 - Fit a switching node's model to a published waveform before believing its overshoot
 - Look at the gates when a simulated change lowers an overshoot
 
-**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (16 rules, newest 2026-12-24)
+**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (17 rules, newest 2026-12-24)
 
 - Generate the bench from KiCad's netlist
 - Give every rail its regulator's own rise and its own voltage
@@ -110,6 +110,7 @@ the evidence and how to check it.
 - Strip the bench's progress marks before searching the console
 - A shortened wait shortens everything
 - Slowing one clock in the bench to save time breaks the models that watch it
+- A bench that stops or speeds up a block during start-up hides how that block recovers
 - Drive the net, not a name for it
 - Take every power stage through every loss of supply
 - An I/Q path's image is set by the tolerance of its two filters, so run the Monte Carlo on the pair
@@ -168,7 +169,7 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (15 rules, newest 2026-12-24)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (16 rules, newest 2026-12-24)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -185,6 +186,7 @@ the evidence and how to check it.
 - Cut a window where the line is plain: not through an opening in the plane, and with every layer that joins its nets
 - Balance the power of every solved section: a lumped port takes in whatever copper lies in its box
 - A lumped port has a reflection of its own: solve it alone, and read the waves on the line
+- Solve every corner before writing a tolerance or a correction rule down
 
 **[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (10 rules, newest 2026-12-24)
 
