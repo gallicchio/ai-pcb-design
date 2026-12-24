@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 58 | 36 KB (~9k tokens) | 2026-12-24 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 58 | 37 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -110,5 +110,5 @@ the evidence and how to check it.
 **[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (2 rules, newest 2026-12-24)
 
 - Every host line needs a level of its own when the host is not there
-- A pull-up on a wire that a controller's pad can pull down is divided against the pad's strongest pull-down, for the controller in reset
+- A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone
 <!-- index:end -->

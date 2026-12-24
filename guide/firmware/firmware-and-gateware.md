@@ -2,6 +2,12 @@
 
 ## Firmware before ordering
 
+- **A program that somebody else wrote, for another board or another chip, is run at this board's pins before the order: "unchanged, and its
+  pins agree" is not a test.** Two debug probes were to run Raspberry Pi's debugprobe, pinned to a commit, with a check that its pin numbers
+  equal the board's. Three reviews passed that. Run on the emulated chip it could not read one bit (the rule on an RP2350's pads, under
+  "RP2350 and Pico SDK"), and it showed a level in the circuit that no test had looked at. The emulator has one processor and the program wants
+  two: a copy with one line of its FreeRTOS settings changed ran all of it but the split between the cores, and the result says so.
+  (BenchPower, 2026-12-24)
 - **A check that the data sheet leaves in doubt must not stop the rest of a self-test.** A self-test broke off when a
   synthesizer's die number did not read back through its MUX pin, the one sequence in which the data sheet's figure leaves a clock
   in doubt. On the first board the whole test would have measured nothing, with nothing wrong. Now it says that the number did not
@@ -38,6 +44,11 @@
 
 ## Host tests of firmware and gateware
 
+- **A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it.** A sweep that cuts each
+  of 1576 wires and asks whether a test notices ran for seven minutes while the emulator's source was being edited. Its workers built the
+  library again when a source was newer; the builds failed; the sweep took every exception for "the board stopped" and reported all 1576 cuts
+  noticed. Now the parent builds once and hands its workers a copy, and a failed build or a missing file is raised, not counted; a test plants
+  a build that fails. (BenchPower, 2026-12-24)
 - **A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command
   arrives.** With a load of 30 to 50 on a 32-thread machine, three full runs of 365 tests each failed one or two tests, never the
   same: a supply that rises in 1 ms, a bit that breaks within 31 us, a dip in a supply just before a command.
@@ -183,6 +194,13 @@
 
 ## RP2350 and Pico SDK
 
+- **An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it
+  never set up.** Raspberry Pi's debugprobe (commit 262f962, 2026-12) reads SWDIO back on a pin of its own, behind a buffer (`PROBE_IO_SWDI`),
+  with the PIO, and gives that pin no function: on the RP2040 of their Debug Probe that is enough. On an RP2354A the pin read 0 and no target
+  ever answered (`PADS_BANK0`, `IE` resets to 0). The cure is `gpio_init()` of that pin, in a file of the board's added to their build
+  (`CMAKE_PROJECT_<name>_INCLUDE` with a deferred `target_sources`, so that their files stay untouched). Not `pio_gpio_init()`: the program
+  also sets the PIO's direction bit of that pin, and as a PIO pin it would drive against the buffer. Found on the emulated chip at the board's
+  pins, not measured; a test builds the program without the file and asks that the session fails. (BenchPower, 2026-12-24)
 - **RP2350 and the Pico SDK (2.1.1), two traps found on the bench:**
   - `watchdog_caused_reboot()` is true after a deliberate `watchdog_reboot()` as well. A "three crashes
     in a row go to BOOTSEL" failsafe built on it sent the board to BOOTSEL after `++rst` and two

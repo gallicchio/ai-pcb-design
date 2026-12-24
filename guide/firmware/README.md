@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 85 | 43 KB (~11k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 88 | 45 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -37,8 +37,9 @@ the evidence and how to check it.
 
 ### [Firmware and gateware](firmware-and-gateware.md)
 
-**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (6 rules, newest 2026-12-24)
+**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (7 rules, newest 2026-12-24)
 
+- A program that somebody else wrote, for another board or another chip, is run at this board's pins before the order: "unchanged, and its pins agree" is not a test
 - A check that the data sheet leaves in doubt must not stop the rest of a self-test
 - Firmware is part of the design
 - A reset must clear every valid bit of a pipeline, and a test must try it at every clock
@@ -46,8 +47,9 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (22 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (23 rules, newest 2026-12-24)
 
+- A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
 - A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
 - Run the host's driver against the RTL
 - Let someone who has not seen the controller write the chips' models, and make every silence of a data sheet a parameter
@@ -77,8 +79,9 @@ the evidence and how to check it.
 - A host tool must set every option of a shared adapter it relies on
 - A protocol copied from another product copies its dead ends
 
-**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (14 rules, newest 2026-12-24)
+**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (15 rules, newest 2026-12-24)
 
+- An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
 - Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch
 - The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it

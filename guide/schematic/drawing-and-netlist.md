@@ -406,10 +406,15 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   - a load switch whose own pull-down lets go after its first "on".
   - **The rule:** for each line, write down what the tile does with the line floating, low and high, and give it the
     resistor that makes floating the safe one. A board that must work with no host is in that state all the time.
-- **A pull-up on a wire that a controller's pad can pull down is divided against the pad's strongest pull-down, for the controller in reset.**
+- **A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone.**
   An RP2350 pad has its pull-down on while the chip is in reset, blank or in its boot ROM: 36 to 113 k at 3.3 V. A 10 k pull-up on the wire
   that resets five I2C expanders left that wire at 0.78 of the supply at the worst, where the expanders read high from 0.7: 0.27 V of margin on
   a wire across the board, in exactly the states where no firmware can help. 3.4 k gives 0.91. Then look at what the faster RC changes: the
   wire's rise went from 1 ms to 0.34 ms, and two planted faults in the firmware's wait for it were no longer noticed, because the simulated
   board stepped in 0.5 ms and the real chips now answer before the firmware can ask one. The model got finer steps and the test a slower wire.
   (BenchPower, second review, 2026-12-24; from the data sheets, not measured)
+  - The same day, on a wire the review had passed: two debug probes' SWDIO had 100 k to 3.3 V and the probe's own pad behind 100 ohm. It stood
+    at 0.9 to 1.75 V at a buffer that is low under 0.8 V and high above 1.37, and not only in reset: Raspberry Pi's debugprobe leaves the pad as
+    the reset left it until a debugger first connects. 10 k now. No test had seen it, because the emulated board gave pads only to the chip whose
+    program it ran. **Give every chip on the emulated board its pads' reset state,** also those that are only looked at from outside.
+    (BenchPower, 2026-12-24; emulated, not measured)
