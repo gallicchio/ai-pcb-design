@@ -117,6 +117,7 @@ Went to: `guide/analog/accurate-analog.md` (5).
 Went to: `guide/power/power.md` (30), `guide/simulation/circuit-and-system.md` (2), `guide/placement/placement.md` (1).
 The "PCB coils" rule of those 30 moved on 2026-12-23 to `guide/power/coils-and-magnets.md`, when `power.md` outgrew its budget.
 FPGA tools and bring-up gateware moved on 2026-12-24 from `guide/firmware/firmware-and-gateware.md` to `guide/firmware/fpga-tools.md`, when the first outgrew its budget.
+RP2350 and Pico SDK moved on 2026-12-24 from `guide/firmware/firmware-and-gateware.md` to `guide/firmware/rp2350.md`, for the same reason.
 
 - Power integrity after layout (DroneChirp, 2026-11-26) → `guide/power/power.md` (12), `guide/placement/placement.md` (1), `guide/simulation/circuit-and-system.md` (1)
 

@@ -28,8 +28,9 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 89 | 47 KB (~12k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 78 | 41 KB (~10k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 19 | 14 KB (~3k tokens) | 2026-12-24 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -48,7 +49,7 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (34 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (38 rules, newest 2026-12-24)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -84,6 +85,10 @@ the evidence and how to check it.
 - A block that keeps something beside the system's time follows the time's number, not a count of its pulses, and stops with a flag when the number jumps
 - Test a LiteX part through a real register bank, by the registers' names, not by writing its signals
 - Generate the design at its real size in the same sitting as the scaled-down test
+- "It runs" is no proof that the last command was taken
+- "Nothing there" needs the counter that would have moved
+- Sweep an asynchronous command over every cycle around the event that it may meet
+- A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (7 rules, newest 2026-12-24)
 
@@ -94,24 +99,6 @@ the evidence and how to check it.
 - Press Ctrl-C at a thousand moments of a driver's query, and look at the hardware after the `finally` block
 - A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it
 - Where the firmware keeps its own files in the store the user writes to, the user's commands refuse those names, and a test tries them
-
-**[RP2350 and Pico SDK](firmware-and-gateware.md#rp2350-and-pico-sdk)** (15 rules, newest 2026-12-24)
-
-- An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
-- RP2350 and the Pico SDK (2.1.1), two traps found on the bench
-- Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch
-- The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it
-- The boot ROM runs none of your safety code
-- A failed write to something live needs an answer of its own
-- The Pico SDK's UART console blocks the loop, and its USB names are cut at 20 characters
-- Emulating an RP2350 through a watchdog reset into BOOTSEL
-- Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own
-- The Pico SDK does not wait for the STOP after an I2C address that nobody answers
-- To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP
-- After a multiplexer has switched, throw away what the ADC's queue already holds
-- Give an SPI converter's wires the controller's weakest drive that still meets its timing
-- Test every way in that the documents name, on the board as it runs
-- Open-drain on an RP2350
 
 **[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (5 rules, newest 2026-11-22)
 
@@ -171,4 +158,24 @@ the evidence and how to check it.
 
 - Gateware written for a bring-up should need the least of its host
 - An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks
+
+### [The RP2350 and the Pico SDK](rp2350.md)
+
+**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (15 rules, newest 2026-12-24)
+
+- An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
+- RP2350 and the Pico SDK (2.1.1), two traps found on the bench
+- Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch
+- The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it
+- The boot ROM runs none of your safety code
+- A failed write to something live needs an answer of its own
+- The Pico SDK's UART console blocks the loop, and its USB names are cut at 20 characters
+- Emulating an RP2350 through a watchdog reset into BOOTSEL
+- Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own
+- The Pico SDK does not wait for the STOP after an I2C address that nobody answers
+- To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP
+- After a multiplexer has switched, throw away what the ADC's queue already holds
+- Give an SPI converter's wires the controller's weakest drive that still meets its timing
+- Test every way in that the documents name, on the board as it runs
+- Open-drain on an RP2350
 <!-- index:end -->

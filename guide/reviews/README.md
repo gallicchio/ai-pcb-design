@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 21 | 42 KB (~11k tokens) | 2026-12-24 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 22 | 43 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -30,13 +30,14 @@ the evidence and how to check it.
 
 ### [Design reviews](design-reviews.md)
 
-**[Author's own review](design-reviews.md#authors-own-review)** (5 rules, newest 2026-12-24)
+**[Author's own review](design-reviews.md#authors-own-review)** (6 rules, newest 2026-12-24)
 
 - Self-critical review: End with the most likely causes of a dead-on-arrival board and what mitigates each (Lorenz P3: "If I got these back and told you t
 - Trace every path by hand before an order
 - A figure in a review comes from the data, not from memory
 - Give the author's review two fresh readers for the tables
 - Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the sheets and not your conclusions
+- Give a fresh agent the commit, the standard's text and leave to break the code: it finds what the author's tests cannot see
 
 **[Outside review rounds](design-reviews.md#outside-review-rounds)** (5 rules, newest 2026-12-24)
 

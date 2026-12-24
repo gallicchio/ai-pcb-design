@@ -47,6 +47,11 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   a bias resistor taken from the wrong frequency row; a claim that a host's reset silences the transmitter, when the arming
   bit lives in the module. Three of the eight added parts, which after routing would have meant starting the copper again. (wireless-white-rabbit, 2026-12-23.)
 
+- **Give a fresh agent the commit, the standard's text and leave to break the code: it finds what the author's tests cannot see.** The same day that an IRIG-B encoder
+  and decoder had passed five tests and a whole-design simulation, a reviewer that had seen none of the work checked the calendar over 95 million seconds with a model
+  of its own (no error), then planted faults: several passed every test (a tens digit's carry, a stamp's lowest two bits). It named ten defects, nine of them outside the
+  arithmetic: in what the PC's program concludes, in a claim about a delay, in tests that proved less than they said. All ten held up. (ECP5-white-rabbit, 2026-12-24)
+
 ## Outside review rounds
 
 - **Before the order, give one fresh reader the questions above the board: is this the right architecture, will it work

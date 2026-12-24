@@ -244,6 +244,11 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
 - **Look at the gates when a simulated change lowers an overshoot.** 1 ohm in both gates of a buck pair took the peak from 34 to 30 V, but only because the lower
   gate had risen to its threshold: the two conducted together. In the upper gate alone 1 ohm gives 33 V and 4.7 ohm 30 (the same file).
 
+- **A simulated clock rounded to whole time units is a tuning quantiser: carry the remainder.** Half a period of 125 MHz kept as a whole number of
+  femtoseconds moves in steps of 0.25 ppm, so two PLLs hunted between two steps. Over one period of the phase detector (262 us) a step is 65.5 ps, and that very
+  number stood in the notes for a day as something the real loop did. Add what the rounding leaves over to the next half period. An odd step in a noiseless
+  simulation is worth a division: the smallest unit of time, over the period, times how long the loop looks. (ECP5-white-rabbit `gateware/g2/two_nodes.cpp`, 2026-12-24)
+
 ## The whole board, run by its real gateware and firmware
 
 What each of these found was a fault of the board, the firmware or the bench that no block's own test had shown. (a private radar receiver board, 2026-12-23)

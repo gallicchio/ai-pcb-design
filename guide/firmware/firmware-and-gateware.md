@@ -223,6 +223,17 @@
   counter put its fields where the software did not read them. Give a field that software reads one fixed width, whatever the scale.
   (ECP5-white-rabbit, 2026-12-24)
 
+- **"It runs" is no proof that the last command was taken.** A tool loaded a new date into a running code generator, read the status bit "running", and said
+  done; the bit was the old load's. Ask for the state that only success gives (running and nothing waiting), and let "off" clear the state. The test's stand-in had
+  ignored the earlier load, so it could not show it. (ECP5-white-rabbit `wrfull.py irig out`, 2026-12-24)
+- **"Nothing there" needs the counter that would have moved.** A decoder that never locked was reported as "no pulses at all" with a 1 pps on the jack. Read the input's own
+  edge count before and after, and say the number and what it looks like. (the same)
+- **Sweep an asynchronous command over every cycle around the event that it may meet.** A load that crossed clocks in the very cycle in which an earlier one was carried out
+  put the new time on the old one's second: one cycle in 125 million, found by reading, then shown by a loop of 24 runs that fails on the old code. Take new values in only
+  where no event is in hand. (ECP5-white-rabbit `gateware/g6/test_irig.py`, simulated, 2026-12-24)
+- **A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point.** The White Rabbit core's calibration strobes come 96 and
+  88 ns after the frame's start delimiter, through its synchronisers; the notes had said "when the frame leaves". (ECP5-white-rabbit, 2026-12-24)
+
 ## Protocols and host tools
 
 - **A bus adapter's write must wait as long as a busy instrument does** (GPiBridge firmware 0.4.2 on
@@ -269,72 +280,6 @@
   the zeros' set and name replaced them without an error: the zeros would have been gone at the next start. Found on the simulator while
   checking whether a second program's file names could clash. The file commands now refuse the two sets in any case of letters, still list
   them, and "delete" stays, as the documented way to forget what was learned. (BenchRF, 2026-12-24)
-
-## RP2350 and Pico SDK
-
-- **An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it
-  never set up.** Raspberry Pi's debugprobe (commit 262f962, 2026-12) reads SWDIO back on a pin of its own, behind a buffer (`PROBE_IO_SWDI`),
-  with the PIO, and gives that pin no function: on the RP2040 of their Debug Probe that is enough. On an RP2354A the pin read 0 and no target
-  ever answered (`PADS_BANK0`, `IE` resets to 0). The cure is `gpio_init()` of that pin, in a file of the board's added to their build
-  (`CMAKE_PROJECT_<name>_INCLUDE` with a deferred `target_sources`, so that their files stay untouched). Not `pio_gpio_init()`: the program
-  also sets the PIO's direction bit of that pin, and as a PIO pin it would drive against the buffer. Found on the emulated chip at the board's
-  pins, not measured; a test builds the program without the file and asks that the session fails. (BenchPower, 2026-12-24)
-- **RP2350 and the Pico SDK (2.1.1), two traps found on the bench:**
-  - `watchdog_caused_reboot()` is true after a deliberate `watchdog_reboot()` as well. A "three crashes
-    in a row go to BOOTSEL" failsafe built on it sent the board to BOOTSEL after `++rst` and two
-    re-enumerations. Count crashes with `watchdog_enable_caused_reboot()`, which is a timeout of the
-    watchdog the firmware enabled (the SDK's mark in SCRATCH4).
-  - `flash_safe_execute()` refuses, returning `PICO_ERROR_NOT_PERMITTED` and writing nothing (an assert
-    only in Debug builds), unless the other core is a lockout victim. A core 1 started only on demand
-    (a capture) meant no setting was saved in any power-up that had not run one. Start core 1 at boot,
-    or build with `PICO_FLASH_ASSUME_CORE1_SAFE=1` if it never runs, and put the refusals in the status
-    command, not only on a log nobody reads.
-- **Raspberry Pi's debugprobe builds for an RP2350 of your own without a patch** (BenchPower, 2026-12-23; built, not yet
-  run). The files they offer are for an RP2040, or for a Pico 2 with other pins. Give the Pico SDK (2.3.0 or later) a
-  board header that sets `PICO_PLATFORM rp2350`, defines `RASPBERRYPI_DEBUG_PROBE`, and puts the Debug Probe's five
-  LED pins on GPIOs that go nowhere; wire SWCLK 12, SWDI 13, SWDIO 14, TX 4, RX 5. With `-DPICO_NO_PICOTOOL=1` it needs
-  no picotool; pack the .uf2 yourself. The FreeRTOS submodule needs its own Community-Supported-Ports submodule.
-- **The SDK's USB reset interface lets the PC name a GPIO as the "activity LED", and the boot ROM drives it.** On a board where every pin
-  controls something, set `PICO_STDIO_USB_RESET_BOOTSEL_FIXED_ACTIVITY_LED=1` and name no pin. (BenchRF, found by an outside reviewer, 2026-12-23)
-- **The boot ROM runs none of your safety code.** Whatever the program watches (the PC gone, heat, an unplugged board)
-  is not watched from the jump on, and there are three ways in: your command, the SDK's reset interface (`picotool
-  reboot -f -u`), and a "three hangs" failsafe. Bring them together with the linker, `--wrap=rom_reset_usb_boot_extra`,
-  and decide there what stays on. (BenchPower, found by two reviewers, 2026-12-23)
-- **A failed write to something live needs an answer of its own.** "The command failed, nothing changed" is false when
-  half of six lines did. Change the program's own picture only after the chip has been read back; if it cannot be, switch
-  that output off. And test with the bus failing at the 1st, 2nd, ... nth transfer, well again before anyone looks: a
-  chip that is dead for good hides this fault. (BenchPower, 2026-12-23)
-- **The Pico SDK's UART console blocks the loop, and its USB names are cut at 20 characters.** A 230-character status held a 1 ms loop for 20 ms at
-  115200 baud. Print to USB, and feed the UART from a buffer as its FIFO has room. For longer names define `USBD_DESC_STR_MAX`. (Pico SDK 2.1.1;
-  Hertz to Heart, 2026-12-24, on the emulated board)
-- **Emulating an RP2350 through a watchdog reset into BOOTSEL:** the ROM starts over for ever unless `PSM_WDSEL` keeps
-  its value through that reset and `BOOTRAM.WRITE_ONCE0` is cleared by it. (Read from the ROM's code, 2026-12-23)
-- **Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own.** BOOT is the flash's chip select:
-  joined, one chip reading its flash pulls the others' select. And a blank controller's pull-downs hold a RUN line
-  at half level against the chip's weak pull-up. (BenchPower, found by a reviewing agent, 2026-12-23)
-- **The Pico SDK does not wait for the STOP after an I2C address that nobody answers.** `i2c_write_timeout_us()` returns, and code that then takes the
-  pins, or turns to the next chip, cuts the STOP off. A read returns before its STOP, too, when all is well (Hertz to Heart, 2026-12-24). Wait for the controller to be idle first (Pico SDK 2.1.1; BenchPower on the emulated board, 2026-12-23).
-- **To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP.** The usual nine clocks, given
-  blindly, finish a write that the restart cut in the middle: the chip takes the ones on the open line as data. Of 64 restarts spread over one write to
-  BenchPower's expander, one lost every output that was on (emulated board, 2026-12-23).
-- **After a multiplexer has switched, throw away what the ADC's queue already holds.** Waiting for the input to settle is not enough: a converter that
-  runs freely still hands out the conversions it finished before the wait (BenchPower, 2026-12-23, simulated).
-- **Give an SPI converter's wires the controller's weakest drive that still meets its timing.** At the RP2350's
-  4 mA setting four wires to an ADS131M08 rang to 3.94 V and -1.2 V with the strongest pads (3.6 V and 10 mA allowed); at 2 mA all stay inside, with 24 ns to
-  spare (BenchPower `sim/spice/digital.py`, 2026-12-23, computed with estimated pad resistances).
-- **Test every way in that the documents name, on the board as it runs** (GPiBridge,
-  2026-11-19). The docs said `picotool reboot -f -u` reaches the board; it had never been
-  run. It needed the board's own USB IDs (`--vid 0x1209 --pid 0x0001`, picotool looks only
-  for Raspberry Pi's), and its "reboot from flash" half never worked at all: the Pico SDK
-  does it as a 100 ms `watchdog_reboot()`, and firmware that feeds the watchdog from its
-  USB poll reloads those 100 ms for ever. A watchdog fed from a busy loop defeats every
-  delayed reboot.
-- **Open-drain on an RP2350** (GPiBridge Lite): assert by enabling the pin's output,
-  release by making it an input, and set the pad's output override to LOW
-  (`gpio_set_outover(pin, GPIO_OVERRIDE_LOW)`) so no software path can ever drive the
-  line high. `gpio_init()` rewrites the pin's whole control register and clears the
-  override: set it after. A host test that checks, after every pin change, that no
-  output is on without the override makes the order a tested fact.
 
 ## Board identity, sense pins and supply watches
 

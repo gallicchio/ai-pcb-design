@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 90 | 35 KB (~9k tokens) | 2026-12-24 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 91 | 36 KB (~9k tokens) | 2026-12-24 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 60 | 30 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -79,7 +79,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (16 rules, newest 2026-12-23)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (17 rules, newest 2026-12-24)
 
 - Put the bench in the setting the firmware uses, and tune no constant on another
 - A bench that reads a clocked model at the very clock edge races it
@@ -97,6 +97,7 @@ the evidence and how to check it.
 - Short each outlet in SPICE with the copper that feeds its fuse
 - Fit a switching node's model to a published waveform before believing its overshoot
 - Look at the gates when a simulated change lowers an overshoot
+- A simulated clock rounded to whole time units is a tuning quantiser: carry the remainder
 
 **[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (17 rules, newest 2026-12-24)
 
