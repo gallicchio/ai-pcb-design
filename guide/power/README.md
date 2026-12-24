@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 3 | 4 KB (~1k tokens) | 2026-12-23 |
-| [power.md](power.md) | Power, current and heat | 83 | 45 KB (~11k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 84 | 46 KB (~12k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -127,7 +127,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (27 rules, newest 2026-12-23)
+**[Input protection and mains](power.md#input-protection-and-mains)** (28 rules, newest 2026-12-23)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -148,6 +148,7 @@ the evidence and how to check it.
 - Set a current limiter for faults, and measure the current for everything else
 - Gate a part's supply and you must also gate whatever drives its inputs
 - An interlock on a depletion-mode stage must wait for the gate, not only for the negative rail
+- And at switch-off the gate's supplies must outlive the drain
 - To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down
 - On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are
 - Buffer a cable to a separately powered board with a hot-swap I2C buffer

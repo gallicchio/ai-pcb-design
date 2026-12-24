@@ -245,6 +245,13 @@ Compact models (series L, then shunt C on the far side):
   every level sees the same network. Without the series resistors a pair opposing the other three would carry 12 to
   21 mA. An UltraScale LVDS driver has its 100 ohm internal termination on while it drives (UG571). (CostasLink-FMC, 2026-11-25)
 
+- **On an ECP5 the clamps to the bank's supply are always there on the left and right banks, and off by default on the top and bottom ones and bank 8.** Memories read through
+  those banks overshoot into nothing: `CLAMP=ON` in the pin file switches them on, and nextpnr knows it. Look the banks up before writing "the clamps take it": the first
+  draft of that sentence named the wrong banks. (Lattice FPGA-DS-02012, sysI/O; a private radar receiver board, 2026-12-23)
+- **A line simulation that marks lines without failing the build is read once.** 26 of 127 were marked "beyond the rails", and the build said that every check had passed, until a reviewer asked.
+  Give the check a limit and a list of accepted lines, each with its reason beside it. Series resistors ended most: 47 ohm even at the receiver's end of a 100 mm line took
+  0.9 V of overshoot to 0.4 with the edges as fast, where halving the drive made them twice as slow. (a private radar receiver board, Kimi K3.1 Pro's review, 2026-12-23)
+
 ## Straps and safe idle states
 
 - **Straps against an FPGA that is still configuring.** A PHY or other chip that

@@ -417,6 +417,11 @@ standards and app notes, with the arithmetic checked.
   was there, but the op amp that drives the gate had only just got its supply: 2.6 mJ in the stage, worst when the rail was
   still at -2.2 V from the last time. 1 uF on the switch's gate node (10 ms late) made it zero. Simulate switch-on from
   every state the negative rail can be left in, from the netlist, with the thresholds at both ends. (a private radar receiver board, 2026-12-23)
+- **And at switch-off the gate's supplies must outlive the drain.** One enable took away the drain switch and the gate amplifier's rails together: they were gone in
+  0.5 ms, the drain took 2 ms to empty, and the gate rose to 0 V in between. The author had simulated it, saw 0.1 mJ and passed it; a reviewing model held it against the
+  maker's bias-down order, and a slower enable (a blank FPGA, only the pull-down at work) turned out to give 12 mJ. The cure is three parts at each regulator's enable, a Schottky
+  diode from the common enable, 1 uF and 22 k, which hold it on for 8 to 25 ms while the drain switch opens at once. **Make the maker's sequence the pass or fail of the
+  simulation, not the heat in a square-law model.** (a private radar receiver board, Kimi K3.1 Pro's review, 2026-12-23)
 - **To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down.**
   The trip acts in a millisecond, the converter's loop in several: set together, a healthy load trips when its limit is
   lowered. A bench table run against the simulated board found it. (BenchPower, 2026-12-23)

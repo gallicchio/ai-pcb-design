@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 81 | 31 KB (~8k tokens) | 2026-12-23 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 84 | 32 KB (~8k tokens) | 2026-12-23 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 47 | 20 KB (~5k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
@@ -97,7 +97,7 @@ the evidence and how to check it.
 - Fit a switching node's model to a published waveform before believing its overshoot
 - Look at the gates when a simulated change lowers an overshoot
 
-**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (10 rules, newest 2026-12-23)
+**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (13 rules, newest 2026-12-23)
 
 - Generate the bench from KiCad's netlist
 - Give every rail its regulator's own rise and its own voltage
@@ -108,6 +108,9 @@ the evidence and how to check it.
 - A model that watches for overspeed complains after several short periods, not one edge
 - Strip the bench's progress marks before searching the console
 - A shortened wait shortens everything
+- Slowing one clock in the bench to save time breaks the models that watch it
+- Drive the net, not a name for it
+- Take every power stage through every loss of supply
 - An I/Q path's image is set by the tolerance of its two filters, so run the Monte Carlo on the pair
 
 **[Power integrity and DC drop models](circuit-and-system.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)

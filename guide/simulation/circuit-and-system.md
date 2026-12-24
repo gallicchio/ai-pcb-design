@@ -260,9 +260,14 @@ What each of these found was a fault of the board, the firmware or the bench tha
 - **Strip the bench's progress marks before searching the console:** one fell inside the word a test looked for.
 - **A shortened wait shortens everything.** If the bench runs the firmware's delays five times faster, the rails must still be real: print
   the simulated time at each step and read it once against the data sheets.
+- **Slowing one clock in the bench to save time breaks the models that watch it.** With the converters' clock at a hundredth of its speed a PLL model with a fixed limit lost lock, and the board
+  "failed". Such a limit belongs in periods of the clock, with a floor in time.
+- **Drive the net, not a name for it.** The bench pressed a button by writing to an alias made for reading, so the button was never pressed and the test waited for ever. After every press check that the
+  board saw it.
+- **Take every power stage through every loss of supply:** button off, watchdog, blank FPGA, input lost and back, each with that stage on. Most runs had been made with it switched off to save time.
 
 - **An I/Q path's image is set by the tolerance of its two filters, so run the Monte Carlo on the pair.** Two fifth-order filters of 2 and 5 % parts gave -35 dB
-  at half the band and -22 at its edge, -8 for the worst of 300. Then ask what the image does to the result, not whether it looks good. (a private radar receiver board, 2026-12-23)
+  at half the band and -22 at its edge, -8 for the worst of 300. Capacitors of 1 % and coils of 2 % on the same pads, a few cents, gave 10 dB. Then ask what the image does to the result, not whether it looks good. (a private radar receiver board, 2026-12-23)
 
 ## Power integrity and DC drop models
 
