@@ -240,6 +240,14 @@
   adding the state "plugged in, load switch still rising" found the pin at fault (an ADC input rated to its supply + 0.3 V;
   10 k in series limits the current and does not bring the voltage within the rating, as an outside review pointed out: the connection was removed), and showed that the bus pins of three other parts are rated to 5.5 V or more whatever their supply.
   Test such a check by giving it a known fault. (wireless-white-rabbit, 2026-12-23.)
+  **Nor may the other board's outputs take their supply from the rail this board is handed at the same connector**:
+  switching this board off in the model then switches its neighbour's drivers off with it. A radar head's check
+  passed "head unpowered" that way. Given the controller as a board on its own supply and a state "head off,
+  controller driving", it listed the four synthesizer inputs an outside review had named (rated to 0.3 V over the
+  supply; 9.6 mA through each 330 ohm) and a fifth the review had not: the amplifier's enable, whose data sheet says
+  "turn off PA enable prior to turning off VCC". Mend the check before answering the finding: it knows the netlist
+  better than the reviewer. A state that no part on the board can prevent is listed at every build as notes, beside
+  the interface rule that forbids it and the logic that keeps the rule. (DroneSAR, Kimi K3.1 Pro's review, 2026-12-24)
 - **Give the model a state for each moment of power-up: "3.3 V is up and the supplies it switches on are not yet",** and let an input with no stated limit take 1 mA
   there, not 10. Two oscillators' I2C pull-ups went to the system's 3.3 V, which rises before the oscillators' own regulators; their sheet wants the pull-ups on
   the part's own supply. The model had seven states, none of them this one, and its default of 10 mA hid the 1.5 mA in another. With the state and the lower

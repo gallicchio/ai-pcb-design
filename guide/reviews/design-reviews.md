@@ -281,6 +281,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - **What a small board costs** (Hertz to Heart, 202 parts, 2026-12-24): Kimi K3.1 Pro $5.32 in 35 minutes at high effort, and a $5 watcher
         stopped it one section short (the key's usage lags a minute or two: about $0.30 over). GPT-6.3 Astra 2,725 Copilot credits
         ($27.25) in 80 minutes at max effort: 35 findings, about 30 of them real, and all of the ones that mattered. EGGdy Currents' cost the same.
+      - **A larger RF board at max effort does not finish under $10** (DroneSAR's head, 333 parts, 2026-12-24): Kimi K3.1 Pro reached the cap after 40 minutes with
+        four findings written (three called major: each true in part, one led to a fifth case) and 5 of its 33 questions marked "not reached"; the write-up on a
+        resume cost $0.87. The key paid $14.79 for it and another board's run together: started two minutes apart on one deposit, they cannot be told apart.
       - **An empty account cuts a run off without a word in its report** (RabbitEars, 135 parts, 2026-12-24): Kimi's stopped with HTTP 402, three sections still "in progress".
         Resumed once with the order only to write up what it had, it finished for a twelfth of the first run's cost. Read the balance before starting, not only the cap. Astra took 64
         minutes and 2,730 credits for 52 findings, nearly all true; Kimi's 11 held one that was wrong and none that mattered and that Astra had missed.
@@ -368,6 +371,14 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 
 - **A review finding about an RF part's placement is a change, not a bench item.** (CostasLink rev A, 2026-10-29)
   - **Rev A:** reviewers flagged the decoupling distances before the order (REVA_CHANGES 35). They were carried as "to confirm", and the bench confirmed them.
+- **Redo a reviewer's sum before using its number: the doubt can be right where the number is wrong.** A reviewer saw
+  that a synthesizer's data sheet does not say in which clock tick a ramp's step takes effect, and that the start
+  frequencies computed to hide its boundary spurs depend on it. True. It concluded that under the other reading "no
+  exact quiet start exists": its second sum had N squared where N(N - 1) belongs. Counted cycle by cycle both readings
+  have exact starts, 0.65 of a turn of the spur's phase apart. The answer was neither number: both candidates in the
+  documents as conditional, and a function that turns the bench's measurement into the setting whichever way the part
+  counts, tested against both. Its script was in its `work/` directory, which is why the slip could be found: ask
+  every reviewer to leave its scripts. (DroneSAR, Kimi K3.1 Pro's review, 2026-12-24)
 
 ## Design review through Copilot CLI
 

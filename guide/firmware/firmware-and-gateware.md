@@ -86,6 +86,12 @@
   but has no driver", as warnings among the rest, and the bitstream would have had two dead LEDs. Give the module a
   port, and read a first synthesis for "implicitly declared" and "no driver" before the first simulation is believed.
   (DroneSAR, 2026-12-24)
+- **A task with arguments that several `always` blocks call on the same edge must be `task automatic`.** A plain task
+  has one copy of its arguments. Three monitors calling `hit(1)`, `hit(2)` and `hit(3)` at one clock edge all ran with
+  the same argument: counts of 3, 0, 0 where 1, 1, 1 were due, with no warning, and with no delay inside the task. A
+  rule monitor so written credits one rule with another's breach, or misses one. `task automatic` gives each call its
+  own. Twelve lines show it (Icarus Verilog 14.0 devel of 2026-03, `-g2005`). (DroneSAR's head models, 2026-12-24:
+  found by the agent that wrote them, repeated by the one that used them)
 - **Test the pin layer against the datasheets on a PC** (GPiBridge `test_wire.c`). Stub
   the SDK's GPIO calls and model the chips on the other side from their function
   tables. Then check, after every pin change, that no wire has two drivers and nothing

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 88 | 45 KB (~11k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 89 | 46 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -47,7 +47,7 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (23 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (24 rules, newest 2026-12-24)
 
 - A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
 - A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
@@ -55,6 +55,7 @@ the evidence and how to check it.
 - Let someone who has not seen the controller write the chips' models, and make every silence of a data sheet a parameter
 - Put the reset first in a clocked block that a behavioural model listens to
 - A path into another module's signals simulates and synthesizes to nothing
+- A task with arguments that several `always` blocks call on the same edge must be `task automatic`
 - Test the pin layer against the datasheets on a PC
 - Check the protocol with somebody else's decoder
 - When a netlist puts a new output on a pin that was unused, grep the init code for that pin

@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 56 | 22 KB (~5k tokens) | 2026-12-24 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 51 | 28 KB (~7k tokens) | 2026-12-24 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 51 | 29 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 

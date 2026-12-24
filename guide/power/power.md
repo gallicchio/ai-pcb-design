@@ -446,3 +446,10 @@ standards and app notes, with the arithmetic checked.
 - **A TVS diode's stand-off voltage is not what it lets through.** An SMF20A stands 20 V, conducts from 22 V and lets 32 V pass
   at its rated surge; behind it were a fuse good for 28 V and a converter good for 25. Write down the clamping voltage beside
   the absolute maximum of what it protects, and say which events it is for. (BenchPower, the same review, 2026-12-23)
+  **That clamping voltage belongs to the rated peak current, and a resistor before the diode changes the sum.** An
+  SMAJ26A clamps at 42.1 V at 9.5 A and breaks down at 31.9 V at most at 1 mA: 1.07 V for each ampere between. Behind
+  100 ohm a lead that rings to twice a 6S pack (50.4 V) sends 0.18 A: 32.1 V at a regulator good for 36 V, which a
+  reviewer had compared with the 42.1 V. The claim was true and unproved: it cited a distributor's listing. Put the
+  diode's own data sheet on file, write the sum where the claim stands, and mark what the sheet does not give (no
+  temperature coefficient: 6 % was taken for 85 C, 34.0 V). (DroneSAR, Kimi K3.1 Pro's review, 2026-12-24; computed,
+  not tried)
