@@ -316,3 +316,6 @@
   - A scope trace that is flat must not be zoomed into its own noise by an autoranging loop, and a DC level can be
     cancelled by the scope's offset only as far as that volts/div allows (SDS2104X Plus: +-2 V up to 100 mV/div,
     +-20 V up to 1 V/div). Read DC levels in two looks, coarse then offset, and stop zooming at a floor.
+- **Build the pretend board from the circuit's own model, not from the program that will talk to it.** Addresses, dividers, shunts and which expander bit does what come from the netlist, so a
+  wrong constant in the program shows as a wrong reading. Then give the pretend board 16 faults, one at a time (a dead rail, a jack without its termination, a clock 100 ppm off), and require
+  each to be named by the bring-up program, and the good board to pass. (ECP5-white-rabbit, 2026-12-24)

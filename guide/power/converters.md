@@ -1,0 +1,84 @@
+# Converters, regulators and current sensing
+
+Switching converters, bridges, shunts, and the regulators beside a receiver. Split from power.md on 2026-12-24.
+
+## Converters, bridges and current sensing
+
+- **Inductive loads** (coils, motors, solenoids, relays) keep their current when
+  switched off. Give each a freewheel path (an H-bridge's body diodes, or a diode across
+  a low-side-switched coil). Expect regeneration: a decelerating motor or a collapsing
+  coil returns energy through the bridge into the supply, and if the bulk capacitance
+  (with a TVS or clamp) cannot absorb it, the rail rises and kills what hangs on it
+  ("supply pumping").
+- **Switching converters:** the datasheet's layout is the layout. Keep the hot loop
+  (input capacitor, high-side and low-side switches) as small as possible, the switch
+  node small (`guide/routing/`), the feedback trace away from the inductor and the switch node, and
+  the controller's ground at a quiet point of the plane. Exposed pads get via arrays to
+  the inner planes.
+  - **Check that the loop closes on one layer.** In a generated layout every pad on a plane's net gets its via, so nothing
+    is unrouted when the switch and its input capacitors, 1.5 mm apart, meet only through vias and an inner plane.
+    BenchPower's four 60 W converters were so until the author looked at the front copper alone; a small pour closed them,
+    and `tools/check_board.py` (loops) now asks it of both ends of every converter's input. (2026-12-23)
+  - **Count the ground side's vias as carefully as the input's.** "Every pad of a plane's net gets a via" gave a 10 A
+    converter's ground pad two 0.2 mm vias, 2 A each, on a 2.8 mm2 island; four 60 W converters had one. The pad that
+    carries the whole load current back is the one whose net name draws no attention. Draw the data sheet's row of vias
+    by hand, in the chip's coordinates. (BenchPower, layout review, 2026-12-23)
+- **Current sensing:** a Kelvin (four-terminal) connection to the shunt, the two sense
+  lines routed as a pair, an RC filter at the amplifier or ADC. A low-side shunt lifts
+  the load's ground; a high-side one needs an amplifier with the common-mode range.
+  - **A router and a pour both undo a Kelvin connection, and DRC is content: plan the sense lines and check them.**
+    (BenchPower, 2026-12-23) The netlist knows only that the monitor's pin and the shunt share a net. On 22 INA226 the
+    via-in-pad rule had dropped the pin into the 12 V plane 3.6 mm from its shunt, and pours ran over sense pins. The
+    TPS55288's ISP pin stands between its output pins: in the output's pour it saw 1.3 mohm more than its 10 mohm shunt,
+    so a 5 A limit would have acted at 4.4 A.
+    - **Lay them before the router:** a track from the pin to the inner edge of the shunt's pad, where no current runs;
+      no via at the pin; a no-pour rule area where the pin stands in the pour; a via and an inner layer if it must
+      leave from the middle of one.
+    - **Check on the finished board:** from the pin follow tracks and vias, and fail where they first touch a pour or
+      plane of the net anywhere but at the shunt (`tools/check_board.py`, sense). A DC solve gives the error in mV.
+- **Gate drive:** a small gate loop (driver, gate, source, back), a gate resistor to set
+  the edge and damp ringing, the bootstrap capacitor at the driver, dead time between
+  the two switches of a half bridge.
+- **Before drawing a converter, read the maker's evaluation board (circuit, parts list, layout) and its forum.** A
+  TPS55288 supply was drawn from the data sheet alone. TI's board has gate resistors, snubber places and four vias at
+  VCC's capacitor that the sheet leaves out, and a forum thread tells of chips lost to SW2's overshoot. All of it went
+  in after the board was routed (BenchPower, 2026-12-23).
+- **Read when a converter's "output discharge" works: often only while it is enabled.** The TPS55288 empties its output (40 to
+  170 mA) with EN high and its output bit off. Firmware that dropped EN left 254 uF at 20 V on the jack for the next board: 6.7 s
+  through a 10 k bleeder. Output off first, wait until it is measured low, then EN; and size the bleeder for the case that
+  nothing else works. The simulator had set the voltage to 0 at once and hid it. (BenchPower, GPT-6.3 Astra's review, 2026-12-23)
+- **Count the regulator's own shunt and the copper after its feedback point in the drop to a connector.** The feedback was
+  taken before a 5 mohm shunt: 40 mV at 8 A, and 47 mV of copper, neither in the sum that said "4.77 V, enough for USB-C's
+  4.75": it was 4.73 V. With 0.1 % resistors in the feedback it holds, for $0.05. (BenchPower, the same review, 2026-12-23)
+
+- **Add up every capacitor on a small regulator's output and compare the sum with its maximum.** An LP5907 is stable with 0.7 to 10 uF; its
+  own 1 uF, a chip's bulk 10 uF and six 100 nF came to 11.6. Each value was right on its own sheet, and only a sum over the net sees it:
+  `ldo_caps()` in DroneSAR's `head/gen/circuit.py`. (DroneSAR-C, 2026-12-23, found in review)
+- **If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is
+  split.** An inverter for the lower switch and an RC and diode in each leg are safe only
+  while the pin has clean edges. **Let go of the pin on paper, again and again:** on each slow release an inverter and a driver of
+  different families disagreed for up to 1.05 us, and a stronger pull-down only made it shorter. Two Schmitt inverters in one
+  SN74LVC2G14, the first feeding the second and one leg, leave at least 38 ns. (Hertz to Heart,
+  2026-12-24, GPT-6.3 Astra's review; `sim/physics/bridge.py`; not built)
+- **Take the voltage of a resonant tank from ground, not across its capacitor.** A finger meets the capacitor's swing
+  plus the supply's step: 26.2 V where the check had passed 21.8. (Hertz to Heart, 2026-12-24, both reviewers)
+- **Leave the bootstrap capacitor out of the switching node's pour.** The convex hull of "every pad of SW" reached over to the capacitor and cut the converter's input pin from its own
+  input capacitor. Pour SW between the chip and the coil, give the capacitor a line of its own where the maker's layout has it (LM61460: between pins 12 and 13), and check that each input capacitor
+  meets the input pin on the front without a via. The same check found a SOT-23-5 converter turned with its switch pin away from the coil. (ECP5-white-rabbit, 2026-12-24)
+- **An INA3221 stands 26 V on its inputs, so a raw supply jack reaches it through a divider**, or it watches a rail
+  behind the converter instead. (ECP5-white-rabbit, 2026-12-24)
+- **Gate every regulator fed from 5 V with the FPGA's own 3.3 V.** One that starts first drives an unpowered FPGA's
+  pins through its loads. (ECP5-white-rabbit, 2026-12-24)
+
+## Regulators near a receiver
+
+- **A buck converter's suffix letter can decide whether it belongs near a receiver.** The plain part of one family
+  skips pulses below a peak inductor current that this board's load sat on, and dithers its frequency; its F version
+  runs at one frequency in continuous conduction at every load. Read the variant table, and compare the load with
+  the pulse-skipping threshold, before choosing. (CostasLink-FMC, 2026-11-25)
+- **Ask of every switching part what it does at light load.** Besides the pulse-skipping converter of "A buck
+  converter's suffix letter can decide whether it belongs near a receiver": a charge pump sold as "2 MHz fixed
+  frequency" that drops under 2 kHz unloaded. Near a receiver the spur's frequency matters more than its size. (CostasLink-FMC, 2026-11-25)
+- **A low-noise LDO has three figures to read before its headline one**: its input maximum (one family stops at
+  5.7 V), its own ground current (15 mA each, 41 mA at full load: four of them are a load), and its rejection at the
+  converter's frequency at the headroom it will really have. (CostasLink-FMC, 2026-11-25)

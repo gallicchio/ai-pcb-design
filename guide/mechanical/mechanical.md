@@ -278,6 +278,19 @@
   into its .scad while its STLs and its clearance check stayed a round old. (DroneChirp, 2026-12-01)
 - **Include a plugged-in cable's overmold in a housing's collision check.** A hand-turned screw head beside a
   standing USB-C would have blocked the cable. (GPiBridge rev B, 2026-11-21)
+- **A milled shell fits at the shop's default tolerance except for a few named sizes, and those are marked on the drawing.** Choose the nominal sizes so that ISO 2768-m at
+  its worst still goes into the cage and round the board. The first draft claimed that for every size, and an outside review showed that a 0.45 mm latch
+  post, the seat of a thermal pad and the board's seat cannot live with +-0.1: fifteen sizes now ask for +-0.05 or +-0.1. JLCCNC applies a tighter tolerance only where the drawing marks
+  it, and breaks every outer edge by about 0.2 mm unless told not to (its help pages, 2026-12). Compute the worst case of each fit in the script that makes the part.
+  (wireless-white-rabbit, 2026-12-24; not made yet.)
+- **Test the path in by computer, with the parts on the board, not only the finished fit.** The first draft held the board perfectly and could not be entered with the edge jack
+  soldered on. The second could, and one of its rails slid over a chip's pin 0.1 mm above the board; its check had moved the cover past a bare board.
+  (wireless-white-rabbit, 2026-12-24, found by an outside review.)
+- **A sliding part's stop is two flat faces, never the end of a slot.** A cutter leaves a slot's end round, a square tab stops 0.1 to 0.2 mm early on the radius, and whoever measures the slot
+  measures to the bottom of the curve. Put nut, washer and screw heads into the collision model too: the same cover met the jack's washer exactly where it should have met its stop.
+  (wireless-white-rabbit, 2026-12-24, found when the corrections were read again.)
+- **A sheet-metal cage has round inner corners.** A box with sharp long edges, sized to the cage's width and height, touches there first. Chamfer the long edges
+  (SFP: up to R0.65, so 0.6 x 45 degrees). (wireless-white-rabbit, 2026-12-24.)
 
 ## Bending modes under a printed cover
 

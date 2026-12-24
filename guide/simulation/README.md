@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 89 | 34 KB (~9k tokens) | 2026-12-24 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 50 | 22 KB (~6k tokens) | 2026-12-24 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 51 | 23 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -144,7 +144,7 @@ the evidence and how to check it.
 
 ### [3D field solves and S-parameter cascades](field-solves.md)
 
-**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (10 rules, newest 2026-12-23)
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (11 rules, newest 2026-12-24)
 
 - Check in the first minutes that the port is driven
 - Trace every "Unused primitive" warning to its primitive
@@ -156,6 +156,7 @@ the evidence and how to check it.
 - Each solved element becomes a library entry
 - Each solve takes 3-5 hours at 5 threads, so queue them
 - Solve a frozen copy of the board, and take a window's place from the plan, not from typed coordinates
+- On a shared computer, solve small windows of the board, two threads each, side by side
 
 **[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (7 rules, newest 2026-12-23)
 

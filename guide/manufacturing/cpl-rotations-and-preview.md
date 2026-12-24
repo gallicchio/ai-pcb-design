@@ -289,3 +289,6 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   - read each code's JLCPCB description back against the value, maker's number and package.
 
   A release builder written fresh for a new board must carry the old one's checks, not only its output files.
+- **Lay JLCPCB's drawing of every chip down by the numbers of the upload file and compare pin for pin; a correction kept per package is not enough.** The table's 180 degrees for
+  SOT-23-5, read twice in previews, was right for a regulator and a quarter turn wrong for an EEPROM in the same package, whose drawing is turned. Every board would have
+  come with a dead EEPROM. The simulation (HertzToHeart's `simulate`, ported) stopped the release. (wireless-white-rabbit, 2026-12-24.)

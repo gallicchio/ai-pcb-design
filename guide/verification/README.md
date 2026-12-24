@@ -38,8 +38,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 55 | 22 KB (~5k tokens) | 2026-12-23 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 46 | 25 KB (~6k tokens) | 2026-12-24 |
+| [gates.md](gates.md) | The gates every build runs | 56 | 22 KB (~5k tokens) | 2026-12-24 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 48 | 26 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -107,13 +107,14 @@ the evidence and how to check it.
 - Pair skew by delay,
 - The two boards' shared files and harness
 
-**[Gates that had never run](gates.md#gates-that-had-never-run)** (5 rules, newest 2026-12-01)
+**[Gates that had never run](gates.md#gates-that-had-never-run)** (6 rules, newest 2026-12-24)
 
 - A gate carried over from another project must be run once here before anyone cites it
 - A gate's default input is the released board
 - A report kept in git is evidence only for the board it was made from
 - A gate that reads a simulation's load table must read the right revision's
 - A test that wires parts into the model must use references no real part will take, and every gate must be in the one release run
+- A test that passes when its subject is missing is no test
 
 ### [Writing checks that can fail](writing-checks.md)
 
@@ -162,14 +163,16 @@ the evidence and how to check it.
 - What the second witness found
 - Check every copper pad on the PCB for a net,
 
-**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (7 rules, newest 2026-12-24)
+**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (9 rules, newest 2026-12-24)
 
 - A pin held only by resistors is a level nobody drives, so somebody must compute it
 - A rule that fails correct circuits will be switched off, so make it right
 - Run every electrical rule on every pin in every power state, and name the states
 - Test the rules with faults wired in on purpose
 - A split-supply part's ranges are across two pins
+- A parts list checked against itself passes whatever it says
 - Outputs that share a line with their own selects are not two drivers
+- A supply-state check must model what the other board drives, and the milliseconds in which this board's own supply is still rising
 - Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one
 
 **[Rail resistance tool](writing-checks.md#rail-resistance-tool)** (3 rules, newest 2026-12-23)

@@ -101,6 +101,10 @@
     turn out; `check_rotations.py` caught it on the rebuilt BOM.
 - **Check the stock of every specialised chip before committing a new revision to it, and again on the day of the
   order.** Every SOIC-20 listing of the SN75161B at JLCPCB showed 0 on the day rev B's release was made. (GPiBridge rev B, 2026-11-21)
+  An RF switch went from 26 to 1 between one evening and the next morning (BGS12WN6). Its older sibling with the same pins, pads and truth table had 31 000 (BGS12SN6), so for each thin
+  part look for a pin-for-pin twin while designing, and write it beside the part. (wireless-white-rabbit, 2026-12-24)
+- **Two filters of one series can have different land patterns.** TDK's DEA165538BT-2263 and -2236 share a body and a name but for four digits, and not their pads. Open each variant's own
+  drawing. (wireless-white-rabbit, 2026-12-24, found by an outside review.)
 - **A parts list copied from the last board is a list of candidates: query every code again
   before the new plan names it.** Eleven weeks after a board's order, three of its parts
   had no stock at JLCPCB and were oversold (DRV8874PWPR, TMAG5273A2, with the MAX30102 the
@@ -201,6 +205,11 @@
   page), exact duplicates found by hash, an older version removed only after a program has shown the newer one
   contains what matters, renamed by what they are, moved to the git-ignored `datasheets/`, and listed in a tracked
   `docs/DATASHEETS.md` with what each settled and what was removed. (CostasLink-FMC, 2026-11-25)
+- **A regulator that starts only on an I2C command cannot power the thing that sends it.** The TPS55288 buck-boost looked like one converter
+  for USB and a 24 V jack until its register map showed the output off at reset. Read the reset values, not only the features.
+  (ECP5-white-rabbit, 2026-12-24.)
+- **Read which package and grade a noise table is for.** The Si549's sheet has one phase-noise table, for the 3.2 x 5 mm part in the
+  50 ppm grade; the design had picked the 5 x 7 mm part and quoted the table as its own. (ECP5-white-rabbit, 2026-12-24.)
 
 ## Connectors and parts worth knowing
 
@@ -239,6 +248,10 @@
   drawing shows the handle carrying the moving contact onto the terminal on its own side,
   with the common in the middle: the slider toward pin 1 closes pin 1.  Still an ohmmeter
   check on the first board. (PID motor board, 2026-10-24/26)
+- **To drive a 3.3 or 5 V output from a 3.3 V FPGA, use a two-supply translator, not a plain gate on 5 V.** A 74LVC gate on 5 V wants
+  0.7 x 5 = 3.5 V for a high. An SN74LVC2T45 keeps its input side on 3.3 V while its output side sits on either; four channels in parallel are
+  5.5 ohm at worst, enough for 4.5 V into 50 ohm. With either supply at ground its outputs are high impedance, which gives software an off
+  switch. (ECP5-white-rabbit, 2026-12-24; from the data sheet, not measured.)
 
 ## Capacitor types and their limits
 

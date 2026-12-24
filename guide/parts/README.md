@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 51 | 27 KB (~7k tokens) | 2026-12-24 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 55 | 28 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -37,7 +37,7 @@ the evidence and how to check it.
 - Re-query stock on the day of the order
 - A line can run out AFTER the order is placed
 
-**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (13 rules, newest 2026-12-23)
+**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (14 rules, newest 2026-12-24)
 
 - The build re-reads every LCSC code against JLCPCB's own description
 - Basic parts where good enough
@@ -48,6 +48,7 @@ the evidence and how to check it.
 - A JLCPCB search row whose code has eleven characters and begins C99 is a catalogue placeholder, not an offer
 - "In stock" is not "free to order"
 - Check the stock of every specialised chip before committing a new revision to it, and again on the day of the order
+- Two filters of one series can have different land patterns
 - A parts list copied from the last board is a list of candidates: query every code again before the new plan names it
 - Run the parts survey before the plan names parts
 - JLCPCB stocks hinged-lid microSD sockets
@@ -69,18 +70,21 @@ the evidence and how to check it.
 - Check that an LED is not taped face down
 - "C0G" and "NP0" are one dielectric
 
-**[Data sheets](sourcing-and-choosing.md#data-sheets)** (2 rules, newest 2026-12-23)
+**[Data sheets](sourcing-and-choosing.md#data-sheets)** (4 rules, newest 2026-12-24)
 
 - Datasheets go in `datasheets/`, gitignored for copyright
 - Documents the user drops in are sorted the same day
+- A regulator that starts only on an I2C command cannot power the thing that sends it
+- Read which package and grade a noise table is for
 
-**[Connectors and parts worth knowing](sourcing-and-choosing.md#connectors-and-parts-worth-knowing)** (5 rules, newest 2026-12-23)
+**[Connectors and parts worth knowing](sourcing-and-choosing.md#connectors-and-parts-worth-knowing)** (6 rules, newest 2026-12-24)
 
 - Connectors JLCPCB stocks only in part
 - Parts to know for a teaching board
 - An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF connector
 - LCSC's PDF for an Analog Devices part may be a stub: take the maker's own
 - A slide switch's travel can be read from the data sheet's section
+- To drive a 3.3 or 5 V output from a 3.3 V FPGA, use a two-supply translator, not a plain gate on 5 V
 
 **[Capacitor types and their limits](sourcing-and-choosing.md#capacitor-types-and-their-limits)** (8 rules, newest 2026-10-24)
 

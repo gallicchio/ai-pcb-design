@@ -91,6 +91,10 @@ Running the agent's own machinery on a shared workstation.
   the placement changes under it, stop it (by its task, never by a pattern match) and start again. (DroneChirp-TXR, 2026-11-22)
 - **`cd dir && cmd & echo $! > pid` backgrounds the whole list.** `$!` is then the subshell, and the pid file is
   written before the cd. Write `cd dir; cmd & echo $! > pid`. (meteor-passive-radar, 2026-12-15)
+- **A watcher that waits for a job to end must say how it ended.** One that only waited for three routing loops to exit
+  reported "finished" when all three had crashed on a wrong folder name, and the agent announced a success it had to take back a
+  minute later. Wait for the job's own success line or its exit, and print which of the two it was.
+  (wireless-white-rabbit, 2026-12-24.)
 
 ## Long campaign jobs
 

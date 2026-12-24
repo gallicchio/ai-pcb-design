@@ -6,7 +6,8 @@ On a workstation shared by many agent sessions the same interpreters, solvers an
 
 Refused:  pkill, killall, killall5                           wherever the shell would run them: after ; && | in $( ), bash -c '...',
                                                              ssh host '...', behind sudo, nice, timeout, xargs, env, nohup, setsid
-                                                             (not pkill -P PID, -g PGID, -s SID, -F FILE: those name a handle)
+                                                             (not pkill -P PID, -g PGID, -s SID, -F FILE: those name a handle;
+                                                             nor pkill -0: a test)
           kill of what pgrep, pidof, lsof or ps | grep found kill $(pgrep ...), pgrep ... | xargs kill, P=$(pgrep ...); kill $P,
                                                              a loop over their output
           kill -9 -1 and the like                            every process of the user
@@ -254,6 +255,8 @@ def verdict(command):
     safe_vars = set(re.findall(r"(?<![\w$])([A-Za-z_]\w*)=\"?%s\"?(?=[\s;&|)]|$)" % SAFE_VALUE, text))
     for words, before in simple_commands(text):
         name, args = command_of(words)
+        if name in KILLERS and ("-0" in args or re.search(r"--signal[= ]0(?:\s|$)", " ".join(args))):
+            continue                                   # signal 0 asks whether there is such a process, and stops none
         if name == "pkill" and by_handle(args):
             continue
         if name in KILLERS:
@@ -328,6 +331,9 @@ pass    pkill -F run.pid
 refuse  pkill -P $(pgrep -f run.py)
 refuse  pkill -9 python
 refuse  pkill -u "$USER" -f 'envs/em/bin/python chain.py'
+pass    pkill -0 -f "emu/cuts.py" && echo running
+pass    killall -0 openEMS 2>/dev/null
+refuse  pkill -9 -f "emu/cuts.py"
 pass    kill 12345
 pass    kill -TERM 12345 12346
 pass    kill -9 12345 2>/dev/null

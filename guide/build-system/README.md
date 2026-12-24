@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 73 | 43 KB (~11k tokens) | 2026-12-24 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 74 | 44 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -35,7 +35,7 @@ the evidence and how to check it.
 
 ### [Generators, sources of truth and the build](generators-and-build.md)
 
-**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (11 rules, newest 2026-12-24)
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (12 rules, newest 2026-12-24)
 
 - Every generator is a step of the one build command: `grep` the build script for each script in `gen/`
 - One command makes everything
@@ -48,6 +48,7 @@ the evidence and how to check it.
 - Moving a jack moves what was behind it
 - The pcb stage reads the tiles' JSON written by the sch stage
 - The settings a shipped board was built with are the generator's defaults, or they are in a tracked file
+- After a change in a generator, compare the output with the last commit, form by form, without the identities
 
 **[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (9 rules, newest 2026-12-09)
 

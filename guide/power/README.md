@@ -35,8 +35,9 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 17 | 12 KB (~3k tokens) | 2026-12-24 |
+| [converters.md](converters.md) | Converters, regulators and current sensing | 16 | 8 KB (~2k tokens) | 2026-12-24 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 3 | 2 KB (~1k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 87 | 47 KB (~12k tokens) | 2026-12-24 |
+| [power.md](power.md) | Power, current and heat | 77 | 42 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -71,6 +72,30 @@ the evidence and how to check it.
 - A chopper's current limit is not a heat limit; a small resettable fuse in the motor's own supply is
 - A magnet free to roll must be simulated from every roll
 
+### [Converters, regulators and current sensing](converters.md)
+
+**[Converters, bridges and current sensing](converters.md#converters-bridges-and-current-sensing)** (13 rules, newest 2026-12-24)
+
+- Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
+- Switching converters: the datasheet's layout is the layout
+- Current sensing: a Kelvin (four-terminal) connection to the shunt, the two sense lines routed as a pair, an RC filter at the amplifier or ADC
+- Gate drive: a small gate loop (driver, gate, source, back), a gate resistor to set the edge and damp ringing, the bootstrap capacitor at the d
+- Before drawing a converter, read the maker's evaluation board (circuit, parts list, layout) and its forum
+- Read when a converter's "output discharge" works: often only while it is enabled
+- Count the regulator's own shunt and the copper after its feedback point in the drop to a connector
+- Add up every capacitor on a small regulator's output and compare the sum with its maximum
+- If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is split
+- Take the voltage of a resonant tank from ground, not across its capacitor
+- Leave the bootstrap capacitor out of the switching node's pour
+- An INA3221 stands 26 V on its inputs, so a raw supply jack reaches it through a divider
+- Gate every regulator fed from 5 V with the FPGA's own 3.3 V
+
+**[Regulators near a receiver](converters.md#regulators-near-a-receiver)** (3 rules, newest 2026-11-25)
+
+- A buck converter's suffix letter can decide whether it belongs near a receiver
+- Ask of every switching part what it does at light load
+- A low-noise LDO has three figures to read before its headline one
+
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
 **[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (3 rules, newest 2026-12-24)
@@ -81,7 +106,7 @@ the evidence and how to check it.
 
 ### [Power, current and heat](power.md)
 
-**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (11 rules, newest 2026-12-23)
+**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (12 rules, newest 2026-12-24)
 
 - Power: Distribute it in pours or wide traces
 - DC resistance of high-current paths
@@ -94,8 +119,9 @@ the evidence and how to check it.
 - A net that carries a rail's current is a power net, whatever it's called
 - Size a rail's trunk by the rail's total current,
 - Check the short nets between two parts, not only the rails
+- Solve the supply drops on the planned board, before the router
 
-**[Rail current budgets](power.md#rail-current-budgets)** (9 rules, newest 2026-12-23)
+**[Rail current budgets](power.md#rail-current-budgets)** (11 rules, newest 2026-12-24)
 
 - Budget a rail in the board's worst state, not its working one
 - A part's maximum supply against the rail's tolerance, not its nominal
@@ -106,6 +132,8 @@ the evidence and how to check it.
 - An ESD array's supply pin on a rail lets a live board feed a dead one
 - An MMIC's supply minimum can sit above a "5 V" LDO
 - Set a power-good threshold at the tolerance corners, not at the nominal
+- A rail with a window at a connector is set above its nominal, and the step is simulated before the inductor is chosen
+- An output that is fed through a coil is a supply pin: check its voltage at the pin
 
 **[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (8 rules, newest 2026-12-23)
 
@@ -117,25 +145,6 @@ the evidence and how to check it.
 - Late power fixes must not disturb other nets' copper
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
-
-**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (10 rules, newest 2026-12-24)
-
-- Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
-- Switching converters: the datasheet's layout is the layout
-- Current sensing: a Kelvin (four-terminal) connection to the shunt, the two sense lines routed as a pair, an RC filter at the amplifier or ADC
-- Gate drive: a small gate loop (driver, gate, source, back), a gate resistor to set the edge and damp ringing, the bootstrap capacitor at the d
-- Before drawing a converter, read the maker's evaluation board (circuit, parts list, layout) and its forum
-- Read when a converter's "output discharge" works: often only while it is enabled
-- Count the regulator's own shunt and the copper after its feedback point in the drop to a connector
-- Add up every capacitor on a small regulator's output and compare the sum with its maximum
-- If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is split
-- Take the voltage of a resonant tank from ground, not across its capacitor
-
-**[Regulators near a receiver](power.md#regulators-near-a-receiver)** (3 rules, newest 2026-11-25)
-
-- A buck converter's suffix letter can decide whether it belongs near a receiver
-- Ask of every switching part what it does at light load
-- A low-noise LDO has three figures to read before its headline one
 
 **[Linear drivers, loops and heaters](power.md#linear-drivers-loops-and-heaters)** (5 rules, newest 2026-11-26)
 

@@ -66,6 +66,11 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   - A third party's copy is confirmed against the fab's order page before the order.
   - A layer for the supplies and a ground beside every signal layer: F / GND / signals / GND / supplies / signals /
     GND / B. The router keeps its four signal layers and gets them to itself.
+- **JLCPCB's stack-ups for any layer count and thickness can be read from the public query behind its impedance page:** it
+  takes the layer count, the thickness and the copper weights, and answers with each stack's name and its layers
+  (`stencilLayer`, `stencilPly`, `cuprumThickness`, `insideCuprumThickness`). Six layers at 1.0 mm come with 0.21 mm of glass
+  under the top (JLC06101H-7628A) or 0.10 mm (JLC06101H-3313): a 50 ohm line of 0.32 mm or a much thinner one, so choose
+  before placing the 5 GHz parts. (wireless-white-rabbit, 2026-12-23.)
 
 ## Pours and plane nets
 
@@ -192,6 +197,13 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   pad in the field. Look at a plot of the plane: DRC shows only the stranded pad. (BenchPower, 2026-12-23)
 - **After routing, join every piece of the ground pour that no via or plated pad reaches,** by a search for a free place in
   each piece of the filled board, then fill again (`join_islands` in BenchPower's `gen/board.py`, 2026-12-23).
+- **After routing, count the pieces of each supply pour, and keep the router off the supply layers.** On a six-layer
+  11 mm wide radio the router was let onto the two layers that held the 3.3 V and 3.0 V pours, at a higher cost. It used
+  them, and its tracks cut the 3.0 V pour into four islands; KiCad reports that only as "missing connection, zone to zone"
+  among the ordinary open connections. Putting both supplies on one layer without signals, as two interlocking shapes, and
+  giving the router the other inner layer cured it. Then rows of the board's own ground stitching vias cut the
+  narrow supply strips through, so mark the strips as no-stitching areas. A script that prints every filled
+  outline's box and area finds both in a second. (wireless-white-rabbit, 2026-12-23.)
 
 ## Fine-pitch fan-out
 
@@ -450,3 +462,7 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   pins only where the gateware clocks from them). In the schematic, mirror the connector's symbol if that puts each
   row's pins on the side of the blocks they wire to; among maps equal on the board, take the one that draws without
   crossings.
+- **Two or three nets the router leaves open round one chip are an order of pins, not a lack of room.** Round an
+  RTL8211F the last three failed at every width; written out, the pins stood as 26, 25, 24, 23 and their resistors as
+  26, 23, 24, 25. Two short links on the inner layer and one straight line closed all of them, and a crystal's two
+  lines went either side of the capacitor that stood between them. (ECP5-white-rabbit, 2026-12-24)

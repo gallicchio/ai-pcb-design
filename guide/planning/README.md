@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 33 | 20 KB (~5k tokens) | 2026-12-24 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 35 | 21 KB (~5k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -54,11 +54,13 @@ the evidence and how to check it.
 - Rate each idea by the hours a person must spend at the bench to make it work, beside its cost and its odds
 - When a design follows a published one, mark every number and part class that came from it, and ask of each what the requirement alone would have chosen
 
-**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (4 rules, newest 2026-12-24)
+**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (6 rules, newest 2026-12-24)
 
 - Read the data sheet of every chosen part before designing its block, and expect it to change the choice
 - A part remembered is a part not read
 - A pin table and an evaluation-board table can disagree; the pin table, the theory of operation and a built board outvote the eval table
+- Look for a data sheet in the sibling boards' folders before the web, and search their logs for the part
+- Before the schematic, put the driver's output table beside the receiver's input table for every pair of parts, in a script
 - A data sheet whose pages are pictures answers no text search: look at its pages before writing "not given"
 
 **[Parts the board plugs into](before-the-schematic.md#parts-the-board-plugs-into)** (1 rule, newest 2026-10-24)

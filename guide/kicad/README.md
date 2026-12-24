@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 77 | 40 KB (~10k tokens) | 2026-12-24 |
+| [kicad.md](kicad.md) | KiCad 10 | 80 | 41 KB (~10k tokens) | 2026-12-24 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -86,7 +86,7 @@ the evidence and how to check it.
 - Same-net vias whose pads touch keep their pads on every layer
 - KiCad removes a pour's islands only on a fill made after the connectivity knows the zone's fill
 
-**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (17 rules, newest 2026-12-23)
+**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (20 rules, newest 2026-12-24)
 
 - KiCad renames copper that touches another net's, and then its DRC finds no short
 - A ground-piece search must not walk through a zone object
@@ -105,6 +105,9 @@ the evidence and how to check it.
 - KiCad's solder-mask bridge check finds only openings that overlap
 - DRC slows with the square of the pieces on Edge.Cuts
 - DRC cannot see copper that shorts a net-tie coil to itself
+- Run KiCad's own rule check on the parts alone, before any track
+- Schematic parity reports every unconnected pin of a part drawn in units
+- "Copper sliver" has no position in the JSON, and two pours of one net that touch make one at each end of the seam
 
 **[Schematic, symbols and ERC](kicad.md#schematic-symbols-and-erc)** (12 rules, newest 2026-12-01)
 

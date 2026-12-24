@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 30 | 18 KB (~4k tokens) | 2026-12-24 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 31 | 18 KB (~5k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -34,13 +34,14 @@ the evidence and how to check it.
 
 ### [Background jobs, long campaigns and several agents](jobs-and-sessions.md)
 
-**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (5 rules, newest 2026-12-24)
+**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (6 rules, newest 2026-12-24)
 
 - Never stop a process by a name or a pattern: no `pkill`, no `killall`, no `kill $(pgrep ...)`, no `pgrep ... | xargs kill`. Stop only what you started, by the handle y...
 - Your own background processes: never find them by a pattern your command contains
 - Several solves at once, each with its solver's own PID recorded
 - Stop the long jobs that a floorplan change makes stale
 - `cd dir && cmd & echo $! > pid` backgrounds the whole list
+- A watcher that waits for a job to end must say how it ended
 
 **[Long campaign jobs](jobs-and-sessions.md#long-campaign-jobs)** (5 rules, newest 2026-12-09)
 

@@ -33,7 +33,7 @@ Rules a reader of this topic needs that are filed under another one.
 - The 50 Ω copper is laid first and never moved, so check it before the routing finishes: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
 - A termination node carries the signal; route it as part of the RF chain: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#edge-rates-lines-and-impedance)
 - Every check rev A had asked whether things were connected and correctly sized; none asked what they did together: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
-- A buck converter's suffix letter can decide whether it belongs near a receiver: [power/power.md](../power/power.md#regulators-near-a-receiver)
+- A buck converter's suffix letter can decide whether it belongs near a receiver: [power/converters.md](../power/converters.md#regulators-near-a-receiver)
 - JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)
 - The as-laid chain's shortfall, localised by sections: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
 - A simulation fed a measurement by hand goes stale at the next route: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 41 KB (~10k tokens) | 2026-12-24 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 69 | 37 KB (~9k tokens) | 2026-12-24 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 73 | 39 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -138,7 +138,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters, antennas and low-latency links](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (16 rules, newest 2026-12-23)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (17 rules, newest 2026-12-24)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -156,6 +156,7 @@ the evidence and how to check it.
 - Size a jack's blocking capacitor for the charge it passes when DC is plugged in live, not only for its corner
 - An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC
 - Ask of every RF pin what it sees at DC, and check it with a script
+- Solve the copper as laid before ordering a radio board, even where every match was computed
 
 **[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (10 rules, newest 2026-12-22)
 
@@ -170,7 +171,7 @@ the evidence and how to check it.
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
-**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (11 rules, newest 2026-12-24)
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (12 rules, newest 2026-12-24)
 
 - A synthesizer's stated output power belongs to its stated load
 - A synthesizer loop filter for two bands at once
@@ -183,6 +184,7 @@ the evidence and how to check it.
 - Before spending cells on a splitter, look for the output the chip already has
 - Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it
 - An unused differential output of a synthesizer is tied to its supply
+- Before fixing the line rate of a one-bit pattern that serves as an RF source, find where every copy of its spectrum falls against the filters' real passbands
 
 **[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (7 rules, newest 2026-12-23)
 
@@ -194,7 +196,7 @@ the evidence and how to check it.
 - An antenna's outline is a loop
 - RF over a twisted pair
 
-**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (25 rules, newest 2026-12-24)
+**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (27 rules, newest 2026-12-24)
 
 - Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's sampling included
 - The decision SNR of a zero-IF arm is P / (kTF B), B its baseband noise bandwidth
@@ -218,6 +220,8 @@ the evidence and how to check it.
 - A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector
 - A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies
 - Two-way time transfer cancels only what is reciprocal
+- A path shared by the transmitter and the local oscillator does not cancel in two-way time transfer
+- Slots taken in turn and simply subtracted are wrong by v x spacing / 2c
 - A limiting receiver needs a separate signal that says "there is a pulse"
 - Let a pulse detector's threshold follow the pulse's own peak
 - A log detector's output may fall only as fast as its load pulls it

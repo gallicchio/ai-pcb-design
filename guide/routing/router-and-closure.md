@@ -320,6 +320,12 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   Where the new stack changes the top dielectric, see "More layers isn't a free fix on an RF board". (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
   - Fill the new ground layers only where they're needed: whole-board fills made the cold end a fin and broke the
     heater budget.
+- **On a crowded board, let the open router lay the filtered supply branches last, then lift and relay only the nets still open, and let
+  KiCad decide which run to keep.** KiCadRoutingTools gave a different answer at each run. With the wide filtered supplies first it left several
+  signals open; with small loops, then signals, then those supplies, it left one to three. A loop that lifts only the open nets (and the ones
+  open the round before) closed them in two rounds of a minute or two. Its own count of open pairs misses a pour that its vias have cut
+  in two, so a run it called finished still had a break in the 3.3 V. Forbid vias in the pour's narrow places first.
+  (wireless-white-rabbit, 2026-12-24.)
 
 ## Trials, reworks and diagnosis
 

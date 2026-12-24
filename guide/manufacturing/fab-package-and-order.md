@@ -73,6 +73,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **A library footprint can be right in copper and wrong in paste.** KiCad's Samtec FMC footprint matches the
   drawing but has pad-sized paste apertures; Samtec asks for larger ones so the solder charge touches paste.
   Check the paste layer of every connector with solder charges or balls against the maker's stencil drawing. (CostasLink-FMC, 2026-11-25)
+- **A part marked do-not-fit still has paste in KiCad 10's gerbers.** 32 LED lands meant for a hand and an iron would have come back
+  with solder humps. Plot the paste from a copy of the board with those openings removed, and give the variant that fits them its own gerbers.
+  (EGGdy Currents, outside review, 2026-12-24, `without_paste` in `mfg/make_release.py`)
 - **No paste on the lands of a part that goes on by hand after the oven.** An end-launch SMA jack's five lands carried paste, 120
   lands a board. Reflowed with no part on it, the paste stands as a dome on each land, on an edge that must enter the jack's 1.73 mm
   slot at up to 1.70 mm of board. Take the paste layer off those pads in the footprint; copper and mask stay. Found in a review of
@@ -83,10 +86,6 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   paste. The remark now says "every plated hole of 0.20 and 0.25 mm, 3,483", and the order's notes say to look for the centre pads'
   holes among the filled ones in the production file. By eye: lay the paste layer on the drill file. Found in the same review.
   (BenchRF, 2026-12-24)
-
-- **A part marked do-not-fit still has paste in KiCad 10's gerbers.** 32 LED lands meant for a hand and an iron would have come back
-  with solder humps. Plot the paste from a copy of the board with those openings removed, and give the variant that fits them its own gerbers.
-  (EGGdy Currents, outside review, 2026-12-24, `without_paste` in `mfg/make_release.py`)
 
 ## Panels and two-sided assembly
 
@@ -106,6 +105,11 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **Make the whole order package while the board is on hold, under names that cannot be uploaded by mistake.** While a hold file stands, the release script writes to
   `mfg/draft/`, puts DRAFT_DO_NOT_ORDER in every file name and heads the notes with the reason. Rotations, stock and cost were then settled before the last blocker
   was, and four faults came out of it. (the same board)
+- **A small plug-in board with parts on both sides and gold contacts has to be ordered as a panel, and the panel decides whether it can be bevelled.** JLCPCB assembles both
+  sides only from 70 x 70 mm, bevels only a piece of 50 mm or more, and cannot bevel contacts that stand inside a V-cut panel. Put the contacts of all boards on one
+  open outer edge, rails on the other three, mouse bites where no pad is within 1 mm. Two boards on a panel make the smallest assembled order four. The
+  board file can be copied at text level (KiCad 10 names nets by string), so nothing is filled or routed again: `wireless-white-rabbit/gen/panel.py`.
+  (wireless-white-rabbit, 2026-12-24; not ordered yet.)
 
 ## Through-hole and hand-soldered parts
 
@@ -369,6 +373,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     `_cpl.csv` beside `_cpl_jlc_corrected.csv` (GPSDO, Icepi) or `_cpl_native.csv` (ECP5)
     did not. Every board of the time was renamed to it; a plugin's `CPL-<board>.csv`
     (SyzygyRadioDrivers) is renamed after each run.
+- **Rehearse the release while the board is still being routed.** Give the release script a switch that takes the unrouted board, skips the rule check and writes to a
+  scratch folder. Codes, stock, footprints, rotations, notes and cost need no tracks. The rehearsal found two crashes in the script and two parts with no
+  rotation, hours before they could have held up the order. (ECP5-white-rabbit, 2026-12-24)
 
 ## Fab review
 

@@ -216,8 +216,17 @@
 - **A split-supply part's ranges are across two pins.** A TLV3801 or OPA2388 on +2.5 and -2.5 V has 2.5 V on its
   positive pin, under its 2.7 V minimum, and 5 V across it, inside. The model's supply rule takes a definition's
   "relative_to" pin; without it every such part is a false error or, worse, a waived one. (CostasLink-FMC, 2026-11-25)
+- **A parts list checked against itself passes whatever it says.** Compare the assembly file with the parts on the panel's own board file, both ways, and count the parts marked
+  "not fitted" there. (wireless-white-rabbit, 2026-12-24, found by an outside review.)
 - **Outputs that share a line with their own selects are not two drivers.** The rule allows several outputs on a
   net when each is declared released by a different select (a DAC chain's and an ADC's data-out on one MISO). (CostasLink-FMC, 2026-11-25)
+- **A supply-state check must model what the other board drives, and the milliseconds in which this board's own supply is
+  still rising.** The checker had states for "running", "host unpowered" and "regulator off", and passed. The host's lines
+  were typed as passive contacts, so it could not see that a hot-plugged module with a soft-start switch has its host's
+  3.3 V on its logic pins for 13 ms before its own supply arrives. Typing the contacts as outputs of the host's rail and
+  adding the state "plugged in, load switch still rising" found the pin at fault (an ADC input rated to its supply + 0.3 V;
+  10 k in series limits the current and does not bring the voltage within the rating, as an outside review pointed out: the connection was removed), and showed that the bus pins of three other parts are rated to 5.5 V or more whatever their supply.
+  Test such a check by giving it a known fault. (wireless-white-rabbit, 2026-12-23.)
 - **Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one.** Two links that choose a
   regulator's voltage (one fitted, one not) stopped the build four times, each at a check that had never met one: the passive
   picker had no code for 0R; the circuit model called the net that only the not-fitted part completes a one-pin net; the

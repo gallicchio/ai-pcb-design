@@ -257,3 +257,5 @@ Found while auditing the pod against this guide (then `CLAUDE_PCB.md`). Each was
   the one release run.** The rules' fault tests wired in a "U900"; the comparators then became U900 to U908, and all
   twelve cases failed on the clash for a day, unseen, because the release script did not run the build. A gate nobody
   runs is not a gate. (CostasLink-FMC, 2026-11-26)
+- **A test that passes when its subject is missing is no test.** "Dummy process stopped: ok" was printed because the process id was empty. Print what the test found before it acts.
+  (ECP5-white-rabbit, 2026-12-24.)

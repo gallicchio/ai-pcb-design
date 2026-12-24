@@ -40,9 +40,9 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 33 | 19 KB (~5k tokens) | 2026-12-24 |
-| [planned-copper.md](planned-copper.md) | Planned copper | 52 | 28 KB (~7k tokens) | 2026-12-24 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-23 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 61 | 40 KB (~10k tokens) | 2026-12-23 |
+| [planned-copper.md](planned-copper.md) | Planned copper | 57 | 30 KB (~8k tokens) | 2026-12-24 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 42 KB (~11k tokens) | 2026-12-24 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 64 | 42 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -114,7 +114,7 @@ the evidence and how to check it.
 - A net laid first can wall in its own sibling
 - Check the list of "critical" nets against the schematic, net by net
 
-**[Planned differential pairs](planned-copper.md#planned-differential-pairs)** (11 rules, newest 2026-12-16)
+**[Planned differential pairs](planned-copper.md#planned-differential-pairs)** (14 rules, newest 2026-12-24)
 
 - Give a differential pair's second leg a corridor wide enough for its own via beside the first leg's,
 - When a coupled pair can't be laid, rip the nearest coupled pair, lay the failed one, then relay the ripped one
@@ -127,8 +127,11 @@ the evidence and how to check it.
 - In a grid search with a minimum run between corners, make the turn and the run one move
 - Grade a soft keep-out by depth, not at a flat cost
 - Two planned pairs stacked on two inner layers make a wall no via crosses
+- Lay the long pairs by plan before the BGA's fan-out tool runs, and keep their balls out of it
+- A fly-by pair past chips whose P and N pins lie side by side needs a second layer
+- Run the design-rule check on the planned copper alone, before the router
 
-**[Supply trunks and supply-pin vias](planned-copper.md#supply-trunks-and-supply-pin-vias)** (7 rules, newest 2026-12-16)
+**[Supply trunks and supply-pin vias](planned-copper.md#supply-trunks-and-supply-pin-vias)** (9 rules, newest 2026-12-24)
 
 - Measure what the rails cost the router
 - A keep-out on one layer moves the copper to the next
@@ -137,6 +140,8 @@ the evidence and how to check it.
 - A chip in a tight column whose rail fails at the far end: look for supply pins with no via
 - Give a long rail its trunk on the supply layer before the negotiated routing, and hold it
 - A trunk's fan-out vias take the places other nets leave crowded pins by
+- Lay a BGA's small analogue supplies by plan; the maze router cannot start from a via that already stands in a ball
+- The ground vias on a grid come after the routes, and so do the ground vias beside a fast pair's change of layer
 
 **[Keep-apart halos for sensitive nets](planned-copper.md#keep-apart-halos-for-sensitive-nets)** (7 rules, newest 2026-12-10)
 
@@ -186,7 +191,7 @@ the evidence and how to check it.
 - A one-net router's goal via is taken as standing: test it before laying it
 - In a hand repair, route first the nets walled in at their pins, and the net with the big pocket last
 
-**[Closure campaigns](router-and-closure.md#closure-campaigns)** (28 rules, newest 2026-12-16)
+**[Closure campaigns](router-and-closure.md#closure-campaigns)** (29 rules, newest 2026-12-24)
 
 - A chain of closure reworks can drift off the plan it started on, so check the plan of the closing board's copper before the finish
 - A generated board's router is chaotic: build placement variants in parallel
@@ -216,6 +221,7 @@ the evidence and how to check it.
 - Check that pours aren't eating the routing layers
 - Apply a routing fix only where the failure is
 - Two more layers can beat a placement rework
+- On a crowded board, let the open router lay the filtered supply branches last, then lift and relay only the nets still open, and let KiCad decide which run to keep
 
 **[Trials, reworks and diagnosis](router-and-closure.md#trials-reworks-and-diagnosis)** (20 rules, newest 2026-12-15)
 
@@ -242,7 +248,7 @@ the evidence and how to check it.
 
 ### [Stack-up, pours, fan-out and tracks](stackup-pours-and-fanout.md)
 
-**[Stack-up, ground and layout basics](stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)** (10 rules, newest 2026-12-23)
+**[Stack-up, ground and layout basics](stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)** (11 rules, newest 2026-12-23)
 
 - Ground: Keep an unbroken ground reference under every fast signal, and ground, never a supply plane, under every RF and accurate analog si
 - Stack-up and layer assignment
@@ -254,8 +260,9 @@ the evidence and how to check it.
 - Clean traces: No zig-zags, loops or detours around a part's own pins
 - No vias in holes
 - JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable
+- JLCPCB's stack-ups for any layer count and thickness can be read from the public query behind its impedance page
 
-**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (19 rules, newest 2026-12-23)
+**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (20 rules, newest 2026-12-23)
 
 - A pour's membership test must use its outline, not its bounding box
 - Never route ground, or a rail with a plane or pour, "whole" as a net
@@ -276,6 +283,7 @@ the evidence and how to check it.
 - A post-route supply pour reaches the layer next to it, over the accurate analog lines there
 - A field of vias makes one hole of the ground planes under it
 - After routing, join every piece of the ground pour that no via or plated pad reaches,
+- After routing, count the pieces of each supply pour, and keep the router off the supply layers
 
 **[Fine-pitch fan-out](stackup-pours-and-fanout.md#fine-pitch-fan-out)** (15 rules, newest 2026-12-09)
 
@@ -312,7 +320,7 @@ the evidence and how to check it.
 - Every back-layer polyline end is a via
 - Read the jack legs' real pad radius before threading a trace between them
 
-**[Pin order, swaps and crossings](stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)** (6 rules, newest 2026-12-08)
+**[Pin order, swaps and crossings](stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)** (7 rules, newest 2026-12-24)
 
 - Check that a pair's pins face each other before laying it
 - Let the board choose the swappable pins: river routing with late assignment
@@ -320,4 +328,5 @@ the evidence and how to check it.
 - Order reversals need a layer change
 - Two side-entry headers on one side of a board always meet in reverse pin order
 - Choose a connector's free pins by routing trials, then draw the symbol to match
+- Two or three nets the router leaves open round one chip are an order of pins, not a lack of room
 <!-- index:end -->

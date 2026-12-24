@@ -261,6 +261,14 @@
   correct change that had taken the design from 120 to about 103 MHz. Twelve seeds of the old and the new source showed that it was no bad luck.
   The slow path was in untouched logic: one shared gate served a detector at the ADC's pins and a counter at the DAC's, and its net crossed the
   chip twice. Two redundant clears in the counter had made the sharing possible; without them all 24 seeds met 117.5 MHz, at 125 to 144. (a private radar receiver board, 2026-12-23)
+- **Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed.** A dummy design with one
+  of each (both transceivers, their reference inputs, every clock input with its PLL or edge clock, every DDR input and output, every pull) placed at the
+  planned balls takes minutes to place. It refused a plan that every table had allowed: one edge clock had to reach pins on both sides of an ECP5, which works only through
+  an `ECLKBRIDGECS`. Plant two faults (a clock on a pin with no clock path, a pair on two balls that are no pair) and see both refused.
+  (ECP5-white-rabbit, nextpnr, 97 of 97 pins, 2026-12-24)
+- **A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all.** Three pairs crossed at an
+  ECP5's transceiver balls; exchanged there, all lie on one layer with no via. The list lives in the pin plan, the gateware inverts exactly those lanes from it, and the schematic says it
+  beside the pins. Inverting is a bit in the transceiver for receive and one `XOR` for transmit. (ECP5-white-rabbit, 2026-12-24, simulated)
 
 ## Bring-up gateware
 
@@ -307,6 +315,8 @@
   - **To change the word:** write both ports while the latch holds, then release it. Otherwise a mixed word passes
     for about 90 us: stepping 511 to 512 passed 767.
 - **Leave the expander's pins as inputs at power-up (0xFF),** so nothing drives the part until firmware enables it. (DroneChirp-ECP5, 2026-11-26)
+- **Write an expander's output values before making its pins outputs, and look up what the value register wakes as.** The ADS7128's wakes as 0, so the ordinary order (direction,
+  then value) pulled an active-low "arm" line low and would have armed a transmitter. A pull-up does not protect against it. (wireless-white-rabbit, 2026-12-24, found by an outside review.)
 - **"Off" must not hang on the bus that may have failed.** With its expander silent, an "off" command answered with an
   error, the output stayed at 12 V, and the firmware's own table said OFF. When the write fails, pull the hardware line that
   resets every expander, before the command answers. Ask a simulated board for it: make each chip on the bus go silent and
@@ -363,3 +373,5 @@
   count in every channel, a good 0.0000 V on a live input. (ADS131M08; BenchPower, the same review, 2026-12-23)
 - **Test the write order in a host model** of the expander and the part, and check that breaking the order fails the
   test. (DroneChirp-ECP5, 2026-11-26)
+- **An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port**, not free pins: a line that must
+  rest where the board puts it goes elsewhere (data sheet, table 3.5). (ECP5-white-rabbit, 2026-12-24)

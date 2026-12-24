@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 35 | 25 KB (~6k tokens) | 2026-12-24 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 39 | 27 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -71,13 +71,17 @@ the evidence and how to check it.
 - A board that grows past its host is fine
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces
 
-**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (5 rules, newest 2026-12-01)
+**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (9 rules, newest 2026-12-24)
 
 - Enclosures: Design for a real one and check it against its drawing
 - Check every cover against the placement with a script
 - A heated zone's cover has to seal
 - Rebuild a cover's STLs after every .scad change, before any check reads them
 - Include a plugged-in cable's overmold in a housing's collision check
+- A milled shell fits at the shop's default tolerance except for a few named sizes, and those are marked on the drawing
+- Test the path in by computer, with the parts on the board, not only the finished fit
+- A sliding part's stop is two flat faces, never the end of a slot
+- A sheet-metal cage has round inner corners
 
 **[Bending modes under a printed cover](mechanical.md#bending-modes-under-a-printed-cover)** (4 rules, newest 2026-12-01)
 

@@ -133,6 +133,14 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   board outvote the eval table.** The ADL5380's ENBL is active low by its pin table and its description ("grounded
   or left open, the part is fully enabled"); its evaluation-board table says the device is active "when connected
   to VS". Rev A grounded it and worked. Tied to the supply as first drawn, the demodulator would have been half off. (CostasLink-FMC, 2026-11-25)
+- **Look for a data sheet in the sibling boards' folders before the web, and search their logs for the part.** An agent told Jason that the
+  LTC6957's sheet could not be had, after four failed downloads; three of his other projects held it, and one of their logs already
+  said that the family is in "last time buy". One `find -L ~/pcbs/*/datasheets -iname '*6957*'` and one grep would have saved the
+  search, the question and a part that cannot be bought. (ECP5-white-rabbit, 2026-12-24.)
+- **Before the schematic, put the driver's output table beside the receiver's input table for every pair of parts, in a script.** Each sheet had been read; four
+  faults sat between two sheets: Lattice's own LVPECL33 network (2.05 V typical, 1.95 at a low supply) into an MC100EP52 that wants 2.0 V; an LVDS buffer into the same part's
+  clock; a 50 ohm driver whose short-circuit current is exactly the chip's limit; a clamp that feeds an unpowered board. The script is `sim/levels.py`.
+  (ECP5-white-rabbit, 2026-12-24; computed.)
 - **A data sheet whose pages are pictures answers no text search: look at its pages before writing "not given".** `pdftotext`
   returns nothing from an oscillator's data sheet (YXC YSO110TR), and the notes said "no phase noise in it". Page 1, rendered
   and read, gave what the loop model needed: jitter 0.7 ps at most from 12 kHz to 20 MHz (-149 dBc/Hz if flat, 6 dB worse

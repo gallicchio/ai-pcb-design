@@ -34,8 +34,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 22 | 30 KB (~7k tokens) | 2026-12-24 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 37 | 33 KB (~8k tokens) | 2026-12-24 |
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 23 | 30 KB (~8k tokens) | 2026-12-24 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 39 | 34 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -66,11 +66,12 @@ the evidence and how to check it.
 - JLCPCB's LED drawings: the polarity mark decides, never the pad numbers
 - Rotation corrections read on top do not cover the back
 
-**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (3 rules, newest 2026-12-24)
+**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (4 rules, newest 2026-12-24)
 
 - Predict the corrections from JLCPCB's own drawings
 - Preview checkerboards: JLCPCB's preview shows an "unknown part" checkerboard where their library has no drawing, so those rotations cannot be read there
 - A footprint's rotation reading is not a part's: simulate every part with JLCPCB's own drawing
+- Lay JLCPCB's drawing of every chip down by the numbers of the upload file and compare pin for pin; a correction kept per package is not enough
 
 ### [The JLCPCB package and the order](fab-package-and-order.md)
 
@@ -88,17 +89,18 @@ the evidence and how to check it.
 
 - Paste: check the paste layer
 - A library footprint can be right in copper and wrong in paste
+- A part marked do-not-fit still has paste in KiCad 10's gerbers
 - No paste on the lands of a part that goes on by hand after the oven
 - Where paste is printed onto holes in a pad, the order's remark names those holes by diameter and count
-- A part marked do-not-fit still has paste in KiCad 10's gerbers
 
-**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (5 rules, newest 2026-12-23)
+**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (6 rules, newest 2026-12-24)
 
 - Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm
 - JLCPCB counts panels, not boards
 - Compare what stands off the board's edges with where the notes put the rails
 - Every sentence of the notes that describes the board comes from the board file
 - Make the whole order package while the board is on hold, under names that cannot be uploaded by mistake
+- A small plug-in board with parts on both sides and gold contacts has to be ordered as a panel, and the panel decides whether it can be bevelled
 
 **[Through-hole and hand-soldered parts](fab-package-and-order.md#through-hole-and-hand-soldered-parts)** (2 rules, newest 2026-12-22)
 
@@ -126,11 +128,12 @@ the evidence and how to check it.
 - A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged
 - A part that overhangs the outline needs a panel request in the order
 
-**[Release folder and upload files](fab-package-and-order.md#release-folder-and-upload-files)** (3 rules, newest 2026-12-23)
+**[Release folder and upload files](fab-package-and-order.md#release-folder-and-upload-files)** (4 rules, newest 2026-12-24)
 
 - Fill zones in the file you ship
 - The gerber job file states a stack-up and a finish, and a generated board states KiCad's defaults
 - Upload files: gerbers zip, BOM (one line per LCSC code), CPL (KiCad native), CPL JLC-corrected, assembly notes to paste, and a cost estimate
+- Rehearse the release while the board is still being routed
 
 **[Fab review](fab-package-and-order.md#fab-review)** (3 rules, newest 2026-11-26)
 

@@ -80,6 +80,11 @@
   - The check walks each pin's net through resistors, coils, ferrites, stubs, transformers' joined windings and filters that
     pass DC, and stops at capacitors. It lists pins that must reach nothing, and pins that must reach ground (a PIN limiter's
     return, a demodulator with ground-referenced inductors). Run it on every variant. (a private radar receiver board, 2026-12-23)
+- **Solve the copper as laid before ordering a radio board, even where every match was computed.** On paper a mixer wanted 0.8 nH a side and 0.3 pF.
+  The 4.4 mm of track between its balun and its pins already did that work, so with the parts added the solved board lost 5.5 dB, and with links and no
+  capacitor 0.2 dB. A data sheet's 0.5 pF at an amplifier's input belonged to the maker's own pads: on this board 0.3 pF is right, and 0.5 costs 0.3 to 0.7 dB at each of
+  four amplifiers. Put a port at every pin and at every part whose value may change, so that values are tried afterwards in seconds.
+  (wireless-white-rabbit, 2026-12-24; openEMS, not measured.)
 
 ## Lumped filter design and layout
 
@@ -191,6 +196,12 @@
   - **The rule:** write the loop's sign out end to end in the design notes. That means the demodulator's I/Q convention, each arm's polarity, the comparator's sense, the switch's select, every inverting stage and the oscillator's tuning slope.
   - **Check it on the bench before closing the loop:** with the loop held and the carrier on a known side of the LO, the arms' phase order (Q ahead of or behind I) gives the sign.
 - **An unused differential output of a synthesizer is tied to its supply** (MAX2871), not left open. (CostasLink-FMC, 2026-11-25)
+- **Before fixing the line rate of a one-bit pattern that serves as an RF source, find where every copy of its spectrum
+  falls against the filters' real passbands.** The pattern repeats itself about each multiple of the line rate. For a
+  5787.5 MHz carrier the nearest copy is 1.6 GHz away at 5.0 Gb/s, 425 MHz at 4.0 and 325 MHz at 3.75, where it sits
+  inside every 5 GHz ceramic filter's passband, as strong as the signal. The first version of the requirements page sent
+  to the sibling board's agent had listed 3.75 as working; a simulation of an hour later withdrew it. (wireless-white-rabbit,
+  2026-12-23; simulated, not measured.)
 
 ## Antennas, harmonics and regulation
 
@@ -358,6 +369,11 @@
   frequencies, make reflections non-reciprocal: tens to hundreds of ps indoors with horns. One antenna per
   station (a T/R switch) and one carrier in turn (TDD) cancel them exactly. Time a step by the mean of its rising
   and falling crossings: the walk with level then cancels to first order. (CostasLink-FMC, docs/TIME_TRANSFER.md)
+- **A path shared by the transmitter and the local oscillator does not cancel in two-way time transfer.** It is easy to think it does. A delay there makes
+  that station's whole clock late: the two-way half difference gets T (1 + fLO/fc) / 2, whichever side of the carrier the oscillator is on. 6 ps in one station's shared amplifiers is
+  5.9 ps of clock error at 5575 and 5787.5 MHz. Only what both stations drift alike cancels. Write the signs out for each block before promising picoseconds, and plan a thermometer
+  and a warm-one-end test. (wireless-white-rabbit, 2026-12-24; found by an outside review, checked by arithmetic, not measured.)
+- **Slots taken in turn and simply subtracted are wrong by v x spacing / 2c:** 5 ps at 30 m/s and 100 us. Interpolate both directions to one epoch. (wireless-white-rabbit, 2026-12-24.)
 - **A limiting receiver needs a separate signal that says "there is a pulse".** A limiter's output is as large on noise as
   on a signal, so samples taken after it cannot show where a pulse starts or ends. Plan a log detector and a fast
   comparator ahead of the limiter from the first block diagram; it was missing here until the schematic was complete and

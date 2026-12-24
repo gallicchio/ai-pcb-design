@@ -45,6 +45,10 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   the live board file while a build was rewriting it, so its ports came from two different boards; it was thrown away. Later the same
   window, typed in millimetres, pointed at empty copper after the tracks were reordered ("no track crosses edge x0"). Copy the board
   file first, name the copy in the run (`EM_BOARD=`), and compute the window from the net's own via. (BenchRF, 2026-12-23)
+- **On a shared computer, solve small windows of the board, two threads each, side by side.** The whole 53 x 11 mm board on ten threads crawled beside other
+  work. Six windows, one to a match, took 40 s to 3 minutes a port and did about three times the work. Keep the whole board for the question that needs it: what leaks from
+  one end to the other. And keep mesh lines a sixth of a step from each copper edge, not midway: midway falsifies a line's impedance by several ohm.
+  (wireless-white-rabbit, 2026-12-24.)
 
 ## A stable FDTD recipe
 

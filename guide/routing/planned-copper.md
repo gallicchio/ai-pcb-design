@@ -139,6 +139,14 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   the back took the rest. The repair moved a ground via into its own pad to make room. When planning pairs, keep
   stacked runs out of the gaps between chips that talk to each other. Better still, offset them, so that a via line
   stays open. (CostasLink-FMC D+2, 2026-12-16)
+- **Lay the long pairs by plan before the BGA's fan-out tool runs, and keep their balls out of it.** The fan-out tool left pairs' stubs 0.12 mm apart, under the router's
+  own 0.127 mm, so the router skipped those pairs without failing; others ended 6 mm apart. A search for each pair's middle line on a 0.2 mm grid, round every via and back-side pad, one pair
+  after the other from the outermost, laid six pairs of 70 to 100 mm in a second, where the router had failed one after 5 minutes. Read "0/0 routed" as a failure.
+  (ECP5-white-rabbit, 2026-12-24)
+- **A fly-by pair past chips whose P and N pins lie side by side needs a second layer.** On one layer the far leg has to cross the near one at every chip. Run the pair on
+  the other side of the board and bring up P's vias on one side of it and N's on the other. (ECP5-white-rabbit, a 250 MHz clock past three flip-flops, 2026-12-24)
+- **Run the design-rule check on the planned copper alone, before the router.** It found 14 faults that the router would have worked round for an hour:
+  the lane search knew the vias and not the capacitors on the back, and a clock's leg went through a capacitor's ground pad. (ECP5-white-rabbit, 2026-12-24)
 
 ## Supply trunks and supply-pin vias
 
@@ -174,6 +182,14 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   no via fitted by them. The fan-out also laid 0.3 mm stubs 0.075 mm from vias. Put a fan-out via in the pin's own
   pad where the other side allows (the vias are filled). Skip a pin whose pocket has only one via place. Keep a
   trunk out from under a fine-pitch chip's pins. Lay each stub at the width its clearance was tested at. (CostasLink-FMC D+2, 2026-12-16)
+- **Lay a BGA's small analogue supplies by plan; the maze router cannot start from a via that already stands in a
+  ball.** Five supplies of an ECP5 (2 to 6 balls each, a bead and three capacitors) failed in every edge of a 20
+  minute stage, with the inner signal layer empty between the ball rows. By hand they took one track per column on
+  that layer and no crossing: write the ball vias' coordinates out by row, give each supply a column between two rows
+  of vias, 0.15 to 0.2 mm wide, and solve the drops. (ECP5-white-rabbit, 2026-12-24)
+- **The ground vias on a grid come after the routes, and so do the ground vias beside a fast pair's change of layer.**
+  Placed with the planned copper, the grid shorted ten kept tracks, because the router's board had been without them.
+  After the routes both are a search for a free spot. (ECP5-white-rabbit, 2026-12-24)
 
 ## Keep-apart halos for sensitive nets
 

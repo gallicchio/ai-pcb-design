@@ -31,6 +31,12 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   took the firmware against the data sheets, compiled it unchanged on the host, and found that a rule the author's own test "proved"
   (no fade under 300 ms) was broken on every fade: the test measured the limit the code used, not the rule. Give them copies in a scratch
   directory, so that they cannot read the repository by accident.
+- **Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the
+  sheets and not your conclusions.** On a 129-part radio that had passed its author's own checks with no error, the review
+  found no wrong pin but eight things to act on, among them: no dead time between a power amplifier (0.8 us to fall silent) and the
+  switches that then join the receiver (0.2 us); no DC block between amplifiers and filters whose sheets say nothing of DC;
+  a bias resistor taken from the wrong frequency row; a claim that a host's reset silences the transmitter, when the arming
+  bit lives in the module. Three of the eight added parts, which after routing would have meant starting the copper again. (wireless-white-rabbit, 2026-12-23.)
 
 ## Outside review rounds
 
@@ -268,8 +274,12 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - **What a small board costs** (Hertz to Heart, 202 parts, 2026-12-24): Kimi K3.1 Pro $5.32 in 35 minutes at high effort, and a $5 watcher
         stopped it one section short (the key's usage lags a minute or two: about $0.30 over). GPT-6.3 Astra 2,725 Copilot credits
         ($27.25) in 80 minutes at max effort: 35 findings, about 30 of them real, and all of the ones that mattered. EGGdy Currents' cost the same.
+      - **An empty account cuts a run off without a word in its report** (RabbitEars, 135 parts, 2026-12-24): Kimi's stopped with HTTP 402, three sections still "in progress".
+        Resumed once with the order only to write up what it had, it finished for a twelfth of the first run's cost. Read the balance before starting, not only the cap. Astra took 64
+        minutes and 2,730 credits for 52 findings, nearly all true; Kimi's 11 held one that was wrong and none that mattered and that Astra had missed.
       - **Have the corrections read too, by a fresh reader who is not told what you believe.** On that board the first review's fix had not been
         enough, and the sweep rewritten after the second had five faults, though its author's tests all passed.
+        On RabbitEars the same day a fresh subagent took 11 minutes to find three faults in the reworked shell and a coil check that could not fail; every check of the author's had said ok.
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
     - **Install (Jason approved it):** Node from nodejs.org's Linux tarball, unpacked in
@@ -370,3 +380,7 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   remaining 61 findings against the tree with file and line evidence (about 340 k tokens each). That found the jack's
   diode and confirmed the self-test path's isolation (62 to 86 dB against the board's own 100 dB), which the
   first pass had left "not checked". (CostasLink-FMC, 2026-12-16)
+- **Give an outside reviewer a made copy, outside the repository, not a clone.** A clone carries the author's e-mail address in its history, and the chat log and the names of
+  unpublished projects go to the model's host with it. `ECP5-white-rabbit/design_reviews/make_package.py` copies the committed files, the data sheets and the build logs,
+  replaces names without moving a line, and refuses to finish if one is left. Started in a folder outside every repository, Copilot's sandbox could not write to the
+  project, its `.git` or a sibling (tested), with no entry added to `~/.copilot/settings.json`. The smallest `--max-ai-credits` is 30. (ECP5-white-rabbit, 2026-12-24.)

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 73 | 36 KB (~9k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 77 | 37 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -86,7 +86,7 @@ the evidence and how to check it.
 - Test every way in that the documents name, on the board as it runs
 - Open-drain on an RP2350
 
-**[FPGA tools and constraints](firmware-and-gateware.md#fpga-tools-and-constraints)** (10 rules, newest 2026-12-23)
+**[FPGA tools and constraints](firmware-and-gateware.md#fpga-tools-and-constraints)** (12 rules, newest 2026-12-24)
 
 - FPGA tool facts that cost hours
 - The bench PC's `PATH` hides the system's tools behind a vendor's
@@ -98,6 +98,8 @@ the evidence and how to check it.
 - A Verilog concatenation is unsigned, and makes the whole expression so
 - Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge"
 - Demand that every placement seed meets the clock, not one
+- Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed
+- A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all
 
 **[Bring-up gateware](firmware-and-gateware.md#bring-up-gateware)** (2 rules, newest 2026-11-16)
 
@@ -112,10 +114,11 @@ the evidence and how to check it.
 - A safety check that runs only between transfers is not one
 - A rail-good gate must use readings taken after the rail came back
 
-**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (19 rules, newest 2026-12-24)
+**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (21 rules, newest 2026-12-24)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
+- Write an expander's output values before making its pins outputs, and look up what the value register wakes as
 - "Off" must not hang on the bus that may have failed
 - A limit kept in a chip's register has to be looked at again
 - A read from a chip that the stop switches off can be torn: look at the stop again before believing what was read
@@ -133,4 +136,5 @@ the evidence and how to check it.
 - An over-temperature limit has to let the permitted load through
 - Check the CRC and the status word that a converter sends anyway
 - Test the write order in a host model
+- An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port
 <!-- index:end -->

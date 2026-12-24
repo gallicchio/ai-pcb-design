@@ -84,6 +84,10 @@ Boards here are generated: Python writes the KiCad files and one command rebuild
   The generator run plain placed 334 of 690 parts elsewhere. Found only because a new silkscreen step was tested
   by rebuilding the board; the test to keep: run the generator with nothing set and compare the placement with
   the shipped board's, part for part. (CostasLink-FMC, 2026-11-27)
+- **After a change in a generator, compare the output with the last commit, form by form, without the identities.** Paste was taken off a hand-soldered jack in the footprint's
+  source, everything was rebuilt, every check passed, and the board still had the paste: the library was written by a step that nobody had run. A comparison that said "nothing
+  gone, nothing new" showed it. Let the board build write its own library first. And look at the paste layer of every part that is soldered later by hand: domes of
+  solder keep an edge jack off the board. (wireless-white-rabbit, 2026-12-24.)
 
 ## One source of truth per fact
 

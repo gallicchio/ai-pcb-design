@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 13 | 34 KB (~8k tokens) | 2026-12-24 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 15 | 36 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -30,12 +30,13 @@ the evidence and how to check it.
 
 ### [Design reviews](design-reviews.md)
 
-**[Author's own review](design-reviews.md#authors-own-review)** (4 rules, newest 2026-12-24)
+**[Author's own review](design-reviews.md#authors-own-review)** (5 rules, newest 2026-12-24)
 
 - Self-critical review: End with the most likely causes of a dead-on-arrival board and what mitigates each (Lorenz P3: "If I got these back and told you t
 - Trace every path by hand before an order
 - A figure in a review comes from the data, not from memory
 - Give the author's review two fresh readers for the tables
+- Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the sheets and not your conclusions
 
 **[Outside review rounds](design-reviews.md#outside-review-rounds)** (4 rules, newest 2026-12-24)
 
@@ -48,10 +49,11 @@ the evidence and how to check it.
 
 - A review finding about an RF part's placement is a change, not a bench item
 
-**[Design review through Copilot CLI](design-reviews.md#design-review-through-copilot-cli)** (4 rules, newest 2026-12-16)
+**[Design review through Copilot CLI](design-reviews.md#design-review-through-copilot-cli)** (5 rules, newest 2026-12-24)
 
 - Which outside reviewers to run
 - Four reviewers in parallel spent a month's Copilot credits and the additional budget in 67 minutes
 - The author's review: run every gate and read its numbers
 - Check the leftover findings, not only the severe ones
+- Give an outside reviewer a made copy, outside the repository, not a clone
 <!-- index:end -->
