@@ -221,6 +221,7 @@ which are in none of these repositories.
 | job in a frozen tree | A long job in a frozen copy of the code, md5s and command kept; seeds gated by load; own process group | `DroneChirp-TXR/tools/rc3/launch.sh`, `campaign.sh` | tables | gate: every RC3 run |
 | ordered finish | 16 ordered steps, each step's board kept; `seeded.py` seeds KiCad's UUIDs | `DroneChirp-TXR/tools/rc3/finish.sh` | specific; `seeded.py` generic | gate: RC3, repeated byte for byte |
 | two repositories in step | Shared files identical, every file classed; `--diff`, `--push` | `DroneChirp-TXR/tools/parity_check.py` + manifest | tables | gate: daily, both DroneChirp boards |
+| no kill by pattern | A Claude Code hook: refuses `pkill`, `killall` and `kill` of what `pgrep` found, in sessions and sub-agents | See "Tools that live here" below | generic | written: 93 own cases, one session's 3,738 commands, a live refusal |
 
 ## Design-review machinery
 
@@ -237,6 +238,18 @@ which are in none of these repositories.
   [guide/routing/router-and-closure.md](../guide/routing/router-and-closure.md#maze-router-and-rip-up).
 
 ## Tools that live here
+
+[`tools/claude_hooks/no_kill_by_pattern.py`](claude_hooks/no_kill_by_pattern.py) is here because it belongs to no board. It is a
+Claude Code PreToolUse hook that refuses a Bash command which stops processes by a name or a pattern (`pkill`, `killall`,
+`kill $(pgrep ...)`, `pgrep ... | xargs kill`, `kill -9 -1`) and tells the agent what to do instead. Its head says what it
+refuses, what it passes, and the three lines of `settings.json` that switch it on.
+
+- **Proven by:** its own 93 cases (`--self-test`); every one of the 3,738 Bash commands of one board's session and its
+  sub-agents, read by hand where it refused (32) or where a kill passed; and a real session and a real sub-agent of
+  Claude Code 2.1.358, each refused a `pkill` (2026-12-24). No session has yet run a day with it switched on.
+- **Generic.** It reads no board. It lets through anything it cannot parse.
+
+The rule it serves: [agent-ops/jobs-and-sessions.md](../guide/agent-ops/jobs-and-sessions.md#background-jobs-and-pids).
 
 [`tools/pin_audit/`](pin_audit/README.md) is copied here because its original home is a private repository. It was
 written on 2026-11-16, after ECP5-2ADC-2DAC rev A came back with an FT2232H's supply pins on

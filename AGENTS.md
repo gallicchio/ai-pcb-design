@@ -71,6 +71,14 @@ These have each cost a dead board, a stopped order or a lost week. Each links to
 - **Bring the board up on a PC before it has power:** every bench step rehearsed against a
   simulated board. [bringup](guide/bringup/design-for-bringup.md#the-simulated-bench)
 
+## On the shared workstation
+
+- **Never stop a process by a name or a pattern (`pkill`, `killall`, `kill $(pgrep ...)`):** it
+  takes other sessions' jobs with it. Stop what you started, by the handle you kept, and put
+  that sentence into every sub-agent's brief.
+  [agent-ops](guide/agent-ops/jobs-and-sessions.md#background-jobs-and-pids). A hook refuses
+  such a command before it runs: [tools/claude_hooks](tools/claude_hooks/no_kill_by_pattern.py).
+
 ## How to take a rule
 
 Each rule records something that happened, and gives its reason, its evidence and its date so

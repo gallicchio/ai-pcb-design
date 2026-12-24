@@ -4,13 +4,61 @@ Running the agent's own machinery on a shared workstation.
 
 ## Background jobs and PIDs
 
+- **Never stop a process by a name or a pattern: no `pkill`, no `killall`, no
+  `kill $(pgrep ...)`, no `pgrep ... | xargs kill`. Stop only what you started, by the handle
+  you took when you started it** (Jason, 2026-12-24: it "comes up with Claude agents all the
+  time"). The workstation is shared: about twenty agent sessions at a time run the same
+  interpreters, the same solvers and often the same script names from other clones, and a
+  pattern cannot tell yours from theirs. Nor from yourself: Claude Code's Bash tool runs each
+  command as `bash -c '<the whole command>'`, so the pattern is in the command line of the very
+  shell that runs it.
+  - **What it has cost.** A reviewing sub-agent stopped a script of its own with `pkill -f` and
+    its interpreter's path. One field solve died in each of three sessions' queues, up to half
+    an hour into its run, and nobody knew why until the sub-agent's transcript was read
+    (BenchRF, 2026-12-24). A command that meant to stop four solves killed its own shell
+    instead, exit 144 (CostasLink-FMC, 2026-11-25), and so did one on GPiBridge rev B
+    (2026-11-21).
+  - **How often.** In one board's session and its 19 sub-agents, 32 of 3,738 Bash commands
+    stopped processes by a pattern, in 6 of the 20 transcripts, the main session's among them,
+    seven weeks after the rule below was written (BenchRF, counted on 2026-12-24 with the hook
+    named here). 14 named the board's own path or its scratch folder. 18 named a script by a
+    relative path or by its interpreter, which another clone could have been running as well;
+    one of those is known to have hit other sessions. A rule that has to be remembered is not
+    enough for this one.
+  - **The handle,** in this order:
+    1. Start anything long with the Bash tool's own background runner, and stop it with
+       TaskStop and the task's id.
+    2. Give whatever might hang its own end, `timeout 600 python3 x.py`: then there is nothing
+       to stop.
+    3. A job that must outlive the command: `python3 run.py > run.log 2>&1 & echo $! > run.pid`,
+       later `kill "$(cat run.pid)"`. The next rule has the traps of `$!`. A tool that starts
+       children gets a stop command of its own, which reads the PID file it wrote
+       (BenchRF, `sim/field/run.py stop`).
+    4. "No old copy may be running" before a start is the same mistake
+       (`pkill -f run.py; python3 run.py &`). Look at your own PID file instead.
+  - **When the handle is lost,** look in one command and stop in the next. `pgrep -af '<words>'`
+    lists candidates and kills nothing. For each: `readlink /proc/PID/cwd` (is it under this
+    repository?) and `ps -o pid,ppid,lstart,args -p PID` (did it start when you started it?).
+    Then `kill PID`, the number, for those that are yours. An anchored pattern proves nothing:
+    another session's clone runs the same command line. If you cannot tell whose it is, leave
+    it and say so. A stray process costs a core; a wrong kill costs another session's hours.
+  - **Sub-agents read no guide.** Put this sentence into every brief: "Stop only processes you
+    started, by their PID or task id; never `pkill`, `killall` or `kill $(pgrep ...)`: the
+    machine is shared."
+  - **Checked by** [`tools/claude_hooks/no_kill_by_pattern.py`](../../tools/claude_hooks/no_kill_by_pattern.py),
+    a Claude Code PreToolUse hook: it refuses such a Bash command before it runs and tells the
+    agent what to do instead. Switched on in the user's `~/.claude/settings.json` it holds in
+    every session and, unlike this page, inside sub-agents. Tested with Claude Code 2.1.358 on
+    2026-12-24: a session's `pkill` and its sub-agent's were both refused, and each said why. It
+    passes `kill 12345`, `kill "$(cat run.pid)"`, `kill -0` and `pkill -P PID`. It is a check,
+    not a fence: a kill inside a script file passes.
 - **Your own background processes: never find them by a pattern your command contains**
   (Jason, 2026-11-04: "a recurring problem"). The Bash tool runs each command as
   `bash -c '<the whole command>'`, so `pgrep -f X`, `pkill -f X` and `ps aux | grep X`
   match the shell running them. A waiter `while pgrep -f "night.py gaps"` matched itself and
   sat out its whole timeout an hour after the test had ended; `pgrep -f ... | tail -1`
   returned a pipeline helper, so the waiter on it returned at once; `pkill -f X` kills its
-  own shell and anything else sharing X. The rules (the root `CLAUDE.md` has them in full):
+  own shell and anything else sharing X. The rules:
   1. **Take the PID at launch:** a simple background command with its output to a file,
      `python3 run.py > run.log 2>&1 & echo $! > run.pid`. `$!` of a pipeline is its last
      command (`... | grep > log &` gives grep's) and of `cd d && python3 run.py &` a
@@ -20,27 +68,18 @@ Running the agent's own machinery on a shared workstation.
      (DroneChirp-ECP5, 2026-12-01: a "finished" gate run was still going, a second one shared
      its tree, and the netlist read back with 446 differences). Run it through the tool's own
      background runner, or read the real group from `ps -o pid,pgid,args` and record that.
-  2. **If you must search, anchor the pattern** to the program's own command line, which a
+  2. **If you must search, to look and never to stop, anchor the pattern** to the program's own command line, which a
      shell's (`/bin/bash -c ...`) cannot match: `pgrep -f '^python3 night.py gaps'`, then
      `ps -o pid,lstart,args -p <pids>` before trusting it. Not the bracket trick
      (`[n]ight.py`): it fails when the plain name appears elsewhere in the same command.
   3. **Wait on a verified PID** (`tail --pid=<pid> -f /dev/null`, or `while kill -0 <pid>`),
      never on a `pgrep` loop.
-  4. **Never `pkill -f` or `killall` by pattern:** kill the one PID `ps` has just shown; a
-     task the harness started is stopped with TaskStop. **Write this into every sub-agent's
-     brief:** a reviewing sub-agent that had not been told stopped a script of its own with
-     `pkill -f` and its interpreter's path, and killed one field solve in each of three
-     sessions' queues on the shared machine (BenchRF, 2026-12-24).
+  4. **Stopping:** the rule above.
 - **Several solves at once, each with its solver's own PID recorded.** A backgrounded `nohup ... &` inside a `&&`
   chain takes the whole chain with it, and `$!` is then the wrapper shell; find the solver by `ps --ppid`, never by
   name. (CostasLink-FMC, 2026-11-26)
-- **`pkill -f PATTERN` from a shell whose own command line contains PATTERN kills that shell** (exit 144). Match an
-  anchored pattern or the process name (`pgrep -x`). (GPiBridge rev B, 2026-11-21)
 - **Stop the long jobs that a floorplan change makes stale.** A router run takes 30-60 minutes. When the outline or
   the placement changes under it, stop it (by its task, never by a pattern match) and start again. (DroneChirp-TXR, 2026-11-22)
-- **`pkill -f` / `pgrep -f | kill` inside a shell command matches the shell running it** (the same night: the command
-  that meant to stop four solves killed itself, exit 144). The rule here, never by pattern, keep the PIDs, is not
-  only about other sessions' processes. Start background jobs with `& echo $! >> pids.txt`. (CostasLink-FMC, 2026-11-25)
 - **`cd dir && cmd & echo $! > pid` backgrounds the whole list.** `$!` is then the subshell, and the pid file is
   written before the cd. Write `cd dir; cmd & echo $! > pid`. (meteor-passive-radar, 2026-12-15)
 

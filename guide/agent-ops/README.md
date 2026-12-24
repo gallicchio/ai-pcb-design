@@ -2,6 +2,12 @@
 
 Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you.
 
+## Start with these
+
+The rules of this topic that have cost other sessions their work, or a day, when missed.
+
+- [Never stop a process by a name or a pattern](jobs-and-sessions.md#background-jobs-and-pids)
+
 ## Rules filed elsewhere
 
 Rules a reader of this topic needs that are filed under another one.
@@ -19,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 31 | 14 KB (~4k tokens) | 2026-12-24 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 30 | 17 KB (~4k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -28,13 +34,12 @@ the evidence and how to check it.
 
 ### [Background jobs, long campaigns and several agents](jobs-and-sessions.md)
 
-**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (6 rules, newest 2026-12-24)
+**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (5 rules, newest 2026-12-24)
 
+- Never stop a process by a name or a pattern: no `pkill`, no `killall`, no `kill $(pgrep ...)`, no `pgrep ... | xargs kill`. Stop only what you started, by the handle y...
 - Your own background processes: never find them by a pattern your command contains
 - Several solves at once, each with its solver's own PID recorded
-- `pkill -f PATTERN` from a shell whose own command line contains PATTERN kills that shell
 - Stop the long jobs that a floorplan change makes stale
-- `pkill -f` / `pgrep -f | kill` inside a shell command matches the shell running it
 - `cd dir && cmd & echo $! > pid` backgrounds the whole list
 
 **[Long campaign jobs](jobs-and-sessions.md#long-campaign-jobs)** (5 rules, newest 2026-12-09)
