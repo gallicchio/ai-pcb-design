@@ -289,6 +289,13 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     board of the panel: every quantity of a panel of two was doubled, and the parts page reported 8 ONET8501P short with exactly the 8 needed in stock.
     Put the expected quantity of three or four dear chips in the notes. JLCPCB's help: "If your files already contain
     complete panelized data, select this option". (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
+    Different boards on one panel, each there once, are a "Complete File" too: "Different Design" counts them. No source says what Panel Format wants
+    then; EGGdyCurrents puts Column 1, Row 1, with which neither choice of the menu can double a quantity. Correct this from the first
+    such order. (EGGdyCurrents, 2026-12-24)
+  - **The stack-up rows of a 4-layer order are not those of a 6-layer one.** On 2026-10-09 a 4-layer panel's form had "Impedance Control: Yes", which
+    opened the stack-up list and then the tolerance row, and a "Tooling holes" row before Edge Rails/Fiducials; a 6-layer order the same day had
+    "Specify Stackup". The check then prints a NOTE for Specify Stackup, not a FAIL. Write the rows the form shows, and one line that says what
+    to pick if it shows the others. (OWLternatingCurrent's order; EGGdyCurrents, 2026-12-24)
   - **A panel with its own rails, fiducials and tooling holes is "Edge Rails/Fiducials: Added by Customer".** The default adds two 5 mm rails more: the
     form then shows 70.4 x 80 for a panel of 70.4 x 70. (wireless-white-rabbit, 2026-12-24)
   - **Every dialog the form raises gets its own line in the table**, with the answer and why
