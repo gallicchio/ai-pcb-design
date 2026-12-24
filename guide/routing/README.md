@@ -61,7 +61,7 @@ the evidence and how to check it.
 - Settings and deletions are fixed on the routed board, not by routing again
 - Lay pad joins at the widest width that clears, not at the line's width
 - A clean-up that removes "dangling" stubs must check that nothing comes apart
-- Joined for KiCad is not joined for the fab: measure the copper across each joint
+- Measure the copper across a joint with everything in it, not from the tracks alone
 - Finish every routed board with KiCad's own connectivity, not the router's grid
 - Merging duplicates by a key of their position removes BOTH of two items at one point
 - A router can leave two vias of one net with their holes overlapping
