@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 56 | 22 KB (~5k tokens) | 2026-12-24 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 51 | 29 KB (~7k tokens) | 2026-12-24 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 52 | 30 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -118,11 +118,12 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (26 rules, newest 2026-12-24)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (27 rules, newest 2026-12-24)
 
 - Exempt by size or by role, never by reference letter
 - Prove every release gate can fail, and tie the proof to the checker's own md5
 - Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
+- Measure the width of every controlled-impedance line on the finished board against the stack-up's own table; design rules only know a minimum
 - A check that skips itself when its tool is missing has never run on that machine
 - A check that passes because of what ran before it proves nothing
 - When a check skips a fault class because a later step mends it, prove that on the finished board

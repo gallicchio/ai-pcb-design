@@ -7,10 +7,10 @@ Read when the board carries a microcontroller or an FPGA: before the pin map is 
 The rules of this topic that have cost a board, an order or a week when missed.
 
 - [Firmware is part of the design](firmware-and-gateware.md#firmware-before-ordering)
-- [Vivado drops the tristates inside an IP Integrator module reference](firmware-and-gateware.md#fpga-tools-and-constraints)
-- [An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks](firmware-and-gateware.md#bring-up-gateware)
+- [Vivado drops the tristates inside an IP Integrator module reference](fpga-tools.md#fpga-tools-and-constraints)
+- [An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks](fpga-tools.md#bring-up-gateware)
 - [A safety check that runs only between transfers is not one](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)
-- [Generate FPGA constraints for differential inputs from the pin plan](firmware-and-gateware.md#fpga-tools-and-constraints)
+- [Generate FPGA constraints for differential inputs from the pin plan](fpga-tools.md#fpga-tools-and-constraints)
 
 ## Rules filed elsewhere
 
@@ -28,7 +28,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 93 | 47 KB (~12k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 81 | 40 KB (~10k tokens) | 2026-12-24 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 17 | 11 KB (~3k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -47,8 +48,10 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (28 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (30 rules, newest 2026-12-24)
 
+- Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
+- Test a bus slave against a master that keeps the standard to the letter; a home-made master and a home-made slave can be wrong together
 - A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
 - A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
 - Run the host's driver against the RTL
@@ -102,26 +105,6 @@ the evidence and how to check it.
 - Test every way in that the documents name, on the board as it runs
 - Open-drain on an RP2350
 
-**[FPGA tools and constraints](firmware-and-gateware.md#fpga-tools-and-constraints)** (12 rules, newest 2026-12-24)
-
-- FPGA tool facts that cost hours
-- The bench PC's `PATH` hides the system's tools behind a vendor's
-- Vivado drops the tristates inside an IP Integrator module reference
-- FPGA tool facts (`guide/firmware/` has the earlier ones) (ECP5-2ADC-2DAC bring-up plan, 2026-11-15): - `ecppll` fits only its first output exactly
-- Read a generated constraint file against each pin's job
-- Generate FPGA constraints for differential inputs from the pin plan
-- Name the ECP5 multiplier yourself to get its input registers
-- A Verilog concatenation is unsigned, and makes the whole expression so
-- Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge"
-- Demand that every placement seed meets the clock, not one
-- Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed
-- A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all
-
-**[Bring-up gateware](firmware-and-gateware.md#bring-up-gateware)** (2 rules, newest 2026-11-16)
-
-- Gateware written for a bring-up should need the least of its host
-- An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks
-
 **[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (5 rules, newest 2026-11-22)
 
 - Tell an open pin from a divider with the pad's pulls
@@ -153,4 +136,29 @@ the evidence and how to check it.
 - Check the CRC and the status word that a converter sends anyway
 - Test the write order in a host model
 - An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port
+
+### [FPGA tools and bring-up gateware](fpga-tools.md)
+
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (15 rules, newest 2026-12-24)
+
+- Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
+- The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference
+- In Vivado's simulator, do not index single bits out of a very wide vector inside a loop
+- FPGA tool facts that cost hours
+- The bench PC's `PATH` hides the system's tools behind a vendor's
+- Vivado drops the tristates inside an IP Integrator module reference
+- FPGA tool facts (`guide/firmware/` has the earlier ones) (ECP5-2ADC-2DAC bring-up plan, 2026-11-15): - `ecppll` fits only its first output exactly
+- Read a generated constraint file against each pin's job
+- Generate FPGA constraints for differential inputs from the pin plan
+- Name the ECP5 multiplier yourself to get its input registers
+- A Verilog concatenation is unsigned, and makes the whole expression so
+- Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge"
+- Demand that every placement seed meets the clock, not one
+- Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed
+- A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all
+
+**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (2 rules, newest 2026-11-16)
+
+- Gateware written for a bring-up should need the least of its host
+- An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks
 <!-- index:end -->

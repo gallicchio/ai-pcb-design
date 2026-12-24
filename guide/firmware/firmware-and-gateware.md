@@ -44,6 +44,16 @@
 
 ## Host tests of firmware and gateware
 
+- **Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against.** For a radio module, 109 faults
+  (each pin of the control parts open, each control net stuck low or high) took two and a half minutes on six cores. (RabbitEars, 2026-12-24; simulated, no board)
+  - Four faults left the transmitter on after the program had noticed something wrong: it raised the alarm and stopped, but did not take back what it had armed. Now one function shuts everything, and every alarm calls it.
+  - Arming had to change its order: the first moment with the output stage turned off and the attenuator at its end, then read back the interlock, then the rest.
+  - The sweep also lists what **no program can see** (there, the receiver's switch line). Those lines go into the bench page as "two probes, once per board", and into the next revision as a pin read back.
+  - Take the model's parts and values from the netlist file, not by hand, so that the sweep follows the board. Run "no fault" as the control: it must raise no alarm.
+- **Test a bus slave against a master that keeps the standard to the letter; a home-made master and a home-made slave can be wrong together.** An AXI4-Lite slave gave its write
+  response in the same cycle as the data handshake, and the simulator's master dropped its request one cycle early, so 11 system tests passed. A strict master that is always ready for the response
+  hung at the first write: 400 of 800 writes were answered too early. The slave had worked on a real Zynq-7000, whose interconnect forgave it. Try three kinds of master: ready always, ready late, ready at random
+  (RabbitEars `gateware/tb/tb_axil.v`, 2026-12-24).
 - **A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it.** A sweep that cuts each
   of 1576 wires and asks whether a test notices ran for seven minutes while the emulator's source was being edited. Its workers built the
   library again when a source was newer; the builds failed; the sweep took every exception for "the board stopped" and reported all 1576 cuts
@@ -273,101 +283,6 @@
   line high. `gpio_init()` rewrites the pin's whole control register and clears the
   override: set it after. A host test that checks, after every pin change, that no
   output is on without the override makes the order a tested fact.
-
-## FPGA tools and constraints
-
-- **FPGA tool facts that cost hours** (CostasLink Response 15):
-  - A Vivado block design's module reference needs a Verilog top, not SystemVerilog.
-  - Never edit the sources while Vivado builds: the module reference's out-of-context run goes
-    stale and the core comes out a black box, with no error.
-  - Vivado 2024.1 segfaults (exit 139) in synthesis on a function called with a variable part-select
-    of a parameter (`morse(CALLSIGN[8*ci +: 8])`): build the table in a generate loop with constant
-    indices.
-  - Yosys merges identical flip-flops even when marked `keep`; a copy of a register per block (a
-    register bus near each block, a reset tree) survives only as its own `keep_hierarchy` module.
-    Vivado honours either.
-  - nextpnr's Fmax moves 10 % from seed to seed on a full ECP5: once the paths are pipelined, let the
-    Makefile try seeds until one meets the clock rather than chase the last nanosecond.
-  - Every constant compare (`x > 1`, `x <= 1`) may become a carry chain in Yosys; write it as a
-    reduction (`|x[31:1]`). A block RAM's output on the ECP5 is 5.6 ns clock-to-out: register it.
-- **The bench PC's `PATH` hides the system's tools behind a vendor's** (GPiBridge, 2026-11-15). Vitis 2022.1 puts its own CMake 3.3.2 (which no longer starts: `libidn.so.11`) and an
-  `arm-none-eabi-gcc` 11 ahead of `/usr/bin`. A build script must name what it uses: put
-  `/usr/bin` first in the environment it gives CMake, pass the toolchain's place
-  (`-DPICO_TOOLCHAIN_PATH=/usr` for the Pico SDK), and build into `build-<hostname>/`, since a
-  CMake cache remembers the folder it was made in. Tools installed for a bring-up go under
-  `~/.local` with names that shadow nothing: `openocd-xpack` (an OpenOCD that knows the RP2350)
-  beside the system's `openocd`, which another project's scripts call.
-- **Vivado drops the tristates inside an IP Integrator module reference** (CostasLink rev A,
-  2026-10-29).
-  - **What happened:** the block design's cells were synthesized out of context, and every
-    PYNQ build said "[Synth 8-5799] Converted tricell instance to logic" for the I2C SCL and
-    SDA pins. That is a critical warning, and nobody read the log.
-  - **The result:** the FPGA drove the open-drain lines instead of releasing them. I2C never
-    worked on the board, and the build still reported success.
-  - **The fix:** `set_property synth_checkpoint_mode None` on the `.bd` (global synthesis),
-    or real IOBUF instances.
-  - **Check it in the build:** fail the build unless each tristate port's leaf cells are an
-    IOBUF or OBUFT (`get_pins -leaf` of the port's net; the plain net only reaches the
-    hierarchical cell). Read every critical warning of every build, not only the timing.
-  - **Give every bus master a timeout**, and a register showing its raw pin levels. A master
-    that waits forever on SCL turns a wiring fault into a hang. With the levels readable, the
-    fault took minutes to place.
-- **FPGA tool facts** (`guide/firmware/` has the earlier ones) (ECP5-2ADC-2DAC bring-up plan, 2026-11-15):
-  - `ecppll` fits only its first output exactly: asked for 50, 125 and 25 MHz it gave 52.08 or 150 MHz for the others.
-    Write the dividers by hand from one VCO that divides to all of them, and read the frequencies nextpnr derives.
-  - Yosys rejects `output reg a = 0, b = 0` in a module's port list (the second name is taken for an interface port):
-    one declaration per initialised port.
-  - A later `IOBUF` line for a port replaces the earlier one in nextpnr's LPF reader, so one design's pulls and drive
-    strengths can be a short file appended to the generated one. Count the `PULLMODE` words in the `.config` to see
-    that they arrived.
-  - A block that meets 125 MHz built alone met 98 to 117 MHz inside the full design: ask for a third more than the
-    clock when a block is built by itself, and never let an arithmetic compare feed a clock enable in the same cycle.
-- **Read a generated constraint file against each pin's job.** A rule that pulls every bidirectional pin up is wrong
-  for a USB device's D+ and D- (a host's 15 k pull-downs then sit against it) and for a hot-plug input. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
-- **Generate FPGA constraints for differential inputs from the pin plan.** Declare the P ball as LVDS, and give the N
-  ball no port. One LPF declared an input's N side as a 3.3 V output that would have driven against a buffer's output. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
-- **Name the ECP5 multiplier yourself to get its input registers.** yosys leaves `MULT18X18D`'s own registers unused and puts
-  them in the fabric, 1-2 ns of wire away. An explicit instance with `REG_INPUTA_CLK("CLK0")` and `REG_INPUTB_CLK("CLK0")` took a correlator from
-  one placement in four at 117.5 MHz to four in four, at the same latency; keep a behavioural model under `ifndef SYNTHESIS` and
-  compare the two engines' answers. (yosys and nextpnr of oss-cad-suite, a private radar receiver board, 2026-12-23)
-- **A Verilog concatenation is unsigned, and makes the whole expression so.** `{i[7], i, 2'b0} - offset` extended a negative
-  offset with zeros and moved the answer by up to 190 MHz. Write `$signed({...})`. A simulation with a nonzero, negative offset found it; one with
-  zero offsets would not have. (a private radar receiver board, simulated, 2026-12-23)
-- **Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge".** The ADC gave a sample's even
-  bits at the falling edge and its odd bits at the next rising edge; the FPGA's 1:4 input cell starts its word with a rising
-  edge. The receiver compiled, met timing, and paired the bits of neighbouring samples. A page of test bench with a counter
-  as the signal and plain models of the input cells showed 0 of 460 words right, and 460 after the fix. (a private radar receiver board, 2026-12-23)
-- **Demand that every placement seed meets the clock, not one.** A build that accepted "1 of 4 placements" passed a small,
-  correct change that had taken the design from 120 to about 103 MHz. Twelve seeds of the old and the new source showed that it was no bad luck.
-  The slow path was in untouched logic: one shared gate served a detector at the ADC's pins and a counter at the DAC's, and its net crossed the
-  chip twice. Two redundant clears in the counter had made the sharing possible; without them all 24 seeds met 117.5 MHz, at 125 to 144. (a private radar receiver board, 2026-12-23)
-- **Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed.** A dummy design with one
-  of each (both transceivers, their reference inputs, every clock input with its PLL or edge clock, every DDR input and output, every pull) placed at the
-  planned balls takes minutes to place. It refused a plan that every table had allowed: one edge clock had to reach pins on both sides of an ECP5, which works only through
-  an `ECLKBRIDGECS`. Plant two faults (a clock on a pin with no clock path, a pair on two balls that are no pair) and see both refused.
-  (ECP5-white-rabbit, nextpnr, 97 of 97 pins, 2026-12-24)
-- **A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all.** Three pairs crossed at an
-  ECP5's transceiver balls; exchanged there, all lie on one layer with no via. The list lives in the pin plan, the gateware inverts exactly those lanes from it, and the schematic says it
-  beside the pins. Inverting is a bit in the transceiver for receive and one `XOR` for transmit. (ECP5-white-rabbit, 2026-12-24, simulated)
-
-## Bring-up gateware
-
-- **Gateware written for a bring-up should need the least of its host.** `pmodbench` runs from the host board's
-  oscillator, its serial channel and its Pmod pins: no PLL, no converter, no memory. It can be used as soon as the
-  host passes power, JTAG and a first bitstream, whatever its later stages find. (AMOD and RF-MOD bring-up plan, 2026-11-15)
-- **An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks.** (ECP5-2ADC-2DAC board A, 2026-11-16)
-  - **What happened:** the bring-up design promoted nine clock nets to globals (nine DCCA). It loaded over JTAG and
-    drove its pins, yet everything clocked by the TCXO was dead: no UART reply, no PLL lock. Every build with eight
-    globals or fewer worked, whichever block was removed (nextpnr-0.11.1-83).
-  - **The fix:** `(* noglobal *)` on clock inputs that only feed frequency counters, leaving five globals
-    (ECP5-2ADC-2DAC REVB 16).
-  - **How it was found, in order:**
-    1. an echo bitstream (`assign uart_tx = uart_rx`) proves the USB-UART path both ways;
-    2. a minimal UART and register-bus design proves the clock and the bus;
-    3. then bisection: drop blocks from the full design until it answers.
-  - **The rule:** keep the bring-up design's global count low, and keep an echo and a minimal design beside the full
-    one. Simulation and co-simulation passed this design every time. Only "load it and read the ID on the board"
-    shows this class of fault.
 
 ## Board identity, sense pins and supply watches
 
