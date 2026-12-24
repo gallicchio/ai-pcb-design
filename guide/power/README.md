@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 17 | 12 KB (~3k tokens) | 2026-12-24 |
+| [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 16 | 8 KB (~2k tokens) | 2026-12-24 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 3 | 2 KB (~1k tokens) | 2026-12-24 |
 | [power.md](power.md) | Power, current and heat | 78 | 44 KB (~11k tokens) | 2026-12-24 |
@@ -58,7 +58,7 @@ the evidence and how to check it.
 - Give the transmitter and the token the same capacitor, from the same reel
 - A clamp on a token is a heater on bare FR-4: check its surface, not its rating
 
-**[What a PCB coil's field can move](coils-and-magnets.md#what-a-pcb-coils-field-can-move)** (11 rules, newest 2026-12-24)
+**[What a PCB coil's field can move](coils-and-magnets.md#what-a-pcb-coils-field-can-move)** (13 rules, newest 2026-12-24)
 
 - For a given outline and copper, the power a coil needs for a given field does not depend on its track pitch
 - An air-core PCB coil moves a magnet easily and plain steel hardly at all
@@ -67,8 +67,10 @@ the evidence and how to check it.
 - A spare disc magnet and a ruler are a calibrated field source
 - Two crossed pairs of D-shaped spirals make a turning field on an ordinary four-layer board
 - Time the field from a Hall sensor under the magnet; do not just turn it
+- Put the Earth's field into the simulation of a loose magnet
 - One three-axis Hall sensor cannot say which side a magnet is on
 - Choose a small bridge's PWM frequency from its blanking and dead times
+- Make up for a bridge's dead time at both ends of a pulse
 - A chopper's current limit is not a heat limit; a small resettable fuse in the motor's own supply is
 - A magnet free to roll must be simulated from every roll
 

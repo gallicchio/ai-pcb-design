@@ -107,20 +107,27 @@ the coils as drawn, not built.
 - **Two crossed pairs of D-shaped spirals make a turning field on an ordinary four-layer board.** Phase A on the outer
   two layers, phase B on the inner two, each spiral following the current sheet that makes a level field in the
   middle: 0.14 mT per root watt 18 mm up from an 84 mm disc, against 0.064 for a ring of four round coils. The two
-  phases come out within 2 % of each other in ohms and field, with through vias only. (EGGdy Currents, 2026-12-24,
+  phases come out within 2 % of each other in field, with through vias only; the inner one has 12 % more ohms, because JLCPCB's
+  1 oz inner copper is 30.5 um thick, not 35 (their impedance calculator's guide, 2026-12). (EGGdy Currents, 2026-12-24,
   `sim/stator/winding.py`; calculated, not built)
 - **Time the field from a Hall sensor under the magnet; do not just turn it.** A 14 g egg with a magnet across it stands
   on its end in 27 of 27 simulated runs with the field a quarter turn ahead of the sensed magnet, and in none of 27 open
   loop: it falls out of step as it tilts. Take the coils' own field off the reading first (1.9 mT per amp beside 5 mT of
   magnet). (EGGdy Currents, 2026-12-24, `sim/egg/`; simulated)
+- **Put the Earth's field into the simulation of a loose magnet.** Small coils give it 0.1 mT, and the Earth's 0.04 mT of vertical field holds a
+  north pole down: 14 of 48 such starts failed and 1 of 48 of the mirror image, which looked like a sign error until the Earth's field was turned round in
+  the model and the difference turned with it. (EGGdy Currents, 2026-12-24, `sim/egg/starts.py`; simulated)
 - **One three-axis Hall sensor cannot say which side a magnet is on.** A north pole to the left and a south pole to the right make
   the same field, so a display that "points at the magnet" is wrong half the time. Show a needle with a north and a south end,
   which is right for both. A test that brought either pole to eight sides found it. (EGGdy Currents, 2026-12-24,
   `firmware/test/test_board.c`)
 - **Choose a small bridge's PWM frequency from its blanking and dead times.** The DRV8833 ignores its current limit for the
-  first 3.75 us of a pulse and loses 0.45 us of every pulse to dead time. At 90 kHz a 0.33 A crest in 71 uH and 5 ohm needs
-  4.6 us, so a chip at the low end of its limit (160 mV of 160 to 240) would clip it to 0.23 A; at 130 kHz the pulse is
-  3.4 us and never trips. **That same blindness means the limit bounds no heat** (the next rule). The dead time costs about a seventh of the drive unless the duty adds it back.
+  first 3.75 us of a pulse. At 130 kHz a 0.33 A crest in 74 uH and a warm 6.2 ohm needs 4.35 us, so a chip at the low end of its
+  limit (160 mV of 160 to 240) would clip it to 0.21 A; at 180 kHz the pulse is 3.3 us and never trips. Reckon with the warm coil and
+  the lowest supply: with the cold one 130 kHz had looked safe. **That same blindness means the limit bounds no heat** (the next rule).
+- **Make up for a bridge's dead time at both ends of a pulse.** Both switches are off for 0.45 us before the drive and again after it, and each time
+  the coil's current holds the output a diode below ground. Firmware that added back only the first got 7 mA too little at every current: 2 % at
+  0.3 A, a third at 0.02, and a turning field 1.3 times as strong one way as the other.
   Its inputs also swallow pulses under 0.45 us. (EGGdy Currents, 2026-12-24, `sim/power/power.py`; from the data sheet's
   typical times, not measured)
 - **A chopper's current limit is not a heat limit; a small resettable fuse in the motor's own supply is.** The limit does not look

@@ -144,7 +144,17 @@
   KiCad's netlist, and showed six faults that 95 tests on the simulator had passed: old converter readings taken as new, expanders and a supply
   blamed while a shared stop line was still rising, a pin taken from the bus before its STOP was out (BenchPower, 2026-12-23, simulated).
   Hertz to Heart's passed 5177 checks of its logic and then showed five faults in a day (2026-12-24). Run the new tests on the old program as well:
-  a test that passes there does not test the fix.
+  a test that passes there does not test the fix. EGGdy Currents' passed 4177 host checks and then showed three faults in its first hours, with the coils, the
+  bridge pulse by pulse and the magnets modelled too: a sensor read while it wrote, a current 7 mA low, a "done" that never came (2026-12-24, `firmware/emu/`).
+- **Take the emulated board's truth from the copper, the netlist and the data sheets, never from the firmware's headers.** A sign that is wrong in a header
+  is then wrong against something. EGGdy Currents works out its coils' fields and ohms from the tracks in the board file; that showed the ohms of one phase
+  14 % too low in the design's own sums. (2026-12-24, `firmware/emu/truth.py`)
+- **Do not sample a switched current at a round interval.** Fifty microseconds is nine periods of a 180 kHz PWM: every sample met the same point of the ripple, and a
+  round field measured 1.35 to 1. Take the mean from the charge that has flowed. (EGGdy Currents, 2026-12-24)
+- **Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on.** With 27 trials a change from 95 to 98 % cannot be seen, and
+  the best of twelve variants is partly luck. Two of twelve held up on 480 fresh starts. (EGGdy Currents, 2026-12-24)
+- **A sensor that measures freely will one day be read while it writes its results.** Start each measurement with the reading of the last (the TMAG5273's trigger bit in the
+  register's address), and let the emulated part report a reading that falls on the end of a conversion. (EGGdy Currents, 2026-12-24, emulated)
 - **Cut every wire of the netlist, one at a time, and ask whether anything notices.** 1536 cuts and left-out parts took six minutes on 8 processes. Each one
   that nothing notices is a missing test, a missing rule or a part that does nothing; the four that were left have their reason written beside
   them. Data-sheet rules looked up in the netlist (what must stand at each pin) found 1269 of them in a second (BenchPower `firmware/emu/cuts.py`,
