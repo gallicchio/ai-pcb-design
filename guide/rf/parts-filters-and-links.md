@@ -142,8 +142,8 @@
   (DroneSAR-C, 2026-12-24; found by a walk of every path, simulated, nothing built)
 - **A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and
   maximum before a limit is a number in the firmware.** "4 dB is 250 mW" came from typical gains. The amplifier's
-  data sheet gives 29.5 to 36 dB at 5.8 GHz, the driver before it a minimum 1.5 dB under its typical and the
-  oscillator 3 dB: the same setting is 15 to 30 dBm from board to board. At the high end the dummy load takes four
+  data sheet gives 29.5 to 36 dB at 5.8 GHz (32 typical), the buffer before it a minimum 3.1 dB under its typical
+  and the oscillator 3 dB under its own: the same setting is 15 to 30 dBm from board to board. At the high end the dummy load takes four
   times its rating, the amplifier is at its compression point and its regulator at its limit; at the low end the
   radar is 9 dB short and nothing says why. The limit belongs to the board: measured at bring-up with an analyzer or
   the amplifier's own detector, stored in the board's memory, written to the controller by the driver. Until it is
