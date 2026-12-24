@@ -39,6 +39,12 @@
 - **Settings and deletions are fixed on the routed board, not by routing again**: a pad's inner rings, via tenting,
   a stitching via in a fiducial's ring (`tools/post_fixups.py`, run by the release's checks). The generator gets the same
   fix for the next run. (CostasLink-FMC, 2026-11-26)
+- **Solve each supply's copper as a net of resistors: one slow track can cut a pour nearly in two, and every rule check passes.** The router had taken one control line across
+  the neck of a 0.8 A supply area on an inner layer. The net was whole, DRC was clean, and the far loads lost 30 mV where 13 were possible. Squares of 0.1 mm, a sheet resistance
+  each, the vias as resistors, the loads as currents: a few seconds a net with scipy. It also names every load that is not reached at all. Then keep the router out of the
+  necks. (DroneSAR-C, `sim/supply_drop.py`, 2026-12-24)
+- **A planned track must begin and end on a pad, or the clean-up takes it for a loose end.** Two tracks planned round the edge of a board began in open copper where the router was meant to
+  meet them. The router met them off their ends, the pruner saw loose ends and took both out. Give each a via in a pad at both ends. (DroneSAR-C, 2026-12-24)
 - **Lay pad joins at the widest width that clears, not at the line's width.** A join laid after the neck pass, at its
   line's full 0.6 mm, sat 0.06 mm from the next pin; 0.40 mm cleared it. (DroneChirp, 2026-11-26)
 - **A clean-up that removes "dangling" stubs must check that nothing comes apart** (DroneChirp-TXR RC3, 2026-12-09).

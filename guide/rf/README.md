@@ -43,7 +43,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 67 | 40 KB (~10k tokens) | 2026-12-23 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 41 KB (~10k tokens) | 2026-12-24 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 67 | 33 KB (~8k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
@@ -67,7 +67,7 @@ the evidence and how to check it.
 - When a shared line formula is corrected, check every script that imports it
 - Sanity-check line-loss figures: FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer stripline is about 0.12 dB/cm; a via is about 0.02 dB
 
-**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (15 rules, newest 2026-12-23)
+**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (16 rules, newest 2026-12-24)
 
 - Give low-level RF lines a clearance class of their own
 - Ground, not a supply plane, under every RF chain
@@ -80,6 +80,7 @@ the evidence and how to check it.
 - A section of series parts at tight pitch gets no via fence from a per-segment fencer
 - Two-piece shields keep "no hand soldering"
 - Cross a shield's wall on an inner layer, not through a gap
+- Choose a can by its first resonance, before the placement
 - Count a fence side by side: the ground on each side of a line needs vias of its own, and a via across the line is none
 - Fence only the microwave lines
 - In a bus of switched RF lines, order the tracks by which two can be on at once, and count their vias too
@@ -103,7 +104,7 @@ the evidence and how to check it.
 - Orient a receive chain so its input sits nearest the jack
 - Count the vendor's stabilization network in the noise budget
 
-**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (9 rules, newest 2026-12-23)
+**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (9 rules, newest 2026-12-24)
 
 - A test-point MMCX hangs on a resistive pick-off whose pad sits on the line
 - On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line

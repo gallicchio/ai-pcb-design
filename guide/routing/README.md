@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 31 | 18 KB (~4k tokens) | 2026-12-23 |
+| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 33 | 19 KB (~5k tokens) | 2026-12-24 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 52 | 28 KB (~7k tokens) | 2026-12-24 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 67 | 41 KB (~10k tokens) | 2026-12-23 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 61 | 40 KB (~10k tokens) | 2026-12-23 |
@@ -51,7 +51,7 @@ the evidence and how to check it.
 
 ### [Tidy passes and checks on routed copper](cleanup-and-checks.md)
 
-**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (20 rules, newest 2026-12-23)
+**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (22 rules, newest 2026-12-24)
 
 - A radius-0 cell query on a line laid at pad coordinates finds no cell at all
 - Join a track that ends inside its own via, off the via's centre, to the centre
@@ -59,6 +59,8 @@ the evidence and how to check it.
 - A near-miss join is bounded by its own length, not by its target's box, and is tested for clearance
 - A rail routed wider than its fan-out stub leaves a sliver the tidy re-makes
 - Settings and deletions are fixed on the routed board, not by routing again
+- Solve each supply's copper as a net of resistors: one slow track can cut a pour nearly in two, and every rule check passes
+- A planned track must begin and end on a pad, or the clean-up takes it for a loose end
 - Lay pad joins at the widest width that clears, not at the line's width
 - A clean-up that removes "dangling" stubs must check that nothing comes apart
 - Measure the copper across a joint with everything in it, not from the tracks alone

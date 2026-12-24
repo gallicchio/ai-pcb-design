@@ -122,6 +122,13 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   that share a 1 mm gap. (DroneChirp-TXR rev B, 2026-11-23)
 - **Cross a shield's wall on an inner layer, not through a gap.** A continuous ring land is easy to solder and needs no
   mouse holes. The chain dives to In2 under the wall. (DroneChirp-TXR rev B, 2026-11-23)
+  - **Or buy a frame whose foot has notches, and let the lines through on the top.** Laird's BMI-S frames are soldered by hand and stand on lands of 3 to 4 mm with
+    notches 3 mm wide and 0.5 mm high between them; the cover snaps on. A 0.32 mm line passes a notch with no via and no land over it. Place the frame so
+    that the lines meet notches, and keep every slow track off the top there. By the usual rule for a slot, 20 log10(wavelength / twice its length), a 3 mm notch
+    is worth about 19 dB at 5.8 GHz. (DroneSAR-C, 2026-12-24; not built yet)
+- **Choose a can by its first resonance, before the placement.** A can is a cavity: with the board in it, 38 x 25 x 6 mm first rings at 6.7 GHz, 26 x 26 x 5 mm at 7.6. The
+  next size in the catalogue rang inside a 5.65 to 5.925 GHz band. Two smaller cans, or one long narrow one, beat one large square one. Compute
+  c / 2 x sqrt((1/a)^2 + (1/b)^2), lowered for the share of the height that is board. (DroneSAR-C, `sim/can_modes.py`, 2026-12-24; computed)
 - **Count a fence side by side: the ground on each side of a line needs vias of its own, and a via across the line is none.** Between two parallel
   lines the strip of top ground had 19 mm without a via. It rang at 4.1 GHz, half a wave (about 78 GHz divided by the mm between the vias, on FR-4 with a 0.21 mm prepreg, from two solves): 12 % of the power gone, 0.6 dB of loss, and the two lines
   coupled at -22 dB where they had -40. Three vias took all of it away (field solves). The fence pass had skipped the strip because a via stood near,
@@ -272,6 +279,9 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   (1.2 x 1.3 mm), with a patch of ground and no tracks on In2 below: 25.3 dB. Capacitor and tap alone: 14.0 to 32.1 dB with 1.5 x 1.6 mm.
   Capacitor alone: 20.1 to 38.5 dB with 0.7 x 1.6 mm. Two models by two agents agreed to 0.1 dB. Each solve took 3 to 8 minutes, so do it before the
   first routed board. (BenchRF, 2026-12-23; solved, not measured)
+  - The same on DroneSAR-C's receive jacks, ESD diode and a 1 k tap on one line: 11.9 dB of return loss at 5.8 GHz with In1 whole, 17.6 with a window under each
+    part, 27.9 with one window of 1.95 x 1.42 mm under both, and 0.3 dB less lost before the first amplifier. A circuit of plain lines, each hanging part drawn as 0.5 mm of line
+    on both sides of its value, had said 10.7 dB before any field was solved: run that first, it takes a second. (2026-12-24; solved, not measured)
 - **Lay the joint between a tap and its RF line as fixed copper, and fail the build on thin track on an RF net.** A 1 M tap's pad stood 0.4 mm from
   the capacitor's. A new rule that kept tracks away from RF lines sent the router round by the launch's pad: 1.5 mm of 0.15 mm track with the resistor's pad
   on its end, resonant a little above 8 GHz. Jack to switch gave 11.9 dB of return loss up to 6 GHz, and 22.5 with the straight 0.4 mm (field solve, only that track
