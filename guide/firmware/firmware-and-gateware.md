@@ -307,6 +307,11 @@
   at 20 V and 3 A was allowed 5 A at once: 100 W of a 60 W converter. (BenchPower, the same review, 2026-12-23)
 - **A sensor that is broken counts as over its limit.** An open thermistor gave NaN, and `NaN > 95` is false. Test it with the
   sensor broken off and shorted. (BenchPower, the same review, 2026-12-23)
+- **A sensor can answer and have stopped measuring.** A Hall sensor that acknowledged with an old reading would have held a motor's coils at
+  full current for ten minutes. Read the chip's conversion counter with the data (TMAG5273: the top bits of CONV_STATUS, the next byte), and
+  add a check that needs no sensor: pushing for 10 s with nothing turning means rest. (EGGdy Currents, 2026-12-24, simulated)
+- **State a limit on light in each LED's own range.** A slew limit of "0 to full in 300 ms" on the driver's scale let colours capped at half of it
+  reach their own full in 170 ms; and a loop that catches up on late frames plays a fade at double speed. (EGGdy Currents, 2026-12-24)
 - **Blame no part while a shared stop or reset line is low, or was a moment ago.** The line rises by an RC, and each chip calls it high at another
   voltage: chip A is awake and answers while chip B is still in reset. Count from the first moment at which the slowest must see it (BenchPower, 2026-12-23, simulated).
 - **Make a stop latch, and let it be cleared only with the number of the stop that was seen.** Otherwise a script that clears errors before each step

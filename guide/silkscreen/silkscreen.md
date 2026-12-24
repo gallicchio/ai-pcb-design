@@ -263,6 +263,10 @@ Jason read the five boards' renders and could not tell what most tiles did or wh
   anyone holding the board had no cathode end to check D501 by (2026-10-08). Clip against
   the pad's real outline plus the fab's silk-to-pad clearance, and count each footprint's
   silk lines in and out of the writer.
+- **A mark that somebody will solder by gets a gate on the finished board, not in the library.** A writer copied from the last board
+  removed all top silkscreen from footprints, for the art's sake. 32 LEDs to be soldered at home had no cathode mark; a reader found
+  it. The bar was then added to the footprint, the build passed with DRC clean, and the board still had none: only the render showed it.
+  The build now stops at any LED without its bar on the placed board (EGGdy Currents, 2026-12-24).
 - **Pin-1 marks.** Add one only where the pad pattern is symmetric under a half turn
   **and** the library prints nothing. A second dot next to the library's triangle is one
   more dot to confuse with JLCPCB's purple one (Lorenz P5, Icepi jlcbuild). Oscillators
