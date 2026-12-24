@@ -10,7 +10,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 31 | 20 KB | 2026-12-24 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 20 | 9 KB | 2026-12-23 |
 | [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 70 | 49 KB | 2026-12-24 |
-| [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 75 | 44 KB | 2026-12-24 |
+| [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 76 | 45 KB | 2026-12-24 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 55 | 25 KB | 2026-12-24 |
 | [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 1 | 89 | 46 KB | 2026-12-24 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 2 | 88 | 45 KB | 2026-12-24 |

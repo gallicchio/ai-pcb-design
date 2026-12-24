@@ -296,6 +296,14 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   items, blank every UUID and date, and compare the two multisets. A one-area change then shows as exactly that
   area (2 zones only on one side), and a true no-op shows as nothing. Build a control from the same code as well,
   so the comparison isolates the change.
+- **A clean-up that runs only under a one-off flag must run at every build.** A flag let old routes survive a small
+  change of placement: under it the generator dropped each planned ground via that now stood on a kept track, and
+  stored the new fingerprint with the routes. The next plain build found the fingerprint right, skipped the
+  clean-up, and wrote one ground via on a signal's track. KiCad gave the via the track's net, so no short and no
+  error: the only trace was one "via dangling" warning, and a board file that no longer matched the committed one.
+  Make such a step unconditional (it does nothing on a clean board), build once without any flag before committing a
+  board made with one, and let the build fail on dangling copper, not only on errors. (a private radar receiver
+  board, 2026-12-24; found by building the committed sources again)
 - **A committed generated file must come out the same on every run** (2026-12-10). After a reboot, one release
   check rewrote the board and the root schematic sheet: 37,000 and 3,000 lines of git diff. In the sheet, the
   wires were the same, in a new order, because its planner walks sets of net names and Python seeds string hashing

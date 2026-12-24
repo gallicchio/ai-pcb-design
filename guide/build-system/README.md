@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 75 | 44 KB (~11k tokens) | 2026-12-24 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 76 | 45 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -91,12 +91,13 @@ the evidence and how to check it.
 - A pass vendored from another board: check each of its functions is called
 - A consumer's fallback hides a producer's missing key
 
-**[Determinism](generators-and-build.md#determinism)** (5 rules, newest 2026-12-10)
+**[Determinism](generators-and-build.md#determinism)** (6 rules, newest 2026-12-24)
 
 - Gerber and drill files carry the time they were plotted
 - Hash every UUID the generator writes
 - KiCad gives new items random UUIDs, so a script that picks among items by UUID (e.g. the first DRC marker's item) is not repeatable: a rerun of the same step on the sa...
 - Check that a generator change touched only what it meant to by comparing boards as sets of items, not by line diff
+- A clean-up that runs only under a one-off flag must run at every build
 - A committed generated file must come out the same on every run
 
 **[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (14 rules, newest 2026-12-23)
