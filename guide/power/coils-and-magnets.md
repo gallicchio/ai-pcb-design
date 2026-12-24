@@ -60,3 +60,23 @@ Spiral coils drawn in copper: their inductance, resistance and heat, and what th
     magnet balls (J. Whittington, "Linear Clock", 2021, as read on 2026-12-23).
   - A steel sheet behind the board helps a coil: one maker's 12-layer PCB coil is rated
     12 mT bare and 20 mT with a steel back-plate (its data sheet, read the same day; not tried).
+- **Limit the average power of each pixel of a coil array, not only of the array.** A small
+  coil has almost no area to shed heat from, and its turns carry little heat outward: a fin model gives an 8 mm
+  coil on 1.6 mm FR4 about 270 K per watt, so 20 K allows it 0.07 W, while the 64 mm array of 64 of them can shed
+  1.8 W. One limit at the array's 1.8 W lets a single stuck or re-fired pixel climb by hundreds of kelvin. A
+  one-shot alone does not help either: firmware can fire it again. A passive bucket on each column does both: the
+  pin pulls down through a diode and a capacitor onto a Schmitt gate's input, a small resistor ends the pulse, and
+  a resistor 150 times larger is the only way the capacitor recovers. Check it by searching every on and off time
+  for the largest duty, with the gate's threshold limits and input leakage from its data sheet, and plant the
+  fault of leaving out the diode (duty goes from 0.7 % to 51 %). (Happy B-Field Day, 2026-12-23,
+  `sim/pulse_limit/pulse_limit.py`; simulated, not built)
+- **An 8 x 8 array of four-layer spirals routes with no spare layer.** At 8 mm pitch, 0.127 mm track: row lines on
+  the front and column lines on the back, both in the 0.5 mm slots between coils, one via in the gap where four
+  coils meet and two in each coil's hole, and a SOD-123 diode on the back across that gap. KiCad's DRC is clean at
+  7, 8 and 10 mm pitch. Give each coil a net of its own so that DRC holds it to its neighbours, and check its turns
+  against each other with a script, because DRC does not compare one net with itself. (Happy B-Field Day, 2026-12-23,
+  `sim/pixel_cell/pixel_cell.py`, KiCad 10.0.7; not built)
+- **A spare disc magnet and a ruler are a calibrated field source.** On the axis of a 10 x 2 mm N52 disc the field
+  is 20 mT at 10 mm, 3 mT at 21 mm and 1 mT at 31.5 mm, good to about 3 % from the grade alone. It measures a
+  film's or a sensor's threshold with no coil, supply or bench. (Happy B-Field Day, 2026-12-23, `docs/FILM_TEST.md`;
+  calculated, not yet tried)

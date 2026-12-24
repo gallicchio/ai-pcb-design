@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 3 | 4 KB (~1k tokens) | 2026-12-23 |
+| [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 6 | 6 KB (~2k tokens) | 2026-12-23 |
 | [power.md](power.md) | Power, current and heat | 84 | 46 KB (~12k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
@@ -48,10 +48,13 @@ the evidence and how to check it.
 
 - PCB coils: Inductance of a planar spiral, from the current-sheet formula of Mohan et al
 
-**[What a PCB coil's field can move](coils-and-magnets.md#what-a-pcb-coils-field-can-move)** (2 rules, newest 2026-12-23)
+**[What a PCB coil's field can move](coils-and-magnets.md#what-a-pcb-coils-field-can-move)** (5 rules, newest 2026-12-23)
 
 - For a given outline and copper, the power a coil needs for a given field does not depend on its track pitch
 - An air-core PCB coil moves a magnet easily and plain steel hardly at all
+- Limit the average power of each pixel of a coil array, not only of the array
+- An 8 x 8 array of four-layer spirals routes with no spare layer
+- A spare disc magnet and a ruler are a calibrated field source
 
 ### [Power, current and heat](power.md)
 
