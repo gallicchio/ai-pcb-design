@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 67 | 32 KB (~8k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 70 | 33 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -43,7 +43,7 @@ the evidence and how to check it.
 - A reset must clear every valid bit of a pipeline, and a test must try it at every clock
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (13 rules, newest 2026-12-23)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (16 rules, newest 2026-12-24)
 
 - Run the host's driver against the RTL
 - Test the pin layer against the datasheets on a PC
@@ -58,6 +58,9 @@ the evidence and how to check it.
 - Cut every wire of the netlist, one at a time, and ask whether anything notices
 - Try an asynchronous event at many moments, and count how many of them catch a planted fault
 - Give the simulated board every load the real one will meet before trusting a fault detector
+- A simulated plant made of pure sines hides whatever lives in the edges
+- Whatever the firmware learns at start, learn twice and compare
+- Two people holding hands move both pads; one person who touches something earthed moves one
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (3 rules, newest 2026-11-19)
 

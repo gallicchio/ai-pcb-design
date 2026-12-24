@@ -326,6 +326,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     a plugged hole in a pad is outside its process. Open or tented, the hole wicks the pad's solder.
   - Filled and capped (epoxy, then plated over) leaves the pad flat copper. It is the form's default on six layers and
     more, and free on 6-20 layers (JLCPCB's news, 2026-11-30); four layers pay for it.
+  - On four layers, where the filling costs, holes in a chip's exposed pad can stand between the stencil's windows instead: take the
+    windows from the footprint's paste pads and put the vias on the lines between them. A plain grid had put all six under the
+    LP5036 in the middle of a window. `tools/board_check.py` in Hertz to Heart fails on a hole under a window. (2026-12-24)
   - Count the holes in pads from the board file (each pad's own shape against the drilled hole, either face, any net)
     before choosing the covering: DroneChirp's mfg/fab_notes.py via_covering() does it.
 - **A part that overhangs the outline needs a panel request in the order** (DroneChirp-TXR RC2.1: six SMAs 4.6-6.2 mm

@@ -112,7 +112,7 @@ the evidence and how to check it.
 - What an 8-layer, impedance-controlled order costs at JLCPCB (a real quote, DroneChirp-ECP5, 2026-12-01)
 - A release script that skips parts with no LCSC code silently drops consigned parts
 
-**[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2026-12-23)
+**[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2026-12-24)
 
 - A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is three weeks of calendar, not four days
 - The order form, spelled out in the form's own order

@@ -22,6 +22,9 @@ The Halloween board is for a young child (2026-10-07).
   2026-10-09). A hardware ceiling on the speaker (the amplifier's gain) keeps a toy
   under 85 dB whatever the firmware does; snapped mouse-bite edges get sanded before the
   board is handed over.
+- **"No hotter than 45 C" is a claim about the air round the board. Say which air, and ask what a blanket does.** With half the cooling the same board
+  reached 55 in the model. The controller's own thermometer can stop the load for nothing; treat a reading no room can give as hot.
+  (Hertz to Heart, 2026-12-24, computed)
 - **Violet and UV LEDs** (420 nm and below) are a blue-light hazard. Keep their radiant
   power low, diffuse them, point them away from eyes, prefer 400-410 nm to 365-395 nm,
   and read the datasheet's IEC 62471 risk group (the cheap ones give none). 395 nm

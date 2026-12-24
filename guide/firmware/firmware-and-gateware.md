@@ -84,6 +84,17 @@
 - **Give the simulated board every load the real one will meet before trusting a fault detector.** "Driven, but the tank's volts are
   low: the supply is dead" also describes a token lying on the coil. The simulated board tripped it in the first run; the cure was
   a lower threshold that counts only at high drive. (Hertz to Heart, 2026-12-23, `firmware/test/test_tank.c`)
+- **A simulated plant made of pure sines hides whatever lives in the edges.** A resonant coil's start-up sweep passed 93 tests on a phasor
+  model. With the same bridge stepped in time, its dead time and the supply's step included, a third of them failed: at the sweep's gentle
+  drive the detector saw the edges and not the resonance, and the firmware would have settled on a wrong note and stayed there. Step the
+  power stage in time (70 cycles take 0.1 ms on the host; remember the answers) before trusting anything that measures it. (Hertz to Heart,
+  2026-12-24, suspected by GPT-6.3 Astra, then reproduced; `firmware/test/sim_board.c`)
+- **Whatever the firmware learns at start, learn twice and compare.** A small heart moved during the two seconds of learning was taken for the
+  empty coil, and stayed so. Two looks that differ mean that something moved: start over, a limited number of times, and again a
+  minute later. Test it by moving the thing at every tenth of a second. (Hertz to Heart, 2026-12-24, a fresh reader; `test_tank.c`)
+- **Two people holding hands move both pads; one person who touches something earthed moves one.** Judge a skin circuit by the lesser of the
+  two readings, each against its own idle, and take a median over whole mains cycles: hum that clips at the rails drags an average
+  exactly as a hand does. (Hertz to Heart, 2026-12-24, simulated; `firmware/src/touch.c`)
 
 ## Protocols and host tools
 

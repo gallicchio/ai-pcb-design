@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 17 | 12 KB (~3k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 86 | 47 KB (~12k tokens) | 2026-12-24 |
+| [power.md](power.md) | Power, current and heat | 87 | 48 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -109,7 +109,7 @@ the evidence and how to check it.
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 
-**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (9 rules, newest 2026-12-24)
+**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (10 rules, newest 2026-12-24)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
@@ -119,7 +119,8 @@ the evidence and how to check it.
 - Read when a converter's "output discharge" works: often only while it is enabled
 - Count the regulator's own shunt and the copper after its feedback point in the drop to a connector
 - Add up every capacitor on a small regulator's output and compare the sum with its maximum
-- If a bridge's supply never gives up on a short, make the short impossible in hardware
+- If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is split
+- Take the voltage of a resonant tank from ground, not across its capacitor
 
 **[Regulators near a receiver](power.md#regulators-near-a-receiver)** (3 rules, newest 2026-11-25)
 

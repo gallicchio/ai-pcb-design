@@ -247,6 +247,11 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
         findings, 6 of them major (2026-12-23). On EGGdy Currents, a board of 141 parts, Kimi took 22 minutes and $2.65 for 5 findings; GPT-6.3 Astra at
         max effort took 77 minutes and 2,709 Copilot credits for 36, among them all of Kimi's but the bare supply pads underneath (2026-12-24).
       - **Forbid helper agents: `--excluded-tools task`.** BenchPower's run started five and cost $16.77 (2026-12-23). Add a watcher that reads the key's usage and stops the run at a sum the owner has agreed to.
+      - **What a small board costs** (Hertz to Heart, 202 parts, 2026-12-24): Kimi K3.1 Pro $5.32 in 35 minutes at high effort, and a $5 watcher
+        stopped it one section short (the key's usage lags a minute or two: about $0.30 over). GPT-6.3 Astra 2,725 Copilot credits
+        ($27.25) in 80 minutes at max effort: 35 findings, about 30 of them real, and all of the ones that mattered. EGGdy Currents' cost the same.
+      - **Have the corrections read too, by a fresh reader who is not told what you believe.** On that board the first review's fix had not been
+        enough, and the sweep rewritten after the second had five faults, though its author's tests all passed.
   - **How round 1 was run, with GitHub Copilot CLI** (CostasLink-FMC, 2026-12-16, on the owner's Linux
     workstation; the models are paid for through a GitHub Copilot plan, so no API keys are involved):
     - **Install (Jason approved it):** Node from nodejs.org's Linux tarball, unpacked in

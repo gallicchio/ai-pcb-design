@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 37 | 22 KB (~5k tokens) | 2026-12-24 |
+| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 38 | 22 KB (~6k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -38,11 +38,12 @@ the evidence and how to check it.
 
 ### [Boards for learners and children](teaching-boards.md)
 
-**[Toy safety](teaching-boards.md#toy-safety)** (7 rules, newest 2026-12-24)
+**[Toy safety](teaching-boards.md#toy-safety)** (8 rules, newest 2026-12-24)
 
 - Magnets: two swallowed neodymium magnets can pinch through the intestine
 - Small parts: nothing that fits the small-parts cylinder may come loose
 - Bare metal a child is told to touch
+- "No hotter than 45 C" is a claim about the air round the board. Say which air, and ask what a blanket does
 - Violet and UV LEDs
 - Heat: anything a hand can reach stays below about 45 °C, coils and regulators included
 - Edges and finish: rounded corners and no sharp tabs; a lead-free finish (ENIG or lead-free HASL) on a board that will be handled
