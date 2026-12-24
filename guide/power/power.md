@@ -207,6 +207,10 @@ standards and app notes, with the arithmetic checked.
 - **Gate drive:** a small gate loop (driver, gate, source, back), a gate resistor to set
   the edge and damp ringing, the bootstrap capacitor at the driver, dead time between
   the two switches of a half bridge.
+- **Before drawing a converter, read the maker's evaluation board (circuit, parts list, layout) and its forum.** A
+  TPS55288 supply was drawn from the data sheet alone. TI's board has gate resistors, snubber places and four vias at
+  VCC's capacitor that the sheet leaves out, and a forum thread tells of chips lost to SW2's overshoot. All of it went
+  in after the board was routed (BenchPower, 2026-12-23).
 - **Read when a converter's "output discharge" works: often only while it is enabled.** The TPS55288 empties its output (40 to
   170 mA) with EN high and its output bit off. Firmware that dropped EN left 254 uF at 20 V on the jack for the next board: 6.7 s
   through a 10 k bleeder. Output off first, wait until it is measured low, then EN; and size the bleeder for the case that

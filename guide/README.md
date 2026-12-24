@@ -19,13 +19,13 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 45 | 24 KB | 2026-12-23 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 41 KB | 2026-12-23 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 25 | 11 KB | 2026-12-22 |
-| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 1 | 82 | 47 KB | 2026-12-23 |
+| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 1 | 83 | 47 KB | 2026-12-23 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 11 | 30 KB | 2026-12-23 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 2 | 129 | 69 KB | 2026-12-23 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 208 | 126 KB | 2026-12-23 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 56 | 34 KB | 2026-12-23 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 58 | 31 KB | 2026-12-23 |
-| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 115 | 47 KB | 2026-12-23 |
+| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 117 | 48 KB | 2026-12-23 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 36 | 20 KB | 2026-10-28 |
 | [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail. | 2 | 97 | 44 KB | 2026-12-23 |

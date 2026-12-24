@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [power.md](power.md) | Power, current and heat | 82 | 47 KB (~12k tokens) | 2026-12-23 |
+| [power.md](power.md) | Power, current and heat | 83 | 47 KB (~12k tokens) | 2026-12-23 |
 
 ## Every rule, by file and heading
 
@@ -80,12 +80,13 @@ the evidence and how to check it.
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 
-**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (6 rules, newest 2026-12-23)
+**[Converters, bridges and current sensing](power.md#converters-bridges-and-current-sensing)** (7 rules, newest 2026-12-23)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
 - Current sensing: a Kelvin (four-terminal) connection to the shunt, the two sense lines routed as a pair, an RC filter at the amplifier or ADC
 - Gate drive: a small gate loop (driver, gate, source, back), a gate resistor to set the edge and damp ringing, the bootstrap capacitor at the d
+- Before drawing a converter, read the maker's evaluation board (circuit, parts list, layout) and its forum
 - Read when a converter's "output discharge" works: often only while it is enabled
 - Count the regulator's own shunt and the copper after its feedback point in the drop to a connector
 

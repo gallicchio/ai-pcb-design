@@ -234,6 +234,12 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   output was shorted (28 V absolute); 22 uF beside it held 26 V. The output pin goes some volts under ground for microseconds, past the sheet's limit, in the maker's own
   circuit too: only repeated shorts on the bench can clear that (BenchPower `sim/spice/short.py`, 2026-12-23, computed).
 
+- **Fit a switching node's model to a published waveform before believing its overshoot.** A converter's inner transistors have no speed or capacitance in
+  the sheet, and guessed ones gave 23 to 28 V at a pin that bears 25. Oscilloscope pictures in the maker's forum (a like board, rise 15 ns, fall 26 ns, 4 V
+  over) left five pairs of values. Decide on the worst of the fits, and have the bench look at the node (BenchPower `sim/spice/ring.py`, 2026-12-23, computed).
+- **Look at the gates when a simulated change lowers an overshoot.** 1 ohm in both gates of a buck pair took the peak from 34 to 30 V, but only because the lower
+  gate had risen to its threshold: the two conducted together. In the upper gate alone 1 ohm gives 33 V and 4.7 ohm 30 (the same file).
+
 ## Power integrity and DC drop models
 
 - **A PDN model that finds each pad's ground via by distance hides island ground pads** (DroneChirp-TXR RC3,
