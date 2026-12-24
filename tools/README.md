@@ -146,6 +146,7 @@ are TXR's release candidates.
 | ordered part on our footprint | The ordered part's EasyEDA land pattern against our footprint: holes, pads, origin | `DroneChirp-TXR/mfg/footprint_check.py` (split, see above) | generic | works: an earlier copy caught a wrong part code |
 | placement preview, computed | JLCPCB's drawing placed by the CPL over our pads: pad landing, pin 1, cathode, body side | `DroneChirp-TXR/mfg/preview_check.py` | generic | gate: RC3. Strictest, S form: `op-amp-pcb/scripts/check_overlay.py` (works) |
 | package read back | The fab package as an importer reads it; `fit_pdf.py` fits drawings to the page. G form: `gps-gh-adapters/mfg/upload_check.py` | `op-amp-pcb/scripts/check_outputs.py` | tables | works |
+| order notes against the order form | Fails when `FABRICATION_NOTES.txt` leaves the form's order, lacks a field, or has a remark over 200 characters | `ai-pcb-design/tools/order_form/check_order_notes.py` | generic | gate: fault planted; found faults in all 15 releases of 2026-12-24 |
 | order form, cost | Order form field by field, non-defaults marked; cost by quantity from live prices | `DroneChirp-TXR/mfg/fab_notes.py`, `cost_estimate.py` | tables | gate: fees from a real cart |
 
 ## Parts and stock

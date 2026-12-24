@@ -249,32 +249,47 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   planning three holiday boards, 2026-12-23; the 2027 dates are a projection, to be
   corrected here when the order has been placed)
 
-- **The order form, spelled out in the form's own order** (Jason, 2026-10-09: "To minimize
-  error when I upload (over and over as we make changes)"). `FABRICATION_NOTES.txt` opens
-  with JLCPCB's order form as a list, field by field in the order the web form shows them,
+- **`FABRICATION_NOTES.txt` follows JLCPCB's order form line by line, and a release that does not is refused** (Jason, 2026-10-09: "To minimize
+  error when I upload (over and over as we make changes)"; 2026-12-24, with a file of paragraphs beside the form: "It's current format is very
+  error prone. If it goes line by line, saying what should be selected, I'm less likely to mess it up ... Make both of these pass criteria").
+  - **The check:** `tools/order_form/check_order_notes.py` in this repository. Copy it, call it from `make_release.py`, and stop on any fault. The rule had
+    stood here for eleven weeks without one: on 2026-12-24 none of the 15 `FABRICATION_NOTES.txt` in the boards' release folders passed. Seven
+    had no form at all, and the best four had three faults each.
+  - The file opens with the form as a list, field by field in the order the web form shows them,
   each with the value to pick and, where it is not the default, why. Values that come from
   the board are computed (dimensions, layers, the smallest via's option, the sides that
   carry parts, the assembled quantity), never typed. JLCPCB's form as of 2026-10-09 (ECP5
-  `mfg/make_fab.JLC_PCB_FORM`, `JLC_PCBA_FORM`):
+  `mfg/make_fab.JLC_PCB_FORM`, `JLC_PCBA_FORM`), brought up to 2026-12-24 (`check_order_notes.py --form` prints it):
   - **PCB:** Base Material, Layers (High Precision PCB 6, 8...), Dimensions, PCB Qty,
-    Product Type (Industrial/Consumer electronics, Aerospace, Medical).
-  - **PCB Specifications:** Different Design, Delivery Format, PCB Thickness, PCB Color,
+    Product Type (Industrial/Consumer electronics, Aerospace, Medical). PCB Qty reads Panel Qty for a panel.
+  - **PCB Specifications:** Different Design, Delivery Format, Panel Format (columns and rows, for a panel), PCB Thickness, PCB Color,
     Silkscreen, Material Type (FR4 TG135 default, TG155 and others), Surface Finish (OSP
     new and default, ENIG; ENIG adds Gold Thickness 1 U" / 2 U").
   - **High-spec Options:** Outer Copper Weight, Inner Copper Weight, Specify Layer Sequence,
     Specify Stackup, Impedance Control (shown once a stack-up is chosen: No requirement /
-    +-10%), Via Covering (Tented, which the form may upgrade to Via Plugged for free: say
+    +-10%), Impedance Test Report, Via Covering (Tented, which the form may upgrade to Via Plugged for free: say
     "Tented or Plugged" in the order notes when either is fine, as it is unless a via must
     stay open; CostasLink rev A, 2026-10-17), Min via hole size/diameter (0.3/(0.4/0.45) default down to
     0.1/(0.2/0.25)), Board Outline Tolerance, Confirm Production file, Mark on PCB (Remove
-    Mark / 2D barcode), Electrical Test, Gold Fingers, Castellated Holes, Press-Fit Hole, Edge
-    Plating, Blind Slots, UL Marking, Backdrill, Humidity Indicator Card.
+    Mark / 2D barcode), Electrical Test, Gold Fingers, Beveling (opened by Gold Fingers: No, 30 or 45 degrees), Castellated Holes, Press-Fit Hole, Edge
+    Plating, Blind Slots, UL Marking, Backdrill, Humidity Indicator Card, PCB Remark.
   - **PCB Assembly:** PCBA Type (Economic / Standard), Assembly Side, PCBA Qty, Edge
     Rails/Fiducials (Added by JLCPCB: two 5 mm rails, 158 x 119 becomes 158 x 129),
     Confirm Parts Placement, Stencil Storage, Fixture Storage, Parts Selection; Advanced
     Options in rows: Bake Components, Photo Confirmation, Board Cleaning, Conformal Coating,
-    Special stencil, Packaging, Depanel boards & edge rail before delivery, Solder Paste,
+    Packaging, Special stencil, Depanel boards & edge rail before delivery, Solder Paste,
     Flying Probe Test, Nitrogen reflow soldering, Function test, Assembly remark. Then Stencil.
+  - **Bill of Materials (the next page):** BOM, CPL, and for a panel the menu "Single Piece" / "Complete File".
+  - **A remark is one line of 200 characters at most.** The PCB Remark box cuts the rest off: it stopped a remark of 307 characters at
+    "Please keep the o". Write it as one line between double quotes, since a wrapped one carries its line breaks and indents into the box. What the form has a
+    field for goes in that field (Board Outline Tolerance, Beveling), and the remark keeps what it has none for. The Assembly remark's own limit has
+    not been read; keep to 200 there too. (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
+  - **A panel whose BOM and CPL name every board's parts is a "Complete File".** Left on "Single Piece", JLCPCB repeats the data for each
+    board of the panel: every quantity of a panel of two was doubled, and the parts page reported 8 ONET8501P short with exactly the 8 needed in stock.
+    Put the expected quantity of three or four dear chips in the notes. JLCPCB's help: "If your files already contain
+    complete panelized data, select this option". (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
+  - **A panel with its own rails, fiducials and tooling holes is "Edge Rails/Fiducials: Added by Customer".** The default adds two 5 mm rails more: the
+    form then shows 70.4 x 80 for a panel of 70.4 x 70. (wireless-white-rabbit, 2026-12-24)
   - **Every dialog the form raises gets its own line in the table**, with the answer and why
     (Jason, 2026-10-09). JLC06161H-7628 raises a Reminder: "The actual thickness of this
     stackup is 1.5544mm (tolerance +-10%), not 1.6mm ... Do you still want to select this
@@ -310,7 +325,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - The defaults are not the board's: OSP finish and a 0.3 mm minimum via on ECP5, whose
     vias are 0.3 mm across with 0.15 mm drills, would both have been wrong. The form changes;
     when Jason sends a screenshot, update the lists and the date.
-- **Keep the order notes in the form's exact order, and re-read the form each time Jason sends a screenshot** (Jason,
+- **Re-read the order form each time Jason sends a screenshot, and change `FORM` in `tools/order_form/check_order_notes.py` first** (Jason,
   2026-12-01: "present the ordering options in exactly the order that JLCPCB presents them here. This will minimize
   error").
   - The 8-layer (High Precision) form of 2026-12-01 runs: Base Material, Layers, Dimensions, PCB Qty, Product Type;

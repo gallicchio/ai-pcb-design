@@ -10,7 +10,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 - [A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged](fab-package-and-order.md#order-form-options)
 - [Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm](fab-package-and-order.md#panels-and-two-sided-assembly)
 - [Check a CPL rotation by overlaying their drawing on your pads, posts included](cpl-rotations-and-preview.md#cpl-rotations)
-- [Fit JLCPCB's drawing to every footprint before trusting a rotation table](cpl-rotations-and-preview.md#cpl-rotations)
+- [`FABRICATION_NOTES.txt` follows JLCPCB's order form line by line, and a release that does not is refused](fab-package-and-order.md#order-form-options)
 - [A footprint's rotation reading is not a part's: simulate every part with JLCPCB's own drawing](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
 - [Jason: check the BACK in JLCPCB's preview too](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
 - [Compute the preview before Jason sees it](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 23 | 31 KB (~8k tokens) | 2026-12-24 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 40 | 35 KB (~9k tokens) | 2026-12-24 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 40 | 38 KB (~9k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -120,8 +120,8 @@ the evidence and how to check it.
 **[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2026-12-24)
 
 - A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is three weeks of calendar, not four days
-- The order form, spelled out in the form's own order
-- Keep the order notes in the form's exact order, and re-read the form each time Jason sends a screenshot
+- `FABRICATION_NOTES.txt` follows JLCPCB's order form line by line, and a release that does not is refused
+- Re-read the order form each time Jason sends a screenshot, and change `FORM` in `tools/order_form/check_order_notes.py` first
 - Surface finish: ENIG, 1 U" gold
 - Order number: (Superseded: since May 2026 JLCPCB prints none by default and asks for no `JLCJLCJLCJLC`; choose "Remove Mark", see "No order numb
 - No order number: Since May 2026 JLCPCB adds none by default and asks that "JLCJLCJLCJLC" not be put on the silkscreen: choose "Remove Mark"
