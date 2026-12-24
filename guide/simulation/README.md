@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 89 | 34 KB (~9k tokens) | 2026-12-24 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 56 | 26 KB (~7k tokens) | 2026-12-24 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 58 | 28 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -168,7 +168,7 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (13 rules, newest 2026-12-24)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (15 rules, newest 2026-12-24)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -183,6 +183,8 @@ the evidence and how to check it.
 - A window with metal walls shorts every pour that reaches them
 - Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run
 - Cut a window where the line is plain: not through an opening in the plane, and with every layer that joins its nets
+- Balance the power of every solved section: a lumped port takes in whatever copper lies in its box
+- A lumped port has a reflection of its own: solve it alone, and read the waves on the line
 
 **[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (10 rules, newest 2026-12-24)
 

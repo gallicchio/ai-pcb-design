@@ -280,6 +280,15 @@
   before choosing the laminate: to eight patches at 5.8 GHz, 2.2 dB on 0.8 mm FR-4 and 0.8 dB on 0.5 mm RO4350B, each
   counted twice in a radar. (DroneSAR, `sim/antenna_plan.py`, 2026-12-24; textbook models)
 
+- **Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean.**
+  An antenna for all round the horizon gets its gain by narrowing its beam in height, and a mast on a float leans. One
+  pair of slots in a short waveguide: 2.2 dBi upright and still -0.6 dBi in the worst direction at 20 degrees of
+  lean. Two pairs: 4.0 dBi upright, -6.1 at 20 degrees. Three pairs: 5.7 dBi and a null. Turn the solved pattern with
+  the mast, for every direction of lean and every bearing, and count the polarization that no longer lines up. For
+  plus and minus 20 degrees no such antenna can promise more than about 1.7 dBi, whatever it is made of, so the
+  shortest one was the right one. The first design had been tuned for gain before anyone asked for the lean.
+  (a private radar receiver board, 2026-12-24; simulated, nothing built)
+
 ## Latency links and decision thresholds
 
 - **Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's

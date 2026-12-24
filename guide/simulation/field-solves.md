@@ -137,6 +137,25 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   window without the third layer left a pull-up supply in two pieces, and the synthesizer's pin seemed 7 dB mismatched. Look at the port's own impedance and
   at every net's pieces inside the window before believing a bad figure. (BenchRF, 2026-12-24, openEMS)
 
+- **Balance the power of every solved section: a lumped port takes in whatever copper lies in its box.** A port drawn
+  between the two pads of a choke stood over a ground via: a tenth of its box was ground copper, which put 73 ohm
+  from the line to ground that is not on the board. The section's loss came out 2.4 dB more than its resistors explain,
+  and nothing warned. What found it: for each driven port, the power reflected, plus what arrives at the other ports,
+  plus what the model's own resistors take, against what went in. That section lost 80 to 93 %; the 27 others closed
+  within 4 % (25 % at 9 GHz, where copper and radiation take their share). Make it a test that fails the build, with
+  two more: the same pair of ports solved both ways must agree (here within 8 %), and no lumped part may lose more than
+  a set share of its value when snapped to the mesh (ask the solver's geometry which cells of its box are metal). A
+  part that sits over a via is better drawn as a part of the model (its R, L, C in the box) than as a port.
+  (a private radar receiver board, 2026-12-24)
+- **A lumped port has a reflection of its own: solve it alone, and read the waves on the line.** An antenna fed
+  through a coaxial jack was reported at -24 dB of reflection; it was -10 to -13 dB. The port (resistors across the
+  coax's end) and the coax as the mesh drew it were not 50 ohm, and the first figures were taken at the port against
+  50. Solve the port into a line that ends in the absorber, and adjust the drawn conductors until the line itself
+  reads 50 ohm on that mesh (here four 200 ohm resistors, and the pin and wall radii scaled by 0.75 and 0.93 on a
+  0.45 mm mesh, gave 50.0). Then take the forward and backward waves from voltage and current on the line, not from
+  the port, and print in every run the power on the line against the power the port reports: 0.998 to 1.000 is right.
+  (a private radar receiver board, 2026-12-24)
+
 ## What the solver gets wrong
 
 - **Model a coupled pair by its coupled impedance, not as two single lines.** The DroneChirp circuit models built each
