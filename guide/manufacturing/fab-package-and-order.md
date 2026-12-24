@@ -308,7 +308,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - **Impedance Control is its own field** (2026-10-09), separate from Specify Stackup.
     +-10% binds JLCPCB to the impedance and obliges an impedance table or diagram in the zip
     (which net, layer, width, target); without the table the order waits on an engineering
-    question. "No requirement" still holds width and spacing to +-20%, and a specified
+    question. Five boards chose +-10% without one until 2026-12-24 (RabbitEars, DroneSAR, BenchRF, BenchPower, ECP5-white-rabbit): the check above now looks in the zip. "No requirement" still holds width and spacing to +-20%, and a specified
     stack-up fixes the dielectric. Choose +-10% only for a line long against its edges, and
     then generate the table from the router's widths. ECP5: No requirement (SMA feeds 8 mm,
     MDI 20 mm; the 70 mm HDMI pairs are 0.1-0.127 mm, not drawn to an impedance).
