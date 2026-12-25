@@ -201,12 +201,13 @@
   the best of twelve variants is partly luck. Two of twelve held up on 480 fresh starts. (EGGdy Currents, 2026-12-24)
 - **A sensor that measures freely will one day be read while it writes its results.** Start each measurement with the reading of the last (the TMAG5273's trigger bit in the
   register's address), and let the emulated part report a reading that falls on the end of a conversion. (EGGdy Currents, 2026-12-24, emulated)
-- **Cut every wire of the netlist, one at a time, and ask whether anything notices.** 1536 cuts and left-out parts took six minutes on 8 processes. Each one
-  that nothing notices is a missing test, a missing rule or a part that does nothing; the four that were left have their reason written beside
-  them. Data-sheet rules looked up in the netlist (what must stand at each pin) found 1269 of them in a second (BenchPower `firmware/emu/cuts.py`,
+- **Cut every wire of the netlist, one at a time, and ask whether anything notices.** 1576 cuts took six minutes on 8 processes. Each one
+  that nothing notices is a missing test, a missing rule or a part that does nothing. Data-sheet rules looked up in the netlist found 1269 of them in a second (BenchPower `firmware/emu/cuts.py`,
   `rules.py`, 2026-12-23). Exchange every two neighbouring pins as well: of 1654 faults planted so in DroneChirp-TXR's netlist its checks missed
   204. A table of 489 pins, typed from the makers' pin tables and not from the netlist, holds them (`tools/net_check_config.py` PINS, 2026-12-24).
   Before excusing a miss, read the pin's row in the data sheet: the chip's own pull decides what an open input reads (LMG1025, IN-). A limit above the ADC's full scale cannot fail.
+  - **First compare good boards started a few milliseconds late: they must count as equal.** One cut had passed as "noticed" by chance (an outlet read just
+    before or after it tripped); nothing used that wire. (BenchPower, 2026-12-24)
 - **Try an asynchronous event at many moments, and count how many of them catch a planted fault.** Forty presses of a stop button, 0.2 ms apart, caught
   a planted race by luck: a change elsewhere moved the timing and it slipped through. 160 presses at a step that is no multiple of the
   loop's period caught 24 of 24 (BenchPower `test_button_at_any_moment`, 2026-12-23).
