@@ -410,6 +410,8 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - Send it three ways: one paragraph in the Assembly remark, the text in the Gerber zip, and a drawing. Then check the
     production file's panel against the drawing before confirming. DroneChirp's mfg/fab_notes.py panel_plan() computes
     it from the courtyards.
+  - Measure the overhang from the courtyard as well as F.Fab: an SMA jack's footprint had one dot on F.Fab, so the script that wrote the remark
+    named the cages at the top and missed thirteen jacks, eleven of them past the bottom edge by 7.5 mm. (ECP5-white-rabbit, 2026-12-24, found in review)
   - Jacks past two **adjacent** edges leave no pair of opposite edges free. JLCPCB's help pages (read 2026-12-24) put 5 mm rails on
     two opposite sides by default, and add them to a board under 70 x 70 mm for Standard PCBA. "Rails on the south and west edges
     only" was a request outside the form, on a 100 x 58 mm board. Its four end-launch jacks now go on by hand, and the release stops

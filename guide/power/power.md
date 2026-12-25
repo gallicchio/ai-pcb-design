@@ -183,6 +183,15 @@ standards and app notes, with the arithmetic checked.
   - **Solve the planned board's DC drop too, before the router starts** (BenchPower, 2026-12-23). `sim/pi/dc.py` puts each
     path's current through the filled copper and reports drop, heating and current per via in half a minute. It found
     a 5 A lane cut in two after one small part moved, twice, each time in minutes and not after an hour of routing.
+- **Solve every copper path on two grids, the finer at most 0.7 of the smallest gap on the board, and fail when they disagree.** A grid
+  joins copper that is apart: with corner neighbours counted, across any gap up to 1.4 cells. `sim/pi/dc.py` at 0.2 mm closed a 0.26 mm gap between
+  a pour and the pad of another via, shared the current between two vias, and wrote "1.75 A, ok" into the board's own table; the one real via carried
+  3.2 A, 178 % of the limit, on a board ready to order. (ECP5-white-rabbit, 2026-12-24, found by a review by eye and repeated at 0.1 and 0.05 mm)
+  - The FPGA's core rail, a plane threaded between ball vias, read 14 mV on the same coarse grid and 19 to 20 mV on the finer ones, of 20 allowed. The other
+    fifteen paths moved by a sixth at most: a wrong row does not look wrong beside them.
+  - The program now solves each path at 0.07 and 0.1 mm. What made that cheap: SciPy's `splu` with `permc_spec="MMD_AT_PLUS_A"` and
+    `SymmetricMode`, 1 to 30 s a net at 0.1 mm, no multigrid package.
+  - Copies of this program in other boards (BenchPower's goes up to 0.4 mm) need the same before their tables are believed.
 
 ## Linear drivers, loops and heaters
 
