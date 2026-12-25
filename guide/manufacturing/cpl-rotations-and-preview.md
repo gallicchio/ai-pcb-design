@@ -128,10 +128,17 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   are single on both sides and drop any whose residual exceeds 0.5 mm. (AMOD-P2, PhMOD and the placement audit, 2026-10-28)
   - **A loose fit still has a datum, and it is not the mean of the pads' errors.** `datum_shift()` gave no shift when the worst pad missed by more than 0.15 mm, and
     `simulate()` forgave what was not moved: an RJ45 (C54408) stood 2.0 mm off its holes with "problems: none". But the mean is wrong for a SOT-23 whose pads
-    JLCPCB draws 0.3 mm farther out: two pads on one side and one on the other make 0.1 mm of shift that is none, and the median 0.3 mm. For a loose fit take the
-    distance between the middles of the two pad patterns: 1.995 mm for the RJ45, 0.000 for the SOT-23s. (ECP5-white-rabbit, 2026-12-24)
-    Not where one large pad is drawn differently: on a DFN 3.3 x 3.3 MOSFET the drain pad pulls the middles to 0.53 mm where the leads need 0.68. Fit the small pads
-    by number there. (BenchPower, 2026-12-24, its session's figures)
+    JLCPCB draws 0.3 mm farther out: two pads on one side and one on the other make 0.1 mm of shift that is none, and the median 0.3 mm. The
+    distance between the middles of the two pad patterns is right for both (1.995 mm for the RJ45, 0.000 for the SOT-23s) and wrong where one large pad is
+    drawn differently: on a DFN 3.3 x 3.3 MOSFET (AON7544, C315567) the drain pulls the middles to 0.53 mm where the leads need 0.68. (ECP5-white-rabbit and BenchPower,
+    2026-12-24)
+  - **One measure settles all three: how much of each of their pads lies on ours of the same number, the least over the pads.** Try no shift, the mean, and each pad's own way to
+    ours; take the smallest shift within 0.02 of the best, and only if it gains 0.1. RJ45 1.995 mm, AON7544 0.677, SOT-23 none; over the 219 kinds of part of
+    two boards it moved one more, a QFN drawn 0.08 mm aside, and no
+    SOT. Placed right, the worst pad covers 0.67 or more (0.47 where a source is drawn with a bridge); the
+    eight MOSFETs covered 0.00 and would have stood 0.68 mm off their leads' pads. BenchPower's `mfg/footprint_check.py` (`cover()`, `best_shift()`).
+  - **The check after placing must not be given the fit.** It takes the upload file, the drawing and the board, forgives nothing, and plants its faults in
+    every release: each moved part put back, every part 0.5 mm off, every part turned round (`simulate()`, `blind()` in BenchPower's `mfg/release_checks.py`).
 - **A pin-number fit cannot see which way a symmetric part faces.** (motor-pid rev A, 2026-10-29)
   - A screw terminal's pin row fits the same at 0 and 180; a BNC's four posts are numbered differently by JLCPCB.
   - Compare JLCPCB's outline (the box of their top silk) with our courtyard, each measured from the pads' centre, and fail when they lean opposite ways (motor-pid `scripts/check_rotations.py`, FACING).
