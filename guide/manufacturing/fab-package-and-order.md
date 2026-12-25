@@ -53,6 +53,8 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     no truthful choice is cheaper than another: pick the board's real primary use (Jason's
     boards are all research, teaching or hobby; the Halloween board is a child's
     decoration), never a category picked for an exemption (ECP5 P38, 2026-10-08).
+    The menu itself is **Product Description** on the page Quote & Order. Under "Reserch\Education\DIY\Entertainment" it has DIY Hobby Circuit Board 902300 (models
+    for demonstration only), Development Board 847330, Programmable Controller 853890, Video/TV Game Player 950450 and Others. (Jason's screenshot, 2026-12-24)
   - **JLC3DP** prints SLA, MJF, SLS and FDM (8001 resin is clear or translucent) but
     nothing glow-in-the-dark; JLCCNC mills acrylic (polished edges on request) but
     nobody in the group laser-cuts it.
