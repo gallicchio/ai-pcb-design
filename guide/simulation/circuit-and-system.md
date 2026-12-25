@@ -266,8 +266,14 @@ What each of these found was a fault of the board, the firmware or the bench tha
 - **Run the corners of the converters' and memories' timing as whole-board runs,** and let the bench check setup and hold at the
   chip's pins. A phase that depends on the FPGA's own routing is measured on the board by reading the pads back, not calculated.
 - **A PLL's feedback goes through a real clock buffer in the model,** or the phase it reports is not the board's.
-- **Block RAM that the configuration loads starts at zero on the chip and undefined in a simulator.** Say which in the bench: a false alarm
-  there hides the true ones.
+- **Block RAM and registers start at zero on the chip and undefined in a simulator.** Say which in the bench, and give every address and
+  counter register its starting value in the Verilog: a false alarm there hides the true ones. A capture memory's write address without one
+  read back undefined, the processor took the value as an address and stood still for ever, silently. A trace of the program counter every
+  20 us found the line in one run. (a private radar receiver board, 2026-12-25)
+- **A scenario that did not get its settings must fail, not run on the defaults.** The saved settings grew from 84 to 96 bytes, the bench still
+  loaded 84, the checksum failed and the firmware rightly fell back. Four of six scenarios would have passed or failed for the wrong reason;
+  the simulator's warning ("Too many words in the file") stood in a log nobody searched. Search the console for "defaults" and the log for
+  the simulator's own warnings, and count each as a failure. (a private radar receiver board, 2026-12-25)
 - **A model that watches for overspeed complains after several short periods, not one edge.** Reconfiguration cuts a clock anywhere.
 - **Strip the bench's progress marks before searching the console:** one fell inside the word a test looked for.
 - **A shortened wait shortens everything.** If the bench runs the firmware's delays five times faster, the rails must still be real: print

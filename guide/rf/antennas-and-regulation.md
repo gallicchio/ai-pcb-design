@@ -1,0 +1,81 @@
+# Antennas, harmonics and regulation
+
+## Antennas, harmonics and regulation
+
+- **Antennas:**
+  - A chip or PCB antenna sits at a board edge or corner, with every layer cleared to
+    the vendor's keep-out, and the ground plane size the vendor assumed: the ground is
+    half the antenna.
+  - No metal near it: batteries, screws, shields, cables.
+  - A plastic case or a hand pulls the resonance down a few percent (εr 2-3). Design a
+    little high and tune down.
+  - A custom antenna is simulated with the real stack-up, the board's ground plane and
+    the enclosure (openEMS; NEC2 for wire antennas), then measured. FR4's Dk (4.2-4.7)
+    and loss tangent (about 0.02) vary from lot to lot.
+- **Harmonics:** keep the vendor's low-pass at the PA output, and look at the harmonics
+  with a spectrum analyser.
+- **Regulatory (US):** a certified module keeps its FCC ID only with its own or its
+  listed antennas. A bare-chip radio with a custom antenna is uncertified: FCC §15.23
+  lets a hobbyist build up to five, not from a kit and not for sale, for personal use. A
+  board that radiates says this in its README.
+- **For a transmitter that is not a certified module, find the rule that authorizes the transmission before
+  choosing the band, and read the rule's own text.** A drone radar was first planned at 5.8 GHz because a published
+  one used it. In the US: the unlicensed rule for field disturbance sensors (47 CFR 15.245) gives 30 MHz there at
+  about 75 mW EIRP; ultra-wideband may not operate on an aircraft (15.521); the one unlicensed rule for a radar on a
+  drone is 60 to 64 GHz at 20 dBm (15.255, since 2023). The amateur 5 cm band lists the emission (97.305(c)), which
+  search summaries made look like the whole answer. The sections themselves add that a one-way transmission needs
+  its own authorization (97.111(b), 97.113(b)) and that test emissions are "for brief periods for experimental
+  purposes" (97.305(b)): a question for ARRL or the FCC that only fetching the text turned up.
+  - Ask the owner what licences he holds at the same time as the band: the answer decides it.
+  - The board's repository keeps a page with each rule, how it was read (text, search result, memory) and what is
+    unconfirmed (`docs/reference/REGULATORY.md` in DroneSAR).
+  (DroneSAR, 2026-12-23; a reading of the rules, not legal advice; nothing has been transmitted.)
+- **Buy the dish.** Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort
+  and risk. (CostasLink-FMC, 2026-11-25)
+- **Solve an antenna with the plate, screws and cables that will hold it.** A bare 2 mm FR-4 plate, 120 mm wide, behind a slot antenna at
+  9.4 GHz left the match alone (under -20 dB) and took 3 dB from the gain in the worst direction: a sheet that lies along the field leads the wave away. Strips no
+  wider than the antenna itself cost nothing. Look at the least gain in any direction, not at the match. (a private radar receiver board, 2026-12-25)
+- **An antenna's outline is a loop.** A bowtie arm made of tube round the triangle's edge resonates where the
+  perimeter is about a wavelength (here 91-98 MHz: 1,164 ohm, zenith gain -3 dBi). Open fans of tubes ring
+  like thin dipoles. Either use sheet (perforated is fine) or tie the tubes with cross members so every loop is
+  well under a wavelength round; a 7-tube, 4-cross-tube grid matched the sheet within 0.3 dB. (meteor-passive-radar, 2026-12-15)
+- **RF over a twisted pair.** Signals on the outside pairs, 1-2 and 7-8, through 1:2 transformers (50 to 100 ohm);
+  DC on the middle pairs, 4-5 and 3-6, bypassed at both ends so they guard. In an RJ45 the split 3-6 pair couples
+  most to its neighbours (3-6 with 4-5 is about 40 dB at 100 MHz in a plug), and 1-2 with 7-8 least. S/FTP shield
+  bonded at both ends, a jack with no magnetics, and a "not Ethernet" label on both ends. Skew between pairs (up to
+  45 ns per 100 m by the standard) depends on the maker's twist rates: measure it and calibrate it out. DC between
+  two pairs is not harmless to an Ethernet device: its "Bob Smith" 75 ohm terminations join the centre taps, so
+  check a port's current before leaving it powered. Amplify before the cable: then 25 m of Cat6A (3.5-5 dB at 54-108 MHz) adds
+  about 2 K. (meteor-passive-radar, 2026-12-15)
+- **Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving.** A
+  patch over 3 mm of air needs a slot about a fifth of a wavelength long to couple (11 to 12 mm at 5.8 GHz); the patch is
+  18 mm. Each slot must lie under the patch, and couples best on the centre line that the other slot's also crosses. Slid
+  along themselves until they cleared each other, plain slots reached 3 mm past the patch's edge with their ends 1 mm
+  apart: -16 dB from port to port, cross-polarization 17 dB down, and a patch whose size no longer mattered. Dog-bone
+  slots (a bar with a cross-bar at each end: 8 mm with 3.5 mm bars did what 12 mm plain did) fit under the patch when
+  moved a little off the centre line as well, at the cosine of pi d / L in field; the resonance then followed the patch
+  (390 MHz per mm), with 14 dB of return loss over 5 % and 92 % radiated. The ports were still joined at -18 to -20 dB,
+  and moving the slots 1 mm farther apart changed that by 0.5 dB: each slot sat off the other polarization's centre line
+  and coupled to it through the patch's electric field. **Give the pair a mirror plane**: one slot along the patch's
+  centre line, the other across that line (a "T"). The first solve gave -44 dB between the ports and 5 dB less
+  cross-polarization, and with the patch board misplaced 0.2 mm across the plane it was still -47 dB. Also from the same
+  day: two tuning stubs whose ends came within 0.45 mm joined the ports at -15 dB before the patch did anything; look at
+  the coupling far from resonance, where what is left is the feed's own. And arithmetic on a solved impedance, moved from
+  the port to the slot along 14 mm of line with a guessed permittivity, had a stub's effect backwards (160 MHz the wrong
+  way): put the port's plane at the element, or change one dimension at a time in the solver.
+  (DroneSAR, `antenna/sim/element.py`, 2026-12-24; solved, nothing built)
+- **Choose an array's size from the feed as well as from the beam.** Three columns of patches gave the asked-for 25 degrees,
+  but a feed that splits one to three needs a 106 ohm line 0.22 mm wide on 0.5 mm laminate, at a maker's 20 % of track
+  width, and its three paths are equal only by arithmetic. Two and four columns split in two each time: equal by symmetry
+  at every frequency, and mirrored pairs cancel each other's cross-polarization. And put the feed lines' loss in the gain
+  before choosing the laminate: to eight patches at 5.8 GHz, 2.2 dB on 0.8 mm FR-4 and 0.8 dB on 0.5 mm RO4350B, each
+  counted twice in a radar. (DroneSAR, `sim/antenna_plan.py`, 2026-12-24; textbook models)
+
+- **Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean.**
+  An antenna for all round the horizon gets its gain by narrowing its beam in height, and a mast on a float leans. One
+  pair of slots in a short waveguide: 2.2 dBi upright and still -0.6 dBi in the worst direction at 20 degrees of
+  lean. Two pairs: 4.0 dBi upright, -6.1 at 20 degrees. Three pairs: 5.7 dBi and a null. Turn the solved pattern with
+  the mast, for every direction of lean and every bearing, and count the polarization that no longer lines up. For
+  plus and minus 20 degrees no such antenna can promise more than about 1.7 dBi, whatever it is made of, so the
+  shortest one was the right one. The first design had been tuned for gain before anyone asked for the lean.
+  (a private radar receiver board, 2026-12-24; simulated, nothing built)

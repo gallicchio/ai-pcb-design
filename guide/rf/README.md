@@ -44,13 +44,30 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 11 | 8 KB (~2k tokens) | 2026-12-25 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 42 KB (~11k tokens) | 2026-12-24 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 83 | 48 KB (~12k tokens) | 2026-12-24 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 73 | 41 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
+
+### [Antennas, harmonics and regulation](antennas-and-regulation.md)
+
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (11 rules, newest 2026-12-25)
+
+- Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
+- Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
+- Regulatory (US): a certified module keeps its FCC ID only with its own or its listed antennas
+- For a transmitter that is not a certified module, find the rule that authorizes the transmission before choosing the band, and read the rule's own text
+- Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
+- Solve an antenna with the plate, screws and cables that will hold it
+- An antenna's outline is a loop
+- RF over a twisted pair
+- Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving
+- Choose an array's size from the feed as well as from the beam
+- Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean
 
 ### [RF lines, launches, ground and layout](lines-launches-and-layout.md)
 
@@ -137,7 +154,7 @@ the evidence and how to check it.
 - Supply networks are RF circuits too
 - CostasLink's RF gates on boards of internally matched blocks
 
-### [RF parts, filters, antennas and low-latency links](parts-filters-and-links.md)
+### [RF parts, filters and low-latency links](parts-filters-and-links.md)
 
 **[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (18 rules, newest 2026-12-24)
 
@@ -193,19 +210,6 @@ the evidence and how to check it.
 - Put the maker's worked example through your own loop calculation once, and keep it as a test
 - Ask of every clock in which phase it returns after a new lock
 - Compute an analog loop's phase margin from the netlist, not from its description
-
-**[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (10 rules, newest 2026-12-24)
-
-- Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
-- Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
-- Regulatory (US): a certified module keeps its FCC ID only with its own or its listed antennas
-- For a transmitter that is not a certified module, find the rule that authorizes the transmission before choosing the band, and read the rule's own text
-- Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
-- An antenna's outline is a loop
-- RF over a twisted pair
-- Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving
-- Choose an array's size from the feed as well as from the beam
-- Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean
 
 **[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (27 rules, newest 2026-12-24)
 

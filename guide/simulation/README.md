@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 93 | 37 KB (~9k tokens) | 2026-12-24 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 94 | 37 KB (~9k tokens) | 2026-12-25 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 60 | 30 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -100,14 +100,15 @@ the evidence and how to check it.
 - Look at the gates when a simulated change lowers an overshoot
 - A simulated clock rounded to whole time units is a tuning quantiser: carry the remainder
 
-**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (17 rules, newest 2026-12-24)
+**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (18 rules, newest 2026-12-25)
 
 - Generate the bench from KiCad's netlist
 - Give every rail its regulator's own rise and its own voltage
 - Firmware polls a rail's monitor up to a time limit; it does not wait a fixed time
 - Run the corners of the converters' and memories' timing as whole-board runs,
 - A PLL's feedback goes through a real clock buffer in the model,
-- Block RAM that the configuration loads starts at zero on the chip and undefined in a simulator
+- Block RAM and registers start at zero on the chip and undefined in a simulator
+- A scenario that did not get its settings must fail, not run on the defaults
 - A model that watches for overspeed complains after several short periods, not one edge
 - Strip the bench's progress marks before searching the console
 - A shortened wait shortens everything

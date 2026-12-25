@@ -20,7 +20,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Choose the Pmod pins so the lines nest; do not route around a fixed pin order: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pours-and-plane-nets)
 - An I2C expander with two supplies has an order: [power/power.md](../power/power.md#rail-current-budgets)
 - Take a mezzanine connector's orientation on the back from a board a fab has built: [mechanical/mechanical.md](../mechanical/mechanical.md#connector-drawings-and-footprints)
-- RF over a twisted pair: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#antennas-harmonics-and-regulation)
+- RF over a twisted pair: [rf/antennas-and-regulation.md](../rf/antennas-and-regulation.md#antennas-harmonics-and-regulation)
 
 <!-- index:begin -->
 ## Files in this topic
