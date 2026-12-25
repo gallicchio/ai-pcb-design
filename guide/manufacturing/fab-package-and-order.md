@@ -281,6 +281,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     Packaging, Special stencil, Depanel boards & edge rail before delivery, Solder Paste,
     Flying Probe Test, Nitrogen reflow soldering, Function test, Assembly remark. Then Stencil.
   - **Bill of Materials (the next page):** BOM, CPL, and for a panel the menu "Single Piece" / "Complete File".
+  - **Going back to the PCB tab from a later page clears the whole form.** Jason lost every setting on 2026-12-24 when a remark was to be added after the
+    placement preview. So the notes hold both remarks before the form is opened: ask for each part that has no drawing at the assembler (a balun, a DSBGA) then, not at the preview.
+    The second time through, set "Complete File" again: the default is "Single Piece". (wireless-white-rabbit)
   - **A remark is one line of 200 characters at most.** The PCB Remark box cuts the rest off: it stopped a remark of 307 characters at
     "Please keep the o". Write it as one line between double quotes, since a wrapped one carries its line breaks and indents into the box. What the form has a
     field for goes in that field (Board Outline Tolerance, Beveling), and the remark keeps what it has none for. The Assembly remark's own limit has
