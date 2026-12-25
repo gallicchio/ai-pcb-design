@@ -198,6 +198,8 @@ standards and app notes, with the arithmetic checked.
     and a plane join; the old join sends the current across the gap. Two grids stay as the check. (BenchPower, 2026-12-24: `sim/pi/network.py`,
     `sim/test_sim.py`)
   - Copies of this program in other boards need this before their tables are believed.
+  - **Ask the balance of every solve:** the source's current equals the loads'. Above 300,000 cells the copy with `pyamg` returned unconverged, with 0.66 A in a
+    ferrite and 0.41 A in the shunt in series with it, and no word of it. (DroneChirp-TXR, 2026-12-24)
 
 ## Linear drivers, loops and heaters
 
@@ -286,6 +288,8 @@ standards and app notes, with the arithmetic checked.
   second FET's gate and turned it off, leaving the board on a body diode at 4.1 V.  The fix is
   one small N-FET (the first input's presence pulls the first FET's gate down; otherwise the
   second rail holds it up).  "Neither feeds the other" is a claim to derive, not to write.
+  - An LM66100 that is "held off" by its CE still conducts from IN to OUT through its body diode: a 5 V antenna bias on the second input reached an antenna jack
+    marked 3 V, in a circuit described as "held off otherwise". (DroneChirp-TXR, 2026-12-24, from the data sheet)
 - **Put the fuse ahead of everything a student can reach.**  A PTC in the motor lead left
   the DRIVE probe loop, the driver's feedback and DRIVE OUT ahead of it, so a scope's ground
   clip on the DRIVE loop was a short that only the transistors limited (2.3 A, 28 W in one).

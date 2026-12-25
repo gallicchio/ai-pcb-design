@@ -80,6 +80,9 @@
   - The check walks each pin's net through resistors, coils, ferrites, stubs, transformers' joined windings and filters that
     pass DC, and stops at capacitors. It lists pins that must reach nothing, and pins that must reach ground (a PIN limiter's
     return, a demodulator with ground-referenced inductors). Run it on every variant. (a private radar receiver board, 2026-12-23)
+  - **Let it list the pins that nothing holds, too.** A transmission-line balun (ETC1-1-13) is drawn like a transformer with pin 2 at ground,
+    but its wires run 1 to 5 and 2 to 3: pin 1 goes on to a capacitor. So the common pin of an RF switch, which must be "DC blocked
+    or held at 0 VDC", floats on two boards and is charged to about 2.4 V at power-up. 10 k to ground cures it. (DroneChirp, 2026-12-24, found in review; not measured)
 - **Solve the copper as laid before ordering a radio board, even where every match was computed.** On paper a mixer wanted 0.8 nH a side and 0.3 pF.
   The 4.4 mm of track between its balun and its pins already did that work, so with the parts added the solved board lost 5.5 dB, and with links and no
   capacitor 0.2 dB. A data sheet's 0.5 pF at an amplifier's input belonged to the maker's own pads: on this board 0.3 pF is right, and 0.5 costs 0.3 to 0.7 dB at each of
@@ -232,6 +235,11 @@
   the model print the largest contributor at each offset, not only the total. (DroneSAR-X, `sim/pll_sweep.py` with the
   oscillators' curves put in, 2026-12-24; computed)
 
+- **Put the maker's worked example through your own loop calculation once, and keep it as a test.** A PLL script had the pump's current a radian without
+  its 1 / 2 pi. It designed a 100 kHz filter, the firmware scaled the pump by it, and every table agreed with every other: the loop would have run
+  at 21 kHz with 231 fs of jitter for the 115 kHz and 161 fs in the documents. TI's LMX2492 and LMX2491 sheets give a filter and its 380 kHz: the
+  wrong sum said 1500, the right one 377 and 372. Take KVCO from the sheet's formula for the VCO core in use, not from a line between two cores (42 for 38.5
+  MHz/V). (DroneChirp, 2026-12-24, found in review; `sim/pll_loop.py` fails when the examples do not come out; no part changed, only the pump's code)
 - **Compute an analog loop's phase margin from the netlist, not from its description.** A fallback carrier loop, carried over from an earlier
   board, had lost the resistor in series with its integrator's capacitor. An oscillator is an integrator too, so that is two in a row: a phase margin of
   -14 to -30 degrees, a loop that swings and never locks. ERC, DRC and the netlist checks passed it, because every net was joined as drawn. Two resistors of 1.2 kohm put
