@@ -127,8 +127,8 @@ the evidence and how to check it.
 **[Footprints, net ties and 3D models](kicad.md#footprints-net-ties-and-3d-models)** (15 rules, newest 2026-12-24)
 
 - Renders of parts with no 3D model
-- A ray-traced picture of a board takes a minute or two and looks like a photograph
 - For a README's pictures let KiCad export the scene and Blender light it
+- On a large board, give Blender the parts as solids and the copper as pictures
 - easyeda2kicad footprints are in the old format (run `kicad-cli fp upgrade`), and their courtyards exclude the pads
 - PCB coils as net-tie footprints
 - A stock 3D model's axes are the stock footprint's
