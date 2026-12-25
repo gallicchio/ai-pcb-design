@@ -45,7 +45,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 42 KB (~11k tokens) | 2026-12-24 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 82 | 48 KB (~12k tokens) | 2026-12-24 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 83 | 48 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -139,7 +139,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters, antennas and low-latency links](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (17 rules, newest 2026-12-24)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (18 rules, newest 2026-12-24)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -158,6 +158,7 @@ the evidence and how to check it.
 - An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC
 - Ask of every RF pin what it sees at DC, and check it with a script
 - Solve the copper as laid before ordering a radio board, even where every match was computed
+- Rate the next chip against an amplifier's table at your supply, plus saturation
 
 **[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (12 rules, newest 2026-12-24)
 

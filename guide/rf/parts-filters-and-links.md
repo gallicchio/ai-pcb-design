@@ -88,6 +88,7 @@
   capacitor 0.2 dB. A data sheet's 0.5 pF at an amplifier's input belonged to the maker's own pads: on this board 0.3 pF is right, and 0.5 costs 0.3 to 0.7 dB at each of
   four amplifiers. Put a port at every pin and at every part whose value may change, so that values are tried afterwards in seconds.
   (RabbitEars, 2026-12-24; openEMS, not measured.)
+- **Rate the next chip against an amplifier's table at your supply, plus saturation:** +18 dBm noted, +20 true; a 3 dB pad did not protect. (CostasLink-FMC, 2026-12-24)
 
 ## Lumped filter design and layout
 
