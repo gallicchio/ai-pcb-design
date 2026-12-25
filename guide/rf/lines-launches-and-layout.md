@@ -126,6 +126,12 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
     notches 3 mm wide and 0.5 mm high between them; the cover snaps on. A 0.32 mm line passes a notch with no via and no land over it. Place the frame so
     that the lines meet notches, and keep every slow track off the top there. By the usual rule for a slot, 20 log10(wavelength / twice its length), a 3 mm notch
     is worth about 19 dB at 5.8 GHz. (DroneSAR-C, 2026-12-24; not built yet)
+  - **Check a frame's feet against the lands, from the drawing of the very frame that is ordered.** DroneSAR-C's had been compared with a sister part's drawing only. Laird's catalogue gives a
+    footprint and the frame's own dimensions, and the two disagree: its land pattern is lopsided and leaves up to 0.15 mm of some feet bare, while KiCad's differs from it
+    by 0.33 mm and holds every foot. Add up corner foot, notches and feet, and ask that each foot lies inside its land. (DroneSAR-C, 2026-12-24, computed from the board file)
+  - **Keep signal vias 0.5 mm from lands that a person solders.** The rule check passes a tented via at 0.17 mm, and with hot air only the mask keeps the frame's solder off it: five
+    of DroneSAR-C's vias stood at 0.17 to 0.28 mm, clock and amplifier enable among them. Where the board is already made, measure those lines to ground before and after
+    the frame goes on. (DroneSAR-C, 2026-12-24, found by a review by eye)
 - **Choose a can by its first resonance, before the placement.** A can is a cavity: with the board in it, 38 x 25 x 6 mm first rings at 6.7 GHz, 26 x 26 x 5 mm at 7.6. The
   next size in the catalogue rang inside a 5.65 to 5.925 GHz band. Two smaller cans, or one long narrow one, beat one large square one. Compute
   c / 2 x sqrt((1/a)^2 + (1/b)^2), lowered for the share of the height that is board. (DroneSAR-C, `sim/can_modes.py`, 2026-12-24; computed)

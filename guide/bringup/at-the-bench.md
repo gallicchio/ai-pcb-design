@@ -184,6 +184,9 @@
 - **Symmetric connectors need a check, not just a mark.** A 2 × 12 grid solders in
   turned round as easily as right. Give a meter check after two pins are tacked (one
   contact must read 0 ohms to GND).
+  - **For a header without a shroud, write the ohm check that only the right way passes, and try it on the netlist.** Map the pins for one column off either way, turned
+    round, rows exchanged and the two mixed, and see that each is caught. DroneSAR-C's first wording (ground lead 0 ohm, supply leads not 0) let two of six through;
+    each supply lead to its own test point, plus ground, caught all six. (DroneSAR-C, 2026-12-24)
 - **An orientation check must work without markings nobody has seen** (GPiBridge stage 2). "Measure
   contact 24 at the plug's face, where the numbers are moulded" assumed numbers on a part not yet
   in hand. Use positions and shapes the person can see (the D's narrow side, the end nearer the
