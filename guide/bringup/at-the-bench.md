@@ -187,6 +187,11 @@
   - **For a header without a shroud, write the ohm check that only the right way passes, and try it on the netlist.** Map the pins for one column off either way, turned
     round, rows exchanged and the two mixed, and see that each is caught. DroneSAR-C's first wording (ground lead 0 ohm, supply leads not 0) let two of six through;
     each supply lead to its own test point, plus ground, caught all six. (DroneSAR-C, 2026-12-24)
+- **Prove a hand-soldered connector's joint from the connector's side.** A sense tap or a self-test on the board's side of the joint sees an open
+  pin as an empty connector. On BenchRF an unsoldered SMA pin reads 1.25 V, "open", like a good empty jack, and the self-test passed with all 22 pins off on
+  40 of 40 simulated boards. Put a known thing in the connector (a short or a 50 ohm load) and see the reading change, also while the plug is pushed from side to side; where
+  there is no tap, an ohmmeter from the contact inside the connector to the first part behind it. Plant the open joint in the simulated board, and a joint that lets go
+  at once and stays off: the first version of `bringup/jack_test.py` took that one's level as its reference and called it held. (BenchRF, 2026-12-24; found in review, simulated)
 - **An orientation check must work without markings nobody has seen** (GPiBridge stage 2). "Measure
   contact 24 at the plug's face, where the numbers are moulded" assumed numbers on a part not yet
   in hand. Use positions and shapes the person can see (the D's narrow side, the end nearer the

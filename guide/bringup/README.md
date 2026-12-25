@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [at-the-bench.md](at-the-bench.md) | At the bench | 37 | 20 KB (~5k tokens) | 2026-12-24 |
+| [at-the-bench.md](at-the-bench.md) | At the bench | 38 | 21 KB (~5k tokens) | 2026-12-24 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 38 | 33 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -80,9 +80,10 @@ the evidence and how to check it.
 - A board with switching regulators draws less current as its input rises
 - The first USB plug-in tells a silent device from a broken one
 
-**[Hand assembly and rework](at-the-bench.md#hand-assembly-and-rework)** (4 rules, newest 2026-12-24)
+**[Hand assembly and rework](at-the-bench.md#hand-assembly-and-rework)** (5 rules, newest 2026-12-24)
 
 - Symmetric connectors need a check, not just a mark
+- Prove a hand-soldered connector's joint from the connector's side
 - An orientation check must work without markings nobody has seen
 - Check what an assembly order traps before saying a jig is optional, or required
 - Write rework as "remove the whole part, wire to ONE named pad", never "lift one end"
