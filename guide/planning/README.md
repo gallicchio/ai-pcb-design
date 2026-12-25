@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 40 | 25 KB (~6k tokens) | 2026-12-24 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 41 | 26 KB (~7k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -40,13 +40,14 @@ the evidence and how to check it.
 
 - Think five steps ahead
 
-**[Writing a plan](before-the-schematic.md#writing-a-plan)** (12 rules, newest 2026-12-24)
+**[Writing a plan](before-the-schematic.md#writing-a-plan)** (13 rules, newest 2026-12-25)
 
 - "Copy it from the other board" cites that board's schematic, not a description of it
 - Every number in a plan has its row, or it is not in the plan
 - When a term is the same in every option, say so first
 - A research agent's facts go into the repository as a document with its sources, the same hour, each marked with how far it was checked
 - A schematic published as a PDF with outlined text can still be read in full: render it, tile it, and have agents transcribe it under a printed-or-inferred rule
+- Find the licence before committing anything made from another person's design; a published PDF with no licence gives no permission to copy, and a sheet-by-sheet transc...
 - Cut a system into boards only where no fast signal crosses, and give each cut its reason in the plan
 - Say what replaces a thing in the same line that drops it
 - "None found" after one search is a count, not a finding: search for the products that contain the block

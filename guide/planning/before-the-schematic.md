@@ -49,9 +49,23 @@ Requirements, architecture and budgets settled before any part is placed.
   - a cross-check worth copying from one of them: the 463 ball numbers transcribed from the units of a 484-ball
     part were all valid and all different, which a misread would normally break.
   The result is 2,100 lines that later sessions search instead of looking at images again, and the author's own
-  errata on the root sheet (a bank on the wrong voltage, a part he could not buy) came out with it. The PDF stays
-  in the ignored `reference/`: the transcription is ours, the drawing is not. Not checked against the source
-  files, which are not published. (DroneSAR, 2026-12-23)
+  errata on the root sheet (a bank on the wrong voltage, a part he could not buy) came out with it. Not checked
+  against the source files, which are not published. **The PDF and the transcription both stay in the ignored
+  `reference/`** (next rule). (DroneSAR, 2026-12-23)
+- **Find the licence before committing anything made from another person's design; a published PDF with no licence
+  gives no permission to copy, and a sheet-by-sheet transcription is a copy.** This guide said "the transcription is
+  ours, the drawing is not", and 2,100 lines went out with a public repository under our own open licence. The
+  author's site said only "© 2026" and a name, the PDF had no notice, and none of the author's repositories held that board.
+  - Look in four places: the title block (as a picture: its text may be outlines), the page the file is linked
+    from, the site's footer, the author's repositories. A licence on the software, or on an earlier board, does not
+    reach this one.
+  - None found: commit the facts the design uses (which parts, what order, what is missing) in our own words, with a link.
+  - Decide before the first push. Afterwards it takes a rewrite of every commit and a force-push, and GitHub's own
+    documentation says the old commits can still be opened by whoever knows their hash.
+  - A rewrite changes every later commit's hash. On that board 7 files named commits, and one of them, the test
+    of the release, fetched an old board by its hash: carry the old hashes over to the new ones inside the files too,
+    and compare the commits in pairs before the old history is let go.
+  (DroneSAR, 2026-12-25)
 - **Cut a system into boards only where no fast signal crosses, and give each cut its reason in the plan.** A
   radar's plan said "an RF head and a digitizer" and "small boards" without saying where the cut was or what it
   bought, and the owner had to ask (Jason, 2026-12-23: "Where would you break up the 'one board'? The more it's
