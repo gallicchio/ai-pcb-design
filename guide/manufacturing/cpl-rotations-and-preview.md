@@ -48,6 +48,7 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
      has its barrel along -y; CostasLink's has it along +x, and every one needed turning in
      the preview. The 0 read there was then copied back to the ECP5's table, where it is
      wrong (found 2026-12-22 by comparing the two footprints). Key the table by both.
+     The ECP5's `mfg/jlc_rotation.py` now does: `correction()` refuses a part on another footprint (rev B, 2026-12-25).
      A prediction from the drawings is a placeholder, not a reading.  When a part is predicted, read the footprint's
      own body outline (F.Fab) for its direction at 0, not a description of it.  The
      predictions by pin number (`footprint_check.py`'s fit of JLCPCB's drawing on ours)

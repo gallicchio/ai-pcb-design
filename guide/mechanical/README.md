@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 42 | 31 KB (~8k tokens) | 2026-12-25 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 42 | 32 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -53,7 +53,7 @@ the evidence and how to check it.
 - Read the drawing for the board it assumes, too
 - Take a mezzanine connector's orientation on the back from a board a fab has built
 
-**[Dual-row and right-angle headers](mechanical.md#dual-row-and-right-angle-headers)** (2 rules, newest 2026-11-16)
+**[Dual-row and right-angle headers](mechanical.md#dual-row-and-right-angle-headers)** (2 rules, newest 2026-12-25)
 
 - Gender and orientation of anything that plugs in
 - Dual-row headers, and right-angle ones above all, are worked out from geometry, never from pad numbers

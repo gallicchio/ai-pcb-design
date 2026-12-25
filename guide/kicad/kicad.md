@@ -13,6 +13,10 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
 - **Two KiCad AppImages started together in one `TMPDIR` mount over each other, and one waits forever.** The mount's name is the same every time
   (`.mount_kicadremp...`), so a script that reads the program's output never sees its end. Use the unpacked copy's `usr/bin/kicad-cli` in scripts, or give each
   run its own `TMPDIR`. (KiCad 10.0.7, a private radar receiver board, 2026-12-23)
+  - **One call alone is slow too, when a script reads its output:** the mount's helper keeps the pipe open for about 6 s after KiCad has ended
+    (6.9 s a call against 0.1 s). A build makes dozens of calls. Mount it once for the whole build
+    (`APPIMAGE_TARGET_DIR=<own folder> kicad....AppImage --appimage-mount &`), call `<own folder>/AppRun kicad-cli ...`, and stop that one
+    process at the end. A build that had hung for a minute then ran straight through. (ECP5-2ADC-2DAC rev B, 2026-12-25)
 - **The GUI under Wayland** (no middle-drag, layers not repainting until a zoom): it is
   the native Wayland canvas, not the file. Open boards with a `kicad-gui.sh` that sets
   `GDK_BACKEND=x11`.

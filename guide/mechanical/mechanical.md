@@ -77,6 +77,9 @@
   - **ECP5-2ADC-2DAC rev A's J303/J304** were copied from the IcepiZero Pmod adapter's J3.
     All three are mirrored end to end against the Pmod spec's figure 5, so a bought Pmod
     meets +3V3 on IO1 (REVB 14).
+    - **Rev B's build stops on it:** `tools/check_connectors.py` reads the placed board, not the netlist. It compares each net with where the
+      standard puts it, seen from the board's edge, and each rail with the name printed nearest its pin. It fails rev A's board in 43
+      places, and `--selftest` plants five faults and must catch each by a failure the untouched board does not have. (2026-12-25)
   - **AMOD-A and RF-MOD's plugs** were first laid with KiCad's pad numbering on JLCPCB's
     footprint, which numbers the same part from the other end. Every plug pin k met host
     pin 13 - k (AMOD-P and AMOD-A, 2026-10-25: `guide/standards/`, "Pmod").

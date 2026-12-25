@@ -45,7 +45,7 @@ the evidence and how to check it.
 
 ### [KiCad 10](kicad.md)
 
-**[Running KiCad and its Python](kicad.md#running-kicad-and-its-python)** (6 rules, newest 2026-12-24)
+**[Running KiCad and its Python](kicad.md#running-kicad-and-its-python)** (6 rules, newest 2026-12-25)
 
 - KiCad's Python has no numpy
 - Running KiCad: On the owner's workstation the AppImage is `~/.local/bin/kicad-10.0.6-x86_64.AppImage` (`kicad-cli` is a subcommand)
