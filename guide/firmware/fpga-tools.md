@@ -70,7 +70,7 @@
 - **Check that no pad is in use on a ball that is not the design's.** A `TRELLIS_IO` whose B goes to no port (a spare `Signal()` given where an I2C class wanted a clock pin) is no error: nextpnr puts it on
   any free ball, with or without `--lpf-allow-unconstrained`. By the seed it pulled down the configuration flash's data line, an Ethernet transmit line or the USB serial
   input, while "every port is on its ball" passed. In the placed JSON compare the `NEXTPNR_BEL` of every `TRELLIS_IO` with the balls of the board file, both ways, and its `DIR` with the pin's.
-  (`check()` in ECP5-white-rabbit's `gateware/g5/node.py`; tried on a ten-line design and proven on seven old placements, 2026-12-24)
+  (`check()` in ECP5-white-rabbit's `gateware/g5/node.py`; tried on a ten-line design, and it finds the pad in six old placements, 2026-12-24)
 - **Name the ECP5 multiplier yourself to get its input registers.** yosys leaves `MULT18X18D`'s own registers unused and puts
   them in the fabric, 1-2 ns of wire away. An explicit instance with `REG_INPUTA_CLK("CLK0")` and `REG_INPUTB_CLK("CLK0")` took a correlator from
   one placement in four at 117.5 MHz to four in four, at the same latency; keep a behavioural model under `ifndef SYNTHESIS` and
