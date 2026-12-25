@@ -40,6 +40,10 @@
   moment, and their search web page does not render for an agent (GPSDO r40).
 - **Re-query stock on the day of the order** (`build_release.py N --refresh`): a cache
   from yesterday is not "in stock".
+  - **Do not leave that to a flag: the release asks by itself for every answer older than an hour, prints when it asked, and fails when a part is
+    short.** An end-launch SMA had 337 free at 16:57 and 1 left at 22:57 the same evening. The next afternoon's release, built without `--refresh`
+    from a cache that was good for 24 hours, still said "THIN STOCK: none", with no time beside it. Another board's agent noticed. 62 codes
+    take 15 s, four at a time (`fresh()` in BenchRF's `tools/jlc_api.py`). (BenchRF, 2026-12-24)
 * **A line can run out AFTER the order is placed.** GPiBridge's L1 (Abracon AOTA 3.3 µH,
   C42411119): 347 on JLCPCB's shelf when the release was costed (2026-10-08), the order placed
   2026-10-06 with "stock >= the order" passing, and on 2026-10-18 an email: "Due to insufficient
