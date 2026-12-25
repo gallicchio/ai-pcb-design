@@ -152,6 +152,10 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - Debian's Blender 5.0.1 is built without a denoiser, and `use_denoising` then does nothing and says nothing. Dozens of small lamps (LEDs) stay
     grainy at any patience: work out their glow on the board as a picture, use it as emission, and keep the lamps off the board by light linking.
   - Say under the picture that it is rendered, and what in it is simulated and what was chosen for the view.
+  - **Let the firmware's simulator set the scene.** BenchRF's README prints four commands; its `tools/render_board.py` sends the same four to the simulated board, takes the
+    lights' colours from what it drives them with, and makes the copper glow between the switches it closes. The script says so when the README no longer shows
+    those commands. The picture then cannot claim what the firmware does not do. (BenchRF, 2026-12-24)
+  - A light made bright comes out white. An emission of 1.5 to 2.5 on a black, dull surface keeps its colour under Blender's AgX; at 18 all of them were white. (BenchRF, 2026-12-24)
 - **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;
