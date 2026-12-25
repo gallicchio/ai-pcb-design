@@ -89,6 +89,11 @@
   - **The rule:** sweep every frequency at several settings of an attenuator, a switch or an enable that sits in the path. Believe only the part that follows it.
   - **Measure the leak floor first:** transmitter on, the receiver's input terminated, no cable between them.
   - **Then trace the rest:** model the input network as laid out (`guide/rf/`) before suspecting the chips.
+- **Step each channel with the others at rest, then again with them moving.** A self-test stepped both DACs to the same code together, so
+  two ADC channels that pulled each other's gain read straight, 1.6 codes from a line. With the other channel at mid-scale the same
+  board was 13 and 14 codes out over the same steps, and up to 88 at the ends. The fault came and went with the cabling and was
+  called damage from a slipped probe for five weeks. When a fault "goes away", list what differs between the good and the bad runs before
+  giving a cause: here the bad ones all had one channel uncabled or idle. (ECP5-2ADC-2DAC, 2026-12-25)
 - **Try a new bench source as an aggressor before trusting it as a channel.** A
   USB-powered CircuitGear's DDS 10 MHz on one GPSDO input made every other channel's
   beat chatter (common mode: the pair differences stayed clean). It brings its ground

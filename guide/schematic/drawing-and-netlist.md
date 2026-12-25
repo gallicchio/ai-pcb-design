@@ -400,6 +400,13 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   absolute maximum is the analog 1.8 V plus 0.3 V, and the two rails have no fixed order at power-up. The voltages are equal,
   so ERC and every level check pass. For each strap read the pin's own line in the absolute-maximum table, and put the net's
   name in the netlist check. The same table catches a clock driven into a chip whose supply is still off. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **A mode pin can demand wiring as well as a level: check the two together.** The AD9238's SHARED_REF was tied high, which its data
+  sheet allows only with REFT_A joined to REFT_B and REFB_A to REFB_B outside the chip. They had separate capacitors and no
+  connection. Each channel's gain then moved with the other channel's level, by up to 88 codes of 4096 (measured). The gate had
+  passed it because its own table said "SHARED_REF (high)": written from the schematic, not the data sheet. For each mode pin read
+  the paragraph that describes the mode, not only the pin table, and make the check compare the level with the nets the mode
+  needs (`check_pairs.py`, "ADC reference mode"). The cause rests on the data sheet and the measured pattern; no repaired board
+  has proved it yet. (ECP5-2ADC-2DAC, rev A and the first rev B release, 2026-12-25)
 
 ## Resting levels of control lines
 

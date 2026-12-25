@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [at-the-bench.md](at-the-bench.md) | At the bench | 38 | 21 KB (~5k tokens) | 2026-12-24 |
+| [at-the-bench.md](at-the-bench.md) | At the bench | 39 | 22 KB (~5k tokens) | 2026-12-25 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 38 | 33 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -58,10 +58,11 @@ the evidence and how to check it.
 - A rule that ends a probe walk early must not fire on the first odd reading
 - A photo cannot show whether a header has a shunt on it
 
-**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (19 rules, newest 2026-11-18)
+**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (20 rules, newest 2026-12-25)
 
 - A motor's ohmmeter reading is high
 - Before calling a dip the chain's response, check that it follows a knob in the path
+- Step each channel with the others at rest, then again with them moving
 - Try a new bench source as an aggressor before trusting it as a channel
 - Bench instruments are scriptable
 - A scope channel's input impedance is part of every probe measurement
