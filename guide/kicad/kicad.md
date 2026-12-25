@@ -379,6 +379,15 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
     one of another size: the library's only FMC model is the 10-row HPC, not the 4-row LPC;
   - render with a transparent background and crop to the alpha channel;
   - say in the README that the plain bodies are plain bodies.
+- **A ray-traced picture of a board takes a minute or two and looks like a photograph** (ECP5-white-rabbit's `tools/render_board.py` and `render_blender.py`, 2026-12-24; its README).
+  KiCad exports the parts as glTF and Blender's Cycles renders them.
+  - Do not export the copper as solids: 158 MB and two minutes on a board of 159 x 158 mm. Plot copper, mask openings and lettering as pictures (3 s for seven layers), lay them on a slab with the
+    outline and the holes, and let the shader make gold, green and white of them.
+  - EasyEDA has a model for most JLCPCB codes, cages and jacks included. It gives **the middle of the body and the height of its lowest point**, not where the file's zero goes. Taken for the zero, thirteen SMA
+    jacks stood 4.25 mm too far out and the fibre cages under the board. Move each model by its own bounding box, then look whether every jack covers its holes.
+  - It answered a dozen requests and refused the next with 403: fetch once, keep the files out of git, and do not press on. The models are not ours to publish; the pictures are used with that said.
+  - Exports run at the same time need a `TMPDIR` each: `kicad-cli` writes one `$tempfile$` there, and two spoil each other, once with an error and once without.
+  - Debian's Blender has no denoiser: `pip install oidn` in an environment of its own cleans the finished picture, so 44 samples are enough.
 - **For a README's pictures let KiCad export the scene and Blender light it** (DroneSAR-C, 2026-12-24; its `tools/render.py`
   and `tools/render_scene.py`). `kicad-cli pcb export glb --include-tracks --include-pads --include-zones --include-silkscreen
   --include-soldermask --fill-all-vias` takes 12 s and 41 MB for a 100 by 58 mm board and says which model it could not add.
