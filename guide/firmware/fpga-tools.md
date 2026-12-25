@@ -65,6 +65,12 @@
   when the synthesised JSON has an `inout` port with a constant bit. (yosys 0.70; ECP5-2ADC-2DAC, 2026-12-24)
   Two derived boards had it at the card and also at the configuration flash's data output, where every saved setting would have been lost at the next start. Give the check a list of the
   pins the design must read as well, and fail when a pin on it has no reader. (two private boards, found in the netlist before the order, 2026-12-24)
+  - **The check for `inout` ports sees only a top module that declares them so.** LiteX writes a pin that goes to a `TRELLIS_IO` instance as `input wire`, and the check passes whatever happens. Start from
+    the list of pins that must be two-way: on each exactly one `TRELLIS_IO`, its T not constant, its O with a reader. (ECP5-white-rabbit, 2026-12-24)
+- **Check that no pad is in use on a ball that is not the design's.** A `TRELLIS_IO` whose B goes to no port (a spare `Signal()` given where an I2C class wanted a clock pin) is no error: nextpnr puts it on
+  any free ball, with or without `--lpf-allow-unconstrained`. By the seed it pulled down the configuration flash's data line, an Ethernet transmit line or the USB serial
+  input, while "every port is on its ball" passed. In the placed JSON compare the `NEXTPNR_BEL` of every `TRELLIS_IO` with the balls of the board file, both ways, and its `DIR` with the pin's.
+  (`check()` in ECP5-white-rabbit's `gateware/g5/node.py`; tried on a ten-line design and proven on seven old placements, 2026-12-24)
 - **Name the ECP5 multiplier yourself to get its input registers.** yosys leaves `MULT18X18D`'s own registers unused and puts
   them in the fabric, 1-2 ns of wire away. An explicit instance with `REG_INPUTA_CLK("CLK0")` and `REG_INPUTB_CLK("CLK0")` took a correlator from
   one placement in four at 117.5 MHz to four in four, at the same latency; keep a behavioural model under `ifndef SYNTHESIS` and

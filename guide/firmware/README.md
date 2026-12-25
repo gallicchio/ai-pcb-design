@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 87 | 46 KB (~12k tokens) | 2026-12-24 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 26 | 17 KB (~4k tokens) | 2026-12-24 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 27 | 18 KB (~5k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -143,7 +143,7 @@ the evidence and how to check it.
 
 ### [FPGA tools and bring-up gateware](fpga-tools.md)
 
-**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (20 rules, newest 2026-12-24)
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (21 rules, newest 2026-12-24)
 
 - Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
 - The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference
@@ -155,6 +155,7 @@ the evidence and how to check it.
 - Read a generated constraint file against each pin's job
 - Generate FPGA constraints for differential inputs from the pin plan
 - Give an input-only bit of an `inout` port its own `BB` cell with T = 1
+- Check that no pad is in use on a ball that is not the design's
 - Name the ECP5 multiplier yourself to get its input registers
 - A Verilog concatenation is unsigned, and makes the whole expression so
 - Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge"
