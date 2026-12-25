@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 82 | 43 KB (~11k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 86 | 46 KB (~11k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 25 | 16 KB (~4k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
@@ -49,7 +49,7 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (42 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (45 rules, newest 2026-12-24)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -64,12 +64,15 @@ the evidence and how to check it.
 - Test the pin layer against the datasheets on a PC
 - Check the protocol with somebody else's decoder
 - When a netlist puts a new output on a pin that was unused, grep the init code for that pin
+- Set the speed of every pin that carries a clock or an edge: an STM32's reset value is the slowest
+- When a netlist moves a load to the other side of a fuse or a switch, search the firmware for every use of that rail's reading
 - Read what a vendor library writes to a flash's status registers before trusting its block protection
 - Test a chain of shift registers with a pattern and its inverse, not with the present setting
 - Run a unit's PC driver against the firmware's simulator from its first second
 - Give a detector a second event on the heels of the first
 - Two converters, each with its own clock into the FPGA, need their words lined up, not only their bits
 - Run the compiled program, not only its logic, against the netlist before ordering
+- Write each output once in a round of the main loop
 - Take the emulated board's truth from the copper, the netlist and the data sheets, never from the firmware's headers
 - Do not sample a switched current at a round interval
 - Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on
@@ -104,13 +107,14 @@ the evidence and how to check it.
 - A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it
 - Where the firmware keeps its own files in the store the user writes to, the user's commands refuse those names, and a test tries them
 
-**[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (5 rules, newest 2026-11-22)
+**[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (6 rules, newest 2026-12-24)
 
 - Tell an open pin from a divider with the pad's pulls
 - A board that can see a switched supply checks it before driving the chips it feeds
 - Let firmware act on sense pins only for IDs it knows,
 - A safety check that runs only between transfers is not one
 - A rail-good gate must use readings taken after the rail came back
+- A rail's alarm limit is the supply's lowest legal voltage less all that stands before the point of measurement
 
 **[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (21 rules, newest 2026-12-24)
 

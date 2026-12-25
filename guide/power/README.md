@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 17 | 9 KB (~2k tokens) | 2026-12-24 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 3 | 2 KB (~1k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 78 | 44 KB (~11k tokens) | 2026-12-24 |
+| [power.md](power.md) | Power, current and heat | 78 | 45 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -138,7 +138,7 @@ the evidence and how to check it.
 - A rail with a window at a connector is set above its nominal, and the step is simulated before the inductor is chosen
 - An output that is fed through a coil is a supply pin: check its voltage at the pin
 
-**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (8 rules, newest 2026-12-23)
+**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (8 rules, newest 2026-12-24)
 
 - Power integrity: keep the supply's impedance below Z_target = ΔV allowed / ΔI step from DC up to the edge rate: the regulator at low frequency, bul
 - Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,

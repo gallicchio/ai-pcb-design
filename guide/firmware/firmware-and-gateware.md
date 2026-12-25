@@ -136,6 +136,13 @@
   target-only file its own check: preprocess it for each build variant and flag any later mode
   write to one of its outputs (DroneChirp's `firmware/test/test_pin_modes.py`; it finds the
   planted bug).
+- **Set the speed of every pin that carries a clock or an edge: an STM32's reset value is the slowest.** SPI at 8 MHz ran on pins left at
+  OSPEEDR 0: 2 MHz at most, edges of 75 to 100 ns in a half period of 62.5 (DS12232 table 53). Every host test passed.
+  List each pin's rate and the rise time its receivers ask for, and let the pin check read the speed register too. (DroneChirp-TXR and
+  DroneChirp-ECP5, 2026-12-24, found by reading)
+- **When a netlist moves a load to the other side of a fuse or a switch, search the firmware for every use of that rail's reading.** Two
+  regulators were fed ahead of the heaters' fuse so that a trip would leave the synthesizer running; the firmware still took the
+  voltage behind the fuse as their input and switched it off. (DroneChirp-TXR, 2026-12-24, host test)
 - **Read what a vendor library writes to a flash's status registers before trusting its block protection**
   (DroneChirp-ECP5, 2026-12-01). LiteX's liblitespi, built with `SPIFLASH_MODULE_QUAD_CAPABLE`,
   "enables quad mode" at every BIOS boot by sending 06h then 01h 43h 07h. A W25Q128JV takes those
@@ -171,6 +178,11 @@
   Hertz to Heart's passed 5177 checks of its logic and then showed five faults in a day (2026-12-24). Run the new tests on the old program as well:
   a test that passes there does not test the fix. EGGdy Currents' passed 4177 host checks and then showed three faults in its first hours, with the coils, the
   bridge pulse by pulse and the magnets modelled too: a sensor read while it wrote, a current 7 mA low, a "done" that never came (2026-12-24, `firmware/emu/`).
+  - **The host tests need no second version.** DroneChirp-TXR's files run unchanged on its STM32 program: the chip models meet the emulated
+    pins at the netlist's nets, the processor's cycles make the time, and a function that a test calls is called inside the
+    emulated processor. The few checks that only the PC's clock can meet stand in a list with their reasons. (2026-12-24, `firmware/emu/emu.c`)
+- **Write each output once in a round of the main loop.** An LED that was set by its rule and then set again by "identify" was lit for a part of every
+  round. A host test looks between two rounds and sees nothing. (DroneChirp-TXR, 2026-12-24, emulated)
 - **Take the emulated board's truth from the copper, the netlist and the data sheets, never from the firmware's headers.** A sign that is wrong in a header
   is then wrong against something. EGGdy Currents works out its coils' fields and ohms from the tracks in the board file; that showed the ohms of one phase
   14 % too low in the design's own sums. (2026-12-24, `firmware/emu/truth.py`)
@@ -183,7 +195,8 @@
 - **Cut every wire of the netlist, one at a time, and ask whether anything notices.** 1536 cuts and left-out parts took six minutes on 8 processes. Each one
   that nothing notices is a missing test, a missing rule or a part that does nothing; the four that were left have their reason written beside
   them. Data-sheet rules looked up in the netlist (what must stand at each pin) found 1269 of them in a second (BenchPower `firmware/emu/cuts.py`,
-  `rules.py`, 2026-12-23).
+  `rules.py`, 2026-12-23). Exchange every two neighbouring pins as well: of 1654 faults planted so in DroneChirp-TXR's netlist its checks missed
+  204. A table of 489 pins, typed from the makers' pin tables and not from the netlist, holds them (`tools/net_check_config.py` PINS, 2026-12-24).
 - **Try an asynchronous event at many moments, and count how many of them catch a planted fault.** Forty presses of a stop button, 0.2 ms apart, caught
   a planted race by luck: a change elsewhere moved the timing and it slipped through. 160 presses at a step that is no multiple of the
   loop's period caught 24 of 24 (BenchPower `test_button_at_any_moment`, 2026-12-23).
@@ -312,6 +325,8 @@
   enable until an I2C rail monitor read +3V3_PLL in range. After a 5 V dropout it trusted the monitor's last reading
   from *before* the dropout, so CE returned during the regulator's 100 ms soft start: 885 abs-max violations in the
   simulation. Timestamp every reading and accept only those taken a soft start or more after the supply returned. (DroneChirp-TXR, 2026-11-22)
+- **A rail's alarm limit is the supply's lowest legal voltage less all that stands before the point of measurement.** The limit was the connector's own 3.135 V;
+  a bead and a shunt behind it take 0.1 V at full load, so a carrier within its rights raised an alarm. (DroneChirp-TXR, 2026-12-24)
 
 ## Latched parts behind I2C expanders
 
@@ -331,7 +346,8 @@
 - **A limit kept in a chip's register has to be looked at again.** A current monitor that lost its registers read on
   and stopped nothing, and the two that guard the whole board could be missing at power-up without a word. Compare the
   configuration and the limit of each in turn, for ever, and switch nothing on while a shared guard does not answer. Do
-  not read a latched alarm's register for it: that read clears the alarm. (BenchPower, 2026-12-23)
+  not read a latched alarm's register for it: that read clears the alarm. (BenchPower, 2026-12-23) A TMP117 that restarts by itself
+  comes back with its EEPROM's limit, 192 C from the factory (DroneChirp-TXR, 2026-12-24).
 - **A read from a chip that the stop switches off can be torn: look at the stop again before believing what was read.** When the button came
   down in the middle of a converter's status byte, its enable went with the expander's reset, the rest of the byte read as ones, and one of
   those is the flag for "more than 22 V on the output": the firmware reported that beside the button. It happened at one press in 160 on the
@@ -368,6 +384,8 @@
 - **A sensor can answer and have stopped measuring.** A Hall sensor that acknowledged with an old reading would have held a motor's coils at
   full current for ten minutes. Read the chip's conversion counter with the data (TMAG5273: the top bits of CONV_STATUS, the next byte), and
   add a check that needs no sensor: pushing for 10 s with nothing turning means rest. (EGGdy Currents, 2026-12-24, simulated)
+  A "data ready" flag that the reading itself clears can miss for ever: with a conversion as long as the polling period, each one ends between the
+  look and the reading. After a clear flag leave the next reading out, and look again. (DroneChirp-TXR, 2026-12-24, simulated)
 - **State a limit on light in each LED's own range.** A slew limit of "0 to full in 300 ms" on the driver's scale let colours capped at half of it
   reach their own full in 170 ms; and a loop that catches up on late frames plays a fade at double speed. (EGGdy Currents, 2026-12-24)
 - **Blame no part while a shared stop or reset line is low, or was a moment ago.** The line rises by an RC, and each chip calls it high at another

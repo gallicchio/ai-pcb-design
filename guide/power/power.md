@@ -163,6 +163,9 @@ standards and app notes, with the arithmetic checked.
   copper-drop rule. (DroneChirp, 2026-11-26)
   - On the pod, a 4.7 % copper drop put the ADCLK944 15 mV below its 2.375 V minimum at the low corner. The LMX2572,
     on a rail that also failed the 1 % rule, kept 180 mV of margin.
+  - Count the parts in series too, at their maximum resistance and the board's real current. A 600 ohm bead (0.15 ohm) and a
+    0.05 ohm shunt at 0.83 A left RF switches 2.97 V of their 3.0 V minimum at the connector's low corner; the 220 ohm
+    bead on the same land (0.05 ohm) leaves 3.05 V. (DroneChirp-TXR, 2026-12-24)
   - Remote sense fixes the range problem, but it puts the shunt and copper into the LDO's loop. Here that was
     0.2-0.4 ohm into several uF: a pole near 120 kHz under a MHz-wide loop.
   - **Use split sense:** about 100 ohm from SNS to the load point, and 1 uF from SNS to OUT at the regulator. That's
