@@ -386,6 +386,10 @@
   add a check that needs no sensor: pushing for 10 s with nothing turning means rest. (EGGdy Currents, 2026-12-24, simulated)
   A "data ready" flag that the reading itself clears can miss for ever: with a conversion as long as the polling period, each one ends between the
   look and the reading. After a clear flag leave the next reading out, and look again. (DroneChirp-TXR, 2026-12-24, simulated)
+- **A check that switches something off for one bad read needs a second read, if the part sends no checksum.** A watch on four TMP117s compared
+  their limit registers with what they should hold, and called a sensor failed at the first difference. One bit lost on the bus put a good
+  heater out for 2 s and threw its integrator away. Read the same register again, and act on two in a row; the same bit wrong for good is still
+  caught one cycle later. Test both: a bit flipped in one read, and in the register. (DroneChirp-TXR, 2026-12-24, simulated; found by a reader of the change, not by its tests)
 - **State a limit on light in each LED's own range.** A slew limit of "0 to full in 300 ms" on the driver's scale let colours capped at half of it
   reach their own full in 170 ms; and a loop that catches up on late frames plays a fade at double speed. (EGGdy Currents, 2026-12-24)
 - **Blame no part while a shared stop or reset line is low, or was a moment ago.** The line rises by an RC, and each chip calls it high at another

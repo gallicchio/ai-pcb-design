@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 86 | 46 KB (~11k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 87 | 46 KB (~12k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 25 | 16 KB (~4k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
@@ -116,7 +116,7 @@ the evidence and how to check it.
 - A rail-good gate must use readings taken after the rail came back
 - A rail's alarm limit is the supply's lowest legal voltage less all that stands before the point of measurement
 
-**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (21 rules, newest 2026-12-24)
+**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (22 rules, newest 2026-12-24)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
@@ -132,6 +132,7 @@ the evidence and how to check it.
 - A touch pad that never rises is shorted, not touched
 - A timed output ends by the clock of the core that makes it
 - A sensor can answer and have stopped measuring
+- A check that switches something off for one bad read needs a second read, if the part sends no checksum
 - State a limit on light in each LED's own range
 - Blame no part while a shared stop or reset line is low, or was a moment ago
 - Make a stop latch, and let it be cleared only with the number of the stop that was seen

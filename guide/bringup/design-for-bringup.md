@@ -160,6 +160,14 @@
   a port throws away a frame that carries its own identity. The pair would not have locked, and the simulated pair hid
   it because its start-up script set two addresses. The step now begins with `mac set` on one board.
 
+- **A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one.** A list of
+  differences at the top is not enough, because whoever writes it lists what they remember. DroneChirp-TXR's plan was written on
+  one revision and carried to the next with ten such lines. A fresh reader with the netlist found twelve steps still on the old
+  board (2026-12-24). In the new revision the two antenna jacks give out 3.2 V DC, and six steps put a VNA or a noise source on them
+  without a DC block. A good board would have failed five steps: its gain is 3.4 dB lower because a splitter came on board, its
+  lanes are matched where the old ones stood 45 ps apart, and two regulators moved ahead of the current shunt.
+  Ask of every jack a step touches: can DC come out of it now, in every state?
+
 - **A picture beside every place a bring-up step names** (Jason, 2026-10-10: "include a
   thumbnail around the 3D render so that I can easily find the reference on a crowded
   board, which sits on a crowded desk. Double check that the reference is actually next
