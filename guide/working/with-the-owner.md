@@ -143,6 +143,15 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   line at the very bottom. (Jason, DroneChirp, 2026-11-26)
 - **Upkeep:** keep a script (`tools/readme_figures.py`) that regenerates the renders from the current board, and
   refresh them at every release. Keep every number sourced, and say plainly what is still open. (Jason, DroneChirp, 2026-11-26)
+- **A picture that shows what the thing does needs a scene, not only KiCad's render of the bare board.** Blender, run by a script from the
+  design files, with the printed parts, the light and the motion from the simulation (EGGdy Currents, 2026-12-24, `tools/render_scene.py`). What cost time:
+  - KiCad's `pcb render` shows the copper pink through a white mask, whatever the stack-up's colours. Paint the board yourself from its copper,
+    mask and silkscreen layers.
+  - A board cut out of a panel can lie off its A4 page, and a PDF plot of it is then cropped without a word. Plot a copy with `(paper "A2")`.
+  - A part whose STEP model has no colours comes out white in the `glb` and looks missing. Give such parts a colour.
+  - Debian's Blender 5.0.1 is built without a denoiser, and `use_denoising` then does nothing and says nothing. Dozens of small lamps (LEDs) stay
+    grainy at any patience: work out their glow on the board as a picture, use it as emission, and keep the lamps off the board by light linking.
+  - Say under the picture that it is rendered, and what in it is simulated and what was chosen for the view.
 - **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;

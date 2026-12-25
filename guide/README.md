@@ -29,5 +29,5 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 40 | 23 KB | 2026-12-24 |
 | [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail. | 2 | 111 | 55 KB | 2026-12-24 |
-| [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 35 | 14 KB | 2026-12-23 |
+| [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 36 | 15 KB | 2026-12-24 |
 <!-- index:end -->
