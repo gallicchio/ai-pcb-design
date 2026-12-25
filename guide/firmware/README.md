@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 70 | 40 KB (~10k tokens) | 2026-12-25 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 71 | 41 KB (~10k tokens) | 2026-12-25 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 29 | 20 KB (~5k tokens) | 2026-12-25 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 22 | 9 KB (~2k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
@@ -40,7 +40,7 @@ the evidence and how to check it.
 
 ### [Firmware and gateware](firmware-and-gateware.md)
 
-**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (7 rules, newest 2026-12-24)
+**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (8 rules, newest 2026-12-25)
 
 - A program that somebody else wrote, for another board or another chip, is run at this board's pins before the order: "unchanged, and its pins agree" is not a test
 - A check that the data sheet leaves in doubt must not stop the rest of a self-test
@@ -49,6 +49,7 @@ the evidence and how to check it.
 - A reset does not recall what was commanded just before it
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
+- Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so
 
 **[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (49 rules, newest 2026-12-25)
 

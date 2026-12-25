@@ -41,6 +41,12 @@
   again for half a millisecond. Compare the two clocks through a divided square wave, not edge by edge: 50 and 25 MHz a
   few parts in a million apart show a sampler the same level for seconds. Ask of every clock a design is given: what
   do my outputs do when it stops? (DroneSAR, 2026-12-24; simulated with the supply cut in mid-sweep, no board)
+- **Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so.** Any FPGA board with a clock
+  output and a clock input does, joined by one cable. A PLL makes the clock, an output register gates it in whole pulses, and the PC stops it by holding the serial line low for more than 10 ms. One
+  script asks the same questions of the simulation and of the board. DroneSAR's passed in under two minutes on ECP5-2ADC-2DAC: a lost clock noticed 20 times out of 20. It cannot show two clocks that
+  drift, since both come from one oscillator. (DroneSAR, 2026-12-25; measured)
+  - **Time a break on a serial line by the baud rate, not by the PC's clock.** 2 ms asked of pyserial's `break_condition` lasted 8.6 ms by the PC's clock. A zero byte holds the line low for nine bits: 7.5 ms at 1200 baud,
+    15 ms at 600. So a break just short of the limit can be tried as well as one just over it.
 
 ## Host tests of firmware and gateware
 
