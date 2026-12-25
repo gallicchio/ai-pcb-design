@@ -287,6 +287,10 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
     the silkscreen dot; please X-ray these" with their references into the remark, fails if the part has left the BOM, and names them
     as the first thing to look at in the preview. The same line carries the polarity dot of three coils whose 180 degrees rest on one
     reading of JLCPCB's drawing. (BenchPower `mfg/make_release.py`, second review, 2026-12-24; not yet seen in a preview)
+  - **"Footprints and models of Cxxxx will be completed after the order paid" means that the dot of that part proves nothing.** The preview shows
+    a placeholder, and the build takes a day more. A land pattern in the parts library, which our footprint check reads, does not mean that assembly has
+    one: the TDK balun C531385 passed our check and still got this notice. Say its pin 1 in the assembly remark, in the frame of the whole panel, and look again at the
+    placement file that comes after the payment (Confirm Parts Placement: Yes). (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
 - **A footprint's rotation reading is not a part's: simulate every part with JLCPCB's own drawing** (same day). Rev
   B's release used the SOT-23-5 footprint's 180-degree correction, read on another board's parts. One regulator
   there (TPS7A2018, C963430) is drawn by JLCPCB as a TSOT-23-5 a quarter turn from KiCad's, so its pin 3 would have
