@@ -30,6 +30,9 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   - **Flags that mattered:** `KICAD_PYTHON` naming a Python with `pcbnew` (exact zone fills), `--max-iterations 3000000` (the
     default gives up on a 20 mm way on a 0.05 mm grid), `--escalation board` (the default narrows tracks to 0.089 mm, below
     the board's own rules). Hand it the board without its `.kicad_dru`: a rule for one area was applied everywhere.
+  - **It takes the net classes' clearances from a `.kicad_pro` of the same name beside the input, and says nothing when there is none.** A copy routed without one had 24
+    clearance errors against 50 ohm lines; with the file beside it, 0. Loose ends that you leave for it to pick up are cut back afterwards to their last joint, not deleted: its
+    tracks join others in their middle. (CostasLink-FMC, 11 nets in a finished board, 2026-12-24)
   - **For buses between fine-pitch parts** (read, not tried): `route.py --bus` keeps a bus side by side; `awx/route_bus.py`
     (experimental) plans the fan-out at both ends before any copper. It does not choose FPGA balls the way our rivers do
     ("For an FPGA, start a river at each end", in

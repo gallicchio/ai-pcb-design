@@ -8,6 +8,9 @@ ngspice, power and thermal models, Monte Carlo, and what makes a simulation beli
   one extra pole at 2.1 GHz: 0.6 dB and -110 degrees at 765 MHz. The same maker's data sheet draws 7 dB and -180 degrees there, a plateau that makes the part oscillate at low
   noise gain. By the model a circuit that oscillates by the curves has 84 degrees of margin. Read the library as text first: the poles are plain R and C. Where they
   disagree, work from the curves and look for the line on the bench. (DroneSAR-C, `sim/if_stability.py`, 2026-12-24)
+- **Take each part out of an extracted model in turn: a part whose removal changes nothing is not in it.** A 3 dB pad on a routed board cost 1.4 dB in the model. Its two
+  shunt resistors stood on the middle of a track, and the extraction joins copper at a track's ends only; nothing said that two nodes hung free. With the track ending at each
+  pad the model gave 3.0 dB. A minute's loop over all parts shows it. (CostasLink-FMC, 2026-12-24)
 - **Model an LM358-class output 2 V from each rail.**  TI: V+ - 2 V typical, V+ - 3 V
   guaranteed, and it sinks milliamps only about 2 V above V-; a model clamped at V+ - 1.5
   and V- + 0.1 overstated the drive by more than a volt. (PID motor board, 2026-10-24/26)

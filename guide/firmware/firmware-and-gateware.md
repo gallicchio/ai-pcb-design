@@ -206,6 +206,7 @@
   them. Data-sheet rules looked up in the netlist (what must stand at each pin) found 1269 of them in a second (BenchPower `firmware/emu/cuts.py`,
   `rules.py`, 2026-12-23). Exchange every two neighbouring pins as well: of 1654 faults planted so in DroneChirp-TXR's netlist its checks missed
   204. A table of 489 pins, typed from the makers' pin tables and not from the netlist, holds them (`tools/net_check_config.py` PINS, 2026-12-24).
+  Before excusing a miss, read the pin's row in the data sheet: the chip's own pull decides what an open input reads (LMG1025, IN-). A limit above the ADC's full scale cannot fail.
 - **Try an asynchronous event at many moments, and count how many of them catch a planted fault.** Forty presses of a stop button, 0.2 ms apart, caught
   a planted race by luck: a change elsewhere moved the timing and it slipped through. 160 presses at a step that is no multiple of the
   loop's period caught 24 of 24 (BenchPower `test_button_at_any_moment`, 2026-12-23).
@@ -317,6 +318,9 @@
   the zeros' set and name replaced them without an error: the zeros would have been gone at the next start. Found on the simulator while
   checking whether a second program's file names could clash. The file commands now refuse the two sets in any case of letters, still list
   them, and "delete" stays, as the documented way to forget what was learned. (BenchRF, 2026-12-24)
+
+- **Name an I2C multiplexer by its bus as well as its address, and refuse when two fit.** A ZCU102 has two at 0x75: channel 0 of one is the FMC slot, of the
+  other its supply monitors. (UG1182; CostasLink-FMC, 2026-12-24)
 
 ## Board identity, sense pins and supply watches
 

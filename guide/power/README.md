@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 17 | 9 KB (~2k tokens) | 2026-12-24 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 4 | 3 KB (~1k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 79 | 47 KB (~12k tokens) | 2026-12-24 |
+| [power.md](power.md) | Power, current and heat | 80 | 48 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -110,9 +110,10 @@ the evidence and how to check it.
 
 ### [Power, current and heat](power.md)
 
-**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (12 rules, newest 2026-12-24)
+**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (13 rules, newest 2026-12-24)
 
 - Power: Distribute it in pours or wide traces
+- Hold every net of the width table against the finished board, switch nodes and eFuse inputs too
 - DC resistance of high-current paths
 - Width for current (IPC-2221): I = k · ΔT^0.44 · A^0.725, with A in mil², ΔT in °C, k = 0.048 for outer layers and 0.024 for inner
 - 2 oz copper changes the rules

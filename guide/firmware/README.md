@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 90 | 47 KB (~12k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 91 | 48 KB (~12k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 27 | 18 KB (~5k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
@@ -100,7 +100,7 @@ the evidence and how to check it.
 - A pin that must go to its safe level needs a way there that uses no clock that can stop
 - Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
 
-**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (7 rules, newest 2026-12-24)
+**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (8 rules, newest 2026-12-24)
 
 - A bus adapter's write must wait as long as a busy instrument does
 - A host tool must set every option of a shared adapter it relies on
@@ -109,6 +109,7 @@ the evidence and how to check it.
 - Press Ctrl-C at a thousand moments of a driver's query, and look at the hardware after the `finally` block
 - A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it
 - Where the firmware keeps its own files in the store the user writes to, the user's commands refuse those names, and a test tries them
+- Name an I2C multiplexer by its bus as well as its address, and refuse when two fit
 
 **[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (6 rules, newest 2026-12-24)
 
