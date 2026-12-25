@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 91 | 48 KB (~12k tokens) | 2026-12-24 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 27 | 18 KB (~5k tokens) | 2026-12-24 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 27 | 19 KB (~5k tokens) | 2026-12-25 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -147,7 +147,7 @@ the evidence and how to check it.
 
 ### [FPGA tools and bring-up gateware](fpga-tools.md)
 
-**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (21 rules, newest 2026-12-24)
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (21 rules, newest 2026-12-25)
 
 - Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
 - The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference

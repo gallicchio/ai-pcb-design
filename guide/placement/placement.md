@@ -330,6 +330,8 @@ and the planned copper, not the router:
   comparators over 30 mm. Place every chip on a hand anchor by function, and let the program only make the
   passives fit. Run it with the annealing off once the anchors are deliberate: at one per millimetre of spring it
   still moved chips 30 mm, and swapped two of them. (CostasLink-FMC, 2026-11-26)
+  It also stood an I2C pull-up inside the pour of a 6 V converter's switch node, and every rule passed. List the foreign pads inside each switching pour before routing.
+  (DroneSAR-D, 2026-12-25)
 - **For a block of 15 to 45 parts, annealing works well, if the rules name the few distances that matter.** (BenchPower,
   2026-12-23) A repeated block is solved once as a tile and copied: the anchors and keep-outs given by hand, a weighted
   spring from a pad to a pad for each short connection (gate, sense, bootstrap, bypass), no overlap of courtyards, 60

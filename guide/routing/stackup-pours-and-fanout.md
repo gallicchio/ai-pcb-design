@@ -372,6 +372,12 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   Costas loop nothing: sign(I)·Q is even in it), stand its series parts as mirror images,
   and gate the legs' lengths summed through their series parts: KiCad's skew constraint
   compares single nets, and each leg here is three.
+  Crystals too: one turned by 180 degrees lost a 12 mm detour and freed the pin beside it. (DroneSAR-D, 2026-12-25)
+- **Slow lines out of a BGA to a connector: one inner-layer lane for each gap between the columns of vias, and the balls taken in the connector's order.** Fourteen lines came out with
+  no via but the ball's own. (DroneSAR-D, `digitizer/gen/dhead.py`, 2026-12-25)
+- **Let the ball follow the line: route from the far end to any free ball of the right bank.** With the balls fixed first about 40 slow nets stayed open after 10 to 25 minutes of
+  router; searched this way, none. Leave every net whose ball is chosen late out of the earlier stages: short ones were laid to their old balls and shorted. Then draw the
+  schematic again and try the balls with the FPGA's own tools. (DroneSAR-D, `dslow.py`, `dbus.py`, 2026-12-25)
 - **Let the board choose the swappable pins: river routing with late assignment.**
   Agents (and people) fix a chip's interchangeable pins in a table before anything is
   placed: GPIO 0 drives coil 1, LED channel 0 lights star 0. The table's order then

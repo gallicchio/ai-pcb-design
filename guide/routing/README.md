@@ -39,10 +39,10 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 34 | 19 KB (~5k tokens) | 2026-12-24 |
-| [planned-copper.md](planned-copper.md) | Planned copper | 58 | 31 KB (~8k tokens) | 2026-12-24 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 43 KB (~11k tokens) | 2026-12-24 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 64 | 42 KB (~11k tokens) | 2026-12-24 |
+| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 35 | 20 KB (~5k tokens) | 2026-12-25 |
+| [planned-copper.md](planned-copper.md) | Planned copper | 58 | 31 KB (~8k tokens) | 2026-12-25 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 44 KB (~11k tokens) | 2026-12-25 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 66 | 43 KB (~11k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 
 ### [Tidy passes and checks on routed copper](cleanup-and-checks.md)
 
-**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (23 rules, newest 2026-12-24)
+**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (24 rules, newest 2026-12-25)
 
 - A radius-0 cell query on a line laid at pad coordinates finds no cell at all
 - Join a track that ends inside its own via, off the via's centre, to the centre
@@ -61,6 +61,7 @@ the evidence and how to check it.
 - A rail routed wider than its fan-out stub leaves a sliver the tidy re-makes
 - Settings and deletions are fixed on the routed board, not by routing again
 - Solve each supply's copper as a net of resistors: one slow track can cut a pour nearly in two, and every rule check passes
+- Run DRC on the project file that you hand over, with `--schematic-parity`, and once with no finding ignored
 - A planned track must begin and end on a pad, or the clean-up takes it for a loose end
 - Lay pad joins at the widest width that clears, not at the line's width
 - A clean-up that removes "dangling" stubs must check that nothing comes apart
@@ -155,7 +156,7 @@ the evidence and how to check it.
 - ...and it must cover the sensitive net's pads, in the router and in the check
 - Give the sensitive net its place before anything that must keep off it is planned, and class the aggressors by what they do
 
-**[Joins that KiCad recognises](planned-copper.md#joins-that-kicad-recognises)** (11 rules, newest 2026-12-24)
+**[Joins that KiCad recognises](planned-copper.md#joins-that-kicad-recognises)** (11 rules, newest 2026-12-25)
 
 - A planned via and its join must stand or fall together
 - Search for a ground pad's path to ground, not only for a via spot beside it
@@ -171,7 +172,7 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-24)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-25)
 
 - Use KiCadRoutingTools for what the plan leaves, before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse
@@ -322,9 +323,11 @@ the evidence and how to check it.
 - Every back-layer polyline end is a via
 - Read the jack legs' real pad radius before threading a trace between them
 
-**[Pin order, swaps and crossings](stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)** (7 rules, newest 2026-12-24)
+**[Pin order, swaps and crossings](stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)** (9 rules, newest 2026-12-25)
 
 - Check that a pair's pins face each other before laying it
+- Slow lines out of a BGA to a connector: one inner-layer lane for each gap between the columns of vias, and the balls taken in the connector's order
+- Let the ball follow the line: route from the far end to any free ball of the right bank
 - Let the board choose the swappable pins: river routing with late assignment
 - For an FPGA, start a river at each end and give out the balls where the two meet
 - Order reversals need a layer change

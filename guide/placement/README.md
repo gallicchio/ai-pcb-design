@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 80 | 41 KB (~10k tokens) | 2026-12-24 |
+| [placement.md](placement.md) | Placement | 80 | 41 KB (~10k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -102,7 +102,7 @@ the evidence and how to check it.
 - Fiducials: three on the board, at three corners and as far apart as possible, and three more at the corners of a box round each fine-pitch part (Rosenberg)
 - Layer markers: each copper layer's number in copper on that layer, all at one spot, so the fab (and anyone holding the board against a light) can
 
-**[Rule-based placement](placement.md#rule-based-placement)** (16 rules, newest 2026-12-23)
+**[Rule-based placement](placement.md#rule-based-placement)** (16 rules, newest 2026-12-25)
 
 - Three hundred passives are placed by rule, not by hand, and the rules are the schematic's own
 - A series part placed at the midpoint of a long line strands it under whatever is there

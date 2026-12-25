@@ -40,6 +40,9 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
     given, and `--swappable-nets` only exchanges balls among the nets named, knowing nothing of banks or voltages.
     For single nets it moves the pins of the part whose designator sorts second as text, so with the FPGA as U1 and the
     SDRAM as U305 it would swap the SDRAM's. Assign the balls with our planner and give it the board with them fixed.
+  - **Look at the widths it laid.** Even with `--escalation board` it laid three nets 0.10 mm wide on a 0.15 mm class. Take such nets out of the stage and lay them yourself.
+  - **A switching pour is a wall for vias too.** A push router set one via of a slow line into a buck's switch node and cut it in two; DRC shows that only as a zone not
+    connected to itself. (Both DroneSAR-D, 2026-12-25)
 - **Router.**
   - The Java autorouter (Freerouting) made things worse.
   - A simple maze router plus hand-planned routes worked (GPSDO). River-routing buses

@@ -40,6 +40,8 @@
   from where XKB's drawing has the body. Its courtyard was wrong with it, so no check saw that each jack stood 0.7 mm
   into the next terminal's place. Giving every connector a plain 3D body made from the drawing's numbers, and looking
   at the render, found it in a minute. (BenchPower, 2026-12-23)
+  **Hold the written number against the drawn one:** the HR911130A's drawing writes 13.25 mm between its outer lamp pins and draws 12.70. Measure a real part before the order.
+  (DroneSAR-D, 2026-12-25)
 - **No track of another net under a connector's metal shell, on the side it sits on.** A USB-C socket's grounded shell
   lies on solder mask, and mask is paint: an all-off line and two status lines ran under four of them, where one
   scratch would have held the whole unit off. Give the router a keep-out there and check it with a script.

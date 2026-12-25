@@ -103,6 +103,8 @@
   planned balls takes minutes to place. It refused a plan that every table had allowed: one edge clock had to reach pins on both sides of an ECP5, which works only through
   an `ECLKBRIDGECS`. Plant two faults (a clock on a pin with no clock path, a pair on two balls that are no pair) and see both refused.
   (ECP5-white-rabbit, nextpnr, 97 of 97 pins, 2026-12-24)
+  **nextpnr-ecp5 places a double-rate cell on any ball**, also in bank 8, where a built board has shown there is none, and on the top side. Read from its log where each `IOLOGIC` went and
+  refuse all but the left and right edges. Four faults of five were refused by the tool and this one only by that line. (DroneSAR-D, `gateware/digitizer_pins.py`, 109 lines, 2026-12-25)
 - **A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all.** Three pairs crossed at an
   ECP5's transceiver balls; exchanged there, all lie on one layer with no via. The list lives in the pin plan, the gateware inverts exactly those lanes from it, and the schematic says it
   beside the pins. Inverting is a bit in the transceiver for receive and one `XOR` for transmit. (ECP5-white-rabbit, 2026-12-24, simulated)

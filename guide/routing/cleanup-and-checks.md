@@ -49,6 +49,12 @@
   the neck of a 0.8 A supply area on an inner layer. The net was whole, DRC was clean, and the far loads lost 30 mV where 13 were possible. Squares of 0.1 mm, a sheet resistance
   each, the vias as resistors, the loads as currents: a few seconds a net with scipy. It also names every load that is not reached at all. Then keep the router out of the
   necks. (DroneSAR-C, `sim/supply_drop.py`, 2026-12-24)
+  Run it again after every routing stage: on the second board the router laid a 2 mm timing line across a 1.5 A pour and raised its drop from 22 to 119 mV, with DRC clean.
+  The line now goes under the pour by two vias. (DroneSAR-D, `sim/digitizer_supply_drop.py`, 2026-12-25)
+- **Run DRC on the project file that you hand over, with `--schematic-parity`, and once with no finding ignored.** A generated board was checked beside a made-up project file that
+  held its rules; the file in the repository was 274 bytes long, so whoever opened it in KiCad got KiCad's own limits. Parity found 14 stale FPGA balls after an exchange
+  and 15 parts whose footprint differed from the sheet's. Of nine kinds of finding that the check left out, two were real (a courtyard overlap, a clipped label): excuse the
+  one pair by name with its reason, not the kind. (DroneSAR-D, 2026-12-25)
 - **A planned track must begin and end on a pad, or the clean-up takes it for a loose end.** Two tracks planned round the edge of a board began in open copper where the router was meant to
   meet them. The router met them off their ends, the pruner saw loose ends and took both out. Give each a via in a pad at both ends. (DroneSAR-C, 2026-12-24)
 - **Lay pad joins at the widest width that clears, not at the line's width.** A join laid after the neck pass, at its
