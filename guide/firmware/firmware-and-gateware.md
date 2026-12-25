@@ -234,6 +234,21 @@
 - **A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point.** The White Rabbit core's calibration strobes come 96 and
   88 ns after the frame's start delimiter, through its synchronisers; the notes had said "when the frame leaves". (ECP5-white-rabbit, 2026-12-24)
 
+- **A test partner must speak the protocol's start-up, not only its idle.** A first bitstream gave its White Rabbit port a partner on the same board that sent gigabit
+  idles, and the plan said "the link comes up". The port's firmware negotiates first (IEEE 802.3 clause 37) and never says "up" to a partner that only idles: a
+  perfect board would have failed its first transceiver test. Answering takes ten lines. Run the partner against the real port's logic in simulation before the plan
+  relies on it. (ECP5-white-rabbit `gateware/g5/test_idle.py`, found in review, simulated, 2026-12-24)
+- **"Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still.** A timing core said "time valid" and gave no 1 pps,
+  because its generator closes the output while the fibre link is down unless a register bit is set (CERN's `PPS_UNMASK`; only one of their boards sets it). The
+  gateware behind it ran on by itself, and a check "no second slipped" compared 0 with 0 and passed. Now a register counts what arrives, and the tools say NOT CHECKED.
+  (the same, 2026-12-24)
+- **A pin that must go to its safe level needs a way there that uses no clock that can stop.** The disable pin of a radio module rose in good order after a watchdog, an
+  unplugged module or the PC's switch, every step on the lane's own clock; with that clock stopped in a slot the module would have sent for ever. A second
+  path on another oscillator's clock now raises it when the first clock stands still for 1 us or has not obeyed for 16 us. Test it by stopping the clock. (the same, 2026-12-24)
+- **Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs.** A tool looked at an I2C expander to see whether a board was
+  "just switched on"; after a new bitstream through JTAG the expander was still set, so the delay lines stayed at zero with nothing said. Leave a mark in a register that a
+  loaded bitstream clears (LiteX has `ctrl_scratch`), and look at both. (the same, 2026-12-24)
+
 ## Protocols and host tools
 
 - **A bus adapter's write must wait as long as a busy instrument does** (GPiBridge firmware 0.4.2 on

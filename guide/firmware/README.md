@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 78 | 41 KB (~10k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 82 | 43 KB (~11k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 19 | 14 KB (~3k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
@@ -49,7 +49,7 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (38 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (42 rules, newest 2026-12-24)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -89,6 +89,10 @@ the evidence and how to check it.
 - "Nothing there" needs the counter that would have moved
 - Sweep an asynchronous command over every cycle around the event that it may meet
 - A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point
+- A test partner must speak the protocol's start-up, not only its idle
+- "Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still
+- A pin that must go to its safe level needs a way there that uses no clock that can stop
+- Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (7 rules, newest 2026-12-24)
 

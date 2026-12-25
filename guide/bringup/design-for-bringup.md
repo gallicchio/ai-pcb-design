@@ -211,6 +211,13 @@
   is needed, and a log says whether a power cycle moved anything. The boards' own delays stay in as a constant, so read changes, not sizes. (ECP5-white-rabbit,
   2026-12-24, `software/wrpair.py`; tested on two simulated boards)
 
+- **A test between two boards must first prove that the cables cross.** Two boards time-stamp each other's pulse to see how far apart their clocks are. With each cable
+  plugged back into its own board the answer is "0.0 ns apart, locked", for any two clocks. Silence one board's output: the other's input must stop, and its own must go
+  on. (ECP5-white-rabbit `software/wrpair.py`, found in review, 2026-12-24)
+- **Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist.** Eleven faults came out of a
+  plan and tools whose own tests all passed: a step that a good board fails, three checks that a bad one passes, a command that does not parse as printed.
+  A simulated board written by the tools' author shares the author's beliefs. (the same, 2026-12-24)
+
 ## The table of tests
 
 - **One table of tests, read by everything** (`guide/build-system/`'s one source of truth, at the bench). Each test names its

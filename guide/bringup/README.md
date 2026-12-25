@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 37 | 20 KB (~5k tokens) | 2026-11-18 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 35 | 31 KB (~8k tokens) | 2026-12-24 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 37 | 31 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -109,7 +109,7 @@ the evidence and how to check it.
 - Every test point is an MMCX jack; U.FL only where there really is no room for MMCX
 - Tap the node nothing else reaches
 
-**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (8 rules, newest 2026-12-24)
+**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (10 rules, newest 2026-12-24)
 
 - Before the step that joins two boards of one kind, ask what must differ between them
 - A picture beside every place a bring-up step names
@@ -119,6 +119,8 @@ the evidence and how to check it.
 - A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk
 - List what a power cycle takes away, and give the software one command that puts it back with the cables in
 - Two boards that both stamp and send can measure each other: cross two equal cables and take half the difference
+- A test between two boards must first prove that the cables cross
+- Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist
 
 **[The table of tests](design-for-bringup.md#the-table-of-tests)** (6 rules, newest 2026-12-24)
 
