@@ -28,6 +28,11 @@ vendors' PCB guides (AMD/Xilinx UG583, Lattice's ECP5 notes).
   anywhere from 0.8 to 2.5 ns between a strong and a weak driver; at 4 mA 0.4 V and 1.8 to 2.3 ns. The gentler driver
   was better in *both*, and the change is one word in the pin file. With no IBIS file at hand, bound the driver by its
   data sheet (0.4 V at the rated current is its highest resistance; take 0.45 of that as the strong one). (a private radar receiver board, 2026-12-23)
+- **A slow serial bus behind a fast level translator still needs a series resistor; the FPGA's gentle drive ends at the translator.** A 283 mm
+  clock tree to nine chips, driven by an SN74AXC8T245 (0.5 to 2 ns edges) with nothing in series: solved as routed, the edge stepped back 1.2 V
+  inside one DAC's thresholds, and its sheet states no hysteresis: it could count one clock twice, at any bus speed. 33 ohm left
+  0.9 V, 330 ohm 0.12 V at the price of a 40 ns edge (5 MHz at most). A tree of stubs has no matched value: take the largest the clock rate allows.
+  Clock lines first; a select or latch line that rings before its data matters changes nothing. (`sim/slow_lines.py` solves the net's own copper; computed; CostasLink-FMC, 2026-12-24)
 - **A trace is a transmission line** once its one-way delay exceeds about a sixth of the
   rise time. FR4 delays are about 6 ps/mm for outer-layer microstrip and 7 ps/mm for
   stripline, so with 1 ns edges anything over about 25 mm is a line. A line gets a

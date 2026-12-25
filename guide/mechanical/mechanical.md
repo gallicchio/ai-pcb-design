@@ -42,6 +42,9 @@
   lies on solder mask, and mask is paint: an all-off line and two status lines ran under four of them, where one
   scratch would have held the whole unit off. Give the router a keep-out there and check it with a script.
   (BenchPower, layout review, 2026-12-23)
+  - **Vertical coaxial jacks count too, and on a routed board a square of silkscreen ink is the cure that moves no copper.** Under fifteen
+    grounded SMA and barrel jacks 54 tracks and vias of 13 other nets ran bare under mask, the 12 V bus among them. An ink patch over them,
+    cut out round every pad by the fab's ink clearance, is a second layer (`tools/shell_ink.py`, a check and the fix; CostasLink-FMC, 2026-12-24).
 - **Read the drawing for the board it assumes, too.** The same drawing is for a 0.8 mm board: on 1.6 mm the legs end
   inside the slots and are soldered from the top only, and a 6.4 mm tall receptacle then wants the housing to take
   the cable's leverage. (GPiBridge rev B, 2026-11-21)

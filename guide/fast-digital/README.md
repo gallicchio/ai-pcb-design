@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 55 | 25 KB (~6k tokens) | 2026-12-24 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 56 | 26 KB (~7k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -35,11 +35,12 @@ the evidence and how to check it.
 
 ### [Fast digital](fast-digital.md)
 
-**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (12 rules, newest 2026-12-23)
+**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (13 rules, newest 2026-12-24)
 
 - Check every net's edge rate against the fast-net list
 - Edges, not clocks, set the bandwidth
 - Sweep the drive strength of every unterminated bus before ordering, with the routed copper
+- A slow serial bus behind a fast level translator still needs a series resistor; the FPGA's gentle drive ends at the translator
 - A trace is a transmission line
 - Impedance comes from the fab, not from a formula
 - Wide pads (AC-coupling capacitors, connector pads) drop the impedance: void the reference plane under them

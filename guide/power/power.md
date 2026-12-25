@@ -347,6 +347,9 @@ standards and app notes, with the arithmetic checked.
   never releases; an unpowered part lets its open-drain "input good" pin sit as high as 1 V, which the other part
   reads as a command, so pull that line up from the supply it reports on and not from a logic rail; a reversed
   input is limited relative to the output bus, not to ground; and the current-monitor pin tolerates only 50 pF. (CostasLink-FMC, 2026-11-25)
+  - **Work out where the lockout lets go, at the resistors' and the chip's worst corner, against the highest supply the label allows.** This board's
+    lockout let go only below 13.3 to 14.3 V, with "11 to 15 V" on its label: a supply rings past the trip as it is plugged in, and 15 V then
+    holds it out for good. One resistor moved the release to 15.2 to 16.3 V and the trip to 16.7 to 17.9 V. A gate computes it from the netlist now (`tools/jack_range.py`, 2026-12-24).
 - **A protective clamp sets the highest input, not just the output.** A switch that clamps at 13.7 V must be fed
   under 13.3 V or it dissipates; if the bus above it may reach 15 V, take the unclamped version. (CostasLink-FMC, 2026-11-25)
 - **Set a current limiter for faults, and measure the current for everything else.** A limit set at the standard's

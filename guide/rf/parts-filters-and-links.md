@@ -232,6 +232,12 @@
   the model print the largest contributor at each offset, not only the total. (DroneSAR-X, `sim/pll_sweep.py` with the
   oscillators' curves put in, 2026-12-24; computed)
 
+- **Compute an analog loop's phase margin from the netlist, not from its description.** A fallback carrier loop, carried over from an earlier
+  board, had lost the resistor in series with its integrator's capacitor. An oscillator is an integrator too, so that is two in a row: a phase margin of
+  -14 to -30 degrees, a loop that swings and never locks. ERC, DRC and the netlist checks passed it, because every net was joined as drawn. Two resistors of 1.2 kohm put
+  the zero back: 48 to 55 degrees. A gate reads the values from the netlist and asks for 45 degrees over the detector's whole range of level
+  (`sim/lock/analog_loop.py`; computed; CostasLink-FMC, 2026-12-24).
+
 ## Antennas, harmonics and regulation
 
 - **Antennas:**

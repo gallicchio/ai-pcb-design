@@ -45,7 +45,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 41 KB (~10k tokens) | 2026-12-24 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 79 | 46 KB (~11k tokens) | 2026-12-24 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters, antennas and low-latency links | 80 | 46 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -174,7 +174,7 @@ the evidence and how to check it.
 - A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and maximum before a limit is a number in the firmware
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
-**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (13 rules, newest 2026-12-24)
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (14 rules, newest 2026-12-24)
 
 - A synthesizer's stated output power belongs to its stated load
 - A synthesizer loop filter for two bands at once
@@ -189,6 +189,7 @@ the evidence and how to check it.
 - An unused differential output of a synthesizer is tied to its supply
 - Before fixing the line rate of a one-bit pattern that serves as an RF source, find where every copy of its spectrum falls against the filters' real passbands
 - Before paying for a quiet oscillator, ask the loop model which part is largest at the offsets that matter
+- Compute an analog loop's phase margin from the netlist, not from its description
 
 **[Antennas, harmonics and regulation](parts-filters-and-links.md#antennas-harmonics-and-regulation)** (10 rules, newest 2026-12-24)
 
