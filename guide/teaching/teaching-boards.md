@@ -16,6 +16,11 @@ The Halloween board is for a young child (2026-10-07).
   includes the printed piece that holds a magnet: a snap-on cap of 25 × 13 × 6 mm with
   0.8 mm hooks is a small part with a hazardous magnet in it (OWL, Grok's review,
   2026-10-09); glue it to the board it sits on, or make it too big for the cylinder.
+- **A ball or an egg has a wider gauge than a small part.** For children under three the hole is 44.4 mm (1.75 in), and "ball" takes in the ovoid
+  (16 CFR 1500.18(a)(17), read 2026-12-24). A 34 mm egg passed the cylinder test and was called "too big to swallow"; it is not
+  (EGGdy Currents). Say the age on the board.
+- **Read the warning on the finished toy, as it stands on the table.** The magnet warning was on the back, and the printed cover hid it:
+  put it on the top, and on the cover (EGGdy Currents, 2026-12-24).
 - **Bare metal a child is told to touch** (a theremin's gold antenna) is an ESD path
   straight into whatever gate it reaches: an ESD diode at the pad (a sub-picofarad one,
   so a capacitive sensor hardly notices) and a series resistor to the gate (OWL,
