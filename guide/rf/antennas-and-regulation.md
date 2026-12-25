@@ -39,6 +39,12 @@
   antenna of curved 2 mm tracks came out at 2.96, 3.04 and 3.08 GHz with 2, 3 and 4 cells across a track: still climbing, and headed for 3.2. A published 5.8 GHz antenna of the
   same shape, whose maker shows measurements, came out 7, 3.5 and 2.4 % low on the same meshes. With those factors our three meshes agreed within 1 %: 3.16 GHz.
   Tuned on the quick mesh alone it would have been ordered 5 % too small, more than its whole band. (a private radar receiver board, 2026-12-25)
+  - **Two meshes that agree prove nothing about what they share.** A slot-fed patch at 5.8 GHz agreed to 1 ohm on two meshes and showed 10 to 16 ohm of reactance on a third,
+    finer one. The third was right: the other two had the same tall cell of air under the feed lines ("Print the largest step between neighbouring cells" in
+    [field solves](../simulation/field-solves.md)). Mended, three meshes lay within 17 MHz of each other. (DroneSAR, 2026-12-25; solved)
+  - **A reference with every size and a measured impedance on one page:** Sullivan and Schaubert, report RADC-TR-85-274 (ADA165283), page 39: a 40 x 30 mm patch fed through a slot,
+    2.21 GHz. openEMS came out 0.8 % low on three meshes alike, 51 ohm for 58. A second reference, nearer in construction (two H-shaped slots, foam, a patch under a laminate), did not come
+    out at all, and why is not known: then say so, and order the first antennas as a trial that can be trimmed. (DroneSAR, `antenna/sim/anchor.py`, 2026-12-25)
 - **An antenna's outline is a loop.** A bowtie arm made of tube round the triangle's edge resonates where the
   perimeter is about a wavelength (here 91-98 MHz: 1,164 ohm, zenith gain -3 dBi). Open fans of tubes ring
   like thin dipoles. Either use sheet (perforated is fine) or tie the tubes with cross members so every loop is
@@ -58,7 +64,7 @@
   apart: -16 dB from port to port, cross-polarization 17 dB down, and a patch whose size no longer mattered. Dog-bone
   slots (a bar with a cross-bar at each end: 8 mm with 3.5 mm bars did what 12 mm plain did) fit under the patch when
   moved a little off the centre line as well, at the cosine of pi d / L in field; the resonance then followed the patch
-  (390 MHz per mm), with 14 dB of return loss over 5 % and 92 % radiated. The ports were still joined at -18 to -20 dB,
+  (270 MHz per mm on a sound mesh, which is frequency over effective length; 390 was read off a poor one), with 14 dB of return loss over 5 % and 92 % radiated. The ports were still joined at -18 to -20 dB,
   and moving the slots 1 mm farther apart changed that by 0.5 dB: each slot sat off the other polarization's centre line
   and coupled to it through the patch's electric field. **Give the pair a mirror plane**: one slot along the patch's
   centre line, the other across that line (a "T"). The first solve gave -44 dB between the ports and 5 dB less
@@ -68,6 +74,14 @@
   the port to the slot along 14 mm of line with a guessed permittivity, had a stub's effect backwards (160 MHz the wrong
   way): put the port's plane at the element, or change one dimension at a time in the solver.
   (DroneSAR, `antenna/sim/element.py`, 2026-12-24; solved, nothing built)
+- **Two dual-polarized panels that must not hear each other go corner to corner, or side by side with a metal sheet between; never back to back.** A panel throws its field
+  sideways in the plane its field lies in, so H to H suffers one above the other and V to V side by side. Four patches at 5.8 GHz, 216 mm between centres along the track: V to V -50 dB; with a
+  sheet half way that reaches 20 mm in front of them -57, the sending panel's gain and beam unchanged. 150 mm along and 150 mm up, no sheet: all four ways -59 or better. Back to back at
+  150 mm: -28. One panel's solved near field gives any placement by reciprocity in seconds; full solves of two agreed within 1 dB. (DroneSAR, `antenna/sim/couple.py`, 2026-12-25; solved, not measured)
+- **Make a patch antenna's air gap out of a short spacer and shims.** Over 3 mm of air at 5.8 GHz, 0.1 mm more gap moves both polarizations down by about 30 MHz, on the finished
+  panel and undoably; a bought spacer's own +-0.1 mm is a fifth of a 275 MHz band. Start 0.5 mm short with 0.5 mm of shims, so that both ways are open. (DroneSAR, 2026-12-25; solved, not measured)
+- **Give a patch antenna's feed a path to ground at DC, and print on the board that it is there.** Slot-fed patches leave the line floating, and dry wind or a rotor can charge it. A thin line a quarter wave
+  long from the jack to a ground via (0.25 mm wide, 8 mm at 5.8 GHz) costs nothing in the band. Without the note somebody rejects the board with an ohmmeter. (DroneSAR, 2026-12-25; solved, not measured)
 - **Choose an array's size from the feed as well as from the beam.** Three columns of patches gave the asked-for 25 degrees,
   but a feed that splits one to three needs a 106 ohm line 0.22 mm wide on 0.5 mm laminate, at a maker's 20 % of track
   width, and its three paths are equal only by arithmetic. Two and four columns split in two each time: equal by symmetry

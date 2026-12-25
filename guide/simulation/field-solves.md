@@ -32,6 +32,9 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   Say so beside the result. (CostasLink-FMC, 2026-11-26)
 - **Test a suspected cause with a coarse A/B pair before redesigning**: the geometry as drawn and the same with the
   cause removed (the pin's stub: −4.2 against −11.2 dB). It turns an explanation into a measurement. (CostasLink-FMC, 2026-11-26)
+- **When an array matches worse than its element, solve apart the three things that can do it:** the mesh (one element on the array's own), the neighbours (all elements driven, no feed), and the feed
+  alone, from its jack and then from its ends. Joined as a two-port they gave the solved whole back within 2 dB, and a trim then costs a second of arithmetic where a solve costs twenty minutes. A circuit of
+  ideal lines had the same feed 10 dB wrong at the band's edge and sent the first trim the wrong way. (DroneSAR, `antenna/sim/join.py`, 2026-12-25; solved)
 - **When EM and circuit disagree, first change the circuit, then the EM.** (DroneChirp, 2026-11-26)
   - Rebuild the circuit with the solver's assumptions.
   - Then run EM variants, each removing one suspected path: no stubs, extra stitching, ideal inductors, no pads.
@@ -82,6 +85,7 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25; DroneChirp, 2026-11-26)
 - **openEMS takes every core unless told.** `FDTD.Run(..., numThreads=N)` defaults to all of them. On a
   shared machine always pass it, and nice the job. (meteor-passive-radar, 2026-12-15)
+- **A file named `ABORT` in the run's folder ends an openEMS solve cleanly, results and all.** (DroneSAR, openEMS 0.37, 2026-12-25)
 - **Two mesh lines a millimetre apart cost a factor of 3-16 in run time.** The time step follows the smallest
   cell. Lines from neighbouring features (a tube edge 2 mm from a sheet edge) must be merged: keep the feature
   lines, drop any other line closer than the fill spacing, and drop feature lines closer than about 2 mm. (meteor-passive-radar, 2026-12-15)
@@ -208,6 +212,12 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   effect larger. With such lines taken out, the same copper matched 80 to 150 MHz away from where it had. So print the
   lines within a cell of each resonant edge for every case, and solve one case on a finer mesh before spending solves on
   the last 1 to 2 % of a frequency. (DroneSAR, `antenna/sim/element.py`, 2026-12-24)
+- **Print the largest step between neighbouring cells, and look where a line's edge is.** `SmoothMeshLines` leaves alone any gap already under the largest cell allowed, however sudden the
+  step (the usual limit is a ratio of about 1.4). A cell of air 1.7 mm high beside board cells of 0.17, right under the microstrip, moved every slot by 10 to 16 ohm, made a jack's transition read 19 dB for
+  15 and a feed 22 for 16, the same on two meshes, and sizes were tuned on it for a day. Lines of your own that grow by 1.4 cured it for 5 % more cells.
+  (DroneSAR, `antenna/sim/solve_panel.py`, 2026-12-25; solved, nothing built)
+- **Print every copper edge that has no mesh line of its own.** A mesher that merges close lines drops an edge without a word: a 1.12 mm line was solved 0.9 mm wide until a dry run listed the
+  edges. (DroneSAR, 2026-12-25)
 
 ## Whole-chain S-parameter cascade
 

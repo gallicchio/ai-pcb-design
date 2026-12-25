@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 94 | 37 KB (~9k tokens) | 2026-12-25 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 60 | 30 KB (~7k tokens) | 2026-12-24 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 64 | 31 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -149,7 +149,7 @@ the evidence and how to check it.
 
 ### [3D field solves and S-parameter cascades](field-solves.md)
 
-**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (11 rules, newest 2026-12-24)
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (12 rules, newest 2026-12-25)
 
 - Check in the first minutes that the port is driven
 - Trace every "Unused primitive" warning to its primitive
@@ -157,19 +157,21 @@ the evidence and how to check it.
 - The smallest cell sets the time step for the whole solve
 - An energy that stalls (−32 dB for an hour) is a resonance that is not draining
 - Test a suspected cause with a coarse A/B pair before redesigning
+- When an array matches worse than its element, solve apart the three things that can do it
 - When EM and circuit disagree, first change the circuit, then the EM
 - Each solved element becomes a library entry
 - Each solve takes 3-5 hours at 5 threads, so queue them
 - Solve a frozen copy of the board, and take a window's place from the plan, not from typed coordinates
 - On a shared computer, solve small windows of the board, two threads each, side by side
 
-**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (7 rules, newest 2026-12-23)
+**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (8 rules, newest 2026-12-25)
 
 - The recipe that decayed monotonically to -90 dB
 - openEMS late-time growth, the usual causes
 - openEMS: keep small metal out of the boundaries
 - Use `dc_free=True` for every run, and never read a DC-free run at low frequency
 - openEMS takes every core unless told
+- A file named `ABORT` in the run's folder ends an openEMS solve cleanly, results and all
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
@@ -192,7 +194,7 @@ the evidence and how to check it.
 - A lumped port has a reflection of its own: solve it alone, and read the waves on the line
 - Solve every corner before writing a tolerance or a correction rule down
 
-**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (10 rules, newest 2026-12-24)
+**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (12 rules, newest 2026-12-25)
 
 - Model a coupled pair by its coupled impedance, not as two single lines
 - A constant-conductivity dielectric has the right loss at one frequency only
@@ -204,6 +206,8 @@ the evidence and how to check it.
 - Ask for the far field at all frequencies in one call
 - If a dimension changes nothing, the model is not doing what the drawing says
 - Move the structure a fraction of a cell before tuning to a percent: the mesh may be what moves the answer
+- Print the largest step between neighbouring cells, and look where a line's edge is
+- Print every copper edge that has no mesh line of its own
 
 **[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (10 rules, newest 2026-12-24)
 

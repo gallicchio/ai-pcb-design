@@ -44,8 +44,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 12 | 8 KB (~2k tokens) | 2026-12-25 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 42 KB (~11k tokens) | 2026-12-24 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 15 | 11 KB (~3k tokens) | 2026-12-25 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 70 | 44 KB (~11k tokens) | 2026-12-25 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 73 | 41 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -55,7 +55,7 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (12 rules, newest 2026-12-25)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (15 rules, newest 2026-12-25)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
@@ -67,12 +67,15 @@ the evidence and how to check it.
 - An antenna's outline is a loop
 - RF over a twisted pair
 - Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving
+- Two dual-polarized panels that must not hear each other go corner to corner, or side by side with a metal sheet between; never back to back
+- Make a patch antenna's air gap out of a short spacer and shims
+- Give a patch antenna's feed a path to ground at DC, and print on the board that it is there
 - Choose an array's size from the feed as well as from the beam
 - Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean
 
 ### [RF lines, launches, ground and layout](lines-launches-and-layout.md)
 
-**[Reference layouts and RF lines](lines-launches-and-layout.md#reference-layouts-and-rf-lines)** (11 rules, newest 2026-11-26)
+**[Reference layouts and RF lines](lines-launches-and-layout.md#reference-layouts-and-rf-lines)** (12 rules, newest 2026-12-25)
 
 - Copy the radio vendor's reference layout exactly
 - Lines: grounded coplanar waveguide (CPWG) on L1 over a solid L2, a fence of ground vias on both sides at no more than λ/10 in the dielect
@@ -84,6 +87,7 @@ the evidence and how to check it.
 - Narrow a fine-pitch RF part's pads rather than the RF class
 - Field-solve the line formulas before trusting them,
 - When a shared line formula is corrected, check every script that imports it
+- Draw the quarter wave that leaves a microstrip T longer than a quarter wave: electrically it begins outside the crossing line's middle
 - Sanity-check line-loss figures: FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer stripline is about 0.12 dB/cm; a via is about 0.02 dB
 
 **[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (16 rules, newest 2026-12-24)
@@ -105,7 +109,7 @@ the evidence and how to check it.
 - In a bus of switched RF lines, order the tracks by which two can be on at once, and count their vias too
 - Ground vias between two parallel lines are worth 7 dB, not a total cure
 
-**[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (15 rules, newest 2026-12-23)
+**[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (16 rules, newest 2026-12-25)
 
 - Every jack gets launch voids in every plane under its pads, receive inputs included
 - Judge a jack in the band its signal uses
@@ -113,6 +117,7 @@ the evidence and how to check it.
 - The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice
 - Check the RF launches in the plotted gerbers, not in the board's settings
 - A new stack or a new connector means the launch study is run again, not copied
+- A vertical SMA on the same face as its line has its grounded base on the line: solder the pin on the far face and come back through a via
 - Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA
 - An end launch's land is the maker's; the launch under it is yours to solve
 - Calibration standards on a board: the SHORT gets no launch void

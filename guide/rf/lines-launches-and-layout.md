@@ -47,6 +47,8 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 - **When a shared line formula is corrected, check every script that imports it.** A correction meant for the as-built
   line moved the filter design module's line to one that existed nowhere: neither the designed nor the built line.
   Keep design-time and as-built line models separate and named, and let each analysis say which it uses. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Draw the quarter wave that leaves a microstrip T longer than a quarter wave: electrically it begins outside the crossing line's middle.** On 0.51 mm RO4350B at 5.8 GHz a 1.87 mm (35 ohm) arm off a
+  1.12 mm line begins 1.3 mm out: 7.45 mm by the formula returned 21 dB, 8.3 to 8.75 mm 31 to 33. Solve the T alone: three ports, 20 seconds a length. (DroneSAR, `antenna/sim/split.py`, 2026-12-25; solved)
 - **Sanity-check line-loss figures.** FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer
   stripline is about 0.12 dB/cm; a via is about 0.02 dB. A helper's 0.2 dB/cm doubled the estimate. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 
@@ -200,6 +202,9 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   parser of the copper gerbers (`tools/launch_check.py`: no pad flash at the pin on the inner layers,
   the planes the designed radius off it, the plane under each relieved pad clear).  Jason, from the
   SyzygyRadioBoard study: the KiCad defaults for a connector's through-board transition are not right.
+  - **A pour gives way without a word.** Copper meant to stand 0.45 mm from a coplanar line lay 0.08 mm from its corners in the generator's shapes; KiCad cut the pour back to the board's 0.2 mm and
+    reported 0 errors, so the board was no longer what had been solved. Compare the plotted copper with the generator's shapes, both ways: 0.009 mm2 at each corner showed it. (DroneSAR,
+    `antenna/gen/boards.py`, 2026-12-25)
 - **A new stack or a new connector means the launch study is run again, not copied** (CostasLink,
   Prompt 33).  The SyzygyRadioDrivers field solve (`SMABridgeTestAnalysis/fieldsolver/launch_model.py`,
   validated on the V1 and V3 test boards) is parametric; `CostasLink-PYNQ-Z2/sim/launch/launch_cl.py` is
@@ -210,6 +215,10 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   and read the optimum off the sweep.  Twelve to twenty solves of 1-2 M cells, six at a time, in one to two
   hours on 32 cores (`em-env`).  Jason: "I'd rather spend design time and simulation time here to get it
   right."
+- **A vertical SMA on the same face as its line has its grounded base on the line: solder the pin on the far face and come back through a via.** Choose a jack with a flat base; others stand on feet. That
+  transition alone returned only 13 to 15 dB at 5.8 GHz whatever its line's width and length (0.51 mm RO4350B, Samtec SMA-J-P-H-ST-TH1). Making the first splitter's quarter waves 0.72 mm wide and not 0.60 let
+  the splitter cancel it: 16 dB to 30 at the jack. Take the solved jack off the solved feed to see which way to go; another jack or laminate needs it done again. Cut the pin and legs (3.95 mm) where another board
+  stands 3 mm off. (DroneSAR, 2026-12-25; solved, not measured)
 - **Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA** (CostasLink-FMC,
   2026-11-26, openEMS on the six-layer JLC06161H-7628 stack).
   - **Why:** when the line leaves a through-hole pin on the top layer, everything of the pin below that layer is an
