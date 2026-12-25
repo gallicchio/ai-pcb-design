@@ -308,6 +308,10 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     "Please keep the o". Write it as one line between double quotes, since a wrapped one carries its line breaks and indents into the box. What the form has a
     field for goes in that field (Board Outline Tolerance, Beveling), and the remark keeps what it has none for. The Assembly remark's own limit has
     not been read; keep to 200 there too. (RabbitEars, 2026-12-24, Jason's screenshot)
+  - **What the assembly must do goes in the Assembly remark; the PCB Remark is for the people who make the bare board.** Ours asked for places left empty and for
+    the USB socket's shell in the PCB Remark, and said No to the other. (EGGdy Currents, 2026-12-24, found in review)
+  - **The HRO TYPE-C-31-M-12's four shell legs stand in plated slots with no paste** (KiCad's footprint): the reflow does not solder them. Ask for it, and look when
+    the boards come. GPiBridge's cart had the fee for it, Hertz to Heart's, same socket, did not. (EGGdy Currents, 2026-12-24)
   - **A panel whose BOM and CPL name every board's parts is a "Complete File".** Left on "Single Piece", JLCPCB repeats the data for each
     board of the panel: every quantity of a panel of two was doubled, and the parts page reported 8 ONET8501P short with exactly the 8 needed in stock.
     Put the expected quantity of three or four dear chips in the notes. JLCPCB's help: "If your files already contain
