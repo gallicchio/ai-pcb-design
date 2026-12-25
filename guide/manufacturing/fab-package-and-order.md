@@ -251,6 +251,13 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the
   BOM and CPL with JLCPCB's code where one exists (even at stock 0) and a consignment CSV beside them. List hand-fitted
   mechanical parts separately (mfg/make_release.py). (DroneChirp-TXR rev B, 2026-11-23)
+- **Make a release in a side folder, and let it take the old one's place only when every check has passed.** A script that empties `mfg/release/` first leaves
+  half a release behind when it stops, and files from two runs look like one. Here a code that JLCPCB gives only to the customer's own account
+  (a sent-in part that is not in the public list) would have stopped it half-way. Name such a part, pass it over, and say that its pin 1 must be looked at by hand.
+  (ECP5-white-rabbit, 2026-12-24; dry runs with an invented code and with a wrong one: the first is named, the second leaves the old release untouched)
+- **A press-fit part needs "Press-Fit Hole: Yes" and its hole sizes in the PCB remark.** JLCPCB's plated holes are +0.13/-0.08 mm, its press-fit holes +-0.05 mm
+  (0.55 to 2.0 mm, multilayer ENIG boards, "Mention the specific holes in PCB Remark"). TE's SFP+ cage 2007198-1 asks for 0.95 +-0.05. Let the script count
+  the holes from the board, and fail if another part shares their sizes. (JLCPCB's capabilities page and TE's drawing, read 2026-12-24; ECP5-white-rabbit)
 
 ## Order-form options
 

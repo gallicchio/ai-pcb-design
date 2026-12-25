@@ -7,6 +7,10 @@
   different sources in one order. In-stock parts bought into the own library are ours as soon as they are paid, and are not taken back.
   Its parts data has the spares it wants for each code (`lossNumber`: 0 for most ICs and filters, 4 to 15 for small passives); the
   consignment terms only say "an additional quantity". (JLCPCB's help pages and parts data, read 2026-12-24; DroneChirp-TXR)
+- **Before buying a chip to send in, look up its export number and ask JLCPCB whether it takes it.** Its terms for sent-in parts, item 4, say that "materials
+  from ECCN catalogue ... will not be processed and will be returned to customers or discarded by default". LCSC's page gives a part's ECCN; the
+  ECP5-5G 85F has 3A991D and is in JLCPCB's library all the same, so only an answer from them settles it. (Terms and LCSC's page read 2026-12-24;
+  ECP5-white-rabbit, found by a fresh reader of the order files. JLCPCB has not been asked yet)
 - **One-step order.**
   - Every machine-placed part must be in JLCPCB's stock, deep enough to survive a week,
     and active at Digi-Key and Mouser too (GPSDO P2).

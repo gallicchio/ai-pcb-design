@@ -80,6 +80,14 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
   - A board built in memory has no connectivity until `board.BuildConnectivity()`.
     Without it, `ZONE_FILLER` judges islands unconnected and silently drops pours (the
     ground under a USB-C vanished).
+  - **A script that makes a board fills its pours without the rules in `.kicad_dru`; whoever opens the board fills them with the rules.** Make
+    the last fill from the saved file, in a process of its own: loaded again in the same process, the same file was filled otherwise (9 of 82 fills).
+    `board.Save()` also writes the `.kicad_pro` again with all of KiCad's defaults: put your own back. A check that fills a copy and compares areas finds all this.
+    (ECP5-white-rabbit, 2026-12-24)
+  - **The board's one "hole clearance" serves vias and bare holes alike, and the bare ones want more:** JLCPCB asks 0.2 mm from a hole without plating to
+    copper. The vias were at 0.17, and so the pours came to 0.170 mm of ten such holes with a clean DRC. The cure is a rule with
+    `(constraint hole_clearance (min 0.2mm))` and `(condition "A.Pad_Type == 'NPTH, mechanical'")`; set to 0.25 on a copy it gave 115 violations, so it is
+    obeyed. (ECP5-white-rabbit, 2026-12-24)
   - `FOOTPRINT.SetField()` with a new name (LCSC, MPN) creates a **visible field on
     F.SilkS**. Hide it and move it to F.Fab, or 400 silkscreen DRC errors appear.
   - `SetBold(False)` resets a text's stroke to size/8. Call it before

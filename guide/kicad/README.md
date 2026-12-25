@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 80 | 41 KB (~10k tokens) | 2026-12-24 |
+| [kicad.md](kicad.md) | KiCad 10 | 80 | 42 KB (~11k tokens) | 2026-12-24 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -54,7 +54,7 @@ the evidence and how to check it.
 - Let an explicit tool path win, and check the version of one found on PATH
 - The AppImage does not ship every 3D model its footprints name
 
-**[pcbnew from a script](kicad.md#pcbnew-from-a-script)** (14 rules, newest 2026-12-23)
+**[pcbnew from a script](kicad.md#pcbnew-from-a-script)** (14 rules, newest 2026-12-24)
 
 - pcbnew's Flip() onto the back mirrors y, whatever its enum says
 - The page: The board sits in the middle of its page with a margin (25 mm) and the title block clear below it; a board at the page's 0,0 overl

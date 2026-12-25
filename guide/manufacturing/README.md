@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 24 | 35 KB (~9k tokens) | 2026-12-24 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 43 | 43 KB (~11k tokens) | 2026-12-24 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 44 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -109,7 +109,7 @@ the evidence and how to check it.
 - Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
 - Through-hole parts: have JLCPCB fit them
 
-**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (9 rules, newest 2026-12-24)
+**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-24)
 
 - BOM: One line per LCSC code
 - Annotated BOM: Price per item and for N boards, stock with the time of the query, Basic/Extended/consigned, and a note for anything to look at (GPSDO P23)
@@ -120,6 +120,8 @@ the evidence and how to check it.
 - On 4 layers a hole under 0.3 mm costs about $43 an order
 - Look up the moisture level before paying for baking
 - A release script that skips parts with no LCSC code silently drops consigned parts
+- Make a release in a side folder, and let it take the old one's place only when every check has passed
+- A press-fit part needs "Press-Fit Hole: Yes" and its hole sizes in the PCB remark
 
 **[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2026-12-24)
 
