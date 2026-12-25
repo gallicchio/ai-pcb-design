@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 37 | 20 KB (~5k tokens) | 2026-11-18 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 38 | 32 KB (~8k tokens) | 2026-12-24 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 38 | 33 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 

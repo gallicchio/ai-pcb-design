@@ -2,6 +2,11 @@
 
 ## Shelf stock and consignment
 
+- **JLCPCB does not mix sources for one part number.** Consigned and globally sourced stock go together, and pre-ordered and shelf stock go
+  together, but not one with the other: 45 clips on the shelf cannot fill up a consigned line of 48. Different parts may come from
+  different sources in one order. In-stock parts bought into the own library are ours as soon as they are paid, and are not taken back.
+  Its parts data has the spares it wants for each code (`lossNumber`: 0 for most ICs and filters, 4 to 15 for small passives); the
+  consignment terms only say "an additional quantity". (JLCPCB's help pages and parts data, read 2026-12-24; DroneChirp-TXR)
 - **One-step order.**
   - Every machine-placed part must be in JLCPCB's stock, deep enough to survive a week,
     and active at Digi-Key and Mouser too (GPSDO P2).

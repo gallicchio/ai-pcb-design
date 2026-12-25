@@ -292,6 +292,9 @@
 - **A sliding part's stop is two flat faces, never the end of a slot.** A cutter leaves a slot's end round, a square tab stops 0.1 to 0.2 mm early on the radius, and whoever measures the slot
   measures to the bottom of the curve. Put nut, washer and screw heads into the collision model too: the same cover met the jack's washer exactly where it should have met its stop.
   (RabbitEars, 2026-12-24, found when the corrections were read again.)
+- **Look up the washer, not only the screw head, before calling a mounting hole safe.** An M3 hole's ground pad of 6.4 mm covers a pan
+  head and a standoff of 5.5 mm across flats. A plain M3 washer is 7 mm: on DroneChirp-TXR it would lie on a 5 V net and six signals,
+  with only solder mask between. Its fitting notes now forbid a washer there; the next board gets a wider pad. (2026-12-24)
 - **A sheet-metal cage has round inner corners.** A box with sharp long edges, sized to the cage's width and height, touches there first. Chamfer the long edges
   (SFP: up to R0.65, so 0.6 x 45 degrees). (RabbitEars, 2026-12-24.)
 

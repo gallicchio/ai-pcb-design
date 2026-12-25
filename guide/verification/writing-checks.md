@@ -24,6 +24,11 @@
   ADuM3165 asks for 0.1 uF there and says that more "can disrupt" its regulator, and the netlist rule for that pin allowed up to 1 uF. Where a
   sheet requires a value or forbids a range, the rule states the sheet's own window and gets a planted fault just outside it.
   (BenchPower `firmware/emu/rules.py` and `test/test_rules.py`, second review, 2026-12-24)
+- **A planted via can lose its net before the check sees it: read the plant back after loading.** KiCad gives a via or a track the net of
+  the pad or pour that it touches when it opens a board. A proof that put a foreign via under a jack's body got the net of the
+  leg's pad the first time and of a test track the second, and the check rightly found nothing. Plant a track on the bare spot, or add
+  the item after loading. An exemption needs the same care: "this net near this jack is fine" also excused the one via that lay under
+  it, so say how it may be there ("beside, never under"). (DroneChirp-TXR, 2026-12-24)
 - **Plant faults in the circuit model itself and count what its own check sees: what the model takes on trust, it cannot find wrong.** Where one
   generator writes the model, the drawing and the board, no second description exists to compare with, and the model's check is the only gate on a
   wrong wire. Eleven faults were planted in memory in DroneSAR-C's circuit; of the ten it had to find, the check found two. Unseen: both supply

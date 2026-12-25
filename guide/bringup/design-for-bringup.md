@@ -167,6 +167,8 @@
   without a DC block. A good board would have failed five steps: its gain is 3.4 dB lower because a splitter came on board, its
   lanes are matched where the old ones stood 45 ps apart, and two regulators moved ahead of the current shunt.
   Ask of every jack a step touches: can DC come out of it now, in every state?
+  Ask the same of every light: the HEAT light had moved from a firmware pin to the heaters' arm line, so it is lit with the heaters
+  off, and the plan still read it as "heating". And of every current limit: one heater had moved to the other supply, where no step looked.
 
 - **A picture beside every place a bring-up step names** (Jason, 2026-10-10: "include a
   thumbnail around the 3D render so that I can easily find the reference on a crowded
