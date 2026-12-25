@@ -43,6 +43,11 @@ vendors' PCB guides (AMD/Xilinx UG583, Lattice's ECP5 notes).
   and Dk and the fab's own calculator (JLCPCB's), and order impedance control. Targets:
   50 Ω single-ended; differential 90 Ω for USB, 100 Ω for Ethernet, LVDS, HDMI, MIPI and
   SATA, 85 Ω for PCIe (100 Ω tolerated).
+  - **Settle width and gap together, before layout, and put both into the generator as one entry:** the pour's clearance beside a controlled line is half of its design. 0.32 mm on
+    JLCPCB's 7628 stack-ups is 50.3 Ω with ground at 0.25 mm and 49.0 at 0.20; for 0.20 mm JLCPCB's engineers wanted 0.305 (12 mil). (RabbitEars, solved in 2D and JLCPCB's e-mail, 2026-12-25)
+  - **Then enter the width and gap that are drawn into JLCPCB's own calculator, on the stack-up that is ordered, and take the width that it gives for the target.** Its engineers check the order with
+    their own calculation and stop it to ask when the numbers differ, even by 1 Ω, whatever another solver says. The page answers only in a browser, so this step is the owner's or a
+    browser session's. (RabbitEars, 2026-12-25; the step itself has not been tried on an order yet)
 - **Wide pads** (AC-coupling capacitors, connector pads) drop the impedance: void the
   reference plane under them.
 - **Simulate the risky nets:** IBIS models of the drivers, a 2D solver for the

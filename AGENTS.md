@@ -66,6 +66,8 @@ These have each cost a dead board, a stopped order or a lost week. Each links to
   included, before paying.** [manufacturing](guide/manufacturing/cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)
 - **The order notes follow JLCPCB's form line by line, every remark one line of at most 200 characters,**
   and `tools/order_form/check_order_notes.py` stops a release that does not. [manufacturing](guide/manufacturing/fab-package-and-order.md#order-form-options)
+- **The impedance table says what the copper is:** width, gap and stack-up, measured by `tools/impedance/check_impedance_table.py`.
+  [fast-digital](guide/fast-digital/fast-digital.md), [manufacturing](guide/manufacturing/fab-package-and-order.md#order-form-options)
 - **DRC with zero errors and zero unconnected, on the filled file that ships.**
   [verification/gates.md](guide/verification/gates.md#the-numbered-gates-1-to-33)
 - **Firmware is part of the design:** written and building before the board is ordered.

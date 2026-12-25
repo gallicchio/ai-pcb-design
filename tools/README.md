@@ -147,6 +147,7 @@ are TXR's release candidates.
 | placement preview, computed | JLCPCB's drawing placed by the CPL over our pads: pad landing, pin 1, cathode, body side | `DroneChirp-TXR/mfg/preview_check.py` | generic | gate: RC3. Strictest, S form: `op-amp-pcb/scripts/check_overlay.py` (works) |
 | package read back | The fab package as an importer reads it; `fit_pdf.py` fits drawings to the page. G form: `gps-gh-adapters/mfg/upload_check.py` | `op-amp-pcb/scripts/check_outputs.py` | tables | works |
 | order notes against the order form | Fails when `FABRICATION_NOTES.txt` leaves the form's order, lacks a field, or has a remark over 200 characters | `ai-pcb-design/tools/order_form/check_order_notes.py` | generic | gate: fault planted; found faults in all 15 releases of 2026-12-24 |
+| impedance table against the copper | Width, gap and stack-up name of the table sent to the fab, measured on the filled board | `ai-pcb-design/tools/impedance/check_impedance_table.py` | generic | gate: fault planted; found RabbitEars' in the files as ordered, 2026-12-25 |
 | order form, cost | Order form field by field, non-defaults marked; cost by quantity from live prices | `DroneChirp-TXR/mfg/fab_notes.py`, `cost_estimate.py` | tables | gate: fees from a real cart |
 
 ## Parts and stock
@@ -253,6 +254,9 @@ refuses, what it passes, and the three lines of `settings.json` that switch it o
 - **Generic.** It reads no board. It lets through anything it cannot parse.
 
 The rule it serves: [agent-ops/jobs-and-sessions.md](../guide/agent-ops/jobs-and-sessions.md#background-jobs-and-pids).
+
+[`tools/impedance/`](impedance/README.md) compares the impedance table in the Gerber zip with the filled copper and the order notes. The rule it serves:
+[manufacturing/fab-package-and-order.md](../guide/manufacturing/fab-package-and-order.md#order-form-options).
 
 [`tools/pin_audit/`](pin_audit/README.md) is copied here because its original home is a private repository. It was
 written on 2026-11-16, after ECP5-2ADC-2DAC rev A came back with an FT2232H's supply pins on

@@ -346,7 +346,8 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - **When JLCPCB's engineers write back about impedance, read the stack-up in their picture, not only the widths they ask about.** They proposed 12 mil for 12.6, which did no harm,
     on JLC06101H-7628; the order said JLC06101H-7628A. The e-mail did not mention it, and the board would have been 0.05 mm thinner in a connector that wants 1.0 +-0.1. Approve the one,
     ask for the other, and name the fallback in the same reply so that the order does not wait twice. (RabbitEars, 2026-12-25)
-  - **Take the gap for the impedance table from the filled copper, not from the study that chose the line.** Ours said 0.25 mm where the pour stood at 0.20. (RabbitEars, 2026-12-25)
+  - **The release compares the impedance table with the filled copper: width, gap and stack-up name** (`tools/impedance/check_impedance_table.py`, copy it to the board). RabbitEars' table
+    said 0.25 mm of gap where the pour stood at 0.20; the line was 1 ohm low and the paid order waited for an answer. (RabbitEars, 2026-12-25)
   - **Impedance Control is its own field** (2026-10-09), separate from Specify Stackup.
     +-10% binds JLCPCB to the impedance and obliges an impedance table or diagram in the zip
     (which net, layer, width, target); without the table the order waits on an engineering

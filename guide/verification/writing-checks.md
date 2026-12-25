@@ -44,10 +44,13 @@
     Exchanging every two neighbouring pins of every chip and leaving out every resistor, coil and bead (725 cases, 14 s) was the fair test:
     390 of 521 and 157 of 204 at first, 512 and all 204 after. It also found a hole in the model both boards share: a ground pin on a signal, and
     a supply pin on ground, passed in silence. (DroneSAR-D `tools/prove_digitizer.py sweep`, `digitizer/gen/wires.py`, 2026-12-24)
-- **Measure the width of every controlled-impedance line on the finished board against the stack-up's own table; design rules only know a minimum.** A reviewer narrowed all 50 ohm lines of a 5.8 GHz board from
+- **Measure the width and the gap of every controlled-impedance line on the finished board against the stack-up's own table; design rules only know a minimum.** A reviewer narrowed all 50 ohm lines of a 5.8 GHz board from
   0.32 to 0.20 mm (62 ohm) and the generator, KiCad's rule check and the release all passed. The generator now reads the tracks back from the board file, looks their width up in the field solver's
   table, and fails when a net has more than 1.6 mm off 50 ohm; short necks at the parts' pads are printed. Proved on the narrowed copy (3 faults) and on the real one (none).
   (RabbitEars `gen/board.py`, Kimi K3.1 Pro's second review, 2026-12-24)
+  - **A number that a check assumes is a number that it does not check.** That check looked the width up in the table's rows for a 0.25 mm gap, written into its code. The pour stood at 0.20 mm,
+    the check passed, and JLCPCB's engineers found it after the order was paid. It now reads the pour's own clearance, and the release measures the gap on the copper
+    (`tools/impedance/check_impedance_table.py`). When a check is written, list what it takes for granted, and read each from the board. (RabbitEars, 2026-12-25)
 - **A check that skips itself when its tool is missing has never run on that machine**
   (GPiBridge, 2026-11-15). `sigrok_check.py` said "skipped (no sigrok-cli)" and passed on the
   bench PC; installed, sigrok 0.6 named the VCD's channels `gpib.DIO1` where 0.5 said `DIO1`,
