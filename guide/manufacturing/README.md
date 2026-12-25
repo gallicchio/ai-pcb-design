@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 23 | 32 KB (~8k tokens) | 2026-12-24 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 40 | 40 KB (~10k tokens) | 2026-12-24 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 43 | 42 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -108,13 +108,16 @@ the evidence and how to check it.
 - Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
 - Through-hole parts: have JLCPCB fit them
 
-**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (6 rules, newest 2026-12-01)
+**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (9 rules, newest 2026-12-24)
 
 - BOM: One line per LCSC code
 - Annotated BOM: Price per item and for N boards, stock with the time of the query, Basic/Extended/consigned, and a note for anything to look at (GPSDO P23)
 - Landed cost: The US has no de minimis exemption any more
 - Cost estimate: board, parts, setup, stencil, Extended fees, SMT and THT joints, shipping and duty, for 1, 2, 5 and 20 boards
 - What an 8-layer, impedance-controlled order costs at JLCPCB (a real quote, DroneChirp-ECP5, 2026-12-01)
+- Every different design on an assembled panel costs a whole set-up fee, and a word in the silkscreen makes a different design
+- On 4 layers a hole under 0.3 mm costs about $43 an order
+- Look up the moisture level before paying for baking
 - A release script that skips parts with no LCSC code silently drops consigned parts
 
 **[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2026-12-24)

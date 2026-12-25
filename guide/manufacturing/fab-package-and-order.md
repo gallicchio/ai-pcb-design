@@ -223,13 +223,28 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     | Via covering (filled and capped) | $0.00 |
 
   - **The levers:**
-    - The 0.15 mm hole costs $37.76, and it forces the 4-wire Kelvin test ($17.79): about $55 an order. Holes of
-      0.2 mm or more avoid both, so use 0.15 mm only where a 0.8 mm-pitch BGA's fan-out needs it.
+    - The 0.15 mm hole costs $37.76, and it forces the 4-wire Kelvin test ($17.79): about $55 an order. On 8 layers holes of
+      0.2 mm or more avoid both, so use 0.15 mm only where a 0.8 mm-pitch BGA's fan-out needs it. **On 4 layers 0.25 mm already costs**
+      (the next rule).
     - The board area itself is cheap; the fixed fees dominate at 5 pieces.
   - **Two more things the form says:**
     - JLC08161H-7628 and -3313 are "special" stack-ups that don't allow economic PCBA (Standard PCBA only);
     - filled-and-capped vias are free on 8 layers, as on 6.
   - Assembly (PCBA) is on top of this.
+- **Every different design on an assembled panel costs a whole set-up fee, and a word in the silkscreen makes a different design.** Nine hearts
+  that differed mostly in their sayings came to $592.45 where the model said $228.47, and Jason did not order: "This is too expensive for me to order today".
+  - **Assembly:** the "Panel" line is the set-up fee times (designs - 1): Standard $25.56 for one side and $51.12 for both, Economic $8.18
+    (JLCPCB's assembly price page, updated 2026-10-22; the cart's 8 x $25.75 = $206.00 agrees). Three boards' scripts had it as a flat $8.21.
+  - **Bare panel:** a second line, also called "Panel", $132.33 for nine designs; no formula is published. If it goes by the designs beyond the first, $16.54 each.
+  - **What counts:** "if the traces/silkscreen/ solder mask in your PCB is different, as long as it can be separated" (their page "different design in your PCB files").
+    So copies of one board, and what makes each its own is added by hand afterwards.
+  - **Decide the number of designs before the art,** and have the cost script print the total for fewer: `cost_md()` in Hertz to Heart's `mfg/make_release.py`.
+  - (HertzToHeart, 2026-12-24, Jason's screenshots of the quote)
+- **On 4 layers a hole under 0.3 mm costs about $43 an order.** Choosing 0.25mm/(0.35/0.4mm) added $19.55, and the form then selects the 4-Wire Kelvin
+  Test ($18.95) and FR4 TG155 ($4.21) by itself; 0.3mm/(0.4/0.45mm) adds nothing. Draw the vias with 0.3 mm holes from the start: changed afterwards, a 0.45 mm via keeps
+  a ring of only 0.075 mm, and holes come too close. (HertzToHeart, 5 panels of 163.8 x 222 mm, 2026-12-24)
+- **Look up the moisture level before paying for baking.** The RP2350's QFN-60 and the LP5036 are level 1 by their data sheets, which needs none; the notes had said
+  Yes "for the QFNs". (HertzToHeart, 2026-12-24)
 - **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the
   BOM and CPL with JLCPCB's code where one exists (even at stock 0) and a consignment CSV beside them. List hand-fitted
   mechanical parts separately (mfg/make_release.py). (DroneChirp-TXR rev B, 2026-11-23)
@@ -294,13 +309,13 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     board of the panel: every quantity of a panel of two was doubled, and the parts page reported 8 ONET8501P short with exactly the 8 needed in stock.
     Put the expected quantity of three or four dear chips in the notes. JLCPCB's help: "If your files already contain
     complete panelized data, select this option". (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
-    Different boards on one panel, each there once, are a "Complete File" too: "Different Design" counts them. No source says what Panel Format wants
-    then; EGGdyCurrents puts Column 1, Row 1, with which neither choice of the menu can double a quantity. Correct this from the first
-    such order. (EGGdyCurrents, 2026-12-24)
+    Different boards on one panel, each there once, are a "Complete File" too: "Different Design" counts them, and with that at 9 the form shows
+    no Panel Format row. (HertzToHeart, 2026-12-24, Jason's screenshot)
   - **The stack-up rows of a 4-layer order are not those of a 6-layer one.** On 2026-10-09 a 4-layer panel's form had "Impedance Control: Yes", which
     opened the stack-up list and then the tolerance row, and a "Tooling holes" row before Edge Rails/Fiducials; a 6-layer order the same day had
     "Specify Stackup". The check then prints a NOTE for Specify Stackup, not a FAIL. Write the rows the form shows, and one line that says what
-    to pick if it shows the others. (OWLternatingCurrent's order; EGGdyCurrents, 2026-12-24)
+    to pick if it shows the others. (OWLternatingCurrent's order; EGGdyCurrents, 2026-12-24) By 2026-12-24 the 4-layer form had changed: "Specify Stackup" (No),
+    no impedance row while that is No, "Via Plating Method" after Via Covering, no "Tooling holes" row, and Epoxy Filled & Capped greyed out. (HertzToHeart, Jason's screenshots)
   - **A panel with its own rails, fiducials and tooling holes is "Edge Rails/Fiducials: Added by Customer".** The default adds two 5 mm rails more: the
     form then shows 70.4 x 80 for a panel of 70.4 x 70. (wireless-white-rabbit, 2026-12-24)
   - **Every dialog the form raises gets its own line in the table**, with the answer and why
