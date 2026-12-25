@@ -70,7 +70,7 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   takes the layer count, the thickness and the copper weights, and answers with each stack's name and its layers
   (`stencilLayer`, `stencilPly`, `cuprumThickness`, `insideCuprumThickness`). Six layers at 1.0 mm come with 0.21 mm of glass
   under the top (JLC06101H-7628A) or 0.10 mm (JLC06101H-3313): a 50 ohm line of 0.32 mm or a much thinner one, so choose
-  before placing the 5 GHz parts. (wireless-white-rabbit, 2026-12-23.)
+  before placing the 5 GHz parts. (RabbitEars, 2026-12-23.)
 
 ## Pours and plane nets
 
@@ -203,7 +203,7 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   among the ordinary open connections. Putting both supplies on one layer without signals, as two interlocking shapes, and
   giving the router the other inner layer cured it. Then rows of the board's own ground stitching vias cut the
   narrow supply strips through, so mark the strips as no-stitching areas. A script that prints every filled
-  outline's box and area finds both in a second. (wireless-white-rabbit, 2026-12-23.)
+  outline's box and area finds both in a second. (RabbitEars, 2026-12-23.)
 
 ## Fine-pitch fan-out
 

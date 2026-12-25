@@ -121,8 +121,8 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   sides only from 70 x 70 mm, bevels only a piece of 50 mm or more, and cannot bevel contacts that stand inside a V-cut panel. "Panel by JLCPCB" does not
   serve: "we panel those PCB with rectangle and round shape only", with V-cuts (their page Instructions for ordering, read 2026-12-24). Put the contacts of all boards on one
   open outer edge, rails on the other three, mouse bites where no pad is within 1 mm. Two boards on a panel make the smallest assembled order four. The
-  board file can be copied at text level (KiCad 10 names nets by string), so nothing is filled or routed again: `wireless-white-rabbit/gen/panel.py`.
-  (wireless-white-rabbit, 2026-12-24; not ordered yet.)
+  board file can be copied at text level (KiCad 10 names nets by string), so nothing is filled or routed again: `RabbitEars/gen/panel.py`.
+  (RabbitEars, 2026-12-24; ordered that day, not built yet.)
 
 ## Through-hole and hand-soldered parts
 
@@ -303,15 +303,15 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - **Bill of Materials (the next page):** BOM, CPL, and for a panel the menu "Single Piece" / "Complete File".
   - **Going back to the PCB tab from a later page clears the whole form.** Jason lost every setting on 2026-12-24 when a remark was to be added after the
     placement preview. So the notes hold both remarks before the form is opened: ask for each part that has no drawing at the assembler (a balun, a DSBGA) then, not at the preview.
-    The second time through, set "Complete File" again: the default is "Single Piece". (wireless-white-rabbit)
+    The second time through, set "Complete File" again: the default is "Single Piece". (RabbitEars)
   - **A remark is one line of 200 characters at most.** The PCB Remark box cuts the rest off: it stopped a remark of 307 characters at
     "Please keep the o". Write it as one line between double quotes, since a wrapped one carries its line breaks and indents into the box. What the form has a
     field for goes in that field (Board Outline Tolerance, Beveling), and the remark keeps what it has none for. The Assembly remark's own limit has
-    not been read; keep to 200 there too. (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
+    not been read; keep to 200 there too. (RabbitEars, 2026-12-24, Jason's screenshot)
   - **A panel whose BOM and CPL name every board's parts is a "Complete File".** Left on "Single Piece", JLCPCB repeats the data for each
     board of the panel: every quantity of a panel of two was doubled, and the parts page reported 8 ONET8501P short with exactly the 8 needed in stock.
     Put the expected quantity of three or four dear chips in the notes. JLCPCB's help: "If your files already contain
-    complete panelized data, select this option". (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
+    complete panelized data, select this option". (RabbitEars, 2026-12-24, Jason's screenshot)
     Different boards on one panel, each there once, are a "Complete File" too: "Different Design" counts them, and with that at 9 the form shows
     no Panel Format row. (HertzToHeart, 2026-12-24, Jason's screenshot)
   - **The stack-up rows of a 4-layer order are not those of a 6-layer one.** On 2026-10-09 a 4-layer panel's form had "Impedance Control: Yes", which
@@ -320,7 +320,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     to pick if it shows the others. (OWLternatingCurrent's order; EGGdyCurrents, 2026-12-24) By 2026-12-24 the 4-layer form had changed: "Specify Stackup" (No),
     no impedance row while that is No, "Via Plating Method" after Via Covering, no "Tooling holes" row, and Epoxy Filled & Capped greyed out. (HertzToHeart, Jason's screenshots)
   - **A panel with its own rails, fiducials and tooling holes is "Edge Rails/Fiducials: Added by Customer".** The default adds two 5 mm rails more: the
-    form then shows 70.4 x 80 for a panel of 70.4 x 70. (wireless-white-rabbit, 2026-12-24)
+    form then shows 70.4 x 80 for a panel of 70.4 x 70. (RabbitEars, 2026-12-24)
   - **Every dialog the form raises gets its own line in the table**, with the answer and why
     (Jason, 2026-10-09). JLC06161H-7628 raises a Reminder: "The actual thickness of this
     stackup is 1.5544mm (tolerance +-10%), not 1.6mm ... Do you still want to select this

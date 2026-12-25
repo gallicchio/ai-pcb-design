@@ -84,7 +84,7 @@
   The 4.4 mm of track between its balun and its pins already did that work, so with the parts added the solved board lost 5.5 dB, and with links and no
   capacitor 0.2 dB. A data sheet's 0.5 pF at an amplifier's input belonged to the maker's own pads: on this board 0.3 pF is right, and 0.5 costs 0.3 to 0.7 dB at each of
   four amplifiers. Put a port at every pin and at every part whose value may change, so that values are tried afterwards in seconds.
-  (wireless-white-rabbit, 2026-12-24; openEMS, not measured.)
+  (RabbitEars, 2026-12-24; openEMS, not measured.)
 
 ## Lumped filter design and layout
 
@@ -220,7 +220,7 @@
   falls against the filters' real passbands.** The pattern repeats itself about each multiple of the line rate. For a
   5787.5 MHz carrier the nearest copy is 1.6 GHz away at 5.0 Gb/s, 425 MHz at 4.0 and 325 MHz at 3.75, where it sits
   inside every 5 GHz ceramic filter's passband, as strong as the signal. The first version of the requirements page sent
-  to the sibling board's agent had listed 3.75 as working; a simulation of an hour later withdrew it. (wireless-white-rabbit,
+  to the sibling board's agent had listed 3.75 as working; a simulation of an hour later withdrew it. (RabbitEars,
   2026-12-23; simulated, not measured.)
 - **Before paying for a quiet oscillator, ask the loop model which part is largest at the offsets that matter.** For a
   10 GHz sweep two sources were compared: an oscillator at 10 GHz (-110 dBc/Hz at 100 kHz, 1.75 W) and one at 5 GHz with
@@ -433,8 +433,8 @@
 - **A path shared by the transmitter and the local oscillator does not cancel in two-way time transfer.** It is easy to think it does. A delay there makes
   that station's whole clock late: the two-way half difference gets T (1 + fLO/fc) / 2, whichever side of the carrier the oscillator is on. 6 ps in one station's shared amplifiers is
   5.9 ps of clock error at 5575 and 5787.5 MHz. Only what both stations drift alike cancels. Write the signs out for each block before promising picoseconds, and plan a thermometer
-  and a warm-one-end test. (wireless-white-rabbit, 2026-12-24; found by an outside review, checked by arithmetic, not measured.)
-- **Slots taken in turn and simply subtracted are wrong by v x spacing / 2c:** 5 ps at 30 m/s and 100 us. Interpolate both directions to one epoch. (wireless-white-rabbit, 2026-12-24.)
+  and a warm-one-end test. (RabbitEars, 2026-12-24; found by an outside review, checked by arithmetic, not measured.)
+- **Slots taken in turn and simply subtracted are wrong by v x spacing / 2c:** 5 ps at 30 m/s and 100 us. Interpolate both directions to one epoch. (RabbitEars, 2026-12-24.)
 - **A limiting receiver needs a separate signal that says "there is a pulse".** A limiter's output is as large on noise as
   on a signal, so samples taken after it cannot show where a pulse starts or ends. Plan a log detector and a fast
   comparator ahead of the limiter from the first block diagram; it was missing here until the schematic was complete and

@@ -290,7 +290,7 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   - **"Footprints and models of Cxxxx will be completed after the order paid" means that the dot of that part proves nothing.** The preview shows
     a placeholder, and the build takes a day more. A land pattern in the parts library, which our footprint check reads, does not mean that assembly has
     one: the TDK balun C531385 passed our check and still got this notice. Say its pin 1 in the assembly remark, in the frame of the whole panel, and look again at the
-    placement file that comes after the payment (Confirm Parts Placement: Yes). (wireless-white-rabbit, 2026-12-24, Jason's screenshot)
+    placement file that comes after the payment (Confirm Parts Placement: Yes). (RabbitEars, 2026-12-24, Jason's screenshot)
 - **A footprint's rotation reading is not a part's: simulate every part with JLCPCB's own drawing** (same day). Rev
   B's release used the SOT-23-5 footprint's 180-degree correction, read on another board's parts. One regulator
   there (TPS7A2018, C963430) is drawn by JLCPCB as a TSOT-23-5 a quarter turn from KiCad's, so its pin 3 would have
@@ -303,4 +303,4 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   A release builder written fresh for a new board must carry the old one's checks, not only its output files.
 - **Lay JLCPCB's drawing of every chip down by the numbers of the upload file and compare pin for pin; a correction kept per package is not enough.** The table's 180 degrees for
   SOT-23-5, read twice in previews, was right for a regulator and a quarter turn wrong for an EEPROM in the same package, whose drawing is turned. Every board would have
-  come with a dead EEPROM. The simulation (HertzToHeart's `simulate`, ported) stopped the release. (wireless-white-rabbit, 2026-12-24.)
+  come with a dead EEPROM. The simulation (HertzToHeart's `simulate`, ported) stopped the release. (RabbitEars, 2026-12-24.)

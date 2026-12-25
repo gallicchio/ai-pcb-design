@@ -332,7 +332,7 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   signals open; with small loops, then signals, then those supplies, it left one to three. A loop that lifts only the open nets (and the ones
   open the round before) closed them in two rounds of a minute or two. Its own count of open pairs misses a pour that its vias have cut
   in two, so a run it called finished still had a break in the 3.3 V. Forbid vias in the pour's narrow places first.
-  (wireless-white-rabbit, 2026-12-24.)
+  (RabbitEars, 2026-12-24.)
 
 ## Trials, reworks and diagnosis
 

@@ -134,7 +134,7 @@ standards and app notes, with the arithmetic checked.
 
 - **An output that is fed through a coil is a supply pin: check its voltage at the pin.** A mixer's two outputs took 32 mA each through 82 nH 0402 coils of 2.24 ohm and stood below
   their 3.10 V minimum at the low end of the host's supply, while the check passed because it looked only at pins typed as power. Coils of the same value and size run from 0.9 to 2.2 ohm.
-  `gen/circuit.py` there has a table of such pins (`FED`) and fails when one is short. (wireless-white-rabbit, 2026-12-24, found by an outside review.)
+  `gen/circuit.py` there has a table of such pins (`FED`) and fails when one is short. (RabbitEars, 2026-12-24, found by an outside review.)
 
 ## Decoupling and rail impedance
 

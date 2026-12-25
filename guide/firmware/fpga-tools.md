@@ -67,7 +67,7 @@
   The block alone does not show the fault: a radio core ran at 170 to 185 MHz by itself before and after, and in the full chip one placement of two had
   put a multiplier 57 columns from its registers: 114 of the 125 MHz wanted, and 142 with the same seed after the change. On a slow grade keep one fabric register between a block RAM and the multiplier as well: nextpnr has
   5.8 ns for the RAM's output on grade 6, against 1.4 ns on the 5G parts' grade 8. Where Vivado reads the file too, guard the instance with `ifdef YOSYS`: Vivado defines
-  `SYNTHESIS` as well. (wireless-white-rabbit `gateware/rtl/re_mul.v` in ECP5-white-rabbit, 2026-12-24)
+  `SYNTHESIS` as well. (RabbitEars `gateware/rtl/re_mul.v` in ECP5-white-rabbit, 2026-12-24)
 - **A Verilog concatenation is unsigned, and makes the whole expression so.** `{i[7], i, 2'b0} - offset` extended a negative
   offset with zeros and moved the answer by up to 190 MHz. Write `$signed({...})`. A simulation with a nonzero, negative offset found it; one with
   zero offsets would not have. (a private radar receiver board, simulated, 2026-12-23)

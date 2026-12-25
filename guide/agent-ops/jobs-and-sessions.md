@@ -110,7 +110,7 @@ Running the agent's own machinery on a shared workstation.
 - **A watcher that waits for a job to end must say how it ended.** One that only waited for three routing loops to exit
   reported "finished" when all three had crashed on a wrong folder name, and the agent announced a success it had to take back a
   minute later. Wait for the job's own success line or its exit, and print which of the two it was.
-  (wireless-white-rabbit, 2026-12-24.)
+  (RabbitEars, 2026-12-24.)
 
 ## Long campaign jobs
 

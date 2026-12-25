@@ -106,9 +106,9 @@
 - **Check the stock of every specialised chip before committing a new revision to it, and again on the day of the
   order.** Every SOIC-20 listing of the SN75161B at JLCPCB showed 0 on the day rev B's release was made. (GPiBridge rev B, 2026-11-21)
   An RF switch went from 26 to 1 between one evening and the next morning (BGS12WN6). Its older sibling with the same pins, pads and truth table had 31 000 (BGS12SN6), so for each thin
-  part look for a pin-for-pin twin while designing, and write it beside the part. (wireless-white-rabbit, 2026-12-24)
+  part look for a pin-for-pin twin while designing, and write it beside the part. (RabbitEars, 2026-12-24)
 - **Two filters of one series can have different land patterns.** TDK's DEA165538BT-2263 and -2236 share a body and a name but for four digits, and not their pads. Open each variant's own
-  drawing. (wireless-white-rabbit, 2026-12-24, found by an outside review.)
+  drawing. (RabbitEars, 2026-12-24, found by an outside review.)
 - **A parts list copied from the last board is a list of candidates: query every code again
   before the new plan names it.** Eleven weeks after a board's order, three of its parts
   had no stock at JLCPCB and were oversold (DRV8874PWPR, TMAG5273A2, with the MAX30102 the

@@ -42,7 +42,7 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
   Each board's repository is read-only to the other board's agent. So what one board needs of
   the other goes in a page in its *own* repository, and the owner passes it on.
 
-  (wireless-white-rabbit, 2026-12-23; from planning, before any design.) Topic: agent-ops,
+  (RabbitEars, 2026-12-23; from planning, before any design.) Topic: agent-ops,
   under "Several agents at once".
 
 - **Before proposing a bought board as a test bed, check that it has the connector the test

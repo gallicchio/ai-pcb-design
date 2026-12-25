@@ -296,9 +296,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   each spiral against its own via (EGGdy Currents, 2026-12-23: `gen/stator.py`, `gen/routes.py`).
 - **Run KiCad's own rule check on the parts alone, before any track.** Footprints from KiCad's library bring thermal vias
   that go through the board, and on a board with parts on both sides they can land on a pad of the part underneath.
-  A courtyard check on each side alone cannot see it. (wireless-white-rabbit, 2026-12-23.)
+  A courtyard check on each side alone cannot see it. (RabbitEars, 2026-12-23.)
   Such holes are pads, not vias, so an order note that counts vias, and a fill-and-cap request, miss them too. Take them out of the footprint and lay ordinary vias; the release
-  stops at any plated hole in a footprint that should have none (`mfg/make_release.py`). (wireless-white-rabbit, 2026-12-24.)
+  stops at any plated hole in a footprint that should have none (`mfg/make_release.py`). (RabbitEars, 2026-12-24.)
 - **Schematic parity reports every unconnected pin of a part drawn in units.** The netlist export names the net
   `unconnected-(U100J-PL23A-PadA2)`, the comparison expects `unconnected-(U100-...)`. Take the unit's letter out when
   the board is made (97 of 97 differences on an FPGA). (ECP5-white-rabbit, KiCad 10, 2026-12-24)

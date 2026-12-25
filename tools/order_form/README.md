@@ -11,7 +11,7 @@ python3 check_order_notes.py --self-test                          # planted faul
 ```
 
 What a board does: copy the file into its `tools/`, call `check(text, names_in_the_gerber_zip)` from `make_release.py` after the notes and the zip are written, and stop
-the release on any fault. `wireless-white-rabbit/mfg/order_form.py` is a short example that passes (a panel with parts on both sides);
+the release on any fault. `RabbitEars/mfg/order_form.py` is a short example that passes (a panel with parts on both sides);
 `DroneChirp-TXR/mfg/fab_notes.py` computes far more of the values from the board.
 
 It fails on a field that is missing, empty, repeated or out of the form's order, on a field that another choice opens

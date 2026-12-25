@@ -323,7 +323,7 @@
     for about 90 us: stepping 511 to 512 passed 767.
 - **Leave the expander's pins as inputs at power-up (0xFF),** so nothing drives the part until firmware enables it. (DroneChirp-ECP5, 2026-11-26)
 - **Write an expander's output values before making its pins outputs, and look up what the value register wakes as.** The ADS7128's wakes as 0, so the ordinary order (direction,
-  then value) pulled an active-low "arm" line low and would have armed a transmitter. A pull-up does not protect against it. (wireless-white-rabbit, 2026-12-24, found by an outside review.)
+  then value) pulled an active-low "arm" line low and would have armed a transmitter. A pull-up does not protect against it. (RabbitEars, 2026-12-24, found by an outside review.)
 - **"Off" must not hang on the bus that may have failed.** With its expander silent, an "off" command answered with an
   error, the output stayed at 12 V, and the firmware's own table said OFF. When the write fails, pull the hardware line that
   resets every expander, before the command answers. Ask a simulated board for it: make each chip on the bus go silent and

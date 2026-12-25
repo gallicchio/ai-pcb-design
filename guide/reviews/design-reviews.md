@@ -45,7 +45,7 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   found no wrong pin but eight things to act on, among them: no dead time between a power amplifier (0.8 us to fall silent) and the
   switches that then join the receiver (0.2 us); no DC block between amplifiers and filters whose sheets say nothing of DC;
   a bias resistor taken from the wrong frequency row; a claim that a host's reset silences the transmitter, when the arming
-  bit lives in the module. Three of the eight added parts, which after routing would have meant starting the copper again. (wireless-white-rabbit, 2026-12-23.)
+  bit lives in the module. Three of the eight added parts, which after routing would have meant starting the copper again. (RabbitEars, 2026-12-23.)
 
 - **Give a fresh agent the commit, the standard's text and leave to break the code: it finds what the author's tests cannot see.** The same day that an IRIG-B encoder
   and decoder had passed five tests and a whole-design simulation, a reviewer that had seen none of the work checked the calendar over 95 million seconds with a model

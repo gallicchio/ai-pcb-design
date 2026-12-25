@@ -87,7 +87,7 @@ Boards here are generated: Python writes the KiCad files and one command rebuild
 - **After a change in a generator, compare the output with the last commit, form by form, without the identities.** Paste was taken off a hand-soldered jack in the footprint's
   source, everything was rebuilt, every check passed, and the board still had the paste: the library was written by a step that nobody had run. A comparison that said "nothing
   gone, nothing new" showed it. Let the board build write its own library first. And look at the paste layer of every part that is soldered later by hand: domes of
-  solder keep an edge jack off the board. (wireless-white-rabbit, 2026-12-24.)
+  solder keep an edge jack off the board. (RabbitEars, 2026-12-24.)
 - **A file the generators read is made by the build, not by a tool somebody ran once.** Two cases in one change of one
   resistor. The placement read a table of footprint sizes written by a separate tool; the first 0603 resistor on the board
   was not in it and the build stopped with a KeyError three steps later. And the table of JLCPCB codes for passives was
