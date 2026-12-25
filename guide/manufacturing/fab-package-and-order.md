@@ -112,6 +112,10 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **Compare what stands off the board's edges with where the notes put the rails.** The notes of the board before said "rails on the long edges"; the new board
   had two right-angle SMA jacks 7.5 mm over one of them. List every body past the outline by edge, choose the rails from that list, or write in the
   assembly remark which jacks go in after the rail is off. (a private radar receiver board, 2026-12-23, found in the author's review)
+  - **"Added by JLCPCB" alone leaves them free to join the rails with a V-cut: compute from the board whether it may.** DroneSAR-C's notes said "any two opposite edges",
+    looking only at bodies past the outline. Its pour ends 0.30 mm from the outline (a V-cut wants 0.4), the lands of its hand-soldered edge jacks run to 0.0 mm, and 0402
+    capacitors stand 0.64 mm from one edge, where a breaking tab bends them. The release now measures copper to each edge, names the two edges, asks for tabs
+    and a routed gap in the Assembly remark, and lists the stretches without tabs in a text in the zip. (DroneSAR-C, 2026-12-24, found by a sister board's reader)
 - **Every sentence of the notes that describes the board comes from the board file.** A fixed sentence announced "long mask openings" over the RF lines; the layout had
   given them up before and the mask layer held only the fiducials. A fab engineer stops such an order with a question. (the same board)
 - **Make the whole order package while the board is on hold, under names that cannot be uploaded by mistake.** While a hold file stands, the release script writes to
