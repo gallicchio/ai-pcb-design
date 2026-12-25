@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 82 | 43 KB (~11k tokens) | 2026-12-24 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 19 | 14 KB (~3k tokens) | 2026-12-24 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 25 | 16 KB (~4k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -138,7 +138,7 @@ the evidence and how to check it.
 
 ### [FPGA tools and bring-up gateware](fpga-tools.md)
 
-**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (17 rules, newest 2026-12-24)
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (19 rules, newest 2026-12-24)
 
 - Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
 - The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference
@@ -157,11 +157,17 @@ the evidence and how to check it.
 - Place and route a new block alone, on the real part, before it goes into the big build
 - Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed
 - A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all
+- Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken
+- Compare the configuration clock with the flash's limit for the command the FPGA uses, not with its headline speed
 
-**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (2 rules, newest 2026-12-24)
+**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (6 rules, newest 2026-12-24)
 
 - Gateware written for a bring-up should need the least of its host
 - An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks
+- A divided clock starts in as many places as it divides by: read which, and give the PC a way to start it again
+- An oscillator that follows another needs a range for both parts' errors, added
+- "No 8b/10b errors" does not prove a pair's polarity
+- Plant the skew, the noise and the bad start in a bench, and check that the bench's own timing is random
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 

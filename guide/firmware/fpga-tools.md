@@ -96,6 +96,14 @@
   ECP5's transceiver balls; exchanged there, all lie on one layer with no via. The list lives in the pin plan, the gateware inverts exactly those lanes from it, and the schematic says it
   beside the pins. Inverting is a bit in the transceiver for receive and one `XOR` for transmit. (ECP5-white-rabbit, 2026-12-24, simulated)
 
+- **Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken.** nextpnr-ecp5 0.11 prints `Hold/min time violation for clock ...`
+  as a warning, and leaves it out of the report's clock figures. One seed of three had three such paths on a 10 MHz clock kept on local wires (`noglobal`), under a script's line
+  "every clock met". A slow clock does not help: hold does not depend on the period. A local clock is for one flip-flop or a small counter; one that drives tens of them needs
+  a global. `pnr()` in the board's `gateware/g5/node.py` now stops on the warning (ECP5-white-rabbit, review and build log, 2026-12-24).
+- **Compare the configuration clock with the flash's limit for the command the FPGA uses, not with its headline speed.** An ECP5 reads its flash with 03h unless told otherwise;
+  a W25Q128JV takes 133 MHz for other commands and 50 MHz for that one, and the ECP5's clock is 20 % loose. `MCCLK_FREQ=62` would have loaded on most benches and failed on some
+  boards, or warm. 38.8 is the setting below 50 / 1.2 (ECP5-white-rabbit, found in review, 2026-12-24).
+
 ## Bring-up gateware
 
 - **Gateware written for a bring-up should need the least of its host.** `pmodbench` runs from the host board's
@@ -127,4 +135,14 @@
     DCU channel, nextpnr-ecp5 failed in routing ("Failed to find a route for arc 2") after thirteen minutes: one
     build, one seed. A clock that only a frequency counter wanted was given up instead. Count a DCU's clocks as
     globals when the eight are shared out.
-
+- **A divided clock starts in as many places as it divides by: read which, and give the PC a way to start it again.** 125 MHz made from 250 by a CLKDIVF stood 4 ns away in half of all
+  starts, and with it every output and time stamp, while the guide blamed the transceiver. A phase meter (a slow beat clock) and a register that repeats the start let the PC
+  bring the board back to its own place. **Two dividers on two sides of the chip** must see their start in the same cycle: launch it from a flip-flop on the fast clock. From another clock,
+  73 of 400 simulated starts put them a cycle apart when one wire was 0.8 ns longer (ECP5-white-rabbit, `gateware/g5/test_start.py`, simulated, 2026-12-24).
+- **An oscillator that follows another needs a range for both parts' errors, added.** A tuning word scaled for small steps covered 14 ppm; the ordered part may be 50 ppm off and its partner
+  too, and the loop would have stood at its end with a good link and no error shown. Let the range move slowly when the word nears its end, and show the word to the user
+  (ECP5-white-rabbit, found in review, simulated, 2026-12-24).
+- **"No 8b/10b errors" does not prove a pair's polarity.** An idle with P and N exchanged is another legal pair of codes: 0 errors, and no link. Check the byte that must follow the comma, and
+  say "exchanged" when it is the inverted one (ECP5-white-rabbit, found in review, simulated, 2026-12-24).
+- **Plant the skew, the noise and the bad start in a bench, and check that the bench's own timing is random.** A bench that timed each new start from the clock whose start it measured found
+  one outcome 400 times; a random wait before each gave 195 and 205 (ECP5-white-rabbit, 2026-12-24).
