@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 87 | 46 KB (~12k tokens) | 2026-12-24 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 90 | 47 KB (~12k tokens) | 2026-12-24 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 27 | 18 KB (~5k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
@@ -49,13 +49,16 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (45 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (48 rules, newest 2026-12-24)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
 - Test a bus slave against a master that keeps the standard to the letter; a home-made master and a home-made slave can be wrong together
 - A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
 - A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
+- Let time pass in the simulator while the PC computes and while a command travels
+- Compare a time measurement with the truth and not only its scatter
+- Test a radio's host with a plain cable first, by a second pattern
 - Run the host's driver against the RTL
 - Let someone who has not seen the controller write the chips' models, and make every silence of a data sheet a parameter
 - Put the reset first in a clocked block that a behavioural model listens to

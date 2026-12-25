@@ -85,6 +85,15 @@
   - Better, and not done: a clock of the simulator's own, which moves only with the firmware's delays.
 
   (BenchRF, 2026-12-24, `firmware/test/sim_main.c`)
+- **Let time pass in the simulator while the PC computes and while a command travels.** RabbitEars' joining of two radio links
+  passed 14 cases in a simulator that stood still between commands. With 0.5 ms a command and the PC's own sums counted, it
+  failed every time: at 20 ppm the code ran away by 5 words a millisecond. Whatever must happen at a moment belongs in the
+  program on the board; the PC sends a rule, not a number that is true now. Run long enough for the clocks to part, too:
+  slots lined up once are out of line after 0.2 s. (2026-12-24, simulated; `gateware/sw/rabbit.py`, `SimLink`)
+- **Compare a time measurement with the truth and not only its scatter.** A test that allowed any fixed offset passed a link
+  that sat on the wrong one of the carrier's 86 ps steps at 1 km. (RabbitEars, 2026-12-24)
+- **Test a radio's host with a plain cable first, by a second pattern:** the same code on the intermediate frequency that the
+  radio would hand over. Joining, tracking and arithmetic run unchanged before the radio exists. (RabbitEars `BRINGUP.md`, section 0)
 - **Run the host's driver against the RTL** (CostasLink `gateware/driver/test_sim.py`). Icarus
   reads commands from one named pipe and answers on another (`$fscanf`, `$fwrite`, `$fflush`),
   so the Python that will run the experiments drives the simulated core with a loopback model.
