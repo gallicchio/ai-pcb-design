@@ -31,8 +31,10 @@
   switch nodes; a stage that joins near pads had laid them first at 0.10 mm, and the wide stage found the net joined. DRC, the rails' drop and three reviews passed 0.6 mm of
   0.10 mm track with 1 A: a switch node is no "supply", and a drop in millivolts hides a short neck. `tools/neck_check.py` takes the widest strip that gets
   from each source to each load. It found a third, an eFuse's input on one via. (seen by a reviewer in a picture, 2026-12-24)
-  Make it complete: every net that touches a coil, ferrite, eFuse, regulator or supply pin has a current from the model or a written reason, or the gate fails. The first
-  such run found two mast feeds at 0.10 mm for 0.58 A behind their second coil, where the net has another name.
+  Make it complete: every net on a coil, ferrite, fuse, regulator or supply pin has a modelled current or a written reason, or the gate fails. The first
+  run found two mast feeds at 0.10 mm for 0.58 A behind a second coil, under another net name.
+  "0 open, 0 errors" is not width: 3 A on 0.13 mm, unlisted (DroneChirp-ECP5, 2026-12-24).
+
 - **DC resistance of high-current paths:** count the squares and compute the drop,
   return path included (Rosenberg; `guide/power/`). GPSDO's +3V3_A below is the example.
 
