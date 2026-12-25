@@ -10,6 +10,15 @@
   than one buffer drives the transceivers' user-clock pins. (gtwizard 3.6, Vivado 2024.1; RabbitEars, 2026-12-24)
 - **In Vivado's simulator, do not index single bits out of a very wide vector inside a loop.** A search through a 160,000-bit register did not end in five minutes; cutting out the 4400 bits that could match first
   made it a second's work. (xsim 2024.1; RabbitEars, 2026-12-24)
+- **Vivado builds a processor with an empty memory when it cannot open the `$readmemh` file, and only a critical warning says so.** Timing was met and a bitstream came out. Give the hex files' full path or lay them beside
+  the sources Vivado reads, stop the build on any critical warning, and count in the routed checkpoint how many of the memory's blocks have a non-zero `INIT_00`. (Vivado 2024.1; ECP5-white-rabbit, 2026-12-25)
+- **Simulating a 7-series transceiver from LiteX in xsim: four traps** (Vivado 2024.1; ECP5-white-rabbit, 2026-12-25; `gateware/peer/test_phy.py` there gets round all of them):
+  - LiteX writes combinational blocks that pass through their reset values with blocking assignments; xsim takes that for edges, and two blocks can wake each other for ever at one instant of simulated time. Write each signal as
+    its own `always_comb` for the simulation.
+  - The transceiver's model never gives the falling edge of `RXPMARESETDONE` that UG482 (p. 53) tells the reset sequence to wait for. The bench has to supply it.
+  - The PLL's model drifts against a recovered clock by nanoseconds. Logic that crosses between the two then fails by chance, which looks like a fault of the design. Record the words before and after the crossing first.
+  - `xelab -L unisims_ver` takes a cell from Vivado's library before your own module of the same name, silently. Give a stand-in another name, and look in `xelab.log` for which was compiled: two results that agree to the
+    picosecond with the run before the change are the sign.
 - **FPGA tool facts that cost hours** (CostasLink Response 15):
   - A Vivado block design's module reference needs a Verilog top, not SystemVerilog.
   - Never edit the sources while Vivado builds: the module reference's out-of-context run goes

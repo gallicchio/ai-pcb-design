@@ -28,8 +28,9 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 91 | 48 KB (~12k tokens) | 2026-12-24 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 27 | 19 KB (~5k tokens) | 2026-12-25 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 70 | 40 KB (~10k tokens) | 2026-12-25 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 29 | 20 KB (~5k tokens) | 2026-12-25 |
+| [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 22 | 9 KB (~2k tokens) | 2026-12-24 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -49,7 +50,7 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (48 rules, newest 2026-12-24)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (49 rules, newest 2026-12-25)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -71,6 +72,7 @@ the evidence and how to check it.
 - When a netlist moves a load to the other side of a fuse or a switch, search the firmware for every use of that rail's reading
 - Read what a vendor library writes to a flash's status registers before trusting its block protection
 - Test a chain of shift registers with a pattern and its inverse, not with the present setting
+- A program that types to a firmware's shell waits for the echo of each letter and for the prompt after each command
 - Run a unit's PC driver against the firmware's simulator from its first second
 - Give a detector a second event on the heels of the first
 - Two converters, each with its own clock into the FPGA, need their words lined up, not only their bits
@@ -120,38 +122,15 @@ the evidence and how to check it.
 - A rail-good gate must use readings taken after the rail came back
 - A rail's alarm limit is the supply's lowest legal voltage less all that stands before the point of measurement
 
-**[Latched parts behind I2C expanders](firmware-and-gateware.md#latched-parts-behind-i2c-expanders)** (22 rules, newest 2026-12-24)
-
-- An expander can't update a 10-bit word in one write,
-- Leave the expander's pins as inputs at power-up (0xFF),
-- Write an expander's output values before making its pins outputs, and look up what the value register wakes as
-- "Off" must not hang on the bus that may have failed
-- A limit kept in a chip's register has to be looked at again
-- A read from a chip that the stop switches off can be torn: look at the stop again before believing what was read
-- After a restart with outputs on, switch off what cannot be read back whole; never fill the gap with a default
-- Before writing an expander, read back that it is as you left it
-- A command that waits has to ask, before it switches on, whether everything was stopped meanwhile
-- A power budget counts the higher of where a supply is and where it is told to go
-- A sensor that is broken counts as over its limit
-- A touch pad that never rises is shorted, not touched
-- A timed output ends by the clock of the core that makes it
-- A sensor can answer and have stopped measuring
-- A check that switches something off for one bad read needs a second read, if the part sends no checksum
-- State a limit on light in each LED's own range
-- Blame no part while a shared stop or reset line is low, or was a moment ago
-- Make a stop latch, and let it be cleared only with the number of the stop that was seen
-- An over-temperature limit has to let the permitted load through
-- Check the CRC and the status word that a converter sends anyway
-- Test the write order in a host model
-- An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port
-
 ### [FPGA tools and bring-up gateware](fpga-tools.md)
 
-**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (21 rules, newest 2026-12-25)
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (23 rules, newest 2026-12-25)
 
 - Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
 - The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference
 - In Vivado's simulator, do not index single bits out of a very wide vector inside a loop
+- Vivado builds a processor with an empty memory when it cannot open the `$readmemh` file, and only a critical warning says so
+- Simulating a 7-series transceiver from LiteX in xsim: four traps
 - FPGA tool facts that cost hours
 - The bench PC's `PATH` hides the system's tools behind a vendor's
 - Vivado drops the tristates inside an IP Integrator module reference
@@ -179,6 +158,33 @@ the evidence and how to check it.
 - An oscillator that follows another needs a range for both parts' errors, added
 - "No 8b/10b errors" does not prove a pair's polarity
 - Plant the skew, the noise and the bad start in a bench, and check that the bench's own timing is random
+
+### [Latched parts behind I2C expanders](latched-parts.md)
+
+**[Latched parts behind I2C expanders](latched-parts.md#latched-parts-behind-i2c-expanders)** (22 rules, newest 2026-12-24)
+
+- An expander can't update a 10-bit word in one write,
+- Leave the expander's pins as inputs at power-up (0xFF),
+- Write an expander's output values before making its pins outputs, and look up what the value register wakes as
+- "Off" must not hang on the bus that may have failed
+- A limit kept in a chip's register has to be looked at again
+- A read from a chip that the stop switches off can be torn: look at the stop again before believing what was read
+- After a restart with outputs on, switch off what cannot be read back whole; never fill the gap with a default
+- Before writing an expander, read back that it is as you left it
+- A command that waits has to ask, before it switches on, whether everything was stopped meanwhile
+- A power budget counts the higher of where a supply is and where it is told to go
+- A sensor that is broken counts as over its limit
+- A touch pad that never rises is shorted, not touched
+- A timed output ends by the clock of the core that makes it
+- A sensor can answer and have stopped measuring
+- A check that switches something off for one bad read needs a second read, if the part sends no checksum
+- State a limit on light in each LED's own range
+- Blame no part while a shared stop or reset line is low, or was a moment ago
+- Make a stop latch, and let it be cleared only with the number of the stop that was seen
+- An over-temperature limit has to let the permitted load through
+- Check the CRC and the status word that a converter sends anyway
+- Test the write order in a host model
+- An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 
