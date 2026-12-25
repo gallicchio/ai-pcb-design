@@ -60,6 +60,9 @@
   for a USB device's D+ and D- (a host's 15 k pull-downs then sit against it) and for a hot-plug input. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
 - **Generate FPGA constraints for differential inputs from the pin plan.** Declare the P ball as LVDS, and give the N
   ball no port. One LPF declared an input's N side as a 3.3 V output that would have driven against a buffer's output. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Give an input-only bit of an `inout` port its own `BB` cell with T = 1.** In a vector with one driven bit, yosys tied the others to constant 0, both with `assign d[2:0] = 3'bzzz` and with nothing
+  assigned; the FPGA then drove them low and their readers saw a constant. The RTL simulation passed, and a microSD card seemed dead for five weeks. Let the build script fail
+  when the synthesised JSON has an `inout` port with a constant bit. (yosys 0.70; ECP5-2ADC-2DAC, 2026-12-24)
 - **Name the ECP5 multiplier yourself to get its input registers.** yosys leaves `MULT18X18D`'s own registers unused and puts
   them in the fabric, 1-2 ns of wire away. An explicit instance with `REG_INPUTA_CLK("CLK0")` and `REG_INPUTB_CLK("CLK0")` took a correlator from
   one placement in four at 117.5 MHz to four in four, at the same latency; keep a behavioural model under `ifndef SYNTHESIS` and
