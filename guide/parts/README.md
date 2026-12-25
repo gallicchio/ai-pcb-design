@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 57 | 31 KB (~8k tokens) | 2026-12-24 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 59 | 32 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -55,10 +55,12 @@ the evidence and how to check it.
 - JLCPCB stocks hinged-lid microSD sockets
 - A JLCPCB listing's minimum order
 
-**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (14 rules, newest 2026-12-24)
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (16 rules, newest 2026-12-24)
 
 - Every code is checked against its description
 - The part must fit the copper
+- In a land drawing, ask of every number whether it goes to a pad's centre or to its edge
+- A check that prints a miss and passes is no check
 - Ratings: Read voltage, current and power off the code's own description: - a 50 mA chip inductor was drawn where a 600 mA power inductor wa
 - The part is its attributes, not its value field
 - Packages: 0805 or 0603 for hand rework and probing, unless the datasheet or the density says otherwise (GPSDO P6, Icepi P16)

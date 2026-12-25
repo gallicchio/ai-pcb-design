@@ -147,6 +147,16 @@
 - **The part must fit the copper.** Compare every ordered code's EasyEDA land pattern
   with the board (`footprint_check.py`: HOLE, PADS, LAND, datum). A substituted switch
   with two locating posts and no holes stopped JLCPCB's line (Icepi P38).
+- **In a land drawing, ask of every number whether it goes to a pad's centre or to its edge.** RF360 gives 0.4625 mm from the
+  part's middle to the CENTRE of a row of 0.275 mm pads. It was read as the distance to the outer edge, so six filters stood
+  half off their pads through three release candidates. (DroneChirp-TXR, found by a reader of the order's files, 2026-12-24)
+  - The sign was there: a gap of 0.0625 mm, under the fab's limit. It was mended (trimmed pads, two DRC exceptions, a remark to the
+    fab) in place of being doubted. **A maker's land that a normal fab cannot make is probably misread.**
+  - Test the reading: add up the drawing's other numbers, and lay the part's own terminals on the pads.
+  - Look at the drawing as a picture. Text pulled from the PDF gives the number without its arrows.
+- **A check that prints a miss and passes is no check.** The same board's `footprint_check.py` had printed "worst pad-centre miss
+  0.222 mm" against JLCPCB's drawing in every release. Now over 0.15 mm fails, unless one line says why, with the largest miss it answers for.
+  Eleven pairs have a line (longer toes on SOT-23, a tab spaced differently); the true fault was the twelfth.
   - An MPN search can return a zero-stock code first; read the stock column.
   - Family variants differ mechanically.
 - **Ratings.** Read voltage, current and power off the code's own description:
