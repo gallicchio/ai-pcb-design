@@ -15,6 +15,9 @@
 - **One-step order.**
   - Every machine-placed part must be in JLCPCB's stock, deep enough to survive a week,
     and active at Digi-Key and Mouser too (GPSDO P2).
+    - **Look for a maker's notice for every chip before the schematic is drawn:** search the exact order number with "discontinuance", "PDN" or "last time buy". JLCPCB's
+      listing says nothing of it, and a stock of 8 is a hint. RabbitEars chose TI's ONET8501PRGTR a year after its notice (PDN 20251107003.3A) and learned it on the evening
+      of the order, from a search about consigning. (RabbitEars, 2026-12-24)
   - Consign only when Jason agrees and it saves real cost or complexity.
   - **Count a consignment's whole cost, spares included, before choosing it over JLCPCB's shelf**
     (CostasLink, Prompt 31, 2026-10-14).  Jason: "factor in the spare 'attrition on consigned parts',
