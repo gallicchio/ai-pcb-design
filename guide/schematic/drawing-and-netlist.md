@@ -411,6 +411,10 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   - a load switch whose own pull-down lets go after its first "on".
   - **The rule:** for each line, write down what the tile does with the line floating, low and high, and give it the
     resistor that makes floating the safe one. A board that must work with no host is in that state all the time.
+- **Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees.** On the receiver's side the two resistors divide.
+  An FT2232H's settings memory (93LC56B) had 2.2 k from its data output to EEDATA and the 10 k pull-up on EEDATA: a zero of 0.2 V arrived as 0.77 V,
+  0.88 V with a 40 k pull-up in the chip, where the chip accepts 0.8 V. FTDI's pin table puts the 10 k on the memory's output. (DroneSAR found it,
+  2026-12-25, in a circuit copied from ECP5-2ADC-2DAC, whose reviews had all passed it; two more boards had it)
 - **A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone.**
   An RP2350 pad has its pull-down on while the chip is in reset, blank or in its boot ROM: 36 to 113 k at 3.3 V. A 10 k pull-up on the wire
   that resets five I2C expanders left that wire at 0.78 of the supply at the worst, where the expanders read high from 0.7: 0.27 V of margin on
