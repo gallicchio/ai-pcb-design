@@ -45,6 +45,10 @@
   **Hold the written number against the drawn one:** the HR911130A's drawing writes 13.25 mm between its outer lamp pins and draws 12.70. Measure a real part before the order.
   (DroneSAR-D, 2026-12-25) With no part at hand, look for a sister: KiCad's HR911105A, the same maker's jack on the same posts and shell tabs, has these pins at +-6.625 and
   +-4.085, as written. Two boards had copied the drawn ones, 0.28 mm off in holes of 1.0 mm. (ECP5-white-rabbit, 2026-12-25)
+  **A built board is the best gauge: search public code for the part number, then find one with a photograph of the part soldered in.** `gh api -X GET search/code -f
+  q='<part> extension:kicad_mod'` (and `kicad_pcb`) gave 80 files for this jack; the 58 whose pins could be read all had the written numbers, but files copy each other and prove little alone.
+  One repository shows the jack seated on its board, and that board's holes are 1.02 mm at the written places: pins as the drawing's view from below has them, 0.4 mm off, could
+  not have gone in. (DroneSAR-D, 2026-12-25)
 - **No track of another net under a connector's metal shell, on the side it sits on.** A USB-C socket's grounded shell
   lies on solder mask, and mask is paint: an all-off line and two status lines ran under four of them, where one
   scratch would have held the whole unit off. Give the router a keep-out there and check it with a script.
