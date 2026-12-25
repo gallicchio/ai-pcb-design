@@ -35,6 +35,10 @@
 - **Solve an antenna with the plate, screws and cables that will hold it.** A bare 2 mm FR-4 plate, 120 mm wide, behind a slot antenna at
   9.4 GHz left the match alone (under -20 dB) and took 3 dB from the gain in the worst direction: a sheet that lies along the field leads the wave away. Strips no
   wider than the antenna itself cost nothing. Look at the least gain in any direction, not at the match. (a private radar receiver board, 2026-12-25)
+- **Before trusting an antenna's simulated frequency, solve it on three meshes, and solve a built and measured antenna of the same kind the same way.** An
+  antenna of curved 2 mm tracks came out at 2.96, 3.04 and 3.08 GHz with 2, 3 and 4 cells across a track: still climbing, and headed for 3.2. A published 5.8 GHz antenna of the
+  same shape, whose maker shows measurements, came out 7, 3.5 and 2.4 % low on the same meshes. With those factors our three meshes agreed within 1 %: 3.16 GHz.
+  Tuned on the quick mesh alone it would have been ordered 5 % too small, more than its whole band. (a private radar receiver board, 2026-12-25)
 - **An antenna's outline is a loop.** A bowtie arm made of tube round the triangle's edge resonates where the
   perimeter is about a wavelength (here 91-98 MHz: 1,164 ohm, zenith gain -3 dBi). Open fans of tubes ring
   like thin dipoles. Either use sheet (perforated is fine) or tie the tubes with cross members so every loop is

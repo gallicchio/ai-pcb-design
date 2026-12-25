@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 11 | 8 KB (~2k tokens) | 2026-12-25 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 12 | 8 KB (~2k tokens) | 2026-12-25 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 68 | 42 KB (~11k tokens) | 2026-12-24 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 73 | 41 KB (~10k tokens) | 2026-12-24 |
 
@@ -55,7 +55,7 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (11 rules, newest 2026-12-25)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (12 rules, newest 2026-12-25)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
@@ -63,6 +63,7 @@ the evidence and how to check it.
 - For a transmitter that is not a certified module, find the rule that authorizes the transmission before choosing the band, and read the rule's own text
 - Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
 - Solve an antenna with the plate, screws and cables that will hold it
+- Before trusting an antenna's simulated frequency, solve it on three meshes, and solve a built and measured antenna of the same kind the same way
 - An antenna's outline is a loop
 - RF over a twisted pair
 - Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving
