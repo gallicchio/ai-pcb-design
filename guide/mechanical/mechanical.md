@@ -43,7 +43,8 @@
   into the next terminal's place. Giving every connector a plain 3D body made from the drawing's numbers, and looking
   at the render, found it in a minute. (BenchPower, 2026-12-23)
   **Hold the written number against the drawn one:** the HR911130A's drawing writes 13.25 mm between its outer lamp pins and draws 12.70. Measure a real part before the order.
-  (DroneSAR-D, 2026-12-25)
+  (DroneSAR-D, 2026-12-25) With no part at hand, look for a sister: KiCad's HR911105A, the same maker's jack on the same posts and shell tabs, has these pins at +-6.625 and
+  +-4.085, as written. Two boards had copied the drawn ones, 0.28 mm off in holes of 1.0 mm. (ECP5-white-rabbit, 2026-12-25)
 - **No track of another net under a connector's metal shell, on the side it sits on.** A USB-C socket's grounded shell
   lies on solder mask, and mask is paint: an all-off line and two status lines ran under four of them, where one
   scratch would have held the whole unit off. Give the router a keep-out there and check it with a script.

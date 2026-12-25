@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 60 | 33 KB (~8k tokens) | 2026-12-25 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 60 | 34 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -56,7 +56,7 @@ the evidence and how to check it.
 - JLCPCB stocks hinged-lid microSD sockets
 - A JLCPCB listing's minimum order
 
-**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (16 rules, newest 2026-12-24)
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (16 rules, newest 2026-12-25)
 
 - Every code is checked against its description
 - The part must fit the copper

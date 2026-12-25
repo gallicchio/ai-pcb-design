@@ -166,6 +166,9 @@
 - **A check that prints a miss and passes is no check.** The same board's `footprint_check.py` had printed "worst pad-centre miss
   0.222 mm" against JLCPCB's drawing in every release. Now over 0.15 mm fails, unless one line says why, with the largest miss it answers for.
   Eleven pairs have a line (longer toes on SOT-23, a tab spaced differently); the true fault was the twelfth.
+  - **Or measure what matters, and no line is needed:** a lead slides on its pad, a pin does not slide in its hole. ECP5-white-rabbit had 17 such notes. By the share of each surface pad that lies on
+    our copper all 16 harmless ones passed (81 % or more), and by the room a pin lacks, miss - (our hole - theirs) / 2, the one true fault stood alone: 0.35 mm at the Ethernet jack.
+    Lay holes on holes for this, not where the solder pads fit best. (`mfg/footprint_check.py`, `pins()` and `cover()`, 2026-12-25)
   - An MPN search can return a zero-stock code first; read the stock column.
   - Family variants differ mechanically.
 - **Ratings.** Read voltage, current and power off the code's own description:
