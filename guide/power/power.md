@@ -191,7 +191,13 @@ standards and app notes, with the arithmetic checked.
     fifteen paths moved by a sixth at most: a wrong row does not look wrong beside them.
   - The program now solves each path at 0.07 and 0.1 mm. What made that cheap: SciPy's `splu` with `permc_spec="MMD_AT_PLUS_A"` and
     `SymmetricMode`, 1 to 30 s a net at 0.1 mm, no multigrid package.
-  - Copies of this program in other boards (BenchPower's goes up to 0.4 mm) need the same before their tables are believed.
+  - **Better still, join two cells only where all that lies between their centres is copper,** and count a cell only if its centre is copper: a second
+    raster, five times as fine, says so. Then the grids agree by themselves. BenchPower's copy had cells of 0.4 mm; mended, 0.2 and 0.1 mm gave
+    55.8 and 55.9 mV, 0.89 and 0.90 A in the fullest via, 4 s a net at 0.2 mm. Its old table was wrong by up to a third in density
+    (0.89 A/mm for 1.17) and by a fifth in one drop (106 mV for 128), with no via over. The planted fault: two plates 0.26 mm apart that only a via in each
+    and a plane join; the old join sends the current across the gap. Two grids stay as the check. (BenchPower, 2026-12-24: `sim/pi/network.py`,
+    `sim/test_sim.py`)
+  - Copies of this program in other boards need this before their tables are believed.
 
 ## Linear drivers, loops and heaters
 

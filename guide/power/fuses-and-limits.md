@@ -10,6 +10,16 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   capacitors alone are fine, which is what the ramp was chosen for; but "3 A at 20 V" was true only for a load that comes after the switch.
   Say in the manual which comes first, or raise the supply behind the fuse afterwards. (BenchPower, second review, 2026-12-24, by the method
   of SLVSFC9 8.2.2.3; not yet measured)
+- **A current monitor that switches an outlet off must read for longer than a board's start lasts.** A board with 0.55 mF behind its own power switch
+  (TPS2121, 7 V/ms) takes 3.9 A for 0.7 ms when it gets power. An INA226 that judged by single conversions of 332 us would have latched the port off,
+  whatever its limit up to 3.3 A. In firmware alone:
+  - **Lengthen the conversion, do not average.** The INA226 compares its limit after every single conversion (SBOS547C, figure 6-1), so averaging delays
+    no alarm. A conversion weighs its whole time alike (figure 5-1, first zero at 1 / its time): at 2.1 ms that start reads 1.4 to 1.8 A.
+  - **What it costs:** an overload lasts one conversion, the other channel's, and a share of the next: up to 4.4 ms for 0.8. Check that something quick stands
+    behind it for shorts (here the electronic fuse), that this fuse's own timer outlasts the start too (1.1 ms at the least), and leave the monitors
+    of whatever the outlets share quick.
+  - A grace time after switch-on was the other way, and the worse one: it does nothing for a cable pushed into a live port, and the register write that ends
+    it clears a latched alarm. (BenchPower with ECP5-white-rabbit, 2026-12-24, by a review of how the boards connect; simulated, not yet measured)
 - **A converter's programmable current limit has an error in millivolts, not in percent: at a small setting it is the whole setting.** The
   TPS55288 gives 50 +-2 mV and 30 +-2 mV across its sense resistor, and nothing below: with 10 mohm that is +-0.2 A at any setting. A manual
   that promised steps of 0.05 A, a monitor set to act at 1.2 times the limit, and a bring-up step that asked a good board to hold 0.3 A

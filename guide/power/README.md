@@ -36,8 +36,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 17 | 9 KB (~2k tokens) | 2026-12-24 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 3 | 2 KB (~1k tokens) | 2026-12-24 |
-| [power.md](power.md) | Power, current and heat | 79 | 46 KB (~11k tokens) | 2026-12-24 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 4 | 3 KB (~1k tokens) | 2026-12-24 |
+| [power.md](power.md) | Power, current and heat | 79 | 47 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 
@@ -101,9 +101,10 @@ the evidence and how to check it.
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (3 rules, newest 2026-12-24)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (4 rules, newest 2026-12-24)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
+- A current monitor that switches an outlet off must read for longer than a board's start lasts
 - A converter's programmable current limit has an error in millivolts, not in percent: at a small setting it is the whole setting
 - A limit in firmware beside a limit in a chip: compare the firmware's number with the chip's least, not its typical
 
