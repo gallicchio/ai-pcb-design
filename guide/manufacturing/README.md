@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 23 | 32 KB (~8k tokens) | 2026-12-24 |
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 24 | 33 KB (~8k tokens) | 2026-12-24 |
 | [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 43 | 43 KB (~11k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -44,7 +44,7 @@ the evidence and how to check it.
 
 ### [CPL rotations and the placement preview](cpl-rotations-and-preview.md)
 
-**[CPL rotations](cpl-rotations-and-preview.md#cpl-rotations)** (19 rules, newest 2026-12-22)
+**[CPL rotations](cpl-rotations-and-preview.md#cpl-rotations)** (20 rules, newest 2026-12-24)
 
 - JLCPCB's engineers ask about polarity before production
 - Check a CPL rotation by overlaying their drawing on your pads, posts included
@@ -59,6 +59,7 @@ the evidence and how to check it.
 - "Capacitor_SMD:" does not mean "not polarised."
 - Read the maker's land pattern, not only JLCPCB's
 - The preview's bodies, read back
+- Fail the release for a two-pad part with a direction until the "+" in JLCPCB's drawing, placed by the upload file, lies on our "+" pad
 - When JLCPCB's symbol leaves a polarised part's pins unnamed, read its drawing's silkscreen
 - A wrong package with the right pin order passes a pin-number fit; JLCPCB's preview showed it
 - The MSK12C02 datum depends on the footprint

@@ -126,6 +126,10 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
 - **Fit a datum on single pads, and drop a pad that is drawn differently.**  A SOT-89's pad 2 is the lead in KiCad's
   footprint and the tab in JLCPCB's drawing; a fit over every pad put the origin 1.5 mm off.  Fit on the pad numbers that
   are single on both sides and drop any whose residual exceeds 0.5 mm. (AMOD-P2, PhMOD and the placement audit, 2026-10-28)
+  - **A loose fit still has a datum, and it is not the mean of the pads' errors.** `datum_shift()` gave no shift when the worst pad missed by more than 0.15 mm, and
+    `simulate()` forgave what was not moved: an RJ45 (C54408) stood 2.0 mm off its holes with "problems: none". But the mean is wrong for a SOT-23 whose pads
+    JLCPCB draws 0.3 mm farther out: two pads on one side and one on the other make 0.1 mm of shift that is none, and the median 0.3 mm. For a loose fit take the
+    distance between the middles of the two pad patterns: 1.995 mm for the RJ45, 0.000 for the SOT-23s. (ECP5-white-rabbit, 2026-12-24)
 - **A pin-number fit cannot see which way a symmetric part faces.** (motor-pid rev A, 2026-10-29)
   - A screw terminal's pin row fits the same at 0 and 180; a BNC's four posts are numbered differently by JLCPCB.
   - Compare JLCPCB's outline (the box of their top silk) with our courtyard, each measured from the pads' centre, and fail when they lean opposite ways (motor-pid `scripts/check_rotations.py`, FACING).
@@ -143,6 +147,14 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   - **An SMD part with locating posts is placed by its body.** JLCPCB's MSK12C02 drawing puts its terminals 0.3 mm further from the posts than Shouhan's land pattern. A datum fitted to the terminals (0.25 mm) left the body 0.3 mm short of the posts. Set the datum so their body's posts land on ours (0.55 mm). AMOD-and-RFMOD's table keeps its 0.251, which is right for its slotted footprint (see "The MSK12C02 datum depends on the footprint").
   - **Draw the actuator where it is.** The MSK12C02's knob sticks out 1.45 mm sideways from the long edge opposite the terminals. motor-pid's footprint and model had it standing up, outside the courtyard.
   - motor-pid's `check_rotations.py` takes the body from the component record (`/api/products/<code>/components`, the 3D model's outline in an SVGNODE) and lays it on our courtyard. The record is cached and fetched slowly, because easyeda answers a burst of requests with 403s.
+- **Fail the release for a two-pad part with a direction until the "+" in JLCPCB's drawing, placed by the upload file, lies on our "+" pad.**
+  A note is not a check. JLCPCB draws the 220 uF polymer C79111 (package name `..._L3.5-W2.8-R-RD`) with "+", bar and pad 1 on the right; KiCad's
+  `CP_EIA-3528-21` has "+" on the left. The release wrote "turned 0: polarity is a mark, not a pin number" into its list for the preview and ended with "problems:
+  none", with six of them backwards across 5 V and two SFP supplies. (ECP5-white-rabbit, 2026-12-24, found before the order by another session's overlay)
+  - `mfg/release_checks.py` there reads the marks by itself: on the drawing's layer 12 a "+" is a level and an upright bar with one middle, a "-" a level bar alone.
+    `polarity()` places them by the row and compares with pad 1 of `CP_*` and pad 2 of `D_*` and `LED_*`. No mark found, and nobody's reading in the table: it fails.
+  - `positions()` compares the middle of all their pads with the middle of ours, whatever the pads are called. `planted()` turns every marked part round and moves every
+    part by 0.5 mm, and the release fails if one goes unseen.
 - **When JLCPCB's symbol leaves a polarised part's pins unnamed, read its drawing's silkscreen.** (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
   - The 220 uF electrolytic (C2992606) and the SMBJ12A (C19077565) have blank pin names.
   - Their land patterns carry the answer: a "+" and the chamfered corners at pad 1; a cathode band on pad 1's side.
