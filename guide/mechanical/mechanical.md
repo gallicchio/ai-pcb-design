@@ -8,6 +8,8 @@
 - **A square pin needs a hole for its diagonal.** A pluggable terminal's 0.8 mm square pins are 1.13 mm corner to corner; the library's 1.2 mm hole for a similar maker's
   part leaves 0.03 mm a side after plating, and the drawing asks for 1.4 mm. Read the hole off the drawing of the part you buy, not off the footprint's name.
   (a private radar receiver board, 2026-12-23, found in the author's review)
+- **Keep lines, pads and pours of other nets 4 mm from an M3 hole's middle on both outer faces.** The screw's head is not the limit, the washer or the column's foot is. One check for tracks, pads, vias
+  and fills, with a planted fault of each. (DroneSAR-D, `tools/ground_check_d.py`, 2026-12-25)
 - **A connector's pad row faces the way its rotation says, not the way its name suggests**: the HRO
   USB-C at rot 270 faces -x (GPiBridge's left edge); on a right edge it is rot 90.  Turned the wrong way
   its pads lie past the board edge, outside the routing grid, and the ground fan-out divides by zero.

@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 60 | 33 KB (~8k tokens) | 2026-12-24 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 60 | 33 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -30,7 +30,7 @@ the evidence and how to check it.
 
 ### [Parts: sourcing from JLCPCB/LCSC and choosing real components](sourcing-and-choosing.md)
 
-**[Shelf stock and consignment](sourcing-and-choosing.md#shelf-stock-and-consignment)** (6 rules, newest 2026-12-24)
+**[Shelf stock and consignment](sourcing-and-choosing.md#shelf-stock-and-consignment)** (6 rules, newest 2026-12-25)
 
 - JLCPCB does not mix sources for one part number
 - Before buying a chip to send in, look up its export number and ask JLCPCB whether it takes it

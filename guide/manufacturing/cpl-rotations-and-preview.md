@@ -137,6 +137,8 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
     two boards it moved one more, a QFN drawn 0.08 mm aside, and no
     SOT. Placed right, the worst pad covers 0.67 or more (0.47 where a source is drawn with a bridge); the
     eight MOSFETs covered 0.00 and would have stood 0.68 mm off their leads' pads. BenchPower's `mfg/footprint_check.py` (`cover()`, `best_shift()`).
+  - Neither a limit on the misfit nor one on the distance decides; the cover does. A TO-252 (AOD409, C36220) needs 2.03 mm and `datum_shift()` would have left it, its worst pad 34 % covered; a
+    TPS62913 (C5189914) only 0.08 mm aside went from 62 % to 100 %. (DroneSAR-D, 2026-12-25, computed)
   - **The check after placing must not be given the fit.** It takes the upload file, the drawing and the board, forgives nothing, and plants its faults in
     every release: each moved part put back, every part 0.5 mm off, every part turned round (`simulate()`, `blind()` in BenchPower's `mfg/release_checks.py`).
 - **A pin-number fit cannot see which way a symmetric part faces.** (motor-pid rev A, 2026-10-29)
@@ -147,6 +149,10 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   - This tests the generator's sign conventions along with the table. motor-pid's table stores the datum y-up (as `gen_outputs.py` applies it to the CPL), while a fit in the footprint's frame reports it y-down. A comparison without the conversion called two right entries wrong.
   - Report mechanical pads (tabs, shells, posts) apart from signal pads, each with the reason it differs. The D2PAK's tab is pad 2 in KiCad's footprint and 4 in JLCPCB's, 1.3 mm further out.
   - Paste-only apertures have no number: leave them out.
+  - **A pad's angle in a .kicad_pcb file includes its part's angle.** Subtract the part's before fitting in the footprint's frame, or the oblong pads of every turned part fit nowhere: six good
+    codes failed. (DroneSAR-D, 2026-12-25)
+- **A seller's photograph can be a mirror image: settle a connector's polarity from two sources, one of them the maker's drawing.** One of JLCPCB's three photographs of the XT60PW-M (C98732)
+  shows + and - exchanged; the maker's face view, JLCPCB's drawing and the other two agree. (DroneSAR-D, 2026-12-25)
 - **"Capacitor_SMD:" does not mean "not polarised."** A skip list by library skipped the CP_Elec electrolytics. Skip by footprint name (`C_`, `R_`), not by library. (motor-pid rev A, 2026-10-29)
 - **Read the maker's land pattern, not only JLCPCB's.** (motor-pid rev A, 2026-10-29)
   - MSK12C02: Shouhan's datasheet (page 1) puts the terminals 1.95 mm from the posts' line, as KiCad's footprint does; JLCPCB's drawing puts them at 2.25 mm.
@@ -322,6 +328,7 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   - read each code's JLCPCB description back against the value, maker's number and package.
 
   A release builder written fresh for a new board must carry the old one's checks, not only its output files.
+  - The same C963430 again: a second board's package table said 180, the part's drawing says 270. Key a turn on the code, never on the package. (DroneSAR-D, 2026-12-25)
 - **Lay JLCPCB's drawing of every chip down by the numbers of the upload file and compare pin for pin; a correction kept per package is not enough.** The table's 180 degrees for
   SOT-23-5, read twice in previews, was right for a regulator and a quarter turn wrong for an EEPROM in the same package, whose drawing is turned. Every board would have
   come with a dead EEPROM. The simulation (HertzToHeart's `simulate`, ported) stopped the release. (RabbitEars, 2026-12-24.)

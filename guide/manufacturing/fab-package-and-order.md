@@ -417,6 +417,8 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     LP5036 in the middle of a window. `tools/board_check.py` in Hertz to Heart fails on a hole under a window. (2026-12-24)
   - Count the holes in pads from the board file (each pad's own shape against the drilled hole, either face, any net)
     before choosing the covering: DroneChirp's mfg/fab_notes.py via_covering() does it.
+  - KiCad's board setup can say (capping no) (filling no) while the design counts on both, and the Gerber files carry neither. Let the release fail unless the form's line and the remark
+    both say it whenever a hole stands in a pad. (DroneSAR-D, 743 such holes, found by two reviewers, 2026-12-25)
 - **A part that overhangs the outline needs a panel request in the order** (DroneChirp-TXR RC2.1: six SMAs 4.6-6.2 mm
   past three edges of a T; "Edge Rails: Added by JLCPCB" alone would have let a rail or a tab land on a jack). (DroneChirp-TXR RC2.1, 2026-12-01)
   - Put the rails on the pair of opposite edges that needs the smaller routed gap. The gap is the overhang plus 1 mm

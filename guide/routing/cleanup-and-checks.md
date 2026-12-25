@@ -53,6 +53,7 @@
   The line now goes under the pour by two vias. (DroneSAR-D, `sim/digitizer_supply_drop.py`, 2026-12-25)
   **What the drop does not show: a short neck, and a via that carries it all.** 1 A through 0.13 mm of inner copper lost 11 mV of the 20 allowed; 1.5 A through one 0.25 mm via lost 3 mV. Let the same
   solution print the amperes of the fullest via (limit 1 A), and follow each current's widest strip beside it (gate 35). Set KiCad's `min_connection` too: at 0 it is off. (same board)
+  **Let it print the densest copper as well** (limit 2 A/mm on 15 um): it judges several gaps side by side, which no single width does. The faulty board read 5.3 A/mm, the mended one 1.95. (same board)
 - **Run DRC on the project file that you hand over, with `--schematic-parity`, and once with no finding ignored.** A generated board was checked beside a made-up project file that
   held its rules; the file in the repository was 274 bytes long, so whoever opened it in KiCad got KiCad's own limits. Parity found 14 stale FPGA balls after an exchange
   and 15 parts whose footprint differed from the sheet's. Of nine kinds of finding that the check left out, two were real (a courtyard overlap, a clipped label): excuse the

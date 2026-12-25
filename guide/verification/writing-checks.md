@@ -288,6 +288,12 @@
   silkscreen check found the board's title over the new pad; the release's value check divided the ordered value by the
   asked one. The model now holds a net completed only by a not-fitted part to be an option, and the release compares by
   difference. (DroneSAR-C, 2026-12-24; `gen/model.py` is BenchRF's, so its next user meets the same)
+- **A check that remembers what it has seen must remember all that it compares.** One skipped the codes it had read, so a wrong part with a code that is right elsewhere on the board passed.
+  Only a planted fault showed it. (DroneSAR-D, 2026-12-25)
+- **A planted copy differs from the original in its fault alone, its file name too, and the test asks for that fault's own message.** Copies with other names stopped the release because
+  the plots are named after the board, not because of the fault. (DroneSAR-D, 2026-12-25)
+- **When a gate's limit is lowered for one region, another gate must ask there what the first no longer asks.** Between a 0.8 mm ball grid's vias no gap can be 0.5 mm wide, so the neck check asks 0.15 there,
+  and the supply solution asks 2 A/mm of all the gaps together. Then run the changed gates on the old, faulty board: they must still fail it. (DroneSAR-D, 2026-12-25)
 
 ## Rail resistance tool
 

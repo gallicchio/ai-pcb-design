@@ -321,6 +321,8 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   first board's schematic and board files come out **byte for byte** the same: with
   deterministic builds that is a free regression test, and it caught a refactor that
   had silently run a whole drawing section five times.
+- **When one board's script reuses another's, assert which folder each shared module came from.** Both boards had a `circuit.py`; an import that put the other board's folder first in
+  `sys.path` silently gave the wrong circuit. (DroneSAR-D, 2026-12-25)
 - **Board IDs.** To tell variants apart in one firmware image, look first for a
   resistor that both boards already have in the same place, and fit it with a different
   value or to the other rail (GPiBridge's DC pull-up, 10 k up, became the Lite's 1 k

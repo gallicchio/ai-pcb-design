@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 56 | 22 KB (~6k tokens) | 2026-12-24 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 55 | 33 KB (~8k tokens) | 2026-12-24 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 58 | 34 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -169,7 +169,7 @@ the evidence and how to check it.
 - What the second witness found
 - Check every copper pad on the PCB for a net,
 
-**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (10 rules, newest 2026-12-24)
+**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (13 rules, newest 2026-12-25)
 
 - A pin held only by resistors is a level nobody drives, so somebody must compute it
 - A rule that fails correct circuits will be switched off, so make it right
@@ -181,6 +181,9 @@ the evidence and how to check it.
 - A supply-state check must model what the other board drives, and the milliseconds in which this board's own supply is still rising
 - Give the model a state for each moment of power-up: "3.3 V is up and the supplies it switches on are not yet",
 - Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one
+- A check that remembers what it has seen must remember all that it compares
+- A planted copy differs from the original in its fault alone, its file name too, and the test asks for that fault's own message
+- When a gate's limit is lowered for one region, another gate must ask there what the first no longer asks
 
 **[Rail resistance tool](writing-checks.md#rail-resistance-tool)** (3 rules, newest 2026-12-23)
 

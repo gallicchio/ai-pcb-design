@@ -34,8 +34,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 24 | 35 KB (~9k tokens) | 2026-12-24 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 45 KB (~11k tokens) | 2026-12-24 |
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 25 | 36 KB (~9k tokens) | 2026-12-25 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 45 KB (~11k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -44,7 +44,7 @@ the evidence and how to check it.
 
 ### [CPL rotations and the placement preview](cpl-rotations-and-preview.md)
 
-**[CPL rotations](cpl-rotations-and-preview.md#cpl-rotations)** (20 rules, newest 2026-12-24)
+**[CPL rotations](cpl-rotations-and-preview.md#cpl-rotations)** (21 rules, newest 2026-12-25)
 
 - JLCPCB's engineers ask about polarity before production
 - Check a CPL rotation by overlaying their drawing on your pads, posts included
@@ -56,6 +56,7 @@ the evidence and how to check it.
 - Fit a datum on single pads, and drop a pad that is drawn differently
 - A pin-number fit cannot see which way a symmetric part faces
 - Check the upload itself, not only the table
+- A seller's photograph can be a mirror image: settle a connector's polarity from two sources, one of them the maker's drawing
 - "Capacitor_SMD:" does not mean "not polarised."
 - Read the maker's land pattern, not only JLCPCB's
 - The preview's bodies, read back
@@ -67,7 +68,7 @@ the evidence and how to check it.
 - JLCPCB's LED drawings: the polarity mark decides, never the pad numbers
 - Rotation corrections read on top do not cover the back
 
-**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (4 rules, newest 2026-12-24)
+**[Rotation predictions and preview checks](cpl-rotations-and-preview.md#rotation-predictions-and-preview-checks)** (4 rules, newest 2026-12-25)
 
 - Predict the corrections from JLCPCB's own drawings
 - Preview checkerboards: JLCPCB's preview shows an "unknown part" checkerboard where their library has no drawing, so those rotations cannot be read there
@@ -123,7 +124,7 @@ the evidence and how to check it.
 - Make a release in a side folder, and let it take the old one's place only when every check has passed
 - A press-fit part needs "Press-Fit Hole: Yes" and its hole sizes in the PCB remark
 
-**[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2026-12-24)
+**[Order-form options](fab-package-and-order.md#order-form-options)** (9 rules, newest 2026-12-25)
 
 - A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is three weeks of calendar, not four days
 - `FABRICATION_NOTES.txt` follows JLCPCB's order form line by line, and a release that does not is refused

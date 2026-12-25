@@ -57,6 +57,7 @@
     short.** An end-launch SMA had 337 free at 16:57 and 1 left at 22:57 the same evening. The next afternoon's release, built without `--refresh`
     from a cache that was good for 24 hours, still said "THIN STOCK: none", with no time beside it. Another board's agent noticed. 62 codes
     take 15 s, four at a time (`fresh()` in BenchRF's `tools/jlc_api.py`). (BenchRF, 2026-12-24)
+  - Ask again for every code, not only the thin ones: an INA226 stood at 804 free in the cache and at 39 when asked. (DroneSAR-D, 2026-12-25)
 * **A line can run out AFTER the order is placed.** GPiBridge's L1 (Abracon AOTA 3.3 µH,
   C42411119): 347 on JLCPCB's shelf when the release was costed (2026-10-08), the order placed
   2026-10-06 with "stock >= the order" passing, and on 2026-10-18 an email: "Due to insufficient

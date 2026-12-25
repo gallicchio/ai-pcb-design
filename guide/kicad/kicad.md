@@ -276,6 +276,8 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   is.** A track end that stops off its target's centreline can join through a sliver far narrower than the minimum
   track: a likely open at the fab. Set min_connection to the minimum track width in every project. Router or
   script ties should end on the target's centreline or pad centre. (KiCad 10, DroneChirp RC3)
+  It is a floor and not a neck check: it cannot be limited by net and stops at 199 findings. At 0.25 mm the webs between neighbouring vias filled the list, and the one neck that mattered (0.14 mm)
+  read 0.21. (DroneSAR-D, 2026-12-25)
 - **An open-ended line is not a dangling track.**  Draw a stub as copper graphics on its net (KiCad joins them to the
   line they start on), or DRC calls its open end dangling. (AMOD-P2, PhMOD and the placement audit, 2026-10-28)
 - **A fine board's DRC still uses each net's class.**  A 0.4 mm pitch QFN's stubs pass at 0.2 mm wide only (the
