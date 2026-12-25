@@ -239,10 +239,13 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - **What counts:** "if the traces/silkscreen/ solder mask in your PCB is different, as long as it can be separated" (their page "different design in your PCB files").
     So copies of one board, and what makes each its own is added by hand afterwards.
   - **Decide the number of designs before the art,** and have the cost script print the total for fewer: `cost_md()` in Hertz to Heart's `mfg/make_release.py`.
+  - **Count the parts on the side that has fewer.** Four LEDs were all that stood on the top of a board with two designs, and they made it a two-sided
+    assembly: set-up, "Panel" and stencil all double, about $62 before duty. Solder such a handful at home, or move it. (EGGdyCurrents, 2026-12-24)
   - (HertzToHeart, 2026-12-24, Jason's screenshots of the quote)
 - **On 4 layers a hole under 0.3 mm costs about $43 an order.** Choosing 0.25mm/(0.35/0.4mm) added $19.55, and the form then selects the 4-Wire Kelvin
   Test ($18.95) and FR4 TG155 ($4.21) by itself; 0.3mm/(0.4/0.45mm) adds nothing. Draw the vias with 0.3 mm holes from the start: changed afterwards, a 0.45 mm via keeps
-  a ring of only 0.075 mm, and holes come too close. (HertzToHeart, 5 panels of 163.8 x 222 mm, 2026-12-24)
+  a ring of only 0.075 mm, and holes come too close. (HertzToHeart, 5 panels of 163.8 x 222 mm, 2026-12-24) Try it all the same, with the pours filled again
+  before the check: on EGGdyCurrents 377 holes went from 0.25 to 0.3 mm with no track moved and nothing but the ring to accept.
 - **Look up the moisture level before paying for baking.** The RP2350's QFN-60 and the LP5036 are level 1 by their data sheets, which needs none; the notes had said
   Yes "for the QFNs". (HertzToHeart, 2026-12-24)
 - **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the
