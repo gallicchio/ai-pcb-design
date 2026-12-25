@@ -10,7 +10,8 @@
 - **Before buying a chip to send in, look up its export number and ask JLCPCB whether it takes it.** Its terms for sent-in parts, item 4, say that "materials
   from ECCN catalogue ... will not be processed and will be returned to customers or discarded by default". LCSC's page gives a part's ECCN; the
   ECP5-5G 85F has 3A991D and is in JLCPCB's library all the same, so only an answer from them settles it. (Terms and LCSC's page read 2026-12-24;
-  ECP5-white-rabbit, found by a fresh reader of the order files. JLCPCB has not been asked yet)
+  ECP5-white-rabbit, found by a fresh reader of the order files.) Asked that evening, the representative said the chip can be sent in, but
+  that an application comes first and the component team reviews it. So: apply, naming the ECCN, and buy only after the approval.
 - **One-step order.**
   - Every machine-placed part must be in JLCPCB's stock, deep enough to survive a week,
     and active at Digi-Key and Mouser too (GPSDO P2).
