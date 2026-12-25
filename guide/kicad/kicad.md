@@ -398,6 +398,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   - Exports run at the same time need a `TMPDIR` each: `kicad-cli` writes one `$tempfile$` there, and two spoil each other, once with an error and once without.
   - For Blender without a denoiser: `pip install oidn` in an environment of its own cleans the finished picture, and 44 samples are enough.
   - Look at the picture as a check of the board too: it showed lettering 0.1 mm apart that no rule had named.
+  - **Where no model exists, build the connector from its data sheet's drawing** in FreeCAD (`freecadcmd`, one STL a material): an XT60, a terminal, a barrel jack and nine chips took 170 lines and one second, and
+    are ours to publish. A hollow cone of solder under each pin makes the back look assembled. (BenchPower, 2026-12-24; its `tools/render_3d.py` and `render3d/`)
+  - The straight view, with its scale known, carries other figures: connectors named at the board's edge, a simulation's temperatures laid over the parts (`tools/readme_figures.py` there).
 - **easyeda2kicad footprints** are in the old format (run `kicad-cli fp upgrade`), and
   their courtyards exclude the pads.
 - **PCB coils as net-tie footprints** (the footprint's own copper is the spiral, joining

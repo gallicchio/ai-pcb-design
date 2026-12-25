@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 82 | 45 KB (~11k tokens) | 2026-12-24 |
+| [kicad.md](kicad.md) | KiCad 10 | 82 | 46 KB (~11k tokens) | 2026-12-24 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
