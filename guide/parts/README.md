@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 56 | 30 KB (~7k tokens) | 2026-12-24 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 56 | 30 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
 

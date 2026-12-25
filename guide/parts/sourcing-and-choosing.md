@@ -100,6 +100,8 @@
   - The rule: check the free count, for the codes a board orders, on the day you pay. AMOD's stock gate now uses
     `min(stockCount, canPresaleNumber)` and ignores codes no BOM orders (a dropped tile's crystal had none free).
   - Swap for the same value and package; for an IC the same die on another reel (OPA847IDBVT for IDBVR).
+    Or on a tray: FT2232HL-REEL had 52 listed and 117 fewer than none free, FT2232HL-TRAY 11 free. That board's release said "stock 55, ok": it read the listed number.
+    Its check now fails on the free one, and was seen to fail before the code was swapped (ECP5-white-rabbit, 2026-12-24).
   - **Then fit the swapped code's rotation afresh.** JLCPCB draws each code separately: the IDBVT's drawing is a quarter
     turn from the IDBVR's (+180 against +270). Copying the old code's entry would have put the op amp in a quarter
     turn out; `check_rotations.py` caught it on the rebuilt BOM.
