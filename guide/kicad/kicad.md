@@ -21,7 +21,9 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
   /usr/share/kicad's KiCad 9 libraries beat the AppImage's. (PID motor board)
 - **The AppImage does not ship every 3D model its footprints name** (MSK12C02, RK09K, the
   1812 fuse).  Generate a stand-in body and let `gen_pcb.py` swap it in when the named file
-  is not on disk, or the model check fails and the render shows bare pads. (PID motor board)
+  is not on disk, or the model check fails and the render shows bare pads. (PID motor board) `pcb render` says nothing about it:
+  KiCad 10's own footprints named four bodies it does not have (TQFN-24, VQFN-16, HVSSOP-8, a 3.2 x 2.5 oscillator), so both
+  mixers and all four amplifiers were bare pads in a README's picture for a day. (DroneSAR-C, 2026-12-24)
 
 ## pcbnew from a script
 
@@ -377,6 +379,16 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
     one of another size: the library's only FMC model is the 10-row HPC, not the 4-row LPC;
   - render with a transparent background and crop to the alpha channel;
   - say in the README that the plain bodies are plain bodies.
+- **For a README's pictures let KiCad export the scene and Blender light it** (DroneSAR-C, 2026-12-24; its `tools/render.py`
+  and `tools/render_scene.py`). `kicad-cli pcb export glb --include-tracks --include-pads --include-zones --include-silkscreen
+  --include-soldermask --fill-all-vias` takes 12 s and 41 MB for a 100 by 58 mm board and says which model it could not add.
+  Blender 5.0's Cycles on the processor does the rest. What went wrong on the way, each seen by looking at the picture:
+  - KiCad gives each colour one flat material and calls plastic, ceramic and ink metal: choose the material by its colour, in a table;
+  - letters had gaps: the export cuts every via's hole out of the ink, where the board has ink on a covered via. Take the print
+    from a second export of a copy without vias (3 s). More samples had changed nothing; the plotted silkscreen was whole;
+  - turned parts look faceted or streaked: delete the export's own normals, merge the vertices, smooth by angle;
+  - the back came out dark though it was lit: metal shows what it reflects, so turn the sky over as well as the lamps.
+  For a scene that shows the board at work, and Blender without a denoiser, see [README as a showcase](../working/with-the-owner.md#readme-as-a-showcase).
 - **easyeda2kicad footprints** are in the old format (run `kicad-cli fp upgrade`), and
   their courtyards exclude the pads.
 - **PCB coils as net-tie footprints** (the footprint's own copper is the spiral, joining
