@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 94 | 37 KB (~9k tokens) | 2026-12-25 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 64 | 31 KB (~8k tokens) | 2026-12-25 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 68 | 33 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -149,7 +149,7 @@ the evidence and how to check it.
 
 ### [3D field solves and S-parameter cascades](field-solves.md)
 
-**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (12 rules, newest 2026-12-25)
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (15 rules, newest 2026-12-25)
 
 - Check in the first minutes that the port is driven
 - Trace every "Unused primitive" warning to its primitive
@@ -162,6 +162,9 @@ the evidence and how to check it.
 - Each solved element becomes a library entry
 - Each solve takes 3-5 hours at 5 threads, so queue them
 - Solve a frozen copy of the board, and take a window's place from the plan, not from typed coordinates
+- A window's edge must not cut a part, a pad or a side arm
+- Give a result its model's fingerprint, never only a name
+- A shape's drawing function must give the mesh both its ends
 - On a shared computer, solve small windows of the board, two threads each, side by side
 
 **[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (8 rules, newest 2026-12-25)
@@ -175,7 +178,7 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (16 rules, newest 2026-12-24)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (17 rules, newest 2026-12-25)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -185,6 +188,7 @@ the evidence and how to check it.
 - Check every result for passivity
 - Lines extruded side by side out of the model window become a semi-infinite coupled pair
 - Put a capacitor's port above the board, where the capacitor is, not between its pads in the copper's own layer
+- End a port where the pour begins, and balance the power at low frequency
 - Let the script find every node of the mesh that two nets share, and stop
 - Before believing a loop's inductance, solve it with the supply's port alone
 - A window with metal walls shorts every pour that reaches them

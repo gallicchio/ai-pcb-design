@@ -48,6 +48,12 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   the live board file while a build was rewriting it, so its ports came from two different boards; it was thrown away. Later the same
   window, typed in millimetres, pointed at empty copper after the tracks were reordered ("no track crosses edge x0"). Copy the board
   file first, name the copy in the run (`EM_BOARD=`), and compute the window from the net's own via. (BenchRF, 2026-12-23)
+- **A window's edge must not cut a part, a pad or a side arm.** An edge through an edge connector's ground leg made 1.3 dB of loss that is not there; the window drawn wider then cut a splitter's
+  second arm and lost 2.5 dB. Whole, the piece loses 0.02 dB. Let a window have corners cut out of it, and list what crosses its edge before the solve: planes, and lines that end in a port. (a private radar receiver board, 2026-12-25)
+- **Give a result its model's fingerprint, never only a name.** A script kept "result.npz if it is there" and showed the fields of the antenna before last. Hash the geometry, the mesh and the ports into the
+  file's name or a key beside it. (a private antenna project, 2026-12-25)
+- **A shape's drawing function must give the mesh both its ends.** One for polygons passed on the near end only, so an enclosure's far edge lay between mesh lines and was not there: the gain was off by up to
+  0.8 dB in a model that looked right. What found it: the mirrored case, which must give the mirrored answer. Solve one such pair in every antenna model. (a private antenna project, 2026-12-25)
 - **On a shared computer, solve small windows of the board, two threads each, side by side.** The whole 53 x 11 mm board on ten threads crawled beside other
   work. Six windows, one to a match, took 40 s to 3 minutes a port and did about three times the work. Keep the whole board for the question that needs it: what leaks from
   one end to the other. And keep mesh lines a sixth of a step from each copper edge, not midway: midway falsifies a line's impedance by several ohm.
@@ -127,6 +133,11 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   clearance of the far pad, so a 50 ohm port laid there was bridged by metal and measured 6 to 23 ohm, and the supply it stood on looked shorted. Two ends
   on the pads, a plate 0.2 mm above the copper and the port across a gap in it gave 50 ohm, and holds the body's own inductance (BenchPower
   `sim/field/window.py`, 2026-12-23, openEMS).
+- **End a port where the pour begins, and balance the power at low frequency.** The same pour, from the other side: a port from pad to ground pad ran on over the pour
+  that reaches in between the two. Past the line where its current is read, half its resistor stood on that pour: a load that is not on the board, 14 ohm to ground, and an amplifier's
+  output corner lost 7 dB instead of 2. Every S-parameter was below 1, so passivity did not show it. The test that did: drive one port, add up what the others take, and look at 0.5 GHz, where
+  a window without a resistor gives back everything. A share missing that is the same at every frequency is a resistor of the model's own; its ratio to a port's share gives its ohms. Then a
+  check without a solve: no copper on the line where a port's current is read. (a private radar receiver board, 2026-12-25)
 - **Let the script find every node of the mesh that two nets share, and stop.** Copper of two nets becomes one when the gap is under half a cell: with
   0.35 mm cells away from the parts, a third net's via joined 12 V to ground and nothing in the result said so. The check takes a second
   (BenchPower `Window.meets()`, 2026-12-23).
