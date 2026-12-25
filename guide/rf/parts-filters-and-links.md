@@ -236,10 +236,13 @@
   oscillators' curves put in, 2026-12-24; computed)
 
 - **Put the maker's worked example through your own loop calculation once, and keep it as a test.** A PLL script had the pump's current a radian without
-  its 1 / 2 pi. It designed a 100 kHz filter, the firmware scaled the pump by it, and every table agreed with every other: the loop would have run
-  at 21 kHz with 231 fs of jitter for the 115 kHz and 161 fs in the documents. TI's LMX2492 and LMX2491 sheets give a filter and its 380 kHz: the
+  its 1 / 2 pi. Every table agreed with every other, and the loop would have run at 21 kHz with 231 fs of jitter for the 115 kHz and 161 fs
+  in the documents. TI's LMX2492 and LMX2491 sheets give a filter and its 380 kHz: the
   wrong sum said 1500, the right one 377 and 372. Take KVCO from the sheet's formula for the VCO core in use, not from a line between two cores (42 for 38.5
   MHz/V). (DroneChirp, 2026-12-24, found in review; `sim/pll_loop.py` fails when the examples do not come out; no part changed, only the pump's code)
+- **Ask of every clock in which phase it returns after a new lock.** A whole multiple of the reference returns in the same one (3.75 GHz from 125 MHz).
+  Its 1/32 does not: that divider starts when it is released, so a pattern may sit at any whole bit (267 ps) against PPS. TI's LMX2572 sheet has the
+  flowchart ("SYNC Category"). (DroneChirp, 2026-12-24, by reading)
 - **Compute an analog loop's phase margin from the netlist, not from its description.** A fallback carrier loop, carried over from an earlier
   board, had lost the resistor in series with its integrator's capacitor. An oscillator is an integrator too, so that is two in a row: a phase margin of
   -14 to -30 degrees, a loop that swings and never locks. ERC, DRC and the netlist checks passed it, because every net was joined as drawn. Two resistors of 1.2 kohm put
