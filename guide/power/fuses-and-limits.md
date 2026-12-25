@@ -29,3 +29,5 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   switch everything off at 11 A on a rail whose converter (TPS56A37) limits at 10 A in the valley at the least, 10.9 A of output with the
   ripple: on such a part the converter hiccups first and nothing says why. And a ceiling of 5.4 V for a port whose comparator opens at 5.52 V
   at the least lay inside the comparator's hysteresis (it closes again only under 5.02 to 5.37 V), 10 mV under the trip with the converter's
+- **A series resistor "that burns instead of the track" is a heater: work out its watts at the full supply.** 100 ohm in a battery's pin to a second board had 6.8 W to take on a short at 26 V, in an 0603, beside
+  a live connector. The other board had 100 ohm of its own for surges, so this one only cost voltage. A resettable fuse of the same size (50 mA held, 60 V, 0805) opens and comes back. (DroneSAR-D, 2026-12-25)

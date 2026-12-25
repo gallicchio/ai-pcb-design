@@ -303,6 +303,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
       - **A larger RF board at max effort does not finish under $10** (DroneSAR's head, 333 parts, 2026-12-24): Kimi K3.1 Pro reached the cap after 40 minutes with
         four findings written (three called major: each true in part, one led to a fifth case) and 5 of its 33 questions marked "not reached"; the write-up on a
         resume cost $0.87. The key paid $14.79 for it and another board's run together: started two minutes apart on one deposit, they cannot be told apart.
+      - **Two reviewers on one copy, neither seeing the other's report, found different kinds of thing** (DroneSAR-D, 436 parts, 2026-12-25). Kimi K3.1 Pro ($3.96, 22 minutes at high effort) tabulated every pin and
+        compared the board with its own interface document, which was out of date; it saw no copper fault. A fresh Claude agent (20 minutes) shrank the filled polygons and counted vias, and found two supplies hanging on too little copper.
+        They agreed only on the start-up voltage. Ask in the brief for measurements on the copper, by name, and not only for tables of pins.
       - **A review of the order's files alone finishes at high effort for a few dollars** (the same board, the same day): Kimi K3.1 Pro filled all five tables
         of its brief in 28 minutes for $3.95 under a cap of $8, on a made copy that held the release, the board, JLCPCB's drawings and the data sheets.
       - **An empty account cuts a run off without a word in its report** (RabbitEars, 135 parts, 2026-12-24): Kimi's stopped with HTTP 402, three sections still "in progress".

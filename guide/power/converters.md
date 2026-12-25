@@ -94,6 +94,9 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
 - **Ask of every switching part what it does at light load.** Besides the pulse-skipping converter of "A buck
   converter's suffix letter can decide whether it belongs near a receiver": a charge pump sold as "2 MHz fixed
   frequency" that drops under 2 kHz unloaded. Near a receiver the spur's frequency matters more than its size. (CostasLink-FMC, 2026-11-25)
+- **Work out a converter's start and stop voltage over its enable pin's limits, not at the typical threshold.** A TPS54560's divider for "about 10.5 V" gave 10.7 V typical and 9.5 to 12.1 V with the
+  threshold at 1.1 to 1.3 V, the pull-up current at its limits and 1 % resistors: the worst board would not have started on an empty 4S pack (12.0 V less a lead). The check had tested the typical part and passed.
+  Ask that the worst one starts at the lowest supply, and that the longest-lived one stops before its output leaves regulation. (DroneSAR-D, found by two reviewers, 2026-12-25)
 - **A low-noise LDO has three figures to read before its headline one**: its input maximum (one family stops at
   5.7 V), its own ground current (15 mA each, 41 mA at full load: four of them are a load), and its rejection at the
   converter's frequency at the headroom it will really have. (CostasLink-FMC, 2026-11-25)

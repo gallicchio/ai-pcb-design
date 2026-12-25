@@ -2,6 +2,11 @@
 
 The checks no board ships without, then the numbered list of gates. Other topics cite these gates by number.
 
+**Go through this list gate by gate for each board, in a page of the board's own repository: which script asks it here, or why it does not apply.** Reading it once is not that.
+DroneSAR-D had been held against 53 rules from its parts' data sheets, passed every check its author had thought of, and hung its FPGA's core supply on 0.13 mm of inner copper. Gate 35 asks
+exactly this, and `guide/power/power.md` had named it the evening before the layout began; a reviewer found it a day later. The page took half an hour and turned up four gates that nobody had asked
+(11, 16, 20, 35). (DroneSAR-D, `digitizer/docs/GATES.md`, 2026-12-25)
+
 ## Checks no board ships without
 
 ECP5-2ADC-2DAC rev A went to JLCPCB with **its USB programming port dead**, after the author's pin audit and five

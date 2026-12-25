@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 23 | 43 KB (~11k tokens) | 2026-12-25 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 23 | 44 KB (~11k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -40,7 +40,7 @@ the evidence and how to check it.
 - Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the sheets and not your conclusions
 - Give a fresh agent the commit, the standard's text and leave to break the code: it finds what the author's tests cannot see
 
-**[Outside review rounds](design-reviews.md#outside-review-rounds)** (5 rules, newest 2026-12-24)
+**[Outside review rounds](design-reviews.md#outside-review-rounds)** (5 rules, newest 2026-12-25)
 
 - Before the order, give one fresh reader the questions above the board: is this the right architecture, will it work with what it must join, could it pass its standard,...
 - Before ordering a board that follows a published design, hold a review from first principles: one agent designs from the requirements alone, one lists what was taken o...

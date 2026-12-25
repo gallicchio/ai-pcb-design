@@ -35,8 +35,8 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
-| [converters.md](converters.md) | Converters, regulators and current sensing | 18 | 10 KB (~3k tokens) | 2026-12-25 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 4 | 3 KB (~1k tokens) | 2026-12-24 |
+| [converters.md](converters.md) | Converters, regulators and current sensing | 19 | 11 KB (~3k tokens) | 2026-12-25 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 5 | 4 KB (~1k tokens) | 2026-12-25 |
 | [power.md](power.md) | Power, current and heat | 80 | 48 KB (~12k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -92,22 +92,24 @@ the evidence and how to check it.
 - An INA3221 stands 26 V on its inputs, so a raw supply jack reaches it through a divider
 - Gate every regulator fed from 5 V with the FPGA's own 3.3 V
 
-**[Regulators near a receiver](converters.md#regulators-near-a-receiver)** (5 rules, newest 2026-12-25)
+**[Regulators near a receiver](converters.md#regulators-near-a-receiver)** (6 rules, newest 2026-12-25)
 
 - Where the signal's band is the switching converters' own band, lock them to the sampling clock and to the measurement's period
 - Draw a synchronization input from the maker's figure, not its sentence, and compute the level at the pin with the clock running, stopped high and stopped low
 - A buck converter's suffix letter can decide whether it belongs near a receiver
 - Ask of every switching part what it does at light load
+- Work out a converter's start and stop voltage over its enable pin's limits, not at the typical threshold
 - A low-noise LDO has three figures to read before its headline one
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (4 rules, newest 2026-12-24)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (5 rules, newest 2026-12-25)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
 - A current monitor that switches an outlet off must read for longer than a board's start lasts
 - A converter's programmable current limit has an error in millivolts, not in percent: at a small setting it is the whole setting
 - A limit in firmware beside a limit in a chip: compare the firmware's number with the chip's least, not its typical
+- A series resistor "that burns instead of the track" is a heater: work out its watts at the full supply
 
 ### [Power, current and heat](power.md)
 
