@@ -130,6 +130,8 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
     `simulate()` forgave what was not moved: an RJ45 (C54408) stood 2.0 mm off its holes with "problems: none". But the mean is wrong for a SOT-23 whose pads
     JLCPCB draws 0.3 mm farther out: two pads on one side and one on the other make 0.1 mm of shift that is none, and the median 0.3 mm. For a loose fit take the
     distance between the middles of the two pad patterns: 1.995 mm for the RJ45, 0.000 for the SOT-23s. (ECP5-white-rabbit, 2026-12-24)
+    Not where one large pad is drawn differently: on a DFN 3.3 x 3.3 MOSFET the drain pad pulls the middles to 0.53 mm where the leads need 0.68. Fit the small pads
+    by number there. (BenchPower, 2026-12-24, its session's figures)
 - **A pin-number fit cannot see which way a symmetric part faces.** (motor-pid rev A, 2026-10-29)
   - A screw terminal's pin row fits the same at 0 and 180; a BNC's four posts are numbered differently by JLCPCB.
   - Compare JLCPCB's outline (the box of their top silk) with our courtyard, each measured from the pads' centre, and fail when they lean opposite ways (motor-pid `scripts/check_rotations.py`, FACING).
