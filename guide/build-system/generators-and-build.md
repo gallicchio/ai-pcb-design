@@ -493,6 +493,9 @@ pattern tools still had a superseded filter row. Its enclosure was still the fir
     (CostasLink's `fit_pdf.py`).
   - On a page with slack, put the caption half a margin under the drawing. At the paper's foot it widens the drawn box
     that `fit_pdf.py check` measures, and a centred drawing fails as off centre.
+- **Numbers written into prose get a script that computes each one and looks for its words in the page.** One list of (what, computed value, the words as the
+  page has them) fails both when the design moves and when the page is edited. DroneSAR's tutorial quotes 36 numbers that way (`tutorial/check_numbers.py`, 1 s);
+  its README had gone on saying a panel was "not designed yet" after it was. (DroneSAR, 2026-12-25)
 - **Check each connector's sentence in the documents against the model.** The notes, the README and the label said
   the 1 pps input was 50 ohm; the model had the termination unfitted (rightly: a 3.3 V source of 50 ohm would be
   1.65 V into 50 ohm, under the threshold). (CostasLink-FMC, 2026-11-26)
