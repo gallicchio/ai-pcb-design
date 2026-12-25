@@ -40,6 +40,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   took the firmware against the data sheets, compiled it unchanged on the host, and found that a rule the author's own test "proved"
   (no fade under 300 ms) was broken on every fade: the test measured the limit the code used, not the rule. Give them copies in a scratch
   directory, so that they cannot read the repository by accident.
+- **When the sheets are drawn, read each block against the data sheet's figure, rendered and looked at, not only its text.** Three faults came out of a circuit that had passed every rule and 45 planted ones; two of
+  them had passed a reading of the text and showed at a glance in the maker's drawing (where a timing resistor goes, on which side of a series resistor a pull-up stands). Write down for each block which figure it was held
+  against, and which parts were only looked up in a listing. (DroneSAR-D, 2026-12-25, by two readers: each passed over a fault that the other found)
 - **Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the
   sheets and not your conclusions.** On a 129-part radio that had passed its author's own checks with no error, the review
   found no wrong pin but eight things to act on, among them: no dead time between a power amplifier (0.8 us to fall silent) and the

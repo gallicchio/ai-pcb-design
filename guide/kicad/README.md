@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 82 | 46 KB (~11k tokens) | 2026-12-24 |
+| [kicad.md](kicad.md) | KiCad 10 | 83 | 47 KB (~12k tokens) | 2026-12-24 |
 | [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
 
 ## Every rule, by file and heading
@@ -124,10 +124,11 @@ the evidence and how to check it.
 - KiCad snaps a field's anchor to the 1.27 mm grid
 - ERC's "power pin not driven" is a list of the nets made through something KiCad cannot see a source in
 
-**[Footprints, net ties and 3D models](kicad.md#footprints-net-ties-and-3d-models)** (15 rules, newest 2026-12-24)
+**[Footprints, net ties and 3D models](kicad.md#footprints-net-ties-and-3d-models)** (16 rules, newest 2026-12-24)
 
 - Renders of parts with no 3D model
 - For a README's pictures let KiCad export the scene and Blender light it
+- For several boards in one picture, save each once as a `.blend` and append it
 - On a large board, give Blender the parts as solids and the copper as pictures
 - easyeda2kicad footprints are in the old format (run `kicad-cli fp upgrade`), and their courtyards exclude the pads
 - PCB coils as net-tie footprints

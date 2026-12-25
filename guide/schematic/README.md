@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 58 | 37 KB (~9k tokens) | 2026-12-24 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 58 | 37 KB (~9k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -36,7 +36,7 @@ the evidence and how to check it.
 
 ### [The schematic as a drawing and as a netlist](drawing-and-netlist.md)
 
-**[Flow, sheets and wires](drawing-and-netlist.md#flow-sheets-and-wires)** (12 rules, newest 2026-12-23)
+**[Flow, sheets and wires](drawing-and-netlist.md#flow-sheets-and-wires)** (12 rules, newest 2026-12-25)
 
 - Flow: Signals go left to right and power comes from the top
 - No disappearing labels: A label that vanishes and reappears elsewhere is allowed only for power and ground
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - Draw a switch matrix's root sheet as its signal flow, from the plan that places the switches
 - KiCad paints a sheet's filled shapes in an order of its own, and all lines after them
 
-**[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (19 rules, newest 2026-12-23)
+**[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (19 rules, newest 2026-12-25)
 
 - Symbols the right way up
 - Hierarchical and global arrows
@@ -73,7 +73,7 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (17 rules, newest 2026-12-24)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (17 rules, newest 2026-12-25)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f

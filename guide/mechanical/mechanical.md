@@ -13,6 +13,8 @@
   its pads lie past the board edge, outside the routing grid, and the ground fan-out divides by zero.
 - **Connectors point out.** Check the **3D render**, not the footprint's rotation (ECP5
   P2: an RJ45 faced into the board; Icepi P16: SMAs sideways).
+  A script can ask it too, from pads and not from the footprint's turn: the mouth is on the far side of the shell's posts from the signal pins, so the
+  posts must lie nearer the edge. It stopped a first placement whose RJ45 and XT60 both looked inward. (DroneSAR-D, 2026-12-24; `jacks()` in its `mech/pod.py`)
 - **Flush at the edge, or a little past it.**
   - USB-C must sit where its drawing says, so a fat moulded plug can seat.
   - For the **HRO TYPE-C-31-M-12 (C165948)** the board edge is 5.79 mm past the upper
@@ -298,6 +300,14 @@
 - **Look up the washer, not only the screw head, before calling a mounting hole safe.** An M3 hole's ground pad of 6.4 mm covers a pan
   head and a standoff of 5.5 mm across flats. A plain M3 washer is 7 mm: on DroneChirp-TXR it would lie on a 5 V net and six signals,
   with only solder mask between. Its fitting notes now forbid a washer there; the next board gets a wider pad. (2026-12-24)
+- **Before anything is printed, build the whole assembly as solids and test every pair for a clash, cables included; draw the pictures from the same solids.** Every part of each
+  board as a box from its own file with a height from a table, connectors and bought modules from their makers' drawings, frame and clamps as drawn, each cable swept along its real
+  path with its tightest bend measured. FreeCAD without a window does 200 bodies in half a minute, at each position a hinge allows. On a drone's pod it found, one evening, two antenna panels
+  cutting the side plates, a converter inside a Raspberry Pi's memory card, two coaxial leads through each other and a kinked Ethernet lead; none showed in the numbers they were placed by.
+  A render that is drawn from other bodies proves nothing. Plant faults: eight, each found. What it cannot see goes beside it in writing: tolerances, fingers, estimated heights.
+  (DroneSAR, 2026-12-24; `mech/pod.py`, `mech/prove.py`)
+  - **Two boards in one stack may be drawn in different frames** (one as seen from below). Turn it back in one place, where the file is read, and lay socket on header pin by pin before anything
+    else is asked: read in the wrong frame, a sound board gave sixteen clashes.
 - **A sheet-metal cage has round inner corners.** A box with sharp long edges, sized to the cage's width and height, touches there first. Chamfer the long edges
   (SFP: up to R0.65, so 0.6 x 45 degrees). (RabbitEars, 2026-12-24.)
 

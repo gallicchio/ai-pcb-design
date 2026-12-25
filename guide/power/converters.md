@@ -78,6 +78,15 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
   is the same in every sweep and leaves with the average sweep. Three conditions: a converter with a clock input and no spread spectrum; a
   resistor or divider that runs it before the FPGA does; a clock pin that may be driven while the FPGA has no supply. Filters are then only for the
   time before lock. Computed, not measured. (DroneSAR-D `sim/digitizer_power.py`, 2026-12-24)
+- **Draw a synchronization input from the maker's figure, not its sentence, and compute the level at the pin with the clock running, stopped high and stopped low.** Two of two kinds were wrong on one board, and
+  no check of the netlist could say so. (DroneSAR-D, 2026-12-25, found by reading the drawn sheets against the data sheets; now lines in `sim/digitizer_power.py`)
+  - **An FPGA pin wired to EN/SYNC of the converter that feeds the FPGA can switch the board off for good.** The TPS62913 reads 10 us of low as a shutdown. A flash image whose pin rests low drops the 3.3 V,
+    reloads and drops it again, and the USB chip that would replace the image hangs on the same rail. A capacitor in series, sized so that EN is back above its threshold within 8 us of a stop, over
+    tolerance: 3.3 nF, 100 ohm, on a divider of 5.1 k over 1.78 k.
+  - **A square through a capacitor onto a high-impedance pin centres on 0 V.** The TPS54560's text recommends "10 pF"; its figure puts the timing resistor from the source to the pin and the 10 pF across it.
+    With the resistor to ground instead, a 3.3 V square of 50 % gives +-1.7 V at best where the pin wants more than 2 V and no less than -0.3. Narrow pulses (60 to 100 ns in 2 us, through 18 pF) keep the
+    average near the low level, meet every limit, and leave a stuck pin harmless, which the maker's own figure does not.
+  - Ask of every logic pin that can reach a supply, a reset or a clock: does the logic that drives it need it to be loaded again?
 - **A buck converter's suffix letter can decide whether it belongs near a receiver.** The plain part of one family
   skips pulses below a peak inductor current that this board's load sat on, and dithers its frequency; its F version
   runs at one frequency in continuous conduction at every load. Read the variant table, and compare the load with

@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
-| [converters.md](converters.md) | Converters, regulators and current sensing | 17 | 9 KB (~2k tokens) | 2026-12-24 |
+| [converters.md](converters.md) | Converters, regulators and current sensing | 18 | 10 KB (~3k tokens) | 2026-12-25 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 4 | 3 KB (~1k tokens) | 2026-12-24 |
 | [power.md](power.md) | Power, current and heat | 80 | 48 KB (~12k tokens) | 2026-12-24 |
 
@@ -92,9 +92,10 @@ the evidence and how to check it.
 - An INA3221 stands 26 V on its inputs, so a raw supply jack reaches it through a divider
 - Gate every regulator fed from 5 V with the FPGA's own 3.3 V
 
-**[Regulators near a receiver](converters.md#regulators-near-a-receiver)** (4 rules, newest 2026-12-24)
+**[Regulators near a receiver](converters.md#regulators-near-a-receiver)** (5 rules, newest 2026-12-25)
 
 - Where the signal's band is the switching converters' own band, lock them to the sampling clock and to the measurement's period
+- Draw a synchronization input from the maker's figure, not its sentence, and compute the level at the pin with the clock running, stopped high and stopped low
 - A buck converter's suffix letter can decide whether it belongs near a receiver
 - Ask of every switching part what it does at light load
 - A low-noise LDO has three figures to read before its headline one

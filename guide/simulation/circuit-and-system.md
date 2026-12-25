@@ -320,6 +320,9 @@ What each of these found was a fault of the board, the firmware or the bench tha
   - Put no-fill rule areas on F and B over every thermal bridge, keeping the tracks.
   - Keep crossing signals on the layers next to the plane that stays whole across the bridge.
   - Extract each bridge's per-layer copper fraction from the board before judging thermal.
+- **Compute a heat plate at its drawn shape before a design leans on it.** A plate against a radar head's bare back, guessed at 0.30 W/K, gave its amplifier 128 C. Drawn (2 mm aluminium, a 1 mm pad, what the
+  connector and the jacks leave free, one wing in the air) it is 0.13 W/K and 148 C, against a limit of 170, and a part at the top of its data sheet's current passes the limit again. Solve plate, pad and board as sheets on
+  one grid (2 s). It also said what helps: air through the gap 10 degrees, fins 8, a bigger wing 1 or 2. (DroneSAR, 2026-12-24, `sim/plate.py`; computed, not measured)
 - **Hold a thermal model to the maker's figure for the maker's own board before believing it for yours.** Model TI's evaluation board with the same code and compare
   its junction-to-air resistance with the data sheet's (29 against 30 K/W); two errors of the first version, heat fed into signal pads and
   a loss remembered instead of read, showed at once (BenchPower `sim/thermal.py`, 2026-12-23).

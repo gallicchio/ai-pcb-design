@@ -25,7 +25,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   names that read like other buses (`FPGA_SCLK_OUT` looked like I²C's SCL, Icepi P16).
 - **No four-way junctions.** Fix the ERC warnings that matter, refresh cached symbols,
   and save in KiCad 10's own format (`kicad-cli sch upgrade`) so opening the file asks
-  nothing (Icepi P16).
+  nothing (Icepi P16). The command converts only the file it is given: 12 of 13 sheets stayed in the old
+  format until it was run on each (DroneSAR-D, 2026-12-25).
 - **Redrawing a generated schematic with wires, the circuit unchanged** (DroneChirp-TXR, Prompt 59, 2026-12-01:
   "connected with wires, rather than plunked down and connected only implicitly with net names ... more like an
   expanded version of a block diagram").  The pod's 824 parts on six sheets went from 280 nets joined by name to 4
@@ -112,7 +113,9 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
     chip (Icepi P15, P16).
   - Big multi-function parts are the exception. The ADC/DAC is drawn as one trapezoid
     per channel plus a common box, with a dashed box around all of them, and so are
-    multi-unit symbols such as the PHY and the FTDI (ECP5 P2).
+    multi-unit symbols such as the PHY and the FTDI (ECP5 P2). A big FPGA is drawn in units, each on the sheet of
+    what it serves, its supplies on a sheet of their own, the pins looked up by signal and never typed: twelve units
+    left 29 signals of 338 nets passing between sheets by name (DroneSAR-D, 2026-12-25).
   - When a chip is split (dual op amps), its units get a dashed box, and the power unit
     sits under the gap between the two amplifier units with room round it: nothing
     else inside the box, no wire through it (ECP5 P26: a tap's ground sat on an
@@ -214,6 +217,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
     have the overlap check report a label nearer another member of the row than its own.
 - **Nothing overlaps anything.** No text, reference or value overlaps a symbol, wire,
   box or other text, and everything stays inside the page border.
+  - Test wires against other nets' labels as well, the arrow's point included (0.2 mm, and 0.9 mm at the point): the eye found a
+    wire touching one, the text checker had passed it (DroneSAR-D, 2026-12-25).
   - Check it in code and by looking at the exported PDF (Lorenz P1, GPSDO P5, P6).
   - The usual offenders: references on vertical R/C, GND flags on decoupling caps,
     notes next to GND symbols.
@@ -274,7 +279,7 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   the sheet is drawn, then each is put at the nearest clear spot against the checker's own geometry
   (texts, symbol bodies incl. their fields, wires, the page) within a small radius of where it was asked
   for (sch_util.flush_notes), and the report names what could not be cleared.  Part labels have fixed
-  offsets, so their collisions are geometry: capacitor rows need 10.16 mm, not 7.62; two parts on one
+  offsets, so their collisions are geometry: capacitor rows need 10.16 mm, not 7.62, and 15.24 with a pull-up among them; two parts on one
   node line need their texts on opposite sides; a pull-up next to a supply bar's flag is a resistor up to
   the bar, not a second flag; KiCad's diode symbols lie down (rotate them up, cathode where the rail is).
   Then render every sheet and zoomed crops of each flagged spot and look, because the numbers miss a

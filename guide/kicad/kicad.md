@@ -389,6 +389,11 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   - turned parts look faceted or streaked: delete the export's own normals, merge the vertices, smooth by angle;
   - the back came out dark though it was lit: metal shows what it reflects, so turn the sky over as well as the lamps.
   For a scene that shows the board at work, and Blender without a denoiser, see [README as a showcase](../working/with-the-owner.md#readme-as-a-showcase).
+- **For several boards in one picture, save each once as a `.blend` and append it** (DroneSAR, 2026-12-24; its `tools/render_stack.py`, `tools/stack_scene.py`). The import of one KiCad GLB took a minute
+  and was done again for each picture; five rough pictures of three boards and a hundred bolts went from 6 minutes to 36 s. Read STLs with numpy: the import operator looks at the whole scene again for
+  each, 1:45 for ninety. Copy the scene's folder first if another job may write it meanwhile.
+  - A board appended by script has an identity matrix until `view_layer.update()`: turned over before that, it lost its scale of 1000 and was missing from the picture without an error.
+  - A transparent picture is judged on the page's own white and dark, composited; a viewer that ignores alpha shows a faint beam as a solid block.
 - **On a large board, give Blender the parts as solids and the copper as pictures** (ECP5-white-rabbit, 2026-12-24; its `tools/render_board.py` and `render_blender.py`). With copper as solids, a
   board of 159 x 158 mm with 820 parts was 158 MB and two minutes to export. Copper, mask openings and lettering plot in 3 s; laid on a slab with the real outline and holes, the shader makes gold, green and white of them,
   and letters come out whole.
