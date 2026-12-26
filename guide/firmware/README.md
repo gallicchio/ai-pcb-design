@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 76 | 45 KB (~11k tokens) | 2026-12-25 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 30 | 21 KB (~5k tokens) | 2026-12-25 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 32 | 22 KB (~6k tokens) | 2026-12-25 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
@@ -156,7 +156,7 @@ the evidence and how to check it.
 - Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken
 - Compare the configuration clock with the flash's limit for the command the FPGA uses, not with its headline speed
 
-**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (7 rules, newest 2026-12-25)
+**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (9 rules, newest 2026-12-25)
 
 - Gateware written for a bring-up should need the least of its host
 - An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks
@@ -165,6 +165,8 @@ the evidence and how to check it.
 - "No 8b/10b errors" does not prove a pair's polarity
 - Plant the skew, the noise and the bad start in a bench, and check that the bench's own timing is random
 - A Zynq UltraScale+ design without the processor's block (PS8) stops the Linux that runs beside it, however it is loaded
+- Step the phase of only one output of an ECP5 PLL, and leave PHASESEL constant
+- An ECP5 output delay tap (`DELAYF`) is about 27 ps, not the nominal 25
 
 ### [Latched parts behind I2C expanders](latched-parts.md)
 

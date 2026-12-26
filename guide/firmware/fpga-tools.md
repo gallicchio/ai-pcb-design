@@ -161,6 +161,8 @@
   starts, and with it every output and time stamp, while the guide blamed the transceiver. A phase meter (a slow beat clock) and a register that repeats the start let the PC
   bring the board back to its own place. **Two dividers on two sides of the chip** must see their start in the same cycle: launch it from a flip-flop on the fast clock. From another clock,
   73 of 400 simulated starts put them a cycle apart when one wire was 0.8 ns longer (ECP5-white-rabbit, `gateware/g5/test_start.py`, simulated, 2026-12-24).
+  With the stop released by flip-flops on the fast clock itself, 2000 starts of 2000 on a real LFE5U-25F kept both sides in step, spread evenly over
+  the fast clock's cycle (measured on ECP5-2ADC-2DAC, 2026-12-25).
 - **An oscillator that follows another needs a range for both parts' errors, added.** A tuning word scaled for small steps covered 14 ppm; the ordered part may be 50 ppm off and its partner
   too, and the loop would have stood at its end with a good link and no error shown. Let the range move slowly when the word nears its end, and show the word to the user
   (ECP5-white-rabbit, found in review, simulated, 2026-12-24).
@@ -172,3 +174,10 @@
   `fpgautil` from the running system on one, it killed Linux at once each time (console, network, emergency keys); designs with the block were loaded dozens of times under the same system without harm. That the missing
   block is the cause is likely and not proved. Shut Linux down first (`poweroff`), then load over JTAG, and count one PS8 in the utilization report of a design that is to live beside Linux.
   (ECP5-white-rabbit and RabbitEars, measured, 2026-12-25)
+- **Step the phase of only one output of an ECP5 PLL, and leave PHASESEL constant.** With CLKOS and CLKOS2 of one `EHXPLLL` stepped in turn, each time
+  PHASESEL had gone to the other output and back, both moved one step more, always later, whatever PHASEDIR said. Asked for +50 and -61 ppm, the clocks ran
+  +0.00 and -111.01; each alone was exact to 0.01 ppm. A control loop on top of it locked once in four tries, which looked like a fault of the loop. FPGA-TN-02200
+  does not mention it; the cause is not known. Two steered clocks take two PLLs, which were then exact together. Put it into the simulated PLL as well: the model
+  written from the note passed the faulty design. (ECP5-white-rabbit on ECP5-2ADC-2DAC's LFE5U-25F, measured with counters, 2026-12-25; `gateware/ecp5_bench` there)
+- **An ECP5 output delay tap (`DELAYF`) is about 27 ps, not the nominal 25:** 27.3 and 27.0 in two builds, a line through all 128 taps, speed grade 6, room
+  temperature, one board. Over the whole line that is 0.25 ns, so measure it where the end matters. (the same bench, 2026-12-25)
