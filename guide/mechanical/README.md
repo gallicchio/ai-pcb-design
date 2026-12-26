@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 43 | 33 KB (~8k tokens) | 2026-12-25 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 44 | 35 KB (~9k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -64,10 +64,11 @@ the evidence and how to check it.
 - SMA jacks are spaced for a torque wrench, not for fingers
 - A jack used in service is an SMA even when it is not an antenna
 
-**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (5 rules, newest 2026-12-23)
+**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (6 rules, newest 2026-12-25)
 
 - Cables: Leave room for fat plugs beside each other: USB next to HDMI next to RJ45 (ECP5 P14)
 - Holes: M3 mounting holes in the corners, clear of headers (GPSDO P4: a hole through the 2x20 header)
+- A memory card that flies: a hinged-lid socket, tape across the lid, and a recorder that survives a dropout
 - 3D models: Every part has one; missing ones were noticed every time (Lorenz P2, ECP5 P2, Icepi P39)
 - A board that grows past its host is fine
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces

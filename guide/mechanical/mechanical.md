@@ -241,6 +241,19 @@
 - **Holes.** M3 mounting holes in the corners, clear of headers (GPSDO P4: a hole through
   the 2x20 header). Leave a keep-out where cards and plugs slide in, checked in code
   (ECP5 P14, microSD).
+- **A memory card that flies: a hinged-lid socket, tape across the lid, and a recorder that survives a dropout.** Vibration does not throw a 0.3 g card out; it breaks a
+  contact for a moment, and a card that loses power or a clock edge in a write drops out of its write state. (Asked for by Jason for all flying boards, 2026-12-25. From data
+  sheets and arithmetic, **not yet tried in flight**.)
+  - **Socket:** hinged lid (Hirose DM3CS-SF, at JLCPCB as C202111): the lid holds the card down along its length. Its data sheet promises no break of 100 ns or longer at 10 to
+    55 Hz with 0.75 mm amplitude, which is 9 g at 55 Hz. Motors and blades shake at 60 Hz and above, where it promises nothing. A push-push socket lets the card go when it is
+    pressed in once more (TF-01A: 3.4 N, +-1 N), as a cover or a finger may do.
+  - **Hold it:** a strip of polyimide tape, 6 to 10 mm wide, over lid and card and down to the bare board on both sides, one end folded into a tab. Better on a board with a
+    cover: a rib with 1 to 2 mm of closed-cell foam that presses on the lid, so the card cannot be forgotten loose. No hot glue and no superglue: both creep or fume onto the contacts.
+  - **Place it** so that the card slides out sideways, across the up-and-down shaking and the shock of a landing, and leave 10 mm of bare board beside it for the tape.
+  - **The recorder:** allocate the file before the flight and write it in order, so a break costs the end and not the file; on an error start the card again and go on in a new
+    file; count the errors and send the count down.
+  - **Test the very card that flies:** write it from start to end at twice the recording rate and log the longest pause. One good 128 GB card held 12.5 MB/s for 2 h 45 min with
+    pauses up to 64 ms (measured on ECP5-2ADC-2DAC, 2026-12-25); another card may not. Then ten minutes on the airframe with the motors running, and again after a hard landing.
 - **3D models.** Every part has one; missing ones were noticed every time (Lorenz P2,
   ECP5 P2, Icepi P39).
 - **A board that grows past its host is fine** when the host's holes stay put: the Icepi adapter grew 15 mm past the

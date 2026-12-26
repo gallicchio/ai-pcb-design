@@ -139,7 +139,7 @@
   and ten of the demodulator the whole receiver is built round. A survey is a script over a table of candidates
   (`tools/parts_survey.py`), re-run on the day of the order; matching by part-number prefix also returns other
   makers' parts under the same name and unrelated parts, so every row is read before it is believed. (CostasLink-FMC, 2026-11-25)
-- **JLCPCB stocks hinged-lid microSD sockets** (Hirose DM3CS-SF). Search the listing text "Hinged Lid", not "hinge". (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **JLCPCB stocks hinged-lid microSD sockets** (Hirose DM3CS-SF). Search the listing text "Hinged Lid", not "hinge". How to hold the card in flight: "A memory card that flies" in `guide/mechanical/mechanical.md`. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **A JLCPCB listing's minimum order** (minPurchaseNum) can make a part look short. Keep an alternate listing of the
   same part (LCSC_ALT). (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25) The end of a reel can carry it as well: a
   27 ohm 0402 with 2,654 left asked for all 2,654. Compare the minimum with the need in the release script.
