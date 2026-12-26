@@ -28,8 +28,12 @@ has nothing to lay, and it printed a "?" and passed. Such a part, the Si549, sto
 - **A ball grid:** many outline drawings show the balls from below. Look where the body view beside it has ball A1's corner, and turn the rows or the columns over, not both. Enter
   a ball as the square inside it, 0.7 x its diameter: its full box covers only 79 % of a round pad of the same size, and a right footprint fails (BenchPower, TI's YFP0012, 2026-12-26).
 - `"pin"` as a sixth entry is a pin that goes through a hole; its corners must lie inside the drill, before plating.
+- **A contact is asked on the face where the part stands; `"B"` as a sixth entry asks for the other face.** Give an edge-launch jack's lower legs and a card edge's far contacts that way.
+  Until 2026-12-26 11:50 copper on either face would do, and a jack without its lower pads passed (found by BenchRF with a planted fault): take the newer copy.
+- **A part that is not fitted, or is sent in, may still have JLCPCB's drawing.** `footprint_check.py` asks only for the order's list, so a memory, an FPGA and an amplifier were
+  "compared by nothing" while the drawing was there to fetch. It is a good second witness beside the outline (DroneChirp-ECP5, 2026-12-26).
 
-**What it does not see:** a footprint numbered unlike its symbol, a body that meets its neighbour, a pad much larger than its terminal, or a wrong number in the table.
+**What it does not see:** a footprint numbered unlike its symbol, a body that meets its neighbour, a pad much larger than its terminal, the nets, whether an edge connector stands at the edge, or a wrong number in the table.
 
 **Tried on (2026-12-26):** ECP5-white-rabbit before and after the repair (it fails the first by both ways), and eight other boards without a table. There it named between 1 and 15 footprints a board:
 test pads and printed stubs, but also end-launch jacks, shield frames, three ball grids and an LGA-32 that the board's report shows no comparison for.
