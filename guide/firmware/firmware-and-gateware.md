@@ -274,6 +274,12 @@
   counter put its fields where the software did not read them. Give a field that software reads one fixed width, whatever the scale.
   (ECP5-white-rabbit, 2026-12-24)
 
+- **Work out when each counter overflows, make it turn over where everything timed by it comes out even, and start a test just before that moment.** RabbitEars'
+  word count had 40 bits, 73 minutes at 250 MHz. The code table ran beside it with 8000 words, and 2^40 is 3776 words more than whole codes: from the first overflow
+  on, the program put its copy of the code that far off, and no link could be joined until the FPGA was loaded again. Nothing showed it: every simulation lasted 0.2 s
+  and the longest bench run 43 minutes; the first run over a night found it. Now the count turns over at the last whole code below 2^40, the program counts on past
+  it, and four of the simulator's links begin 30 to 150 ms before it (the old counter fails the three that were tried with it, one with the bench's own message). A double that holds hours in seconds
+  has no picoseconds left either: subtract whole periods as integers first. (RabbitEars, measured, simulated and mended 2026-12-25)
 - **"It runs" is no proof that the last command was taken.** A tool loaded a new date into a running code generator, read the status bit "running", and said
   done; the bit was the old load's. Ask for the state that only success gives (running and nothing waiting), and let "off" clear the state. The test's stand-in had
   ignored the earlier load, so it could not show it. (ECP5-white-rabbit `wrfull.py irig out`, 2026-12-24)

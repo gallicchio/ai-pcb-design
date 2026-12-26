@@ -28,10 +28,10 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 76 | 45 KB (~11k tokens) | 2026-12-25 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 77 | 46 KB (~12k tokens) | 2026-12-25 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 26 KB (~6k tokens) | 2026-12-25 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
-| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 18 | 10 KB (~2k tokens) | 2026-12-25 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 18 | 10 KB (~3k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - Logic clocked by the board it controls needs a second clock that watches the first
 - Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (54 rules, newest 2026-12-25)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (55 rules, newest 2026-12-25)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -96,6 +96,7 @@ the evidence and how to check it.
 - A block that keeps something beside the system's time follows the time's number, not a count of its pulses, and stops with a flag when the number jumps
 - Test a LiteX part through a real register bank, by the registers' names, not by writing its signals
 - Generate the design at its real size in the same sitting as the scaled-down test
+- Work out when each counter overflows, make it turn over where everything timed by it comes out even, and start a test just before that moment
 - "It runs" is no proof that the last command was taken
 - "Nothing there" needs the counter that would have moved
 - Sweep an asynchronous command over every cycle around the event that it may meet
