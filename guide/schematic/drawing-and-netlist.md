@@ -364,6 +364,9 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   - **The drawing:** few wire crossings, sheets in order from input to output, and a
     block diagram first when there are many sheets. Rosenberg allows labels for buses
     and MCU I/O; Jason's rule above (wires, not labels) stands.
+- **ERC passes a sheet from which parts are missing.** A driver's sheet was drawn with none of its 36 LEDs, since the loop looked them up under the wrong key; each output
+  had its label and stub, and KiCad 10.0.7 reported nothing new. The picture showed it, and a check that walks the design's own table
+  (output, name, colour, fitted or not) through the netlist now does. Plant the fault "a part left out" in that check. (HappyBFieldDay, 2026-12-26, `tools/net_check.py`)
 - **Check that every footprint named exists, at the time the sheet is drawn.** One eFuse's package has no footprint
   in KiCad: better to know on the first day. (CostasLink-FMC, 2026-11-25)
 

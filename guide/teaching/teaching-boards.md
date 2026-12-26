@@ -27,6 +27,12 @@ The Halloween board is for a young child (2026-10-07).
   2026-10-09). A hardware ceiling on the speaker (the amplifier's gain) keeps a toy
   under 85 dB whatever the firmware does; snapped mouse-bite edges get sanded before the
   board is handed over.
+- **Look up a small speaker's lowest resonance before choosing a tune's octave.** The 23 mm GSPK2307P resonates at 1700 Hz (its sheet, 20 % either way),
+  and "Happy Birthday" as it is sung runs from 392 to 784 Hz: its lowest note would come to about 52 dB(A) at half a metre, under a talking voice. An octave up it is 63.
+  (HappyBFieldDay, 2026-12-26, `sim/speaker/loudness.py`; computed, not measured)
+- **LEDs of different colours on equal currents are not equally bright.** At 3.3 mA a stocked green 0805 (175 to 430 mcd at 5 mA) gives ten times the light of the red
+  and the yellow (about 110 mcd at 20 mA). Put each colour's millicandela and its test current in the table the firmware's LED map is written from, and scale the bright ones
+  down there: the firmware cannot turn the dim ones up. (HappyBFieldDay, 2026-12-26; from data sheets, not yet seen)
 - **"No hotter than 45 C" is a claim about the air round the board. Say which air, and ask what a blanket does.** With half the cooling the same board
   reached 55 in the model. The controller's own thermometer can stop the load for nothing; treat a reading no room can give as hot.
   (Hertz to Heart, 2026-12-24, computed)

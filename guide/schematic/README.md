@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 60 | 39 KB (~10k tokens) | 2026-12-25 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 61 | 39 KB (~10k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -94,9 +94,10 @@ the evidence and how to check it.
 - Record a label's text where KiCad draws it, in every direction
 - The overlap check catches wide symbols
 
-**[Checks every schematic gets](drawing-and-netlist.md#checks-every-schematic-gets)** (2 rules, newest 2026-12-23)
+**[Checks every schematic gets](drawing-and-netlist.md#checks-every-schematic-gets)** (3 rules, newest 2026-12-26)
 
 - The checks every schematic gets
+- ERC passes a sheet from which parts are missing
 - Check that every footprint named exists, at the time the sheet is drawn
 
 **[Pin checks and netlist walks](drawing-and-netlist.md#pin-checks-and-netlist-walks)** (7 rules, newest 2026-12-25)
