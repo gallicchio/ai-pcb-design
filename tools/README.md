@@ -108,7 +108,7 @@ are TXR's release candidates.
 | nets in pieces, necks | KiCad's own count of nets in pieces; shorts at 0; narrow same-net joins found and widened | `DroneChirp-ECP5/tools/route_kicad_pieces.py`, `route_fix_necks.py` | generic | gate: each added after a miss |
 | thin joins | Nets joined only by touching edges; `--weld` | `CostasLink-FMC/tools/thin_joins.py` | generic | gate: found 162 that DRC passed |
 | parts near their pins | Bypass, feedback, switch-node and hot-loop parts within 5, 6, 4 and 1.5 mm | `CostasLink-FMC/tools/pin_distance.py` | generic | gate: found bypasses 15 to 20 mm off |
-| vias in pads, mask dams | A via hole within 0.15 mm of an SMD pad, same net included. FMC's `tools/mask_dams.py`: a 0.10 mm dam between nets' pads | `GPiBridge/tools/via_in_pad.py` | generic | gate: found about 10 |
+| vias in pads, mask dams | A via hole within 0.15 mm of an SMD pad, same net included. FMC's `tools/mask_dams.py`: a 0.10 mm dam between nets' pads. DroneChirp-ECP5's tool of the same name reads the plots and also asks 0.09 mm from an opening to other copper | `GPiBridge/tools/via_in_pad.py` | generic | gate: found about 10 |
 
 ## Pin, polarity and connector audits
 
