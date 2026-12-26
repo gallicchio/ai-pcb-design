@@ -234,13 +234,14 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 ## Whole-chain S-parameter cascade
 
 - **A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation.**
-  BenchRF's chain of 82 windows held one jack each and gave 48 dB between the worst two routes at 6 GHz. Two edge-launch SMA jacks
-  14 mm apart, solved together and driven at one coax: -47 dB out of the other's coax at 6 GHz, -60 dB at 3 GHz, -70 dB at 1 GHz,
-  whatever is routed (two apart, 28 mm, with the jack between them in the window: 8 to 12 dB less): 20 dB above what the chain gave for a middling pair of routes, and it halves the setting to which a link through
-  attenuators between two neighbouring ports is good. Twelve what-if ground vias between the two jacks moved it by 0.3 dB in the mean
-  (two such solves differ by up to 2 dB at one frequency, 60 dB down: say so), so it goes through the air above the board and no copper cures it:
-  spacing or a wall does. Add it to the chain as amplitudes in the
-  worst phase, and call that row an upper bound. (BenchRF, 2026-12-24)
+  BenchRF's chain of 82 windows held one jack each and gave 48 dB between the worst two routes at 6 GHz. Two edge-launch SMA jacks 14 mm apart,
+  solved together and driven at one coax, gave -47 dB out of the other's coax at 6 GHz, -60 dB at 3 GHz and -70 dB at 1 GHz, whatever is routed. Add it to the
+  chain as amplitudes in the worst phase, and call that row an upper bound. Two such solves differ by up to 2 dB at one frequency, 60 dB down: say so. (BenchRF, 2026-12-24, simulated)
+- **Find a leak's way with barriers in the model before you name its cure.** Block all the air above the board half way between the two parts, then all the air round it, then
+  cut the board through as well; each run says what the rest carries. On BenchRF twelve what-if ground vias had changed nothing, and the agent wrote "it goes through the air, no
+  copper cures it". A day later the barriers showed the reverse at 6 GHz: with all the air blocked the leak fell by 2 dB only, because a 3.3 V plane carried it
+  ([the plane's rule](../rf/lines-launches-and-layout.md#ground-supplies-and-isolation)). At 1 GHz it was the air (16 dB less). So ask at each frequency, and at each pair:
+  between two jacks on the board's other edge it was the air at 6 GHz too. One failed cure rules out that cure, not the path. (BenchRF, 2026-12-25, simulated)
 - **A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11.** A solve fed from
   the coax gives S11 and S21; for a reciprocal, nearly lossless 2-port, S22 = −S11*·S21/S21*. Taking S22 = S11 put
   the coax plane's phase on the line's side, and the launch's reflection met the LNA's at the wrong angle: 1.85 dB of

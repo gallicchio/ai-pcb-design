@@ -17,7 +17,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
-- Two jacks side by side couple through the air (-47 dB at 6 GHz at 14 mm), and a cascade of windows with one jack each does not show it: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
+- Two jacks side by side couple whatever is routed (-47 dB at 6 GHz at 14 mm), and a cascade of windows with one jack each does not show it; find the way it goes with barriers in the model: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
 - An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF connector: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#connectors-and-parts-worth-knowing)
 - A control whose idle must be safe rests where an absent host leaves it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
 - And every RF net's length against the shortest path through its pads: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#net-length-and-detour-checks)
@@ -45,7 +45,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 15 | 11 KB (~3k tokens) | 2026-12-25 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 70 | 44 KB (~11k tokens) | 2026-12-25 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 45 KB (~11k tokens) | 2026-12-25 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 73 | 41 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -90,7 +90,7 @@ the evidence and how to check it.
 - Draw the quarter wave that leaves a microstrip T longer than a quarter wave: electrically it begins outside the crossing line's middle
 - Sanity-check line-loss figures: FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer stripline is about 0.12 dB/cm; a via is about 0.02 dB
 
-**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (16 rules, newest 2026-12-24)
+**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (17 rules, newest 2026-12-25)
 
 - Give low-level RF lines a clearance class of their own
 - Ground, not a supply plane, under every RF chain
@@ -108,6 +108,7 @@ the evidence and how to check it.
 - Fence only the microwave lines
 - In a bus of switched RF lines, order the tracks by which two can be on at once, and count their vias too
 - Ground vias between two parallel lines are worth 7 dB, not a total cure
+- No supply plane runs from one RF launch to the next: make that layer ground along the edge
 
 **[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (16 rules, newest 2026-12-25)
 

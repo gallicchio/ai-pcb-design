@@ -154,6 +154,13 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 - **Ground vias between two parallel lines are worth 7 dB, not a total cure:** 3 of them over the length against 24 took the far-end coupling
   of 35 mm from -19 to -26 dB at 6 GHz (0.32 mm lines, 1.3 mm pitch, 0.21 mm over their plane). (BenchRF, 2026-12-23; solved, not measured)
 
+- **No supply plane runs from one RF launch to the next: make that layer ground along the edge.** Where the inner layers are open under each launch, a supply plane between
+  them runs from opening to opening and carries the signal across, and ground vias pass it in their clearance holes, so a fence does not stop it. BenchRF's 3.3 V plane on In3 gave
+  -47 dB at 6 GHz between two SMA jacks 14 mm apart; with that layer as ground for 6.5 mm in from the edge it is -56 dB, 1 to 2 dB better at 1 and 3 GHz, and the launch's own match and loss
+  stayed. No track, via or part moved: two pours. What is left is the air: a strip of sheet metal on a jack's leg, 3.5 mm high and 8 mm long, takes another 4 to 6 dB (simulated, neither is
+  measured). To check by eye: show each supply layer alone and look for one fill that touches two launches' openings. (BenchRF, 2026-12-25; the edge jacks of CostasLink-FMC, DroneChirp-TXR and
+  DroneChirp-ECP5 were looked at the same day and share no such plane)
+
 ## RF connector launches
 
 - **Every jack gets launch voids in every plane under its pads, receive inputs included.** The GNSS SMA was -9.0 dB at

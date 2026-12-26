@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 94 | 37 KB (~9k tokens) | 2026-12-25 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 68 | 33 KB (~8k tokens) | 2026-12-25 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 69 | 34 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -213,9 +213,10 @@ the evidence and how to check it.
 - Print the largest step between neighbouring cells, and look where a line's edge is
 - Print every copper edge that has no mesh line of its own
 
-**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (10 rules, newest 2026-12-24)
+**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (11 rules, newest 2026-12-25)
 
 - A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation
+- Find a leak's way with barriers in the model before you name its cure
 - A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
 - Clip the solved region out of the extraction
 - De-embed a vendor amplifier file's test-board shunts when the board has its own
