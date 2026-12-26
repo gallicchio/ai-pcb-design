@@ -174,6 +174,12 @@
     fab) in place of being doubted. **A maker's land that a normal fab cannot make is probably misread.**
   - Test the reading: add up the drawing's other numbers, and lay the part's own terminals on the pads.
   - Look at the drawing as a picture. Text pulled from the PDF gives the number without its arrows.
+- **A land drawing's X and Y belong to its drawing, not to your footprint: turn the pad sizes with the centres.** The Si549's sheet draws the
+  package upright and its land lying on its side. A footprint drawn upright took the centres turned and the sizes not, so the two pads at the ends
+  covered 59 % of their terminals; a second board copied it. Found by a reader before either was ordered. (ECP5-white-rabbit and CostasLink-FMC, 2026-12-26)
+  - Numbers, centres and pitch were all right, so a check of pin numbers or pad centres passes. Compare each pad's width and height with the terminal's.
+  - **A part that JLCPCB does not list has no land to compare with, and a check that needs one skips it in silence.** Make that an error, and lay the
+    terminals of the maker's outline drawing on the pads instead (`tools/check_lands.py`, `TERMINALS`; it fails the old footprint).
 - **A check that prints a miss and passes is no check.** The same board's `footprint_check.py` had printed "worst pad-centre miss
   0.222 mm" against JLCPCB's drawing in every release. Now over 0.15 mm fails, unless one line says why, with the largest miss it answers for.
   Eleven pairs have a line (longer toes on SOT-23, a tab spaced differently); the true fault was the twelfth.

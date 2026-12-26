@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 61 | 36 KB (~9k tokens) | 2026-12-26 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 62 | 37 KB (~9k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -57,11 +57,12 @@ the evidence and how to check it.
 - JLCPCB stocks hinged-lid microSD sockets
 - A JLCPCB listing's minimum order
 
-**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (16 rules, newest 2026-12-25)
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (17 rules, newest 2026-12-26)
 
 - Every code is checked against its description
 - The part must fit the copper
 - In a land drawing, ask of every number whether it goes to a pad's centre or to its edge
+- A land drawing's X and Y belong to its drawing, not to your footprint: turn the pad sizes with the centres
 - A check that prints a miss and passes is no check
 - Ratings: Read voltage, current and power off the code's own description: - a 50 mA chip inductor was drawn where a 600 mA power inductor wa
 - The part is its attributes, not its value field
