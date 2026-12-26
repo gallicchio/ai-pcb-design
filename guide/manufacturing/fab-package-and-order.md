@@ -259,7 +259,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   before the check: on EGGdyCurrents 377 holes went from 0.25 to 0.3 mm with no via moved and nothing but the ring to accept.
   The router's via is not the only place: Raspberry Pi's RP2350 footprint and regulator layout bring 0.25 mm holes of their own (17 there), and one is enough to pay the whole fee.
   Set the board's least hole (`min_through_hole_diameter`) to 0.3 mm, so that DRC stops the next one. (EGGdyCurrents, 2026-12-25; tried with one via and one pad put back to 0.25: both caught)
-  Then look at the paste: holes that stood between the stencil's windows under an exposed pad now reach under them, eight of them on Hertz to Heart's LP5036, and DRC says nothing. Narrow the windows or move the holes.
+  Then look at the paste: holes that stood between the stencil's windows under an exposed pad now reach under them, eight of them on Hertz to Heart's LP5036, and DRC says nothing. Put the windows between the holes, but not under a PowerPAD TSSOP: it stands off the board, and TI prints over its vias. (EGGdyCurrents, 2026-12-26)
 - **Look up the moisture level before paying for baking.** The RP2350's QFN-60 and the LP5036 are level 1 by their data sheets, which needs none; the notes had said
   Yes "for the QFNs". (HertzToHeart, 2026-12-24)
 - **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the

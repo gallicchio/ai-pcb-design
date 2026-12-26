@@ -110,7 +110,7 @@ the evidence and how to check it.
 - Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
 - Through-hole parts: have JLCPCB fit them
 
-**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-25)
+**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-26)
 
 - BOM: One line per LCSC code
 - Annotated BOM: Price per item and for N boards, stock with the time of the query, Basic/Extended/consigned, and a note for anything to look at (GPSDO P23)
