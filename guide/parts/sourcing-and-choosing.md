@@ -11,7 +11,8 @@
   - Global Sourcing: 1-3 business days of review, then 9-20 business days (another of its pages says 9-15 days); no freight; no cancelling or return once paid; leftovers stay there. $20 a kind for inspection of
     connectors, switches and fuses, 3-30 % duty on some kinds (filters, relays, cables). The mark-up shows only in the account.
   - Consigning: 2 % handling, at least $10 a parcel; duty and 13 % tax as a deposit until the parts are used; your freight and your risk on the way; parts are not tested; taking leftovers back costs 30 %, at least $30.
-  - So consign what is made to order, what you already own, or a parcel of many dear parts. One person reports that Digi-Key does not ship to JLCPCB (EEVblog, 2026-06-30): ask Digi-Key before counting on it.
+  - So consign what is made to order, what you already own, or a parcel of many dear parts. Digi-Key does ship straight to JLCPCB: a student of Jason's did it, "a pain, but worked" (Jason,
+    2026-12-26). A forum post that says it does not (EEVblog, 2026-06-30) is wrong at least for that order.
     (JLCPCB's help pages of September and December 2026, read 2026-12-26; BenchPower)
 - **Before buying a chip to send in, look up its export number and ask JLCPCB whether it takes it.** Its terms for sent-in parts, item 4, say that "materials
   from ECCN catalogue ... will not be processed and will be returned to customers or discarded by default". LCSC's page gives a part's ECCN; the
