@@ -58,6 +58,10 @@
     from a cache that was good for 24 hours, still said "THIN STOCK: none", with no time beside it. Another board's agent noticed. 62 codes
     take 15 s, four at a time (`fresh()` in BenchRF's `tools/jlc_api.py`). (BenchRF, 2026-12-24)
   - Ask again for every code, not only the thin ones: an INA226 stood at 804 free in the cache and at 39 when asked. (DroneSAR-D, 2026-12-25)
+    Two days after a release that found 210 free, 3 were left, and none of the same chip on the other reel. (BenchPower, 2026-12-26)
+  - **When a TI chip runs out, look for its other order codes before another chip:** the small reel (`T`) and the large one (`R`) have separate codes and stocks, and the
+    automotive grade (`-Q1`) is often the same chip on the same pads. INA226AIDGST and AIDGSR had 3 and 0 free, INA226AQDGSRQ1 2,375 at seven times the price. Compare the two
+    data sheets' text line by line, and ask for JLCPCB's drawing of the new code too: it can be turned another way. (BenchPower, 2026-12-26)
 * **A line can run out AFTER the order is placed.** GPiBridge's L1 (Abracon AOTA 3.3 µH,
   C42411119): 347 on JLCPCB's shelf when the release was costed (2026-10-08), the order placed
   2026-10-06 with "stock >= the order" passing, and on 2026-10-18 an email: "Due to insufficient
