@@ -212,6 +212,8 @@
   - **Run it again after a new layout, too.** An emulator that takes each wire's capacitance from the board file changes with the copper. Hertz to Heart's redraw made SCL 8 mm longer than SDA, and with
     the same program and the same circuit every I2C stop read as a start with no hold time. The fault was the emulator's: it moved both wires at one instant, where the RP2350 holds SDA for
     `IC_SDA_HOLD` (300 ns from the Pico SDK) after every fall of SCL, stops and repeated starts included. When two events share an instant, ask what the chip puts between them. (2026-12-25; EGGdy Currents had met it a day before)
+    Let the model of the target check that time in every test, against its data sheet, also while it is not the one spoken to (Happy B-Field Day). A TMAG5273 at 1 MHz wants 120 ns and gets 127 from the SDK.
+    Then put the fault back at each place that ends a transfer: one after an unanswered address went unseen, because the tests that lose a chip excuse every finding with "I2C" in its name. (EGGdy Currents, 2026-12-25, emulated)
   - **The host tests need no second version.** DroneChirp-TXR's files run unchanged on its STM32 program: the chip models meet the emulated
     pins at the netlist's nets, the processor's cycles make the time, and a function that a test calls is called inside the
     emulated processor. The few checks that only the PC's clock can meet stand in a list with their reasons. (2026-12-24, `firmware/emu/emu.c`)
