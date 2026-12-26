@@ -190,7 +190,8 @@
   the narrowest strip of mask between two openings was 0.12 mm, which is good, and a check of that alone would have passed. The distance from each opening to the nearest
   copper of another net was 0.025 mm at 296 ball openings of a 0.8 mm pitch grid, to the ground pour, where the fabricator asks 0.09 mm: the footprint opened the mask 0.075 mm round
   each land and the pour had filled in between the balls. KiCad's DRC says nothing about it. Measure on the plotted layers, since that is where the pour is.
-  An opening equal to the land leaves 0.10 mm and changes no copper. The rule itself is in
+  An opening equal to the land leaves 0.10 mm and changes no copper. The margin alone does not tell: a 256-ball part with the same margin, 0.32 mm lands and no pour
+  on that face measured 0.115 mm, and the fabricator's X-ray pictures of its first revision show no bridge (ECP5-2ADC-2DAC). The rule itself is in
   [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits).
   (DroneChirp-ECP5, `tools/mask_dams.py`, proved with four planted faults, 2026-12-26; found before any order)
 
