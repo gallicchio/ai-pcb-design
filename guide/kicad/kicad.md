@@ -310,6 +310,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   2026-12-23). Tell the autorouter too: give it the winding's copper as an obstacle, links and leads included, or it
   shorts a track into them and DRC stays silent. And check the winding against itself, each turn against the next and
   each spiral against its own via (EGGdy Currents, 2026-12-23: `gen/stator.py`, `gen/routes.py`).
+  **Measure "away from its ends" along the winding, not across the board.** Hertz to Heart's check left out 3 mm round each terminal, where the next turn
+  passes too: a planted via that joined two turns there went unnoticed. It now lets only the first and last 10 mm of the line touch anything, the
+  coil's own vias included, and names the place. Plant a short beside a terminal to try yours. (After a note from Happy B-Field Day, 2026-12-26.)
 - **Run KiCad's own rule check on the parts alone, before any track.** Footprints from KiCad's library bring thermal vias
   that go through the board, and on a board with parts on both sides they can land on a pad of the part underneath.
   A courtyard check on each side alone cannot see it. (RabbitEars, 2026-12-23.)
