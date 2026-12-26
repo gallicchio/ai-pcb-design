@@ -137,7 +137,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   that reaches in between the two. Past the line where its current is read, half its resistor stood on that pour: a load that is not on the board, 14 ohm to ground, and an amplifier's
   output corner lost 7 dB instead of 2. Every S-parameter was below 1, so passivity did not show it. The test that did: drive one port, add up what the others take, and look at 0.5 GHz, where
   a window without a resistor gives back everything. A share missing that is the same at every frequency is a resistor of the model's own; its ratio to a port's share gives its ohms. Then a
-  check without a solve: no copper on the line where a port's current is read. (a private radar receiver board, 2026-12-25)
+  check without a solve: no copper on the line where a port's current is read, and none of a third net within a cell of its sides. Pour keeps its clearance from the pads' corners, so between two pads it may stand
+  level with their edge; the mesh rounded the port 0.04 mm outward on to it, a leak of 80 ohm from the resistor's middle. Draw a port narrower than its pads. (a private radar receiver board, 2026-12-25)
 - **Let the script find every node of the mesh that two nets share, and stop.** Copper of two nets becomes one when the gap is under half a cell: with
   0.35 mm cells away from the parts, a third net's via joined 12 V to ground and nothing in the result said so. The check takes a second
   (BenchPower `Window.meets()`, 2026-12-23).
