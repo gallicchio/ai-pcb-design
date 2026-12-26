@@ -193,7 +193,8 @@
   fabricator's 0.09 mm: on ECP5-white-rabbit, with the same footprint, DRC then named 47 of 175 places, so it is a first line and not the measurement. Measure on the plotted layers, since that is where the pour is.
   An opening equal to the land leaves 0.10 mm and changes no copper. The margin alone does not tell: a 256-ball part with the same margin, 0.32 mm lands and no pour
   on that face measured 0.115 mm, and the fabricator's X-ray pictures of its first revision show no bridge (ECP5-2ADC-2DAC); the same
-  footprint with tracks laid closer to its lands measured 0.062 mm, 137 places under the limit, in a release that had passed DRC (DroneSAR-D, 2026-12-26). The rule itself is in
+  footprint with tracks laid closer to its lands measured 0.062 mm, 137 places under the limit, in a release that had passed DRC (DroneSAR-D, 2026-12-26).
+  A via in the pad of a fine-pitch part is a second way there: its 0.4 mm pad reached past the pin's own land, 0.081 mm from the next pin's opening, found only after the order (RabbitEars, 2026-12-26). The rule itself is in
   [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits).
   (DroneChirp-ECP5, `tools/mask_dams.py`, proved with four planted faults, 2026-12-26; found before any order)
 
