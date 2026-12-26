@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 40 | 22 KB (~6k tokens) | 2026-12-25 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 38 | 33 KB (~8k tokens) | 2026-12-24 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 38 | 33 KB (~8k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -135,7 +135,7 @@ the evidence and how to check it.
 - Every connector gets a test before the order, not a line saying "later gateware"
 - A test runs where its part is in specification, and the plan names the supply it runs from
 
-**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (7 rules, newest 2026-12-24)
+**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (7 rules, newest 2026-12-26)
 
 - Bring the board up on a PC before it has power
 - The first bugs a board finds are in the code no simulator runs

@@ -9,7 +9,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 |---|---|---|---|---|---|
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 33 | 21 KB | 2026-12-24 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 21 | 11 KB | 2026-12-25 |
-| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 78 | 55 KB | 2026-12-25 |
+| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 78 | 55 KB | 2026-12-26 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 79 | 47 KB | 2026-12-26 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 56 | 27 KB | 2026-12-25 |
 | [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 4 | 158 | 94 KB | 2026-12-26 |

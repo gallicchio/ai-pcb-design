@@ -27,6 +27,7 @@ has nothing to lay, and it printed a "?" and passed. Such a part, the Si549, sto
 - The frame is the footprint's: from above, x to the right, y down, mm, centre and size. If the outline is drawn the other way up, turn the whole table, centres and sizes together.
 - **A ball grid:** many outline drawings show the balls from below. Look where the body view beside it has ball A1's corner, and turn the rows or the columns over, not both. Enter
   a ball as the square inside it, 0.7 x its diameter: its full box covers only 79 % of a round pad of the same size, and a right footprint fails (BenchPower, TI's YFP0012, 2026-12-26).
+- **A footprint for two sizes of part** (an 0805 or a 1206 LED) takes both parts' contacts in one row, each number twice (HertzToHeart).
 - `"pin"` as a sixth entry is a pin that goes through a hole; its corners must lie inside the drill, before plating.
 - **A contact is asked on the face where the part stands; `"B"` as a sixth entry asks for the other face.** Give an edge-launch jack's lower legs and a card edge's far contacts that way.
   Until 2026-12-26 11:25 copper on either face would do, and a jack without its lower pads passed (found by BenchRF with a planted fault): take the newer copy.
