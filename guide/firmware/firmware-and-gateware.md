@@ -209,6 +209,9 @@
   Hertz to Heart's passed 5177 checks of its logic and then showed five faults in a day (2026-12-24). Run the new tests on the old program as well:
   a test that passes there does not test the fix. EGGdy Currents' passed 4177 host checks and then showed three faults in its first hours, with the coils, the
   bridge pulse by pulse and the magnets modelled too: a sensor read while it wrote, a current 7 mA low, a "done" that never came (2026-12-24, `firmware/emu/`).
+  - **Run it again after a new layout, too.** An emulator that takes each wire's capacitance from the board file changes with the copper. Hertz to Heart's redraw made SCL 8 mm longer than SDA, and with
+    the same program and the same circuit every I2C stop read as a start with no hold time. The fault was the emulator's: it moved both wires at one instant, where the RP2350 holds SDA for
+    `IC_SDA_HOLD` (300 ns from the Pico SDK) after every fall of SCL, stops and repeated starts included. When two events share an instant, ask what the chip puts between them. (2026-12-25; EGGdy Currents had met it a day before)
   - **The host tests need no second version.** DroneChirp-TXR's files run unchanged on its STM32 program: the chip models meet the emulated
     pins at the netlist's nets, the processor's cycles make the time, and a function that a test calls is called inside the
     emulated processor. The few checks that only the PC's clock can meet stand in a list with their reasons. (2026-12-24, `firmware/emu/emu.c`)

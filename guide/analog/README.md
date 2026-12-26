@@ -24,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [accurate-analog.md](accurate-analog.md) | Accurate analog | 21 | 10 KB (~3k tokens) | 2026-12-24 |
+| [accurate-analog.md](accurate-analog.md) | Accurate analog | 21 | 11 KB (~3k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -33,7 +33,7 @@ the evidence and how to check it.
 
 ### [Accurate analog](accurate-analog.md)
 
-**[Accurate analog signals](accurate-analog.md#accurate-analog-signals)** (9 rules, newest 2026-12-24)
+**[Accurate analog signals](accurate-analog.md#accurate-analog-signals)** (9 rules, newest 2026-12-25)
 
 - ADC inputs and DAC outputs
 - references and the thresholds set from them
@@ -43,7 +43,7 @@ the evidence and how to check it.
 - Ground, not a supply plane, under every accurate analog signal
 - Every amplifier in a converter's path must slew its full swing across the band it is sold for
 - Set a converter driver's gain by the source's rails, not by its full-scale signal
-- The rest, from elsewhere in this guide
+- Where a finger rests on a sensor, keep the amplifier a finger's width away
 
 **[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (5 rules, newest 2026-12-23)
 

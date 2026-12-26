@@ -23,6 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Give a family of boards one letter each, and name a tile by its letter and a number, in lower case: [working/with-the-owner.md](../working/with-the-owner.md#naming-boards-and-tiles)
 - Rate each idea by the hours a person must spend at the bench to make it work: [planning/before-the-schematic.md](../planning/before-the-schematic.md#writing-a-plan)
 - Put the bench on the model before quoting a number in a handbook: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#model-the-bench-and-every-setting)
+- Where a finger rests on a sensor, keep the amplifier a finger's width away: [analog/accurate-analog.md](../analog/accurate-analog.md#accurate-analog-signals)
 
 <!-- index:begin -->
 ## Files in this topic

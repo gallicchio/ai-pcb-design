@@ -35,7 +35,10 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   keeps the worst pin at 1.90 V with no clamp, and cost 0.14 dB of noise, because the converter's own noise lay 20 dB under the source's.
   Compute the pin's extremes with the common mode's tolerance and the filter's largest gain at any frequency the source can make.
   Computed, not measured. (DroneSAR-D `sim/digitizer_frontend.py`, 2026-12-24)
-- **The rest, from elsewhere in this guide:**
+- **Where a finger rests on a sensor, keep the amplifier a finger's width away.** Hertz to Heart reads the pulse by light, and the capacitor into its amplifier stood 5.8 mm from the
+  middle of the sensor, with +5 V under the same fingertip. Skin of anything under 67 megohms from 5 V onto a node that hangs on 330k, times a gain of 101, puts the output on
+  the rail: 50 nA are enough. A second fresh reader saw it; the schematic, DRC and two reviews had not, for each looks at one part at a time. Every pad of the amplifier now stands 12 mm or
+  more from the finger's middle, and the placement script stops if one comes nearer. Solder mask is not a cure to count on: the pads are bare. (2026-12-25, computed, not measured)
   - the analog rails as planes or patches, measured in milliohms, not traces (`guide/routing/`, ECP5 P30);
   - analog apart from digital and switch nodes; aggressors and victims: distance first, then a can (`guide/placement/`);
   - the critical analog lines routed second, right after the ground pour, short, with ground on both sides (the layout order in `guide/routing/`);

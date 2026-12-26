@@ -242,6 +242,10 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - **Bare panel:** a second line, also called "Panel", $132.33 for nine designs; no formula is published. If it goes by the designs beyond the first, $16.54 each.
   - **What counts:** "if the traces/silkscreen/ solder mask in your PCB is different, as long as it can be separated" (their page "different design in your PCB files").
     So copies of one board, and what makes each its own is added by hand afterwards.
+  - **Make the build prove that the copies are copies.** Part numbers in the silkscreen are enough to make eight equal boards eight designs, and so is one track that a router
+    laid differently: route one and copy it, print no designators, and compare copper, mask, silkscreen and holes of every copy with the first (leave out the mouse bites: each copy has
+    its own neighbours). `tools/board_check.py` in Hertz to Heart does; a via moved by 0.02 mm and one changed letter were both caught. What differs in the parts alone (a zener's
+    value, places left empty) stays in the BOM; whether JLCPCB's assembly calls that one design is not known yet, so say it in the Assembly remark. (2026-12-25)
   - **Decide the number of designs before the art,** and have the cost script print the total for fewer: `cost_md()` in Hertz to Heart's `mfg/make_release.py`.
   - **Count the parts on the side that has fewer.** Four LEDs were all that stood on the top of a board with two designs, and they made it a two-sided
     assembly: set-up, "Panel" and stencil all double, about $62 before duty. Solder such a handful at home, or move it. (EGGdyCurrents, 2026-12-24)
@@ -252,6 +256,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   before the check: on EGGdyCurrents 377 holes went from 0.25 to 0.3 mm with no via moved and nothing but the ring to accept.
   The router's via is not the only place: Raspberry Pi's RP2350 footprint and regulator layout bring 0.25 mm holes of their own (17 there), and one is enough to pay the whole fee.
   Set the board's least hole (`min_through_hole_diameter`) to 0.3 mm, so that DRC stops the next one. (EGGdyCurrents, 2026-12-25; tried with one via and one pad put back to 0.25: both caught)
+  Then look at the paste: holes that stood between the stencil's windows under an exposed pad now reach under them, eight of them on Hertz to Heart's LP5036, and DRC says nothing. Narrow the windows or move the holes.
 - **Look up the moisture level before paying for baking.** The RP2350's QFN-60 and the LP5036 are level 1 by their data sheets, which needs none; the notes had said
   Yes "for the QFNs". (HertzToHeart, 2026-12-24)
 - **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the
