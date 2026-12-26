@@ -280,6 +280,13 @@
   and the longest bench run 43 minutes; the first run over a night found it. Now the count turns over at the last whole code below 2^40, the program counts on past
   it, and four of the simulator's links begin 30 to 150 ms before it (the old counter fails the three that were tried with it, one with the bench's own message). A double that holds hours in seconds
   has no picoseconds left either: subtract whole periods as integers first. (RabbitEars, measured, simulated and mended 2026-12-25)
+
+- **Close a tracking loop on the board, never over a network.** One lost packet silences ssh for 200 ms, the shortest time after which Linux sends it again. RabbitEars' PC steered its receivers that way:
+  two free crystal oscillators ran apart by 11 ns rms in 200 ms, a third of the code's chip, and a night lost 18 links, each after a pause of 226 to 261 ms. To find such a
+  cause, log how long each loop was left alone and hold the losses against it; then make the pause on purpose and count. The loop now runs in the small program on the
+  board, every 4 ms, and the simulator has a case in which the PC says nothing for 0.3 s. (RabbitEars, measured and mended 2026-12-26)
+- **A measurement of a transceiver's state can move that state.** Switching a GTH or GTP receiver to its own loopback and back lets the clock recovery stop at another place within a
+  bit: the flight time over a cable moved by up to 4 ps from start to start. Ask once after each reset and remember the answer. (RabbitEars, measured 2026-12-26)
 - **"It runs" is no proof that the last command was taken.** A tool loaded a new date into a running code generator, read the status bit "running", and said
   done; the bit was the old load's. Ask for the state that only success gives (running and nothing waiting), and let "off" clear the state. The test's stand-in had
   ignored the earlier load, so it could not show it. (ECP5-white-rabbit `wrfull.py irig out`, 2026-12-24)
