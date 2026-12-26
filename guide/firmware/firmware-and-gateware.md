@@ -124,6 +124,19 @@
   but has no driver", as warnings among the rest, and the bitstream would have had two dead LEDs. Give the module a
   port, and read a first synthesis for "implicitly declared" and "no driver" before the first simulation is believed.
   (DroneSAR, 2026-12-24)
+  A second board had the same fault in a released bitstream: every pulse in its log would have carried the time 0. Do not
+  leave this to a reader: let the build script stop on "implicitly declared", "has no driver" and "conflicting drivers".
+  (a private radar receiver board, found while its gateware was ported to a board on the bench, 2026-12-25)
+- **Give a memory card the rest of its block before you ask it anything.** In SPI mode a card that your own restart caught in
+  the middle of a write takes the next bytes for data, the reset command among them; caught in a read, it goes on sending.
+  The usual 74 clocks do not end that, so the first start after such a restart finds "no card". Begin with chip select low,
+  600 bytes of FF, and a wait of up to 0.6 s until the card is not busy. One start of five failed without it, none of 20
+  with it. Try the driver again every minute as well, and keep what it could not write: one failed write had ended the log for
+  good. (a private radar receiver board, 128 GB card on an ECP5-2ADC-2DAC, 2026-12-25)
+- **Run the finished gateware and firmware on another board before yours exists.** Most FPGA boards in a family share
+  the FPGA, the memory, the USB and the Ethernet chip. Replace only the converters' pins, by a script that edits the real
+  sources and stops when a line it expects has changed, put a signal generator and a judge inside the FPGA, and leave the rest
+  as released. Within an hour it showed two faults that twenty simulated scenarios had passed. (the same board, 2026-12-25)
 - **A task with arguments that several `always` blocks call on the same edge must be `task automatic`.** A plain task
   has one copy of its arguments. Three monitors calling `hit(1)`, `hit(2)` and `hit(3)` at one clock edge all ran with
   the same argument: counts of 3, 0, 0 where 1, 1, 1 were due, with no warning, and with no delay inside the task. A
