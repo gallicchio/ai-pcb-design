@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 80 | 41 KB (~10k tokens) | 2026-12-25 |
+| [placement.md](placement.md) | Placement | 80 | 42 KB (~10k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -49,13 +49,13 @@ the evidence and how to check it.
 - When two rows of pins meet in opposite order, every line changes layer once: find the side where they meet in the same order before choosing the floorplan
 - The tallest part that cannot go on the back sets the height: list what cannot go where before drawing
 
-**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-24)
+**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-25)
 
 - Decoupling at the pins: straight to a ground via, on the back if that is closer (ECP5 P9, Icepi P28)
 - Place an amplifier's feedback, gain and shunt resistors at its pins, by hand, and check the pair order first
 - A shunt-at-pin rule on an ADC's inputs walls its neighbours
 - Check a placement change on a board built from it
-- Judge decoupling by copper path, not distance
+- Judge decoupling by copper path, not distance, and again after every new routing
 - Measure how far every passive stands from the pin it serves, on every build, and gate on it
 - The critical cell by hand, the same for each channel
 - A differential drive network is a cell laid by hand, both polarities mirror images, and its pin nodes are measured

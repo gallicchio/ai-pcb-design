@@ -76,7 +76,11 @@
   - Four decoupling-cap moves were checked on an older pairs board with the caps carried over. That board lacked the
     ground ties and fan-out vias the generator lays at the new spots, and the real plan test refused 36 rows.
   - Build the new placement's pairs stage first, and check every planned row on that board.
-- **Judge decoupling by copper path, not distance** (same board). (DroneChirp-TXR RC3, 2026-12-15)
+- **Judge decoupling by copper path, not distance, and again after every new routing** (same board). (DroneChirp-TXR RC3, 2026-12-15)
+  Hertz to Heart's converter and its 10 uF kept their places, 2.5 mm apart; routed again, 19 mm of track and three vias lay between them, because a light's line had taken
+  the gap first. Placement check, DRC and 15 board checks passed; a fresh reader measured it. Lay that one track by hand before the router starts, and let the build measure
+  the rest: `along_copper()` in its `tools/board_check.py` takes pairs of a supply pin and a capacitor, each with the most mm allowed. Tracks count as joined when their copper overlaps,
+  not only when they share an end point. (2026-12-25)
   - A cap 2.2 mm from its regulator's OUT pin was joined through 14-84 mm of copper. Local routes and fan-out vias laid
     before the main stage had walled the pin.
   - Another cap sat 13 mm away: a board grow moved it and not its partner, and no check fired.
