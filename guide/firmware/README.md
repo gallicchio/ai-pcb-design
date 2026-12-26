@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 76 | 45 KB (~11k tokens) | 2026-12-25 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 25 KB (~6k tokens) | 2026-12-25 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
-| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-25 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 17 | 9 KB (~2k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -203,7 +203,7 @@ the evidence and how to check it.
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 
-**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (15 rules, newest 2026-12-25)
+**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (17 rules, newest 2026-12-25)
 
 - An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
@@ -212,6 +212,8 @@ the evidence and how to check it.
 - The boot ROM runs none of your safety code
 - A failed write to something live needs an answer of its own
 - The Pico SDK's UART console blocks the loop, and its USB names are cut at 20 characters
+- Call `tud_task()` before every bus transfer that can run into a timeout, not once a round of the main loop
+- An RP2350's I2C block believes only its own pins
 - Emulating an RP2350 through a watchdog reset into BOOTSEL
 - Several RP2350s on one BOOT line need a diode each, and RUN a pull-up of its own
 - The Pico SDK does not wait for the STOP after an I2C address that nobody answers
