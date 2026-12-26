@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 76 | 45 KB (~11k tokens) | 2026-12-25 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 26 KB (~6k tokens) | 2026-12-25 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
-| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 18 | 9 KB (~2k tokens) | 2026-12-25 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 18 | 10 KB (~2k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
