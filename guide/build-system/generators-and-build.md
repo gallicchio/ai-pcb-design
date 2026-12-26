@@ -67,6 +67,9 @@ Boards here are generated: Python writes the KiCad files and one command rebuild
   - Check a planned-only board one way, its items inside the routed board, box by box (DroneChirp-TXR
     tools/rc3/plan_in.py). A two-way diff lists every routed net.
   - Prove kept copper on the finished boards, and send every box that changed to the EM owner.
+- **With git worktrees, what git ignores goes stale in the main checkout.** The builds ran in a second worktree and only the commits were merged, so the main checkout kept a draft order a day old, from before
+  two switches were added, with the right file names, in the folder that the shared parts list points at. Nothing reports it: `git status` is clean in both. Let the release copy its package to the one place the
+  documents name, or write the commit into the package and have the reader compare it. (a private radar receiver board, 2026-12-26)
 - **When agents build from their own copies of the generator, rebuild the release board from the repo itself before
   calling it reproducible.** On DroneChirp RC3 the release board came from an agent's gen copy. The repo's gen/
   lacked that board's plan data and three hunks that had been ruled but never installed; only a test build from

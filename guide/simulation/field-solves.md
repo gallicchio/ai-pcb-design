@@ -48,6 +48,8 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   the live board file while a build was rewriting it, so its ports came from two different boards; it was thrown away. Later the same
   window, typed in millimetres, pointed at empty copper after the tracks were reordered ("no track crosses edge x0"). Copy the board
   file first, name the copy in the run (`EM_BOARD=`), and compute the window from the net's own via. (BenchRF, 2026-12-23)
+  **Before a result is quoted, compare the copy with the board to be ordered.** One copy was from before the last routing pass: its radio lines were the finished ones, the ground beside them was not.
+  Solved again on the finished copper, one matching capacitor of a power stage changed (0.5 to 0.6 pF). Keep the board file's hash with each result. (a private radar receiver board, 2026-12-25)
 - **A window's edge must not cut a part, a pad or a side arm.** An edge through an edge connector's ground leg made 1.3 dB of loss that is not there; the window drawn wider then cut a splitter's
   second arm and lost 2.5 dB. Whole, the piece loses 0.02 dB. Let a window have corners cut out of it, and list what crosses its edge before the solve: planes, and lines that end in a port. (a private radar receiver board, 2026-12-25)
 - **Give a result its model's fingerprint, never only a name.** A script kept "result.npz if it is there" and showed the fields of the antenna before last. Hash the geometry, the mesh and the ports into the

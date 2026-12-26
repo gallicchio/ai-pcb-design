@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 94 | 37 KB (~9k tokens) | 2026-12-25 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 69 | 34 KB (~8k tokens) | 2026-12-25 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 69 | 34 KB (~9k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
