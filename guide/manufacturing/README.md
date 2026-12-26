@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 25 | 36 KB (~9k tokens) | 2026-12-25 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 47 KB (~12k tokens) | 2026-12-25 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 48 KB (~12k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -77,7 +77,7 @@ the evidence and how to check it.
 
 ### [The JLCPCB package and the order](fab-package-and-order.md)
 
-**[JLCPCB capabilities and limits](fab-package-and-order.md#jlcpcb-capabilities-and-limits)** (2 rules, newest 2026-12-24)
+**[JLCPCB capabilities and limits](fab-package-and-order.md#jlcpcb-capabilities-and-limits)** (2 rules, newest 2026-12-26)
 
 - JLCPCB options that constrain a design
 - Count holes per square metre before the order

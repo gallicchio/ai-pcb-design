@@ -38,6 +38,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     From the board file, before anything is plotted: each pad's shape grown by its own mask margin, and the distance between every
     two neighbours of different nets. DroneSAR-C's narrowest is 0.130 mm, at a 1 x 1 mm switch of 0.35 mm pitch whose pads carry
     0.03 mm; at 0.08 mm its pins stand in one opening, which is the fault the check is proved with (`tools/mask_check.py`, 2026-12-24).
+    **A narrower dam is not made narrower, it is taken away:** JLCPCB "will automatically remove the solder mask dams to form a single gang opening" (its page on solder mask, read 2026-12-26).
+    A ball grid is where it bites. TI's 0.4 mm pitch, 0.23 mm lands and an opening 0.04 mm wider (TI draws up to 0.05) leave 0.090 mm, so all 12 balls of eight chips would have stood in one
+    opening. The same capabilities page asks 0.09 mm from an opening to the next track, and that was 0.068. With 0.015 mm both hold (BenchPower, `tools/plotted.py`, before the order).
   - **Lead time:** a 4-layer board takes 2-5 days, Standard PCBA at least 4 more, and
     parts not in stock 9-15 days of global sourcing. To the US, DHL and FedEx Express
     are for corporate accounts; individuals get UPS Express Saver (DDP, 4-5 business

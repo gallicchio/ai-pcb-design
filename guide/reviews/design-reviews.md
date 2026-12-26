@@ -406,6 +406,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 - **A threshold row is checked at its worst corner, not at its typical value.** A converter's enable divider started it at 5.94 V typical for a 6 V input; with
   the threshold's own tolerance (5 % in the table, 8 % in the text of the same data sheet) the start moved to 6.3 or 6.5 V. The row had passed because it was
   written with the typical figure. Each row for a threshold now has three numbers: typical, latest, and the input it must start from. (ECP5-white-rabbit, 2026-12-24)
+- **A finding may hold two faults: answer each sentence.** A review's finding on eight chips' rotation ended "Also: the solder-mask web between the balls is 0.09 mm". The table of answers dealt with the
+  rotation and called the finding done; the web was under JLCPCB's limit, and stood for two more days in files ready to order. Give every "also" a row of its own. (BenchPower, 2026-12-26)
 - **A review finding about an RF part's placement is a change, not a bench item.** (CostasLink rev A, 2026-10-29)
   - **Rev A:** reviewers flagged the decoupling distances before the order (REVA_CHANGES 35). They were carried as "to confirm", and the bench confirmed them.
 - **Redo a reviewer's sum before using its number: the doubt can be right where the number is wrong.** A reviewer saw
