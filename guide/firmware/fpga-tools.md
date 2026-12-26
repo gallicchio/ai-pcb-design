@@ -80,6 +80,11 @@
   any free ball, with or without `--lpf-allow-unconstrained`. By the seed it pulled down the configuration flash's data line, an Ethernet transmit line or the USB serial
   input, while "every port is on its ball" passed. In the placed JSON compare the `NEXTPNR_BEL` of every `TRELLIS_IO` with the balls of the board file, both ways, and its `DIR` with the pin's.
   (`check()` in ECP5-white-rabbit's `gateware/g5/node.py`; tried on a ten-line design, and it finds the pad in six old placements, 2026-12-24)
+- **Before trusting a test bench moved from Icarus to Verilator, plant a fault that only the bench's own models can notice.** Verilator 5.053 is many times faster and
+  was wrong twice without a word. It takes `always @(a or b)` for combinational logic whatever the body does, so a synthesizer's model never woke at its trigger and
+  counters of timing faults stayed at 0, because nobody asked them; `initial forever @(a or b)` waits in both simulators. And a delay written as a sum with a condition
+  inside `#( )` came out as 19 ns where Icarus made 7.5; the same sum put into a `real` first is right in both. Both looked like faults of the design. (DroneSAR's
+  digitizer, 2026-12-25, simulated)
 - **Name the ECP5 multiplier yourself to get its input registers.** yosys leaves `MULT18X18D`'s own registers unused and puts
   them in the fabric, 1-2 ns of wire away. An explicit instance with `REG_INPUTA_CLK("CLK0")` and `REG_INPUTB_CLK("CLK0")` took a correlator from
   one placement in four at 117.5 MHz to four in four, at the same latency; keep a behavioural model under `ifndef SYNTHESIS` and
@@ -131,6 +136,18 @@
 - **Gateware written for a bring-up should need the least of its host.** `pmodbench` runs from the host board's
   oscillator, its serial channel and its Pmod pins: no PLL, no converter, no memory. It can be used as soon as the
   host passes power, JTAG and a first bitstream, whatever its later stages find. (AMOD and RF-MOD bring-up plan, 2026-11-15)
+- **Run a new board's gateware on an older board with the same FPGA and Ethernet chip before the new one is ordered, and feed one channel past the converters.** A radar
+  digitizer's core ran on ECP5-2ADC-2DAC with a generator in the head's place: receiver 1 heard it through two DACs, two cables and two ADCs, receiver 2 straight. The straight
+  one was compared bit for bit with the Python model, so whatever the other showed besides was the analog path: Q 5.5 ns after I, the same from 0.4 to 3 MHz. The trial's
+  script ran against the simulated board first; on the real one the logic passed at once, and the two mistakes left were in the host's software (a recording that ended
+  at the first silence, and one that began with the last one's packets). (DroneSAR, 2026-12-25, measured)
+- **When a stream loses a packet, read the PC's own port before looking at the board.** `ethtool -S` counts frames with a wrong check sum (`rx_crc_errors_phy` on a Mellanox
+  port), and they vanish without another trace. 1 and 3 packets were lost in two runs of 916,000; the port had counted 1 and 3. The PC's 100 Gbit/s link to the switch had
+  a poor lane, and the board had dropped nothing. Number the packets, and let the board mark a gap that it made itself, so that the two kinds can be told apart. (DroneSAR on
+  ECP5-2ADC-2DAC, 2026-12-25, measured)
+- **Decide at a frame's first byte whether there is room for it, and test with every buffer full.** A receiver looked for a free buffer when the frame was complete; with all
+  four full, the fifth had by then been written over the one being read. And choose a test's addresses so that the IP header's check sum carries, once and twice: with
+  10.0.0.x on both sides it never did, and a planted fault in the carry was not found. (DroneSAR's digitizer, 2026-12-25, simulated)
 - **An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks.** (ECP5-2ADC-2DAC board A, 2026-11-16)
   - **What happened:** the bring-up design promoted nine clock nets to globals (nine DCCA). It loaded over JTAG and
     drove its pins, yet everything clocked by the TCXO was dead: no UART reply, no PLL lock. Every build with eight
