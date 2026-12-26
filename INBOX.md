@@ -81,3 +81,11 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
   the same chip and day: 29 checks). And start a measurement from the code that watches, in RAM: from a real flash BenchRF's loop began three bits late and
   failed good LED pulses. The emulator had passed it at no wait states, and gave the same wrong reading with 8 clocks added to each instruction: rehearse with a slow flash too.
   (HappyBFieldDay, 2026-12-25, `firmware/trial/`; both measured on one chip.) Topic: firmware, or verification.
+
+- **Break a bus on purpose from inside the chip, prove that it is broken, and only then ask whether the firmware mended it.** A recovery that has never met its
+  fault is untested: 4665 light frames on a real chip had not needed ours once. Three faults that an RP2350 can make on its own I2C pins, with no wire added:
+  - a START without a STOP on the wires, while the pins stay the I2C block's: the pads' overrides (`gpio_set_outover` low, `gpio_set_oeover` high), SDA low, SCL low, SDA free, SCL free;
+  - the same for the block alone, no wire moving: SDA's and SCL's function to SIO and back, SDA first both times;
+  - a target that holds SDA: by hand, begin to read a register that is 0 and stop after two clocks.
+  - The proof: three plain transfers that run into their time limit, or SDA read low. Then the firmware's own next transfer must mend it. On an RP2354A 24 breaks of 24
+    were real and 24 were mended, for one failed transfer each. (HappyBFieldDay, 2026-12-25, `firmware/trial/`; measured on one chip.) Topic: firmware (rp2350), or verification.
