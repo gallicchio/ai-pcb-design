@@ -173,6 +173,13 @@
   something. An emulated board that asks at every moment who drives each input found them; 100 k to ground on each (BenchPower, 2026-12-23).
 - **Processes that share a cache file must write it whole or not at all:** to a name of their own, then `os.replace`. Twice in one day a reader met half a file
   and a test failed that had nothing wrong with it (BenchPower, 2026-12-23).
+- **Before two variants of one test run side by side, give each its own build files, and check that the two builds differ.** DroneSAR's driver test runs twice, the second time with the
+  models reading their data sheets the other way. Both compiled to one `cosim.vvp`; run after each other that was right, and from the evening the test script began to run them
+  together either could have simulated the other's build and still said "all ok". Found by reading, before it had been run so. Now each has its own name, and the two files and the two printouts were compared.
+  (DroneSAR, 2026-12-26)
+- **A release is stale when its scripts have changed, not only when its board has.** The folder kept the board file's sha256 and nothing else, so the check said that the release was of this
+  board for a day and a half, while its notes and its Gerber zip lacked the request for tabbed assembly rails that the script had been given seven hours after they were made. Keep two sums: the board's, and one over every
+  script and table that turns it into the order's files. A changed comment then asks for a needless new release, which costs a minute. (DroneSAR's `tools/release_age.py`, proved with a changed script and a changed board, 2026-12-26)
 - **A table of names inside a check is itself checked: a key that matches nothing fails.** A release script held the highest
   voltage of each supply as a dictionary keyed by net name, with 5.25 V for anything not listed, and its 9 V rail was written
   "V9" where the net is "9V0". From the day it was written the 9 V rail's capacitors were tested against 5.25 V, and a 10 uF
