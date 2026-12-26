@@ -9,10 +9,10 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 |---|---|---|---|---|---|
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 33 | 21 KB | 2026-12-24 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 21 | 10 KB | 2026-12-24 |
-| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 77 | 54 KB | 2026-12-25 |
+| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 78 | 55 KB | 2026-12-25 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 78 | 46 KB | 2026-12-25 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 56 | 27 KB | 2026-12-25 |
-| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 4 | 140 | 80 KB | 2026-12-25 |
+| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 4 | 144 | 82 KB | 2026-12-25 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 2 | 91 | 51 KB | 2026-12-25 |
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 70 | 82 KB | 2026-12-25 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 43 | 33 KB | 2026-12-25 |

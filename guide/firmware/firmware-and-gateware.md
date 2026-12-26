@@ -294,6 +294,14 @@
 - **Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs.** A tool looked at an I2C expander to see whether a board was
   "just switched on"; after a new bitstream through JTAG the expander was still set, so the delay lines stayed at zero with nothing said. Leave a mark in a register that a
   loaded bitstream clears (LiteX has `ctrl_scratch`), and look at both. (the same, 2026-12-24)
+- **Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time.** A transceiver's receiver never came up on a Brain-1:
+  the reset sequence gave up after 4 ms and began again, for ever. An Artix-class GTP at 1.25 Gb/s needs 2.5 ms for the first step alone (RXPMARESETDONE) and 4.4 ms in all; Xilinx's own model does that step in
+  microseconds, so every simulation passed. The limit is 40 ms now, and the test's stand-in takes the measured time. (ECP5-white-rabbit `gateware/peer/test_peer.py`, measured, 2026-12-25)
+- **Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range.** To quicken a clock loop its word was given +-183 ppm in place of +-14. It never
+  locked: before lock the firmware multiplies its gain by 20, the first swing went past the point where its detector reads a slow clock as a fast one, and it stayed at the end stop. The same trap can wait at the far
+  end of a range that moves by itself; ours now starts over from the middle after a second at the stop. Raise the gain after lock. (the same, `gateware/g5/loop_model.py` gives the measured -288 ppm, 2026-12-25)
+- **A setting that the shell confirms is not in use until its effect is seen.** "Setting calibration parameter t24p to 7100" was printed, and the stamps went on with the built-in 2389 ps: CERN's firmware reads the
+  stored value only at its start. The round trip was 3.3 ns short, and that number, 8000 - (7100 - 2389), gave it away. Read back the value that the working code uses, or measure a known shift. (the same, 2026-12-25)
 
 ## Protocols and host tools
 

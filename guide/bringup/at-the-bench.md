@@ -60,6 +60,8 @@
 - **A bring-up plan's visits depend on other boards' bring-ups: let them wait, not block.** The host board's own USB
   port turned out dead the day the plan was finished. The tool marks a visit as waiting while its configuration leaves
   one of its instruments unassigned, says what waits for what, and always offers the next visit that can run. (ECP5-2ADC-2DAC board A, 2026-11-16)
+- **Stopping the ssh on your side does not stop the program on the board.** An agent stopped its background task and started the next test; the old script went on typing into the same console, and the two made nonsense of
+  each other. After stopping, list the board's processes, stop your own by number, look again, then start. (ECP5-white-rabbit on a Brain-1, 2026-12-25)
 
 ## The person at the bench
 

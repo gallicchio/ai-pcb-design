@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [at-the-bench.md](at-the-bench.md) | At the bench | 39 | 22 KB (~5k tokens) | 2026-12-25 |
+| [at-the-bench.md](at-the-bench.md) | At the bench | 40 | 22 KB (~6k tokens) | 2026-12-25 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 38 | 33 KB (~8k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -38,7 +38,7 @@ the evidence and how to check it.
 
 ### [At the bench](at-the-bench.md)
 
-**[Bring-up in visits](at-the-bench.md#bring-up-in-visits)** (9 rules, newest 2026-11-18)
+**[Bring-up in visits](at-the-bench.md#bring-up-in-visits)** (10 rules, newest 2026-12-25)
 
 - A hand on a probe gets a beep, not a prompt
 - Say where the bring-up stands in a file the tool rewrites
@@ -49,6 +49,7 @@ the evidence and how to check it.
 - Cut a bring-up into visits
 - A switch the student flips is a visit; order the visits so each changes one slider, and end where you began
 - A bring-up plan's visits depend on other boards' bring-ups: let them wait, not block
+- Stopping the ssh on your side does not stop the program on the board
 
 **[The person at the bench](at-the-bench.md#the-person-at-the-bench)** (5 rules, newest 2026-11-16)
 

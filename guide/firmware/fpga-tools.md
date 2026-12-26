@@ -168,3 +168,7 @@
   say "exchanged" when it is the inverted one (ECP5-white-rabbit, found in review, simulated, 2026-12-24).
 - **Plant the skew, the noise and the bad start in a bench, and check that the bench's own timing is random.** A bench that timed each new start from the clock whose start it measured found
   one outcome 400 times; a random wait before each gave 195 and 205 (ECP5-white-rabbit, 2026-12-24).
+- **A Zynq UltraScale+ design without the processor's block (PS8) stops the Linux that runs beside it, however it is loaded.** CERN's White Rabbit node for the ZCU102 has none. Loaded over JTAG on two boards, and with
+  `fpgautil` from the running system on one, it killed Linux at once each time (console, network, emergency keys); designs with the block were loaded dozens of times under the same system without harm. That the missing
+  block is the cause is likely and not proved. Shut Linux down first (`poweroff`), then load over JTAG, and count one PS8 in the utilization report of a design that is to live beside Linux.
+  (ECP5-white-rabbit and RabbitEars, measured, 2026-12-25)

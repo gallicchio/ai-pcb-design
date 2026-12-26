@@ -28,8 +28,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 73 | 42 KB (~11k tokens) | 2026-12-25 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 29 | 20 KB (~5k tokens) | 2026-12-25 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 76 | 44 KB (~11k tokens) | 2026-12-25 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 30 | 21 KB (~5k tokens) | 2026-12-25 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - Logic clocked by the board it controls needs a second clock that watches the first
 - Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (51 rules, newest 2026-12-25)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (54 rules, newest 2026-12-25)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -104,6 +104,9 @@ the evidence and how to check it.
 - "Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still
 - A pin that must go to its safe level needs a way there that uses no clock that can stop
 - Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
+- Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time
+- Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
+- A setting that the shell confirms is not in use until its effect is seen
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (8 rules, newest 2026-12-24)
 
@@ -153,7 +156,7 @@ the evidence and how to check it.
 - Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken
 - Compare the configuration clock with the flash's limit for the command the FPGA uses, not with its headline speed
 
-**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (6 rules, newest 2026-12-24)
+**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (7 rules, newest 2026-12-25)
 
 - Gateware written for a bring-up should need the least of its host
 - An ECP5 design can build clean, meet timing, load, and still be dead: count the global clocks
@@ -161,6 +164,7 @@ the evidence and how to check it.
 - An oscillator that follows another needs a range for both parts' errors, added
 - "No 8b/10b errors" does not prove a pair's polarity
 - Plant the skew, the noise and the bad start in a bench, and check that the bench's own timing is random
+- A Zynq UltraScale+ design without the processor's block (PS8) stops the Linux that runs beside it, however it is loaded
 
 ### [Latched parts behind I2C expanders](latched-parts.md)
 
