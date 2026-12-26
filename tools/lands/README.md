@@ -25,6 +25,8 @@ has nothing to lay, and it printed a "?" and passed. Such a part, the Si549, sto
 
 - **Take the terminals from the outline drawing, not from the land pattern** the footprint was drawn from: a misreading of that drawing would stand in both and agree with itself.
 - The frame is the footprint's: from above, x to the right, y down, mm, centre and size. If the outline is drawn the other way up, turn the whole table, centres and sizes together.
+- **A ball grid:** many outline drawings show the balls from below. Look where the body view beside it has ball A1's corner, and turn the rows or the columns over, not both. Enter
+  a ball as the square inside it, 0.7 x its diameter: its full box covers only 79 % of a round pad of the same size, and a right footprint fails (BenchPower, TI's YFP0012, 2026-12-26).
 - `"pin"` as a sixth entry is a pin that goes through a hole; its corners must lie inside the drill, before plating.
 
 **What it does not see:** a footprint numbered unlike its symbol, a body that meets its neighbour, a pad much larger than its terminal, or a wrong number in the table.
