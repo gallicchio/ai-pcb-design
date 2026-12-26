@@ -18,6 +18,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 Rules a reader of this topic needs that are filed under another one.
 
 - Every connector that follows a standard, against the standard's drawing, from the placed pads: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
+- Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - pcbnew's Flip() onto the back mirrors y, whatever its enum says: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
 - JLC3DP prints SLA, MJF, SLS and FDM (8001 resin is clear or translucent) but nothing glow-in-the-dark; JLCCNC mills acrylic (polished edg: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits)
 - Check what an assembly order traps before saying a jig is optional, or required: [bringup/at-the-bench.md](../bringup/at-the-bench.md#hand-assembly-and-rework)

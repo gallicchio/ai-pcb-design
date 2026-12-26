@@ -164,9 +164,10 @@
   - any LCSC code's JLCPCB description lacks the schematic's value and package;
   - any SMD part has no code. Eleven codeless parts silently became "hand-solder" on
     ECP5.
-- **The part must fit the copper.** Compare every ordered code's EasyEDA land pattern
+- **The part must fit the copper, and that is asked of every part.** Compare every ordered code's EasyEDA land pattern
   with the board (`footprint_check.py`: HOLE, PADS, LAND, datum). A substituted switch
-  with two locating posts and no holes stopped JLCPCB's line (Icepi P38).
+  with two locating posts and no holes stopped JLCPCB's line (Icepi P38). Then list what had no land pattern to compare, and
+  compare it with its maker's outline drawing: `tools/lands/check_lands.py` fails until that list is empty. (2026-12-26)
 - **In a land drawing, ask of every number whether it goes to a pad's centre or to its edge.** RF360 gives 0.4625 mm from the
   part's middle to the CENTRE of a row of 0.275 mm pads. It was read as the distance to the outer edge, so six filters stood
   half off their pads through three release candidates. (DroneChirp-TXR, found by a reader of the order's files, 2026-12-24)
@@ -177,9 +178,16 @@
 - **A land drawing's X and Y belong to its drawing, not to your footprint: turn the pad sizes with the centres.** The Si549's sheet draws the
   package upright and its land lying on its side. A footprint drawn upright took the centres turned and the sizes not, so the two pads at the ends
   covered 59 % of their terminals; a second board copied it. Found by a reader before either was ordered. (ECP5-white-rabbit and CostasLink-FMC, 2026-12-26)
+  - **So never turn by hand.** Write each pad as the drawing has it, in the drawing's own frame (x, y, width, height); then turn the finished set with one function that exchanges
+    width and height when it exchanges x and y. In the drawing's frame every number can be read back against the figure.
+  - Say in the generator which way up each figure stands: outline, land and pin-out can each stand another way in one data sheet.
   - Numbers, centres and pitch were all right, so a check of pin numbers or pad centres passes. Compare each pad's width and height with the terminal's.
-  - **A part that JLCPCB does not list has no land to compare with, and a check that needs one skips it in silence.** Make that an error, and lay the
-    terminals of the maker's outline drawing on the pads instead (`tools/check_lands.py`, `TERMINALS`; it fails the old footprint).
+  - **Take the terminals for that from the outline drawing, a second figure.** A check made from the land drawing repeats the misreading and agrees with it.
+- **A footprint copied from another board is an unchecked footprint, however often it was copied.** A copy carries the fault, and looks like a second witness for it. Three so far: a Pmod
+  socket mirrored end to end, a barrel jack's outline 2.35 mm out, an oscillator's pads turned by 90 degrees.
+  - Compare it with the part's own drawing in the new board (`tools/lands/check_lands.py`), and ask first whether the board it came from was ever built.
+  - Fault found: tell the board it came from, and look for other copies the same day ([build-system](../build-system/generators-and-build.md#sibling-boards-and-revisions)).
+    (ECP5-2ADC-2DAC, 2026-11-16; BenchPower, 2026-12-23; CostasLink-FMC, 2026-12-26)
 - **A check that prints a miss and passes is no check.** The same board's `footprint_check.py` had printed "worst pad-centre miss
   0.222 mm" against JLCPCB's drawing in every release. Now over 0.15 mm fails, unless one line says why, with the largest miss it answers for.
   Eleven pairs have a line (longer toes on SOT-23, a tab spaced differently); the true fault was the twelfth.

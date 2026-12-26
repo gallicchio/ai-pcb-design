@@ -35,6 +35,12 @@ reviewers to redo them from the data sheets (ECP5-2ADC-2DAC, 2026-11-16):
    the Pmod spec's figure 5. A bought Pmod plugged in normally meets +3V3 on its IO1. The netlist was right, the
    drawing was wrong, and neither of the first two checks can see that. **Dual-row and right-angle headers:**
    `guide/mechanical/mechanical.md`, "Dual-row and right-angle headers", sets out how to work through their geometry, in ten steps.
+4. **Every footprint against the part that will stand on it, and none passed over.** The ordered code's land pattern from JLCPCB is laid on the pads
+   (`footprint_check.py`). A part without one (sent in, hand-fitted, a code they have no drawing of) gets its own terminals from the maker's outline drawing instead.
+   The build fails on a footprint that has had neither, and names it: `tools/lands/check_lands.py`. Two boards carried an oscillator whose pads were turned by 90 degrees, its two
+   control pads under 59 % of their contacts. Fifteen releases of the first had printed "? cannot fetch footprint" for that part and passed; DRC and the pin audit
+   cannot see it, for the numbers, centres and nets were all right, and its earlier reviews had not. Run it on the footprint when it is drawn or copied, and on the board in every release.
+   (ECP5-white-rabbit and CostasLink-FMC, 2026-12-26; found by a reader, before an order)
 
 **Parts that are not fitted are checked both ways.** Jason (2026-11-16): "The checker script should not completely
 ignore do-not-fit parts, but instead should check the situation in cases where they are and are not fitted."
@@ -102,7 +108,8 @@ numbers: they follow under "Gates added on DroneChirp".
 8. Parts:
    - every SMD part with an LCSC code;
    - every code's description matching its value and package;
-   - every ordered land pattern fitting the board (no HOLE);
+   - every ordered land pattern fitting the board (no HOLE), and no footprint that nothing has compared
+     (check 4 at the top of this page);
    - stock and price fetched with a timestamp.
 9. CPL native plus JLC-corrected, with `PLACEMENT_CHECKS.txt`.
 10. The revision and date on the silkscreen match the source of truth. A release is

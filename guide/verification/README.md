@@ -10,11 +10,11 @@ The rules of this topic that have cost a board, an order or a week when missed.
 - [Every power pin of every IC, by voltage](gates.md#checks-no-board-ships-without)
 - [Every pair's polarity, connector to chip](gates.md#checks-no-board-ships-without)
 - [Every connector that follows a standard, against the standard's drawing, from the placed pads](gates.md#checks-no-board-ships-without)
+- [Every footprint against the part that will stand on it, and none passed over](gates.md#checks-no-board-ships-without)
 - [A gate carried over from another project must be run once here before anyone cites it](gates.md#gates-that-had-never-run)
 - [A check that measures nothing must fail, not pass](writing-checks.md#checks-that-can-fail)
 - [Every gate's exit status is part of the gate](writing-checks.md#checks-that-can-fail)
 - [Every check rev A had asked whether things were connected and correctly sized; none asked what they did together](writing-checks.md#checks-that-can-fail)
-- [Turn each of the last board's bench findings into a gate on the routed copper, not a line in the notes](writing-checks.md#checks-that-can-fail)
 - [A check that compares numbers must fail on NaN, and on a part outside its model](writing-checks.md#checks-that-can-fail)
 
 ## Rules filed elsewhere
@@ -38,8 +38,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 56 | 22 KB (~6k tokens) | 2026-12-24 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 58 | 34 KB (~9k tokens) | 2026-12-25 |
+| [gates.md](gates.md) | The gates every build runs | 57 | 23 KB (~6k tokens) | 2026-12-26 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 58 | 35 KB (~9k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -48,11 +48,12 @@ the evidence and how to check it.
 
 ### [The gates every build runs](gates.md)
 
-**[Checks no board ships without](gates.md#checks-no-board-ships-without)** (7 rules, newest 2026-12-23)
+**[Checks no board ships without](gates.md#checks-no-board-ships-without)** (8 rules, newest 2026-12-26)
 
 - Every power pin of every IC, by voltage
 - Every pair's polarity, connector to chip
 - Every connector that follows a standard, against the standard's drawing, from the placed pads
+- Every footprint against the part that will stand on it, and none passed over
 - How: check the board as built, with every DNP part off
 - Why: an option that is harmless today gets fitted later by someone who trusts the schematic
 - Tool: `tools/pin_audit/pin_audit.py` does this
@@ -118,7 +119,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (30 rules, newest 2026-12-25)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (30 rules, newest 2026-12-26)
 
 - Exempt by size or by role, never by reference letter
 - Prove every release gate can fail, and tie the proof to the checker's own md5
@@ -129,7 +130,7 @@ the evidence and how to check it.
 - A check that skips itself when its tool is missing has never run on that machine
 - A check that passes because of what ran before it proves nothing
 - When a check skips a fault class because a later step mends it, prove that on the finished board
-- A check that measured nothing must not pass
+- A check that passes over an item must name it and fail, or carry one written reason for it
 - Every check rev A had asked whether things were connected and correctly sized; none asked what they did together
 - A tool that walks copper takes its layers from the stack's own file, and a net it cannot walk is an error
 - A new gate's limit set so that today's board passes is a gate that has measured nothing

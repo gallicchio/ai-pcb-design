@@ -70,9 +70,12 @@
   - When one skip turns out false, audit every other skip in the same check that rests on the same premise. The
     same check also skipped same-net vias 0.001-0.10 mm apart on the same "tidy merges them" premise. Three
     near-co-located pairs then got through a later plan.
-- **A check that measured nothing must not pass.** Every gate and every before/after comparison counts what it
-  measured, and treats zero (no pairs, no nets, no rows) as an error, not a pass. On DroneChirp RC3 a repair step's
-  skew check read zero pairs in a test tree, took that as "no change", and silently did the wrong repair.
+- **A check that passes over an item must name it and fail, or carry one written reason for it.** "What I could not check" is the list where the fault is. Two checks compared
+  every footprint with JLCPCB's drawing of its part. One left out a part without a code and said nothing; the other printed "? cannot fetch footprint" and exited 0. The one part they
+  both missed had its pads turned by 90 degrees. (ECP5-white-rabbit, 2026-12-26)
+  - Start from everything on the board and take away what was compared; never start from what can be compared. What is left over must be empty: 827 placed = 820 + 2 + 4 + 1, each group with its witness.
+  - In a review of a check, read every `continue`, `except` and "?" first, and ask what comes out of the program when it is taken.
+  - An excuse is for one name, gives its reason, and fails when it matches nothing any more. (`tools/lands/check_lands.py` does all three.)
 - **Every check rev A had asked whether things were connected and correctly sized; none asked what they did together.** (CostasLink rev A, 2026-10-29)
   - **What passed it:** DRC, ERC, the net and detour checks, the field-solved launches, the gerber parser and five reviews.
   - **The rule:** a check that simulates the circuit as laid out is the only one that sees a stub, a ground return or a shared rail.
@@ -144,6 +147,7 @@
 - **A check that measures nothing must fail, not pass.** launch_check's gerber mode passed for days while measuring
   nothing: it globbed *.gbr where KiCad wrote Protel extensions, and a missing board height put its samples 55 mm off
   the board. Every check should print what it measured (files read, points sampled) and fail on zero. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+  A before/after comparison too: on DroneChirp RC3 a repair step's skew check read zero pairs in a test tree, took that as "no change", and did the wrong repair.
 - **Net names come in two forms,** plain (`CLK_Q2P`) and hierarchical (`/clock/CLK_Q2P`). Twice in one night, a
   comparison between the two silently matched nothing: a crosstalk check returned an empty result, and an EM model
   left its main line unconnected. Normalise net names in one helper, and make every lookup fail loudly on zero

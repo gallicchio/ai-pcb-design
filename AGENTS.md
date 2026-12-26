@@ -29,6 +29,7 @@ Three ways to use it:
 | First session on a board | [working](guide/working/README.md) (what this owner expects), [agent-ops](guide/agent-ops/README.md), [planning](guide/planning/README.md), [build-system](guide/build-system/README.md), and [verification/gates.md](guide/verification/gates.md) so that you know what "done" will mean |
 | Choosing parts | [parts](guide/parts/README.md), [power](guide/power/README.md) |
 | Schematic | [schematic](guide/schematic/README.md), [bringup/design-for-bringup.md](guide/bringup/design-for-bringup.md), [standards](guide/standards/README.md) if a connector follows one, [firmware](guide/firmware/README.md) if there is a processor or an FPGA |
+| Drawing, fetching or copying a footprint | [parts: codes, packages and footprints](guide/parts/sourcing-and-choosing.md#codes-ratings-packages-and-footprints), [mechanical: connector drawings](guide/mechanical/mechanical.md#connector-drawings-and-footprints). Then run [tools/lands](tools/lands/README.md) on the new footprint, before the part is placed |
 | Placement | [placement](guide/placement/README.md), [mechanical](guide/mechanical/README.md) |
 | Routing | [routing](guide/routing/README.md) (four files, in the order of the work), [kicad](guide/kicad/README.md). Before writing or extending a router, look at [KiCadRoutingTools](guide/routing/router-and-closure.md#maze-router-and-rip-up) |
 | Silkscreen | [silkscreen](guide/silkscreen/README.md) |
@@ -52,9 +53,12 @@ These have each cost a dead board, a stopped order or a lost week. Each links to
   standard connector against the standard's drawing, from the placed pads.** Scripts that fail
   the build, from tables transcribed from the data sheets. Parts marked do-not-fit are checked
   both fitted and not. [verification/gates.md](guide/verification/gates.md#checks-no-board-ships-without)
+- **Every footprint is compared with the part that will stand on it, none passed over.** Checks against JLCPCB's drawings skip what JLCPCB does not
+  list; lay those parts' own terminals on the pads. `tools/lands/check_lands.py` fails each footprint that nothing has compared.
+  [verification/gates.md](guide/verification/gates.md#checks-no-board-ships-without)
 - **A claim of "checked" names the script and its output file.** A schematic note, a comment
   or a review brief saying "verified" is not evidence. [verification/gates.md](guide/verification/gates.md#checks-no-board-ships-without)
-- **A check that measures nothing must fail, not pass,** and every gate is proved once by
+- **A check that measures nothing must fail, not pass; so must one that skips an item without saying which.** Every gate is proved once by
   planting the fault it exists to catch. [verification/writing-checks.md](guide/verification/writing-checks.md#checks-that-can-fail)
 - **Read the data sheet of every chosen part before designing its block,** and expect it to
   change the choice. A part remembered is a part not read. [planning](guide/planning/before-the-schematic.md#reading-every-data-sheet)

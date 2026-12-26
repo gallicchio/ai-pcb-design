@@ -84,6 +84,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   reviewer had looked, because every brief had pointed at the design. (BenchRF, 2026-12-24)
   On DroneSAR-C two such reviewers (Claude Opus as a subagent, 7 minutes; Kimi K3.1 Pro, 28 minutes) each found the one blocker that every
   gate and four earlier reviews had passed: a regulator a quarter turn off its pads in the placement file. (2026-12-24)
+  A reader of CostasLink-FMC's revision found an oscillator's pads turned by 90 degrees, which had passed every check of the two boards that carry it. **Name in the brief the footprints
+  that were drawn by hand or copied, and ask the reader to hold each against the maker's outline drawing.** (2026-12-26)
 - **Outside reviews.** When the board is ready, write a brief for other LLMs and keep
   everything about the reviews under one `design_reviews/` directory at the project's
   root (op-amp board, 2026-10-24, Jason: "make a new directory called design_reviews

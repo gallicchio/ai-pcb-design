@@ -18,6 +18,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 Rules a reader of this topic needs that are filed under another one.
 
 - A picture beside every place a bring-up step names: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#bring-up-plans-and-documents)
+- Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - pcbnew from a script: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
 - Run every electrical rule on every pin in every power state, and name the states: [verification/writing-checks.md](../verification/writing-checks.md#electrical-rules-on-a-circuit-model)
 
@@ -26,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 78 | 46 KB (~11k tokens) | 2026-12-25 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 78 | 46 KB (~12k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -100,7 +101,7 @@ the evidence and how to check it.
 - A clean-up that runs only under a one-off flag must run at every build
 - A committed generated file must come out the same on every run
 
-**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (15 rules, newest 2026-12-25)
+**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (15 rules, newest 2026-12-26)
 
 - A second board from the same pipeline
 - When one board's script reuses another's, assert which folder each shared module came from

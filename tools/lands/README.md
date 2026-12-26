@@ -1,0 +1,33 @@
+# Has anything compared this footprint with its part?
+
+`check_lands.py` asks it of every footprint on a board or in a library, and fails for each one that nothing has compared, by name. The rule is in
+[guide/verification](../../guide/verification/gates.md#checks-no-board-ships-without), check 4. It lives here because every board needs the same one.
+
+```sh
+python3 check_lands.py hardware/BOARD.kicad_pcb gen/lands.json --report mfg/release/FOOTPRINT_CHECK.txt    # exit 1 and a FAIL line for each fault
+python3 check_lands.py hardware/lib/BOARD.pretty/NEW.kicad_mod gen/lands.json    # the moment a footprint is drawn or copied
+python3 check_lands.py hardware/BOARD.kicad_pcb gen/lands.json --report ... --todo    # empty rows for what nothing has compared
+python3 check_lands.py --self-test                                  # planted faults must be found
+```
+
+**Why it exists.** `footprint_check.py` lays JLCPCB's land pattern of each ordered code on the pads. For a part that JLCPCB does not list (sent in, hand-fitted, a code without a drawing) it
+has nothing to lay, and it printed a "?" and passed. Such a part, the Si549, stood on two boards with its pads turned by 90 degrees.
+
+**What a board does.** Copy the file into its `tools/`, keep the table with the other sources, and stop the build and the release on exit 1. In the table each remaining footprint gets one row:
+
+```json
+{"Si549_7.0x5.0mm": {"source": "206617A figure 6.1, table 6.1", "terminals": [["1", -1.815, -2.54, 1.17, 1.40], ["7", 0, -2.75, 0.60, 1.10]]},
+ "TestPoint*":      {"nothing_soldered": "bare pads for a probe"},
+ "SFP_Plug":        {"excused": "a card edge, not a part; drawn from SFF-8432's figure"}}
+```
+
+(The Si549's row is cut to two of its eight terminals.)
+
+- **Take the terminals from the outline drawing, not from the land pattern** the footprint was drawn from: a misreading of that drawing would stand in both and agree with itself.
+- The frame is the footprint's: from above, x to the right, y down, mm, centre and size. If the outline is drawn the other way up, turn the whole table, centres and sizes together.
+- `"pin"` as a sixth entry is a pin that goes through a hole; its corners must lie inside the drill, before plating.
+
+**What it does not see:** a footprint numbered unlike its symbol, a body that meets its neighbour, a pad much larger than its terminal, or a wrong number in the table.
+
+**Tried on (2026-12-26):** ECP5-white-rabbit before and after the repair (it fails the first by both ways), and eight other boards without a table. There it named between 1 and 15 footprints a board:
+test pads and printed stubs, but also end-launch jacks, shield frames, three ball grids and an LGA-32 that the board's report shows no comparison for.

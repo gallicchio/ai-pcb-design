@@ -20,6 +20,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Every op amp's supply range and input common-mode range against the rail it is on: [analog/accurate-analog.md](../analog/accurate-analog.md#op-amps-and-stability)
 - Trace a two-supply ORing in BOTH directions, with each FET's gate written out: [power/power.md](../power/power.md#input-protection-and-mains)
 - Let the board choose the swappable pins: river routing with late assignment: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)
+- Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - A generated symbol can be incomplete, and every existing check passes: [verification/writing-checks.md](../verification/writing-checks.md#gate-inputs-and-frames)
 
 <!-- index:begin -->

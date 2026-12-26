@@ -351,7 +351,8 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   - motor-pid, generated from the same code, kept the misreading for two more days. All three of its terminal blocks would have been fitted with the openings facing into the board.
   - AMOD-and-RFMOD's KF301 still had it (body -4.0 / +3.6, table 0) and was fixed in that board's pre-order checks the same day, 2026-10-29 (CPL +180, body 3.7 / 4.0, a wire-face check in `check_outputs.py`); the op-amp's own 3D model kept the old depths.
   - The same happened to the first-designator lookup in PLACEMENT_CHECKS. motor-pid's copy dropped the lines for J3, J6 and D3/D4 and had none at all for D5/D6.
-  - After a lesson names a part or a function, grep every board for it.
+  - After a lesson names a part or a function, grep every board for it, **on every branch**: `git grep -l -i <part> $(git for-each-ref --format="%(refname:short)" refs/heads)` in each repository.
+    A search for files missed the one other copy of a faulty footprint: it was on a branch, checked out under `build/`. (ECP5-white-rabbit, 2026-12-26)
 - **A new footprint goes into a folder of its own, not into the previous revision's.** KiCad reads a whole folder to
   load one footprint. Ten files added to rev A's folder gave every footprint of rev A's board another UUID, with not a
   line of rev A's design changed. (GPiBridge rev B, 2026-11-21)
