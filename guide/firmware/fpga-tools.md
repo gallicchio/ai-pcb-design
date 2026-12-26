@@ -146,8 +146,9 @@
   a poor lane, and the board had dropped nothing. Number the packets, and let the board mark a gap that it made itself, so that the two kinds can be told apart. (DroneSAR on
   ECP5-2ADC-2DAC, 2026-12-25, measured)
 - **Receive a board's stream in one thread and write it to disk in another, with seconds of memory between them, and raise Linux's socket room.** A disk stands still now and then:
-  the bench PC's own did for 0.6 to 1.8 s, and in one thread a pause of 1.5 s lost 25,000 packets of a 25.7 MB/s stream. Linux keeps 0.2 MB for a socket by default (`net.core.rmem_max`), 9 ms of
-  that stream; even with the second thread it lost 57 and 97 packets in 15 s, and 8 MB lost none. A fast PC set up for it hides both until the program moves to a Raspberry Pi. Plant the pause in the
+  the bench PC's own did for 0.6 to 1.8 s, and in one thread a pause of 1.5 s lost 25,000 packets of a 25.7 MB/s stream. Linux limits what a
+  program may ask for (`net.core.rmem_max`): 0.2 MB on many systems, 9 ms of that stream, which lost 57 and 97 packets in 15 s even with the second thread; 4.2 MB, the limit found on a
+  Raspberry Pi 5 with kernel 6.18, lost none in three such runs. Read the limit instead of assuming it. A fast PC set up for it hides both until the program moves to a Raspberry Pi. Plant the pause in the
   recorder's test, and see that the one-thread version fails it. (DroneSAR's recorder, 2026-12-25, measured on the PC against a stand-in for the board)
 - **Decide at a frame's first byte whether there is room for it, and test with every buffer full.** A receiver looked for a free buffer when the frame was complete; with all
   four full, the fifth had by then been written over the one being read. And choose a test's addresses so that the IP header's check sum carries, once and twice: with
