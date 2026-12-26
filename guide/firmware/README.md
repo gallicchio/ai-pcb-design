@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 71 | 41 KB (~10k tokens) | 2026-12-25 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 29 | 20 KB (~5k tokens) | 2026-12-25 |
-| [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 22 | 9 KB (~2k tokens) | 2026-12-24 |
+| [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 15 | 7 KB (~2k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -162,7 +162,7 @@ the evidence and how to check it.
 
 ### [Latched parts behind I2C expanders](latched-parts.md)
 
-**[Latched parts behind I2C expanders](latched-parts.md#latched-parts-behind-i2c-expanders)** (22 rules, newest 2026-12-24)
+**[Latched parts behind I2C expanders](latched-parts.md#latched-parts-behind-i2c-expanders)** (23 rules, newest 2026-12-25)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
@@ -186,6 +186,7 @@ the evidence and how to check it.
 - Check the CRC and the status word that a converter sends anyway
 - Test the write order in a host model
 - An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port
+- Look for your board's chips on boards you already have, and run your driver on them before you order
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 

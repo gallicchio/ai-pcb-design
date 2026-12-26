@@ -76,3 +76,8 @@
   test. (DroneChirp-ECP5, 2026-11-26)
 - **An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port**, not free pins: a line that must
   rest where the board puts it goes elsewhere (data sheet, table 3.5). (ECP5-white-rabbit, 2026-12-24)
+- **Look for your board's chips on boards you already have, and run your driver on them before you order.** A ZCU102 on the bench has eighteen INA226 on Linux's I2C. BenchPower's own `monitor.c`, compiled for that
+  Linux with a ten-line I2C function (`I2C_RDWR` works although a kernel driver holds the chip), and 24 questions to the chip took ten seconds, and one answer was not the simulator's.
+  - Write the question list from the simulator's model, one line for each thing that it takes from the data sheet. Try the program on a made-up chip with planted faults first.
+  - Before raising an alarm on somebody's board, find out what hangs on that wire. Put every register back, also when the program is interrupted.
+  - A development board's parts are listed in its user guide: search it for each of your part numbers before saying that a board on the bench cannot help. (BenchPower, 2026-12-25; it had said so)

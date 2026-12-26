@@ -18,8 +18,11 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   - **What it costs:** an overload lasts one conversion, the other channel's, and a share of the next: up to 4.4 ms for 0.8. Check that something quick stands
     behind it for shorts (here the electronic fuse), that this fuse's own timer outlasts the start too (1.1 ms at the least), and leave the monitors
     of whatever the outlets share quick.
-  - A grace time after switch-on was the other way, and the worse one: it does nothing for a cable pushed into a live port, and the register write that ends
-    it clears a latched alarm. (BenchPower with ECP5-white-rabbit, 2026-12-24, by a review of how the boards connect; simulated, not yet measured)
+  - A grace time after switch-on was the other way, and the worse one: it does nothing for a cable pushed into a live port. (BenchPower with ECP5-white-rabbit,
+    2026-12-24, by a review of how the boards connect; simulated, not yet measured)
+  - **Clear an INA226's latched alarm by reading its mask register, never by writing its configuration.** SBOS547C's text (6.3.1.2) says that either does it, its register table only the read. A real one
+    (die 2260) kept its alarm, and its pin low, through every write to the configuration but the reset bit. On that chip an alarm did come after one conversion at any averaging, a reading equal to the limit
+    raised none, and conversions took 1.8 % longer than nominal; the sheet allows 10. (BenchPower, 2026-12-25, measured on a ZCU102: `firmware/test/real_ina226/`)
 - **A converter's programmable current limit has an error in millivolts, not in percent: at a small setting it is the whole setting.** The
   TPS55288 gives 50 +-2 mV and 30 +-2 mV across its sense resistor, and nothing below: with 10 mohm that is +-0.2 A at any setting. A manual
   that promised steps of 0.05 A, a monitor set to act at 1.2 times the limit, and a bring-up step that asked a good board to hold 0.3 A
