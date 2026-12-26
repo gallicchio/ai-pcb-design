@@ -71,3 +71,10 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
   that is too short. A pad that learns its untouched state from the shortest rise then feels a finger that is not there, and keeps feeling it. Do not
   relearn from one reading either. (HappyBFieldDay, 2026-12-24; seen within half a second of starting on an emulated chip, not measured.)
   Topic: firmware.
+
+- **Before your own board exists, its firmware can meet the real chip on a sister board, with its hands tied.** Compile the same `main.c` with a header, included last, that turns every
+  pin call into nothing; disable every output in the pad as well (RP2350: `PADS_BANK0` OD); let it look at its own pins every tick, leave for the bootloader by itself after a few minutes, and write only
+  to flash sectors that the other board does not use. Prove on an emulator that no pin is ever driven, and check that the shipped program is the same bytes as before. In 80 seconds on another board's RP2354A it gave the
+  loop's timing (within 5 % of the emulator's), page and erase times (0.66 and 32 ms), the converter's rate and the watchdog's way back. Never load the real program there: its outputs meet the other board's.
+  Try the script that will talk to the board against the emulator first, behind a pseudo-terminal: ours took a hung program, which keeps its USB port until the watchdog bites, for a port that was gone.
+  (HappyBFieldDay, 2026-12-25, `firmware/trial/`; measured on one chip.) Topic: firmware, or verification.
