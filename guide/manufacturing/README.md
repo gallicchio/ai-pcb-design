@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 25 | 36 KB (~9k tokens) | 2026-12-25 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 46 KB (~11k tokens) | 2026-12-25 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 46 KB (~12k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -110,7 +110,7 @@ the evidence and how to check it.
 - Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
 - Through-hole parts: have JLCPCB fit them
 
-**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-24)
+**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-25)
 
 - BOM: One line per LCSC code
 - Annotated BOM: Price per item and for N boards, stock with the time of the query, Basic/Extended/consigned, and a note for anything to look at (GPSDO P23)

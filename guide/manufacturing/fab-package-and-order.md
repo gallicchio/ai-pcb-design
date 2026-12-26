@@ -249,7 +249,9 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 - **On 4 layers a hole under 0.3 mm costs about $43 an order.** Choosing 0.25mm/(0.35/0.4mm) added $19.55, and the form then selects the 4-Wire Kelvin
   Test ($18.95) and FR4 TG155 ($4.21) by itself; 0.3mm/(0.4/0.45mm) adds nothing. Draw the vias with 0.3 mm holes from the start: changed afterwards, a 0.45 mm via keeps
   a ring of only 0.075 mm, and holes come too close. (HertzToHeart, 5 panels of 163.8 x 222 mm, 2026-12-24) Try it all the same, with the pours filled again
-  before the check: on EGGdyCurrents 377 holes went from 0.25 to 0.3 mm with no track moved and nothing but the ring to accept.
+  before the check: on EGGdyCurrents 377 holes went from 0.25 to 0.3 mm with no via moved and nothing but the ring to accept.
+  The router's via is not the only place: Raspberry Pi's RP2350 footprint and regulator layout bring 0.25 mm holes of their own (17 there), and one is enough to pay the whole fee.
+  Set the board's least hole (`min_through_hole_diameter`) to 0.3 mm, so that DRC stops the next one. (EGGdyCurrents, 2026-12-25; tried with one via and one pad put back to 0.25: both caught)
 - **Look up the moisture level before paying for baking.** The RP2350's QFN-60 and the LP5036 are level 1 by their data sheets, which needs none; the notes had said
   Yes "for the QFNs". (HertzToHeart, 2026-12-24)
 - **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the
