@@ -77,4 +77,7 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
   to flash sectors that the other board does not use. Prove on an emulator that no pin is ever driven, and check that the shipped program is the same bytes as before. In 80 seconds on another board's RP2354A it gave the
   loop's timing (within 5 % of the emulator's), page and erase times (0.66 and 32 ms), the converter's rate and the watchdog's way back. Never load the real program there: its outputs meet the other board's.
   Try the script that will talk to the board against the emulator first, behind a pseudo-terminal: ours took a hung program, which keeps its USB port until the watchdog bites, for a port that was gone.
-  (HappyBFieldDay, 2026-12-25, `firmware/trial/`; measured on one chip.) Topic: firmware, or verification.
+  If the PC simulator models your board's parts behind the hardware layer, link that model into the image: the whole program and its self-test then run on the chip, not only its loop (BenchRF `firmware/bare/`,
+  the same chip and day: 29 checks). And start a measurement from the code that watches, in RAM: from a real flash BenchRF's loop began three bits late and
+  failed good LED pulses. The emulator had passed it at no wait states, and gave the same wrong reading with 8 clocks added to each instruction: rehearse with a slow flash too.
+  (HappyBFieldDay, 2026-12-25, `firmware/trial/`; both measured on one chip.) Topic: firmware, or verification.
