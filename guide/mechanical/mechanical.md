@@ -320,6 +320,11 @@
   (DroneSAR, 2026-12-24; `mech/pod.py`, `mech/prove.py`)
   - **Two boards in one stack may be drawn in different frames** (one as seen from below). Turn it back in one place, where the file is read, and lay socket on header pin by pin before anything
     else is asked: read in the wrong frame, a sound board gave sixteen clashes.
+  - **Put every dimension that is only estimated in the settings, and run the check once more with all of them wrong together to the bad side.** A bracket for an aircraft nobody had measured
+    yet was drawn on six estimates; with four of them wrong at once it still cleared, so a tape measure will change numbers and not the shape. Name the one that has no slot to take it up
+    (there: the drop) as the first to measure. (DroneSAR, 2026-12-25; `mech/x6.py`, `mech/prove.py`)
+  - **Beside an antenna, ask what metal stands before its face and behind its feed, at each position the hinge allows.** Nothing touched, and the clash check passed, while a bracket's M3 screws stood 11 to 15 mm
+    in front of two patch panels just outside their edge. Moving the bracket 15 mm cleared them. (DroneSAR, 2026-12-25)
 - **A sheet-metal cage has round inner corners.** A box with sharp long edges, sized to the cage's width and height, touches there first. Chamfer the long edges
   (SFP: up to R0.65, so 0.6 x 45 degrees). (RabbitEars, 2026-12-24.)
 
@@ -341,6 +346,9 @@
   (DroneChirp's `mech/modes.py`), checked against closed forms. Then tap-test board 1 with the cover on and the board
   held as it flies. Listen with a phone's microphone held off the cover, or a contact microphone under 2 g. Never lay
   the phone on the board: it weighs as much as the board does. (DroneChirp, 2026-12-01)
+- **A flat plate that carries a payload under a multirotor rings at the propellers' rate if it is 3 mm thick; make it thicker, not of a better material.** Half a kilogram on a 190 x 270 mm plate held at four feet, computed: 3 mm
+  plywood 36-44 Hz, 3 mm glass-fibre laminate 54-65 Hz, 6 mm plywood 102-123 Hz and still lighter than the laminate. An 18 inch propeller turns 44-62 times a second (its blades pass at twice that). Rubber mounts come on top and
+  lower it; their stiffness is seldom given, so tap the hung payload and read its motion sensor. (DroneSAR, 2026-12-25; computed, not measured; `sim/x6_plate.py`)
 
 ## Outdoor corrosion and wind loads
 

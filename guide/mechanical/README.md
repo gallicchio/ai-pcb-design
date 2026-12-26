@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 42 | 32 KB (~8k tokens) | 2026-12-25 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 43 | 33 KB (~8k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -72,7 +72,7 @@ the evidence and how to check it.
 - A board that grows past its host is fine
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces
 
-**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (11 rules, newest 2026-12-24)
+**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (11 rules, newest 2026-12-25)
 
 - Enclosures: Design for a real one and check it against its drawing
 - Check every cover against the placement with a script
@@ -86,12 +86,13 @@ the evidence and how to check it.
 - Before anything is printed, build the whole assembly as solids and test every pair for a clash, cables included; draw the pictures from the same solids
 - A sheet-metal cage has round inner corners
 
-**[Bending modes under a printed cover](mechanical.md#bending-modes-under-a-printed-cover)** (4 rules, newest 2026-12-01)
+**[Bending modes under a printed cover](mechanical.md#bending-modes-under-a-printed-cover)** (5 rules, newest 2026-12-25)
 
 - Estimate it with the cover on, and model how the cover reaches the frame, not only its mass
 - Don't count on printed ledges gripping the board's edge
 - A pod hung from its connector end needs a stiff far-end bracket
 - The tool: a Kirchhoff plate with the parts as point masses and the cover's walls as beams read from its STLs (DroneChirp's `mech/modes.py`),
+- A flat plate that carries a payload under a multirotor rings at the propellers' rate if it is 3 mm thick; make it thicker, not of a better material
 
 **[Outdoor corrosion and wind loads](mechanical.md#outdoor-corrosion-and-wind-loads)** (2 rules, newest 2026-12-15)
 
