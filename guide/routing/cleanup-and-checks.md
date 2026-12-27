@@ -57,7 +57,10 @@
   **Ask how much copper carries all the loads at once, not only the way to each.** The FPGA's core supply, 1.5 A, went through one gap of 0.48 mm on an inner layer: the drop passed (14 mV of 20), and the
   widest strip to each ball passed too, since each ball's own share is small. A maximum flow from the source to all the loads together, each cell of the copper worth its width, gives the narrowest cut
   that they share, and names the place. Two vias of two balls stood in the middle of the gap; without them it is 1.04 mm. Leave nothing out round the loads: a solve that starts outside the ball
-  field cannot see a neck beside it. (`tools/neck_check.py --prove`, with three planted faults; ECP5-white-rabbit, 2026-12-26, found in review)
+  field cannot see a neck beside it. (`tools/neck_check.py --prove`, with planted faults; ECP5-white-rabbit, 2026-12-26, found in review)
+  **Let the check compare its table of currents with the design's own model.** One board's table held the last revision's 1.3 A for a converter that can draw 2.25 A, and a switch node of 0.35 mm had
+  passed (CostasLink-FMC rev C, 2026-12-26). The next board looked at had half of its 5 V current in the table, 1.6 A of 3.05, and three smaller rails short; its copper happened to be wide enough. The
+  check now fails when a net is asked for less than the model's rail draws. (ECP5-white-rabbit, 2026-12-26)
 - **Run DRC on the project file that you hand over, with `--schematic-parity`, and once with no finding ignored.** A generated board was checked beside a made-up project file that
   held its rules; the file in the repository was 274 bytes long, so whoever opened it in KiCad got KiCad's own limits. Parity found 14 stale FPGA balls after an exchange
   and 15 parts whose footprint differed from the sheet's. Of nine kinds of finding that the check left out, two were real (a courtyard overlap, a clipped label): excuse the
