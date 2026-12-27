@@ -28,6 +28,9 @@
   ADuM3165 asks for 0.1 uF there and says that more "can disrupt" its regulator, and the netlist rule for that pin allowed up to 1 uF. Where a
   sheet requires a value or forbids a range, the rule states the sheet's own window and gets a planted fault just outside it.
   (BenchPower `firmware/emu/rules.py` and `test/test_rules.py`, second review, 2026-12-24)
+- **A check must not take its frame from where the generator took its own.** Strips under a cage's walls were laid from the middle of one row of the connector's contacts; the check used the same row, and called
+  them clear. The connector's two rows stand 0.4 mm apart, so both were 0.2 mm off, and a via and three pours were still in the true strips. Measure from something the generator did not use (here the cage's own
+  holes) and print the two side by side once. (ECP5-white-rabbit, 2026-12-26)
 - **A planted via can lose its net before the check sees it: read the plant back after loading.** KiCad gives a via or a track the net of
   the pad or pour that it touches when it opens a board. A proof that put a foreign via under a jack's body got the net of the
   leg's pad the first time and of a test track the second, and the check rightly found nothing. Plant a track on the bare spot, or add

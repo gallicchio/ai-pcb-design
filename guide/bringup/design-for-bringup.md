@@ -358,3 +358,6 @@
 - **Build the pretend board from the circuit's own model, not from the program that will talk to it.** Addresses, dividers, shunts and which expander bit does what come from the netlist, so a
   wrong constant in the program shows as a wrong reading. Then give the pretend board 16 faults, one at a time (a dead rail, a jack without its termination, a clock 100 ppm off), and require
   each to be named by the bring-up program, and the good board to pass. (ECP5-white-rabbit, 2026-12-24)
+  **The formulas too, not only the constants:** the program and the pretend board had the same line for an input's threshold, and both left out the hysteresis resistor, which loads the divider: 0.6 of the
+  DAC's voltage where the circuit gives 0.495. The bring-up would have called six good inputs bad, and every test passed. The pretend board now solves the resistor network node by node from the
+  netlist's values, and the program keeps its formula. Any sum that stands in both is not tested. (ECP5-white-rabbit, 2026-12-26, found in review)

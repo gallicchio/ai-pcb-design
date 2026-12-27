@@ -66,6 +66,12 @@
     cut out round every pad by the fab's ink clearance, is a second layer (`tools/shell_ink.py`, a check and the fix; CostasLink-FMC, 2026-12-24).
     **Count the jack's own signal too.** That check skips the nets of the jack itself, and a line that leaves an MMCX jack on the face the jack stands on runs under its own grounded base: five of six bench jacks on a
     reviewed head had it. Measured from pin to shell with an ohmmeter, a fault there is found before power. (DroneSAR-C, `tools/under_metal.py`, 2026-12-26)
+    On the next board looked at all nineteen jacks had it, thirteen SMA and six MMCX: the SMA's drawing, too, shows a 6 mm metal block that lies flat, with a round window of 4.2 mm for the insulator. The pins
+    go through the board, so where the back is free the line can leave there and come up by a via beside the block: 19 vias, no part moved (ECP5-white-rabbit, 2026-12-26).
+  - **An SFP cage's side walls and rear corners too.** TE's drawing of the cage (C-2007198, sheet 3) hatches the strips where only the chassis's ground may be. The connector's supplies crossed them on the front
+    of two cages, 3.3 V under the wall of a grounded box; a check of the cage's mouth alone passed. Ground pour on the strips, the supplies below on an inner layer. (ECP5-white-rabbit, 2026-12-26, found in review)
+- **A plated hole whose inner pads are removed has planes at the via clearance from its wall.** All thirteen SMA centre pins, holes of 1.30 mm drilled some 0.15 mm larger, had ground and 3.3 V planes 0.17 mm from the
+  hole, and DRC was silent, since the board's least hole clearance is made for vias. Give plated holes of parts a rule of their own, 0.3 mm, and planes 0.35. (ECP5-white-rabbit, 2026-12-26, found in review)
 - **Read the drawing for the board it assumes, too.** The same drawing is for a 0.8 mm board: on 1.6 mm the legs end
   inside the slots and are soldered from the top only, and a 6.4 mm tall receptacle then wants the housing to take
   the cable's leverage. (GPiBridge rev B, 2026-11-21)

@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
-| [converters.md](converters.md) | Converters, regulators and current sensing | 19 | 11 KB (~3k tokens) | 2026-12-25 |
+| [converters.md](converters.md) | Converters, regulators and current sensing | 20 | 12 KB (~3k tokens) | 2026-12-26 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 11 | 9 KB (~2k tokens) | 2026-12-26 |
 | [power.md](power.md) | Power, current and heat | 75 | 46 KB (~11k tokens) | 2026-12-26 |
 
@@ -76,7 +76,7 @@ the evidence and how to check it.
 
 ### [Converters, regulators and current sensing](converters.md)
 
-**[Converters, bridges and current sensing](converters.md#converters-bridges-and-current-sensing)** (13 rules, newest 2026-12-24)
+**[Converters, bridges and current sensing](converters.md#converters-bridges-and-current-sensing)** (14 rules, newest 2026-12-26)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
@@ -86,6 +86,7 @@ the evidence and how to check it.
 - Read when a converter's "output discharge" works: often only while it is enabled
 - Count the regulator's own shunt and the copper after its feedback point in the drop to a connector
 - Add up every capacitor on a small regulator's output and compare the sum with its maximum
+- Read a boost converter's input limit for the start, not only for the run
 - If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is split
 - Take the voltage of a resonant tank from ground, not across its capacitor
 - Leave the bootstrap capacitor out of the switching node's pour
