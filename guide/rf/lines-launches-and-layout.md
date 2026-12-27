@@ -389,6 +389,8 @@ The faults this simulation, and the gates that measure their causes, should have
     title block hung 8.9 mm from its nearest via: a disc of that size rings near 6 GHz, in the band. No check asked, because all of them looked beside lines.
     - **The cure, a step after the router:** find the pour's farthest point from a ground via, set one there or as near as there is room, repeat to a limit. Between two lines of print
       there is room once the lines stand 0.5 mm further apart.
+    - **Then give single-via pieces their second via once more.** The new vias kept islands of an inner pour alive that the fill had dropped for want of one, up to 29 mm2 on a single via: a stub
+      resonator made by the cure. The ground check of the finished board caught it.
     - **What a limit costs** on 200 x 74 mm with 3,100 vias: 51 more for 3.5 mm, 132 for 3.0, 419 for 2.5, 900 for 2.0. (BenchRF, 2026-12-26; computed, `tools/plotted.py`, its question "loose")
 - **The isolation budget is a design number.**
   - **Before the order:** estimate each path from a transmitter to a receiver: rails, plane cavities, layout coupling. Write the leak beside the weakest signal the receiver must resolve and beside its attenuator's range.
