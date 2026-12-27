@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 36 | 15 KB (~4k tokens) | 2026-12-24 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 37 | 16 KB (~4k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -48,11 +48,12 @@ the evidence and how to check it.
 - Check the rendered PNG for clipped titles and notes
 - Write the page the collaborators need while you wait on them
 
-**[Revisions, git and licences](with-the-owner.md#revisions-git-and-licences)** (6 rules, newest 2026-12-22)
+**[Revisions, git and licences](with-the-owner.md#revisions-git-and-licences)** (7 rules, newest 2026-12-26)
 
 - Rev A until ordered
 - Before a first order, say what rev A is worth if it misses: Jason sets the quantity from that
 - Git: in a board's own repository, commit often and push at milestones
+- Work goes into `main`; do not park it on a side branch to wait for an answer
 - Open source by default, permissive
 - Licence: CERN-OHL-P-2.0 for hardware, MIT for software (LICENSE and LICENSE-HARDWARE.txt), unless Jason says otherwise
 - Snapshot before a rebuild when nothing is committed

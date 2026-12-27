@@ -105,6 +105,13 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   are public, so a push publishes: check for private paths and names first. In a repository
   shared with other projects (OpticsPCBs), do not commit or push unless he asks, and never
   commit another project's files.
+- **Work goes into `main`; do not park it on a side branch to wait for an answer.** (Jason, 2026-12-26:
+  "Any other branch will almost certainly go unnoticed and ignored and will diverge from main, which is
+  the only branch I look at.") Two sessions had each put a proved correction of a solder-mask fault on a
+  branch and left the faulty release on `main`, the only place he looks. If the choice is his to
+  make, put the version you recommend on `main`, say at the top of the hand-off what the other choice is and how to
+  go back, and ask. A branch is for an hour's work in a work tree, merged the same day. Merging is not
+  pushing and not ordering: those still wait for his word.
 - **Open source by default, permissive** (GPS adapters P2, 2026-10-08: "This is going to be
   an open source project with permissive license"). A new repository gets `LICENSE`
   (CERN-OHL-P-2.0 for the hardware, MIT for the scripts, the third-party notes) and
