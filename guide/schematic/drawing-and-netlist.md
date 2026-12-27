@@ -437,3 +437,7 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
     the reset left it until a debugger first connects. 10 k now. No test had seen it, because the emulated board gave pads only to the chip whose
     program it ran. **Give every chip on the emulated board its pads' reset state,** also those that are only looked at from outside.
     (BenchPower, 2026-12-24; emulated, not measured)
+- **A USB bridge's spare JTAG-side pins are modem outputs until a program changes the mode: wire a reset only to one that is an input in both.** With a blank or no EEPROM both
+  channels of an FT2232H start as serial ports. There ADBUS4 is DTR# and ADBUS2 RTS#, both outputs, and a PC that opens the port pulls DTR# low. One board had
+  ADBUS4 through 1 k on its FPGA's PROGRAMN, pulled up by 4.7 k: about 0.6 V while anything holds that port open, so the FPGA would sit unconfigured. ADBUS7 (RI#) is an
+  input as a serial port and GPIOL3 under JTAG. (ECP5-white-rabbit's drawing, 2026-12-26, before its order; from the data sheet's pin table, not tried)

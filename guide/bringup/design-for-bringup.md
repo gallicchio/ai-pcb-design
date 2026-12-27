@@ -276,6 +276,9 @@
   tests of those tiles had been written for USB alone too, so a pass or a fail would have said nothing. Write each
   test's supply into the test (here a second supply output on the barrel jack, set by the tool only for that test and
   returned to 0 V), and read the rails again with every tile on, where a shared inverter is loaded hardest. (2026-11-16)
+- **Step one channel at a time, with the other at rest, as well as both together.** A two-channel converter whose references pulled on each other passed its line test at 1.7 codes, because the
+  test stepped both channels at once; with one at rest it bent by 13 to 14 codes. For five weeks the bent readings passed for damage from a slip at the bench, since only
+  they had the second channel idle. (ECP5-2ADC-2DAC board A, `bench.py`'s `dc_transfer`, corrected 2026-12-25)
 
 ## The simulated bench
 

@@ -8,8 +8,8 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | topic | read it when | files | rules | size | newest lesson |
 |---|---|---|---|---|---|
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 33 | 21 KB | 2026-12-24 |
-| [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 21 | 11 KB | 2026-12-25 |
-| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 78 | 55 KB | 2026-12-26 |
+| [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 23 | 12 KB | 2026-12-25 |
+| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 79 | 56 KB | 2026-12-26 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 79 | 47 KB | 2026-12-26 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 56 | 27 KB | 2026-12-25 |
 | [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 4 | 158 | 94 KB | 2026-12-26 |
@@ -23,7 +23,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 24 | 45 KB | 2026-12-26 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 3 | 159 | 96 KB | 2026-12-25 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 227 | 139 KB | 2026-12-25 |
-| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 61 | 39 KB | 2026-12-26 |
+| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 62 | 40 KB | 2026-12-26 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 60 | 33 KB | 2026-12-24 |
 | [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 163 | 72 KB | 2026-12-25 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 61 | 39 KB (~10k tokens) | 2026-12-26 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 62 | 40 KB (~10k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -110,9 +110,10 @@ the evidence and how to check it.
 - Tie a strap to the supply its limit is written against
 - A mode pin can demand wiring as well as a level: check the two together
 
-**[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (3 rules, newest 2026-12-25)
+**[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (4 rules, newest 2026-12-26)
 
 - Every host line needs a level of its own when the host is not there
 - Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees
 - A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone
+- A USB bridge's spare JTAG-side pins are modem outputs until a program changes the mode: wire a reset only to one that is an input in both
 <!-- index:end -->

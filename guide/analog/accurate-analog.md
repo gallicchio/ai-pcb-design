@@ -79,6 +79,9 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   the model the uncompensated amplifier is quiet with the output at 0 V and oscillates at 10 V p-p with it at 3 V. A
   stability test at rest, or a handbook exercise that says "watch it ring" without saying where the output sits, sees
   half of it. (op-amp board bring-up plan, 2026-11-15)
+- **Two channels on one charge-pump rail share its noise, and averaging one against the other does not remove it.** With the inputs shorted at x100, 9 of the 10.4 nV/rtHz in each
+  of two OPA1612 preamps was common to both, with lines at 2 and 4 MHz: the LM27761 that makes their -4.2 V switches at 2 MHz. That the rail is the path is inferred, not
+  shown. Rev B gives each amplifier 10 ohm and 10 uF of its own in that rail; not yet built. Test it with the inputs shorted and the cross-spectrum. (ECP5-2ADC-2DAC board A, measured 2026-11-18)
 
 ## Comparators, level shifting and dividers
 
@@ -109,3 +112,6 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   1.65 V peak to peak, 0.825 V either side of the bias; against the worst-case window of a 3.3 V Schmitt buffer that
   left 0.10 V. Work the margin at each supply corner with the bias moving with the supply, not all the worst cases at
   once (which gave 0.055 V and is not a real corner). (CostasLink-FMC, 2026-11-26)
+- **A comparator with a few mV of hysteresis counts a slow sine twice.** A TLV3501 clock input was exact from 0.3 Vpp at 1 MHz and from 0.03 Vpp at 10 MHz, but read 1.86 MHz
+  for 1 MHz at 0.1 Vpp: it needs about 0.3 to 0.9 V/us at the crossing. Give it tens of mV (200 k and 22 pF from output to input, simulated only), or print the least
+  input beside the jack. (ECP5-2ADC-2DAC board A, measured 2026-11-17)

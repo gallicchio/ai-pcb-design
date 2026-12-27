@@ -24,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [accurate-analog.md](accurate-analog.md) | Accurate analog | 21 | 11 KB (~3k tokens) | 2026-12-25 |
+| [accurate-analog.md](accurate-analog.md) | Accurate analog | 23 | 12 KB (~3k tokens) | 2026-12-25 |
 
 ## Every rule, by file and heading
 
@@ -45,15 +45,16 @@ the evidence and how to check it.
 - Set a converter driver's gain by the source's rails, not by its full-scale signal
 - Where a finger rests on a sensor, keep the amplifier a finger's width away
 
-**[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (5 rules, newest 2026-12-23)
+**[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (6 rules, newest 2026-12-23)
 
 - Every op amp's supply range and input common-mode range against the rail it is on
 - A class-B output stage needs diodes in its current limiter
 - A lesson about budgets
 - A capacitor across the feedback resistor can make a fast amplifier oscillate
 - Look for instability at more than one DC level
+- Two channels on one charge-pump rail share its noise, and averaging one against the other does not remove it
 
-**[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (7 rules, newest 2026-12-23)
+**[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (8 rules, newest 2026-12-23)
 
 - A comparator has a floor; put it in the budget
 - An output that drives one way only is held up by its own monitor capacitor
@@ -62,4 +63,5 @@ the evidence and how to check it.
 - An ADC ID divider referenced to the ADC's own supply is ratiometric
 - Why a differential amplifier stays ahead of single-ended window comparators
 - An AC-coupled Schmitt squarer and a logic source
+- A comparator with a few mV of hysteresis counts a slow sine twice
 <!-- index:end -->
