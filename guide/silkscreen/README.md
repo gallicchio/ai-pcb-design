@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 61 | 33 KB (~8k tokens) | 2026-12-26 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 62 | 34 KB (~8k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -73,9 +73,10 @@ the evidence and how to check it.
 - Jumpers: Say what each does, right beside it, on every copy: a legend's "1-2 = 50R" asks the reader to find pin 1, which a fitted shunt hid
 - Test points: Labelled at the pad with the rail or the expected reading ("3V3", "In 10 MHz 0.7-8 Vpp")
 
-**[Labels beside what they name](silkscreen.md#labels-beside-what-they-name)** (7 rules, newest 2026-12-26)
+**[Labels beside what they name](silkscreen.md#labels-beside-what-they-name)** (8 rules, newest 2026-12-26)
 
 - Test a label's place against the board's outline, not against its bounding box
+- In a row of equal jacks, ask of every label which jack is nearest
 - Region labels sit inside the box, under its top edge, never in the line: a name cut into a line that two boxes share reads as either box's, and
 - A legend paragraph sits beside what it explains
 - No label in another unit's box, checked on the written board

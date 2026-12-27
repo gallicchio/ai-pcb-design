@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 79 | 47 KB (~12k tokens) | 2026-12-26 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 26 KB (~6k tokens) | 2026-12-25 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 26 KB (~7k tokens) | 2026-12-26 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 19 | 11 KB (~3k tokens) | 2026-12-26 |
 
@@ -160,7 +160,7 @@ the evidence and how to check it.
 - Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken
 - Compare the configuration clock with the flash's limit for the command the FPGA uses, not with its headline speed
 
-**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (13 rules, newest 2026-12-25)
+**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (13 rules, newest 2026-12-26)
 
 - Gateware written for a bring-up should need the least of its host
 - Run a new board's gateware on an older board with the same FPGA and Ethernet chip before the new one is ordered, and feed one channel past the converters

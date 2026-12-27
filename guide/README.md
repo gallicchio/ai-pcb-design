@@ -12,19 +12,19 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 80 | 57 KB | 2026-12-26 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 81 | 47 KB | 2026-12-26 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 56 | 27 KB | 2026-12-25 |
-| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 4 | 158 | 94 KB | 2026-12-26 |
+| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 4 | 158 | 95 KB | 2026-12-26 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 2 | 91 | 51 KB | 2026-12-26 |
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 70 | 84 KB | 2026-12-26 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 47 | 38 KB | 2026-12-26 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 63 | 38 KB | 2026-12-26 |
-| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 43 KB | 2026-12-26 |
+| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 44 KB | 2026-12-26 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 41 | 26 KB | 2026-12-25 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 4 | 124 | 78 KB | 2026-12-26 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 25 | 46 KB | 2026-12-26 |
-| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 3 | 161 | 98 KB | 2026-12-26 |
+| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 3 | 161 | 99 KB | 2026-12-26 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 230 | 141 KB | 2026-12-26 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 1 | 62 | 40 KB | 2026-12-26 |
-| [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 61 | 33 KB | 2026-12-26 |
+| [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 62 | 34 KB | 2026-12-26 |
 | [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 163 | 72 KB | 2026-12-25 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 42 | 24 KB | 2026-12-26 |

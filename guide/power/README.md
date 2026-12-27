@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 19 | 11 KB (~3k tokens) | 2026-12-25 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 11 | 9 KB (~2k tokens) | 2026-12-26 |
-| [power.md](power.md) | Power, current and heat | 75 | 45 KB (~11k tokens) | 2026-12-26 |
+| [power.md](power.md) | Power, current and heat | 75 | 46 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -172,7 +172,7 @@ the evidence and how to check it.
 - Check a linear current loop's full scale at the supply's low corner, through the whole chain, with every channel on
 - Set a heated zone's operating rule (set point against the air) from the supply's low corner, not its nominal
 
-**[Heated zones and board temperature](power.md#heated-zones-and-board-temperature)** (8 rules, newest 2026-12-08)
+**[Heated zones and board temperature](power.md#heated-zones-and-board-temperature)** (8 rules, newest 2026-12-26)
 
 - Ask the thermal model for the heater count after any change to the zone's area
 - Work out the board's mean temperature as soon as the power budget exists
