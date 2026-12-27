@@ -130,6 +130,12 @@
   - **Then fit the swapped code's rotation afresh.** JLCPCB draws each code separately: the IDBVT's drawing is a quarter
     turn from the IDBVR's (+180 against +270). Copying the old code's entry would have put the op amp in a quarter
     turn out; `check_rotations.py` caught it on the rebuilt BOM.
+- **Do not cancel a placed order that holds the last of a chip.** (RabbitEars rev A, 2026-12-27)
+  - Two days after the order JLCPCB would still change the width and gap of impedance lines, and nothing else: for a strip of copper it offered to
+    cancel, and to take a new order. That order held its last 8 ONET8501P, a discontinued chip, and the shelf showed 0.
+  - Its assembly terms do not say what becomes of a cancelled order's parts. Its "file replacement" (asked of customer service; the old order is
+    cancelled and refunded) reserves them for 48 hours, "whenever possible": have the scarce codes confirmed in writing first, and the new files ready.
+  - So look for what cannot be changed later before paying, and ask first whether a fault can be mended by hand on the finished boards.
 - **Check the stock of every specialised chip before committing a new revision to it, and again on the day of the
   order.** Every SOIC-20 listing of the SN75161B at JLCPCB showed 0 on the day rev B's release was made. (GPiBridge rev B, 2026-11-21)
   An RF switch went from 26 to 1 between one evening and the next morning (BGS12WN6). Its older sibling with the same pins, pads and truth table had 31 000 (BGS12SN6), so for each thin

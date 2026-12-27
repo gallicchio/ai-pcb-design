@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 63 | 38 KB (~10k tokens) | 2026-12-26 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 64 | 39 KB (~10k tokens) | 2026-12-27 |
 
 ## Every rule, by file and heading
 
@@ -41,7 +41,7 @@ the evidence and how to check it.
 - Re-query stock on the day of the order
 - A line can run out AFTER the order is placed
 
-**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (14 rules, newest 2026-12-24)
+**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (15 rules, newest 2026-12-27)
 
 - The build re-reads every LCSC code against JLCPCB's own description
 - Basic parts where good enough
@@ -51,6 +51,7 @@ the evidence and how to check it.
 - Search JLCPCB by category before giving up on a part family
 - A JLCPCB search row whose code has eleven characters and begins C99 is a catalogue placeholder, not an offer
 - "In stock" is not "free to order"
+- Do not cancel a placed order that holds the last of a chip
 - Check the stock of every specialised chip before committing a new revision to it, and again on the day of the order
 - Two filters of one series can have different land patterns
 - A parts list copied from the last board is a list of candidates: query every code again before the new plan names it
