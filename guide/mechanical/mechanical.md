@@ -11,7 +11,8 @@
 - **Keep lines, pads and pours of other nets 4 mm from an M3 hole's middle on both outer faces.** The screw's head is not the limit, the washer or the column's foot is. One check for tracks, pads, vias
   and fills, with a planted fault of each. (DroneSAR-D, `tools/ground_check_d.py`, 2026-12-25)
   - **Look at the inner planes too, and give the hole a clearance of its own, 0.5 mm.** KiCad's rule left a 12 V, 20 A plane 0.2 mm from an unplated M3 hole's wall: JLCPCB's least, with a steel
-    screw going in. `pad.SetLocalClearance` on the hole's pad does it on every layer. (BenchPower, 2026-12-26, measured on the board file)
+    screw going in. `pad.SetLocalClearance` on the hole's pad does it on every layer. (BenchPower, 2026-12-26, measured on the board file; BenchRF the same day: 3.3 V at 0.2 mm at all
+    seven holes, ground on the layers above and below it, passed by eight reviews. The plotted-file check now asks 0.5 mm of every unplated hole over 3 mm)
 - **A row of sockets in the middle of a long edge needs a foot under it.** A 1.55 mm board held at corner screws 191 mm apart bends 2 to 4 mm there under 10 N on a plug, 700 to 1100
   microstrain; ceramic capacitors are at risk from about 1000. An estimate, a simple beam with 50 to 80 mm of the board helping: strain = 6 F L / (4 w t^2 E). Every other check looked at the holes and none at the span
   between them. Without a case: rubber feet as high as the columns, named in the bring-up's list. (BenchPower, 2026-12-26)
@@ -58,6 +59,8 @@
   lies on solder mask, and mask is paint: an all-off line and two status lines ran under four of them, where one
   scratch would have held the whole unit off. Give the router a keep-out there and check it with a script.
   (BenchPower, layout review, 2026-12-23)
+  - **Under a USB-C socket it cannot always be avoided:** the two pairs of 5 V pins and the doubled data pins are joined under its front edge (GPiBridge, built and working, has D- there).
+    A patch of ink over them, inside the pads' openings and the two pegs, is then the second layer; the check asks the plotted copper less the plotted ink. (BenchRF, 2026-12-26)
   - **Vertical coaxial jacks count too, and on a routed board a square of silkscreen ink is the cure that moves no copper.** Under fifteen
     grounded SMA and barrel jacks 54 tracks and vias of 13 other nets ran bare under mask, the 12 V bus among them. An ink patch over them,
     cut out round every pad by the fab's ink clearance, is a second layer (`tools/shell_ink.py`, a check and the fix; CostasLink-FMC, 2026-12-24).
@@ -232,6 +235,9 @@
   turn past the board. At most two rows, so that every jack has an open side. Rev A's 11 mm "for the nuts and
   fingers" is too close. The generator refuses a board that breaks it (CostasLink-FMC gen/board.py verify_jacks).
   A strong preference, not a law (Jason, 2026-12-22; "Weigh a rule by what it records" in `AGENTS.md`): closer is acceptable on a very tight board.
+- **An edge jack is tightened with two wrenches, and the board's papers say so.** The nut turns about an axis in the board's plane. With nothing held against it, 0.56 N m bends a 1.55 mm board
+  by about 1000 microstrain beside the jack (an estimate: half the moment each way, 30 mm of the board helping), where ceramic capacitors begin to crack, and the blocking capacitor stands there. Hold the
+  jack's square flange with a thin 1/4 inch wrench. A printed case does not hold it: 0.3 mm of play round a 6.35 mm flange is 5 degrees. (BenchRF, 2026-12-26)
 - **A jack used in service is an SMA even when it is not an antenna** (the same prompts): detector inputs, trigger
   outputs, reference and 1 pps. Only bench monitors are MMCX; a jack in service is one only where an SMA will not
   fit ("Prefer SMA, then MMCX, to U.FL wherever one of them fits"). Ask what each jack

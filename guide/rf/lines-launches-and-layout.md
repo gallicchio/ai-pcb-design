@@ -385,6 +385,11 @@ The faults this simulation, and the gates that measure their causes, should have
     about λ/14 and twice the vias. Use it where there is room.
   - **Everywhere else:** within λ/6, so that no via-free patch reaches the half wave that resonates.
   - **Rev A:** its fences ran along the lines only. 43 % of the top pour round the receive chain was more than 2.5 mm from a ground via, up to 8.6 mm. Elsewhere on the board it reached 20.7 mm.
+  - **Ask the plotted pours, everywhere, print included.** BenchRF's generator fenced its lines well and kept every via out of the silkscreen, so the pour under the
+    title block hung 8.9 mm from its nearest via: a disc of that size rings near 6 GHz, in the band. No check asked, because all of them looked beside lines.
+    - **The cure, a step after the router:** find the pour's farthest point from a ground via, set one there or as near as there is room, repeat to a limit. Between two lines of print
+      there is room once the lines stand 0.5 mm further apart.
+    - **What a limit costs** on 200 x 74 mm with 3,100 vias: 51 more for 3.5 mm, 132 for 3.0, 419 for 2.5, 900 for 2.0. (BenchRF, 2026-12-26; computed, `tools/plotted.py`, its question "loose")
 - **The isolation budget is a design number.**
   - **Before the order:** estimate each path from a transmitter to a receiver: rails, plane cavities, layout coupling. Write the leak beside the weakest signal the receiver must resolve and beside its attenuator's range.
   - **On the bench:** measure it first (`guide/bringup/`).

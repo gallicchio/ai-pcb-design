@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 35 | 21 KB (~5k tokens) | 2026-12-25 |
+| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 36 | 21 KB (~5k tokens) | 2026-12-26 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 58 | 31 KB (~8k tokens) | 2026-12-25 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 44 KB (~11k tokens) | 2026-12-25 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 67 | 44 KB (~11k tokens) | 2026-12-26 |
@@ -51,7 +51,7 @@ the evidence and how to check it.
 
 ### [Tidy passes and checks on routed copper](cleanup-and-checks.md)
 
-**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (24 rules, newest 2026-12-25)
+**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (25 rules, newest 2026-12-26)
 
 - A radius-0 cell query on a line laid at pad coordinates finds no cell at all
 - Join a track that ends inside its own via, off the via's centre, to the centre
@@ -77,6 +77,7 @@ the evidence and how to check it.
 - A via KiCad calls dangling may be the one joint between two items on its layer
 - Remove duplicate tracks in every round of a tidy, not once before it
 - An island with a pad and no via passes the net check and fails DRC as zone against zone
+- Try a step that comes after the router on an unrouted copy first
 
 **[Net length and detour checks](cleanup-and-checks.md#net-length-and-detour-checks)** (4 rules, newest 2026-11-26)
 

@@ -207,6 +207,13 @@
   firmware called good coils shorted and never used them again. The compiled program on an emulated chip showed both; the host's tests now check the wait itself, and mix each
   reading with the one before. (HappyBFieldDay, 2026-12-24; simulated and emulated, not measured)
 
+- **Judge each land of a pad number by itself.** A socket's four shell legs, an edge jack's legs on two faces and an exposed pad cut into windows are one number each. A mask test that took the
+  sum of the lands' openings passed a leg that was covered, because its brothers were open. Take the worst land, ask both faces, and plant one covered leg of several. (BenchRF, 2026-12-26; true of BenchPower's
+  copy too)
+- **Walk the gates again when the design is thought finished, and on the plotted files.** Eight reviews had come and been answered, and the last ones said to order BenchRF. The walk through `gates.md` found
+  no fiducial (one review had named it and was answered with the fab's rails), loose pour under the title block, 5 V bare under the USB shell, 3.3 V 0.2 mm from the wall of all seven screw holes, and shell legs that nobody was asked to solder; a sister
+  board's session found the lights' moisture level. None was a fault of the circuit, and none is what a reader of schematics looks for. (BenchRF, 2026-12-26)
+
 ## Gate inputs and frames
 
 - **Pad checks.** Check pad positions against KiCad's own pcbnew

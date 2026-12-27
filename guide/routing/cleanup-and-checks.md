@@ -139,6 +139,10 @@
   'GND bottom' unconnected, with no position. Find such islands by testing each fill island (holes respected) for a
   via or a pad with another connection. Read the tidy's "no room" lines as defects to repair, not notes. (CostasLink-FMC D+2, 2026-12-16)
 
+- **Try a step that comes after the router on an unrouted copy first.** The full build took 15 minutes, the planned board without the router 70 seconds. In a scratch copy the new stitching step ran on the planned
+  board, and the silkscreen step refused its vias in the title block at once; the route already running was stopped. Start the long run when the short one is clean, and end the edits before it: a rule changed while it runs
+  is not in the board it writes. (BenchRF, 2026-12-26; two routes were thrown away for this)
+
 ## Net length and detour checks
 
 - **Never fence a block on both routing layers** (GPSDO rev B, 2026-10-09). The helper

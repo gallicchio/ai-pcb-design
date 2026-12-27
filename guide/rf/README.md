@@ -45,7 +45,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 15 | 11 KB (~3k tokens) | 2026-12-25 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 45 KB (~11k tokens) | 2026-12-25 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 45 KB (~11k tokens) | 2026-12-26 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 73 | 41 KB (~10k tokens) | 2026-12-24 |
 
 ## Every rule, by file and heading
@@ -141,7 +141,7 @@ the evidence and how to check it.
 - A tap's pad goes directly on its line,
 - A tap line ending at a reflective switch is an open stub when not selected
 
-**[Laying out the RF chain](lines-launches-and-layout.md#laying-out-the-rf-chain)** (17 rules, newest 2026-12-22)
+**[Laying out the RF chain](lines-launches-and-layout.md#laying-out-the-rf-chain)** (17 rules, newest 2026-12-26)
 
 - Put the long run on the baseband side, not the RF side
 - A 50 Ω line needs a neck into a 0.5 mm pitch pin

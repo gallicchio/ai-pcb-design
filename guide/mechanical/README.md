@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 45 | 36 KB (~9k tokens) | 2026-12-26 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 46 | 37 KB (~9k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -60,10 +60,11 @@ the evidence and how to check it.
 - Gender and orientation of anything that plugs in
 - Dual-row headers, and right-angle ones above all, are worked out from geometry, never from pad numbers
 
-**[Field RF connectors](mechanical.md#field-rf-connectors)** (3 rules, newest 2026-12-22)
+**[Field RF connectors](mechanical.md#field-rf-connectors)** (4 rules, newest 2026-12-26)
 
 - Prefer SMA, then MMCX, to U.FL wherever one of them fits; most of all where a cable attaches in the field
 - SMA jacks are spaced for a torque wrench, not for fingers
+- An edge jack is tightened with two wrenches, and the board's papers say so
 - A jack used in service is an SMA even when it is not an antenna
 
 **[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (6 rules, newest 2026-12-25)
