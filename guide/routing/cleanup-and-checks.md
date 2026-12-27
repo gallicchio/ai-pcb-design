@@ -150,6 +150,12 @@
   board, and the silkscreen step refused its vias in the title block at once; the route already running was stopped. Start the long run when the short one is clean, and end the edits before it: a rule changed while it runs
   is not in the board it writes. (BenchRF, 2026-12-26; two routes were thrown away for this)
 
+- **After a small change to a finished board, compare the two order packages from the Gerbers, net by net.** Six small changes were to go into a board that was ready to order, and "break nothing". "The build passes"
+  is not that proof. A script (BenchPower `design_reviews/2026-12-26_Claude-Opus-5.6/work/before_after.py`, 12 s) reads both zips and lists for each layer the flashes and strokes that are gone or new, with their nets;
+  each pour's area lost and **its number of pieces**; new and lost holes, and how near the new ones come to other nets and to the fast pairs; and the lines of the parts and placement lists that differ. Every
+  line of its page must be one that you meant. (BenchPower, 2026-12-26)
+  - **List the printed texts of both boards too.** The label placer had silently dropped eleven parts' names round the new fiducials, a ball grid's that the assembly remark names among them. The marks moved by 3 mm and it was back.
+
 ## Net length and detour checks
 
 - **Never fence a block on both routing layers** (GPSDO rev B, 2026-10-09). The helper

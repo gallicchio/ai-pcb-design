@@ -261,6 +261,8 @@
     and clears only the aperture's function between them, so a netless circle keeps the net name of the shape before it: BenchRF's three marks were called a jack's net in the Gerber
     file, which a fab's netlist test may take for an open. DRC, the board file and the picture show nothing. `Fiducial:Fiducial_1mm_Mask2mm`, board-only and left out of BOM and
     placement, gives no parity warning and is plotted with an empty net. (BenchRF, 2026-12-26, found before the order)
+  - **KiCad plots a filled circle of no line width as two half rings, not as a flash** (10.0.7). A check that looks for flashes finds no mark, and one that asks "is there copper" passes a mark half gone. Put the plotted
+    shapes in each 2 mm opening of the mask together, and ask for one piece, no hole in it, and a disc's area. (BenchPower `tools/plotted.py` marks, 2026-12-26)
   - **A drawn mark that has a net in the board file has been touched.** On a private radar receiver board a track ran 0.125 mm into a mark beside the FPGA; the circle took the track's net, and the
     next mark, clean itself, was plotted under that name. Ask three things of every mark: no net in the board file, no name (`%TO.N`) in force where the plot draws it (only `%TD*%` clears one, not
     `%TD.AperFunction*%`), and one piece of copper in its opening. (2026-12-26)
