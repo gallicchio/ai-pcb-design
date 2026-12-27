@@ -4,6 +4,9 @@ The author's own review and rounds of reviews by other LLMs.
 
 ## Author's own review
 
+- **Read the last revision's bring-up log against every new block.** Rev A of CostasLink measured that switching its modulator off and on pushes the transmit LO by 7 to 16 ppb, and its notes
+  said to mute a slot by a zero baseband instead. Two revisions later one new gate tied that modulator's disable to the transmit/receive switch, so that every slot would have done it, with no
+  way round. All gates passed: no gate knows what the bench found. List each measured fault with the pin or the net it hangs on, and look for that pin in the new netlist. (CostasLink-FMC, 2026-12-26)
 - **Self-critical review.** End with the most likely causes of a dead-on-arrival board
   and what mitigates each (Lorenz P3: "If I got these back and told you they didn't
   work, what would be the most likely cause?").

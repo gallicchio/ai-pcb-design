@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 24 | 45 KB (~11k tokens) | 2026-12-26 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 25 | 46 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -30,8 +30,9 @@ the evidence and how to check it.
 
 ### [Design reviews](design-reviews.md)
 
-**[Author's own review](design-reviews.md#authors-own-review)** (7 rules, newest 2026-12-25)
+**[Author's own review](design-reviews.md#authors-own-review)** (8 rules, newest 2026-12-26)
 
+- Read the last revision's bring-up log against every new block
 - Self-critical review: End with the most likely causes of a dead-on-arrival board and what mitigates each (Lorenz P3: "If I got these back and told you t
 - Trace every path by hand before an order
 - A figure in a review comes from the data, not from memory

@@ -197,6 +197,9 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
 
 ## Labels beside what they name
 
+- **Test a label's place against the board's outline, not against its bounding box.** CostasLink-FMC rev C is a T: three designators were printed in the air beside its tongue, because the
+  placer asked only whether they lay inside the box round the whole board. Deflate the outline polygon by 0.3 mm and ask it for the text's corners and the middles of its sides. A gate then reads
+  every visible text of the finished board the same way (`gen/pin_marks.py` on_board, `tools/marks_check.py`). (2026-12-26, found in a review; KiCad's DRC said nothing)
 - **Region labels** sit **inside** the box, under its top edge, never in the line: a
   name cut into a line that two boxes share reads as either box's, and "ADC B IN" ended
   up halfway between ADC A and ADC B (ECP5 P14, P26). A label for a box must not look

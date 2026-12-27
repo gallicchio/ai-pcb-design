@@ -38,8 +38,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 57 | 24 KB (~6k tokens) | 2026-12-26 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 64 | 40 KB (~10k tokens) | 2026-12-26 |
+| [gates.md](gates.md) | The gates every build runs | 57 | 25 KB (~6k tokens) | 2026-12-26 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 66 | 41 KB (~10k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -119,7 +119,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (36 rules, newest 2026-12-26)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (38 rules, newest 2026-12-26)
 
 - Exempt by size or by role, never by reference letter
 - Prove every release gate can fail, and tie the proof to the checker's own md5
@@ -152,6 +152,8 @@ the evidence and how to check it.
 - Before two variants of one test run side by side, give each its own build files, and check that the two builds differ
 - A check that needs the board in another form exports it itself, every time
 - A release is stale when its scripts have changed, not only when its board has
+- A step that installs a checked copy refuses when the sources have changed since the copy was made
+- `hasattr(x, "Name") else False` round a tool's API turns a check off without a word when the name changes
 - A table of names inside a check is itself checked: a key that matches nothing fails
 - A solder-mask check measures two distances, and the second one against every piece of copper, pours included
 - Start a simulated board as a person does: cold, and at once. Make its readings as late and as few as the chip's

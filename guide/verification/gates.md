@@ -125,6 +125,9 @@ numbers: they follow under "Gates added on DroneChirp".
     them (Rosenberg, §5).
     - **Two questions in one row get one answer.** BenchPower's table of gates answered this row with its 3809 paste openings, all right, and never said that the board
       had no fiducial. Answer each half by its own number: "7 fiducials; 3809 openings". (2026-12-26)
+    - **Count the copper dots, not the mask openings.** CostasLink-FMC had six openings of 3 mm with a silkscreen dot in each and no copper, in two releases, while its generator and its
+      order notes said copper: one step on a routed board had moved the circles to another layer. A camera finds nothing there. The gate asks for a 1 mm netless circle on the copper, the
+      opening round it and no ink in it (`tools/marks_check.py`, with planted faults). Of the other boards here with drawn fiducials, none had it. (2026-12-26, found by a hint from another board's review)
 16. Copper balance (each layer's copper fraction, by quadrant) and current capacity:
     each high-current net's narrowest track against its current (IPC-2221, `guide/power/`) and
     its drop at full current, ground return included.

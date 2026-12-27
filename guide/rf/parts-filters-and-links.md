@@ -159,6 +159,9 @@
 
 ## Synthesizers and LO outputs
 
+- **Give the transmit/receive switch and the modulator's mute a control line each.** Joined in one gate they leave the gateware no choice, and switching a modulator off is not free: its supply
+  current steps (76 mA on an ADL5375), and on CostasLink rev A that pushed the LO by 7 to 16 ppb, measured. With two lines a slot can be muted by a zero baseband behind the switch's isolation, or
+  by the disable, whichever the bench likes. Check then what the switch's closed port may take: HMC8038, 24 dBm at 105 C. (CostasLink-FMC rev C, 2026-12-26, found in a review; the choice not yet tried)
 - **A synthesizer's stated output power belongs to its stated load.** The MAX2871's -4 to +5 dBm are with a choke to the supply (data sheet, note 4);
   with a 50 ohm pull-up, flat over the band, one output gives 3 to 6 dB less. BenchRF's self-test expected the data sheet's figure within 6 dB, at a
   detector whose own intercept is spread by +6 to -3 dB, and would have failed good boards on the first day. Ask such a test for a change between off

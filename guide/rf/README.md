@@ -46,7 +46,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 15 | 11 KB (~3k tokens) | 2026-12-25 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 45 KB (~11k tokens) | 2026-12-26 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 73 | 41 KB (~10k tokens) | 2026-12-24 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 74 | 41 KB (~10k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -199,8 +199,9 @@ the evidence and how to check it.
 - A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and maximum before a limit is a number in the firmware
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
-**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (16 rules, newest 2026-12-24)
+**[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (17 rules, newest 2026-12-26)
 
+- Give the transmit/receive switch and the modulator's mute a control line each
 - A synthesizer's stated output power belongs to its stated load
 - A synthesizer loop filter for two bands at once
 - A synthesizer with its oscillator inside cannot make a wide, unbroken sweep

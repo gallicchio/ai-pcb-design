@@ -245,6 +245,10 @@
 
 ## Board outline, holes and cable room
 
+- **Between upright connectors, draw what plugs in, not the connectors.** A fan header stood 2.3 mm from an upright DC jack and 6 mm from an SMA jack's middle. Every body fits and every courtyard is
+  clear, but the SMA cable's 8 mm nut leaves 3.8 to 4.4 mm, and fan plugs are 4.8 and 5.8 mm wide. For each connector take the width and height of its plug, and for an SMA the nut's corners
+  (9.2 mm across) and a wrench, and test every pair that is in use together. (CostasLink-FMC rev C, 2026-12-26, from the makers' drawings)
+
 - **Cables.** Leave room for fat plugs beside each other: USB next to HDMI next to RJ45
   (ECP5 P14). Space SMAs for fingers and wrenches (for a torque wrench that is 16 mm centre
   to centre between vertical jacks, 14 mm along an edge: "SMA jacks are spaced for a torque

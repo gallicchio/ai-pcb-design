@@ -183,6 +183,11 @@
 - **A release is stale when its scripts have changed, not only when its board has.** The folder kept the board file's sha256 and nothing else, so the check said that the release was of this
   board for a day and a half, while its notes and its Gerber zip lacked the request for tabbed assembly rails that the script had been given seven hours after they were made. Keep two sums: the board's, and one over every
   script and table that turns it into the order's files. A changed comment then asks for a needless new release, which costs a minute. (DroneSAR's `tools/release_age.py`, proved with a changed script and a changed board, 2026-12-26)
+- **A step that installs a checked copy refuses when the sources have changed since the copy was made.** CostasLink-FMC's gates run on a copy of the project, and `--install` brings the copy's
+  board back. Called right after an edit, it installed the copy from before the edit, over the new board, and reported "1 gate not met, known": the old board's result. It was noticed only by the
+  log's time. Now the copy carries one hash over the sources, and the install compares it. (`tools/trial_checks.py`, 2026-12-26)
+- **`hasattr(x, "Name") else False` round a tool's API turns a check off without a word when the name changes.** KiCad 10's Python has `PCB_SHAPE.IsSolidFill`, not `IsFilled`; a guard of this
+  kind made a label placer blind to 216 filled marks, and nobody can say since when. Let the missing name raise. (CostasLink-FMC, KiCad 10, 2026-12-26)
 - **A table of names inside a check is itself checked: a key that matches nothing fails.** A release script held the highest
   voltage of each supply as a dictionary keyed by net name, with 5.25 V for anything not listed, and its 9 V rail was written
   "V9" where the net is "9V0". From the day it was written the 9 V rail's capacitors were tested against 5.25 V, and a 10 uF
