@@ -104,13 +104,12 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
 
 ## Panels and two-sided assembly
 
-- **Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm.** A small board with parts
-  on the back goes on a panel ("Panel by JLCPCB" switches to Standard PCBA). V-cut wants copper 0.4 mm from the cut:
-  with 0.3 mm edge clearance, ask for mouse bites, and say where tabs must not go (connector mouths, a peg near the
-  edge). (GPiBridge rev B, 2026-11-21)
-- **JLCPCB counts panels, not boards:** with "Panel by JLCPCB" the quantities on the form are panels, and so is the
-  assembly minimum. A 2 x 3 panel of a small two-sided board makes the smallest order 30 boards, 12 of them
-  assembled, and every stock and cost line must count boards from panels. (GPiBridge rev B, 2026-11-21)
+- **Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm.** A smaller one goes on a panel, or as a
+  single PCB to which JLCPCB adds two V-cut rails (and takes them off, if asked). V-cut wants copper 0.4 mm from the cut, no ceramic capacitor near
+  it, and an outline that may be 0.4 mm off: else draw a panel with mouse bites, and say where tabs must not go
+  (connector mouths, a peg near the edge). (GPiBridge rev B, 2026-11-21, 2026-12-27)
+- **JLCPCB counts panels, not boards:** so do the form's quantities and the assembly minimum. A 2 x 3 panel makes
+  the smallest order 30 boards, 12 assembled; count stock and cost from panels. (GPiBridge rev B, 2026-11-21)
 
 - **Compare what stands off the board's edges with where the notes put the rails.** The notes of the board before said "rails on the long edges"; the new board
   had two right-angle SMA jacks 7.5 mm over one of them. List every body past the outline by edge, choose the rails from that list, or write in the

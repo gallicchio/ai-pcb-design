@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 25 | 36 KB (~9k tokens) | 2026-12-25 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 48 KB (~12k tokens) | 2026-12-26 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 48 KB (~12k tokens) | 2026-12-27 |
 
 ## Every rule, by file and heading
 
@@ -96,7 +96,7 @@ the evidence and how to check it.
 - Where paste is printed onto holes in a pad, the order's remark names those holes by diameter and count
 - Make the hand-solder list from the circuit, not from the position file
 
-**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (6 rules, newest 2026-12-24)
+**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (6 rules, newest 2026-12-27)
 
 - Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm
 - JLCPCB counts panels, not boards
