@@ -312,6 +312,10 @@
 - **Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs.** A tool looked at an I2C expander to see whether a board was
   "just switched on"; after a new bitstream through JTAG the expander was still set, so the delay lines stayed at zero with nothing said. Leave a mark in a register that a
   loaded bitstream clears (LiteX has `ctrl_scratch`), and look at both. (the same, 2026-12-24)
+- **A new watch over a running system can be the fault: give its sensor time for a first whole reading.** Firmware that switched a radio off when its receive clock read wrong looked at a counter with a
+  reading every 84 ms, so for up to 126 ms after the start it judged a partial count. It also kept a bad reading from before the radio was last switched off. Wait longer than the sensor's worst first
+  reading, clear the count of bad readings whenever the thing watched is off, and run every start, stop and restart again after adding the watch: one scenario of twenty showed it, the last to finish.
+  (a private radar receiver board, 2026-12-26, found in simulation)
 - **Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time.** A transceiver's receiver never came up on a Brain-1:
   the reset sequence gave up after 4 ms and began again, for ever. An Artix-class GTP at 1.25 Gb/s needs 2.5 ms for the first step alone (RXPMARESETDONE) and 4.4 ms in all; Xilinx's own model does that step in
   microseconds, so every simulation passed. The limit is 40 ms now, and the test's stand-in takes the measured time. (ECP5-white-rabbit `gateware/peer/test_peer.py`, measured, 2026-12-25)
