@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 49 | 41 KB (~10k tokens) | 2026-12-26 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 50 | 42 KB (~10k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -40,7 +40,7 @@ the evidence and how to check it.
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
-**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (14 rules, newest 2026-12-26)
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (15 rules, newest 2026-12-26)
 
 - Check footprints at 1:1
 - A square pin needs a hole for its diagonal
@@ -53,6 +53,7 @@ the evidence and how to check it.
 - Read the maker's drawing of every connector, whatever library its land pattern came from
 - No track of another net under a connector's metal shell, on the side it sits on
 - Metal under a connector can be live, so look at photographs of its underside
+- A check of the metal under connectors lists the parts it leaves out, each with its reason, and stops at one it does not know
 - A plated hole whose inner pads are removed has planes at the via clearance from its wall
 - Read the drawing for the board it assumes, too
 - Take a mezzanine connector's orientation on the back from a board a fab has built

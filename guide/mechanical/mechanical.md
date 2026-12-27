@@ -75,6 +75,11 @@
   plug pushed in pressing on it. The maker's drawing shows the foot only as an unlabelled step in the side view; the distributors' photographs of the back show it at a glance. Every gate
   had passed, since all of them took the metal under a connector for ground. The cure is a pour of the foot's own net under it, wider by the play of the pins in their slots, on that
   face, and nothing else there. `tools/shell_ink.py` now lists such feet and fails on another net's copper. (CostasLink-FMC rev C, 2026-12-26, found in review)
+- **A check of the metal under connectors lists the parts it leaves out, each with its reason, and stops at one it does not know.** DroneSAR's check named its exceptions in a comment, and one was
+  wrong: "the Ethernet jack's plastic lies on the board". In the HR911130A's side view the jack rests on two plastic ribs and on a metal strip at its mouth; the walls and a tab by each post end 0.25 mm above
+  the board, and the drawing's tolerance is 0.25 mm too. Ten lines left under the back wall and one ran under a tab, with mask alone between. The cure is ink over the lines, with no change of copper: ground
+  only under the strip, and silkscreen under the walls where anything else crosses. JLCPCB's part record has photographs of both faces (`imageList`). (DroneSAR digitizer, 2026-12-26, found in review; read in the
+  drawing, no jack measured)
 - **A plated hole whose inner pads are removed has planes at the via clearance from its wall.** All thirteen SMA centre pins, holes of 1.30 mm drilled some 0.15 mm larger, had ground and 3.3 V planes 0.17 mm from the
   hole, and DRC was silent, since the board's least hole clearance is made for vias. Give plated holes of parts a rule of their own, 0.3 mm, and planes 0.35. (ECP5-white-rabbit, 2026-12-26, found in review)
 - **Read the drawing for the board it assumes, too.** The same drawing is for a 0.8 mm board: on 1.6 mm the legs end
