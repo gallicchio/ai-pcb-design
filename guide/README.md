@@ -17,7 +17,7 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 70 | 84 KB | 2026-12-26 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 1 | 49 | 41 KB | 2026-12-26 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 1 | 63 | 38 KB | 2026-12-26 |
-| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 44 KB | 2026-12-26 |
+| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 80 | 45 KB | 2026-12-26 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 41 | 26 KB | 2026-12-25 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 4 | 126 | 80 KB | 2026-12-26 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 25 | 46 KB | 2026-12-26 |

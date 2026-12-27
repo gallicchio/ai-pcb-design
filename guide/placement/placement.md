@@ -264,6 +264,9 @@
   - **A drawn mark that has a net in the board file has been touched.** On a private radar receiver board a track ran 0.125 mm into a mark beside the FPGA; the circle took the track's net, and the
     next mark, clean itself, was plotted under that name. Ask three things of every mark: no net in the board file, no name (`%TO.N`) in force where the plot draws it (only `%TD*%` clears one, not
     `%TD.AperFunction*%`), and one piece of copper in its opening. (2026-12-26)
+    - **Let the design rule check do the first of the three.** The mark's rule area kept only the pours out; with tracks and vias forbidden in it too,
+      KiCad reports the same track as `items_not_allowed` (tried with the faulty track put back). The track came from a tool that lays a few nets again
+      and has a list of obstacles of its own: the router knew the marks, the tool did not. Whatever is netless copper has to be in every such list.
   - **In a generated board, layer markers are netless graphics** (ECP5 build 31): a `gr_text` on each copper
     layer; drawn circles make fiducials the same way, with the exception above. No symbol, no parity warning, no BOM or CPL row. Both must be known
     to everything that places or routes: the placer's keep-out list, the router's
