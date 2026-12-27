@@ -113,7 +113,8 @@ numbers: they follow under "Gates added on DroneChirp".
    - stock and price fetched with a timestamp.
 9. CPL native plus JLC-corrected, with `PLACEMENT_CHECKS.txt`.
 10. The revision and date on the silkscreen match the source of truth. A release is
-    stamped DRAFT until the date is a real date.
+    stamped DRAFT until the date is a real date. **The printed date is not older than git's last change of the board file**
+    (`git log -1 --format=%cs -- BOARD`): two boards said the 24th and had been changed on the 26th. (DroneSAR, 2026-12-26)
 11. Every rail's width measured by net from the shipped file against the rule.
 12. `hand_solder_bom.csv` empty.
 13. From the netlist (Rosenberg, §4): no one-pin nets but test pads; the list of power
@@ -220,7 +221,8 @@ numbers: they follow under "Gates added on DroneChirp".
     - ground on the next layer under at least 95 % of each segment, and under each of its parts' pads;
     - print every stretch over a supply, with the supply's name and the length.
 
-    Not yet run on any board (added 2026-11-04).
+    First run 2026-12-26 on DroneSAR's head (`tools/rf_gates.py`): 72 runs, none under 95 %, once the plane's opening round a line's own plated pins was left out; with
+    it, four good lines read 90 to 92 %.
 34. **The plotted copper laid over the copper that was simulated**, all layers, whole board. Read the gerbers with a small parser of your own
     (flashes, strokes, regions), read the board file with the field solver's reader, subtract both ways, forgive 20 um: target 0 places. Only
     fiducials, copper lettering and unplated holes are excused, each by its place. The first run found the solver drawing no pad on inner layers for vias that

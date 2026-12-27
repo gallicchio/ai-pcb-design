@@ -393,6 +393,8 @@ The faults this simulation, and the gates that measure their causes, should have
       198 x 119 mm (1,800 before) brought that to 2.4 and 3.3 mm. Set after the last route is in, where there is room, they move nothing. (a private radar receiver board, 2026-12-26, measured on the plotted copper)
     - **Then give single-via pieces their second via once more.** The new vias kept islands of an inner pour alive that the fill had dropped for want of one, up to 29 mm2 on a single via: a stub
       resonator made by the cure. The ground check of the finished board caught it.
+    - **Keep that step out of the solved launches and the round corners.** It set vias between an edge jack's taper and its ground pads, inside the solved structure; DRC saw it only because a rule area
+      lay there. On 100 x 58 mm: 230 vias on 960, the farthest 7.3 to 5.4 mm, over 1.8 mm 18 to 6 %. A review had passed the loose pour as "no RF part within 9 mm"; 7.3 mm of it stood beside a transmit jack. (DroneSAR, 2026-12-26)
     - **What a limit costs** on 200 x 74 mm with 3,100 vias: 51 more for 3.5 mm, 132 for 3.0, 419 for 2.5, 900 for 2.0. (BenchRF, 2026-12-26; computed, `tools/plotted.py`, its question "loose")
 - **The isolation budget is a design number.**
   - **Before the order:** estimate each path from a transmitter to a receiver: rails, plane cavities, layout coupling. Write the leak beside the weakest signal the receiver must resolve and beside its attenuator's range.

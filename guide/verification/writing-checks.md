@@ -235,6 +235,13 @@
 - **A check that finds its parts by a list of names must stop at a name it does not know.** The ink under upright SMA jacks went by two footprint names; the next revision gave two jacks a
   slimmer footprint, and they were passed over with "ok" while four lines ran bare under their bases. Match by the start of the name or by the part, and fail on any part of that kind that is
   neither on the list nor on a list of exceptions with a reason. (CostasLink-FMC rev C `tools/shell_ink.py`, 2026-12-26, found in review)
+- **A rule that one board's check learned belongs in the model that its sister boards share, and it stops at a part it does not know.** The RF head's check held each linear regulator's output
+  capacitance to its sheet. The digitizer of the same set, made later from the same model, had not inherited the rule, and one regulator had 10.8 uF where 10 are allowed. The table of limits now stands in the shared
+  model, for every regulator of both boards; one without an entry is an error, "no range given" with its reason is an entry. **Take a hand-kept figure from the model too:** the table of loads for the neck
+  check lacked a quarter of the power amplifier's current; it now fails when it asks for less than the circuit's own sum. (DroneSAR, 2026-12-26)
+- **One command runs every gate, and fails on a check that nobody runs.** Two boards had 37 checks in as many commands; one had been failing unseen, and one had never been asked of the board it was written for.
+  The runner holds a table: board, gate number, question, command. It lists the check scripts in the folder, and a script that is neither in the table nor excused by name is a fault. Side by side they
+  take 30 s, so they are run after every change. DroneSAR `tools/gates.py`. (DroneSAR, 2026-12-26)
 
 ## Gate inputs and frames
 
