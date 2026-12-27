@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [at-the-bench.md](at-the-bench.md) | At the bench | 40 | 22 KB (~6k tokens) | 2026-12-25 |
+| [at-the-bench.md](at-the-bench.md) | At the bench | 41 | 23 KB (~6k tokens) | 2026-12-26 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 39 | 34 KB (~9k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
@@ -38,12 +38,13 @@ the evidence and how to check it.
 
 ### [At the bench](at-the-bench.md)
 
-**[Bring-up in visits](at-the-bench.md#bring-up-in-visits)** (10 rules, newest 2026-12-25)
+**[Bring-up in visits](at-the-bench.md#bring-up-in-visits)** (11 rules, newest 2026-12-26)
 
 - A hand on a probe gets a beep, not a prompt
 - Say where the bring-up stands in a file the tool rewrites
 - Park the board between steps
 - When a step fails, compare bytes, and distrust the message
+- What a data sheet leaves open is written down at the bench, not passed or failed; and the simulators should differ on it
 - Plan every hand measurement for a meter too, and for the board's parked state
 - Say first, and plainly, when an output is about to come back on
 - Cut a bring-up into visits

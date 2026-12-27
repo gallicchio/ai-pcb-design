@@ -25,6 +25,9 @@
   port blocks while the device is hung (the kernel's control transfer waits), so time a hang from
   the event and not from after `close()`; and `picotool` called the instant BOOTSEL appears in sysfs is
   not answered: retry for a few seconds.
+- **What a data sheet leaves open is written down at the bench, not passed or failed; and the simulators should differ on it.** A new step asked for 5.2 V from a fuse whose sheet does not say whether its
+  over-voltage comparator remembers while it is off. The quick simulator forgot, and the step passed; the emulated board remembered, and the step failed and stopped the whole bring-up, as it would have on a
+  good board. Now it notes which it is, then proves the cure from the manual, which must work either way. Two simulators written apart, with both answers in them, found it in five minutes. (BenchPower, 2026-12-26)
 - **Plan every hand measurement for a meter too, and for the board's parked state** (GPiBridge A1,
   2026-11-18). The plan's scope ground clip would not stay on the USB-C shell; a hand meter read the
   rails in a minute. But its fallback said "read them with the green LED lit" while every step parks

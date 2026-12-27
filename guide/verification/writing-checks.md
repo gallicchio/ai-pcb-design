@@ -2,6 +2,8 @@
 
 ## Checks that can fail
 
+- **When a check leaves out "the part's own nets", ask those separately.** BenchPower's check for copper under the USB-C sockets' steel shells exempted the sockets' own nets, and said "ok" through seven reviews
+  over 2.1 mm2 of each port's power, up to 20 V, under mask alone. The one kind of copper that always runs there is the socket's own. (BenchPower, 2026-12-26; BenchRF asked)
 - **Exempt by size or by role, never by reference letter** (ECP5-white-rabbit, 2026-12-24). The check that every pad
   carrying amperes hangs on its pour skipped references that start with R or C, to leave out feedback dividers. The
   5 V converter's 3.2 A shunt is an R: its pad stood outside the pour (the pour's own part list had left resistors out
