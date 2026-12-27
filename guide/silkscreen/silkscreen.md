@@ -373,6 +373,8 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   options), inputs, outputs, trimmer directions, a start sequence, warnings; a wide column is
   fine if it buys one idea per line.  URLs with https://.  Name class-foreign words in class
   terms ("fader (motorized potentiometer)").  Skip what the front shows. (PID motor board)
+- **After a review of the circuit, read the printed manual again, line by line.** A review found that an input with its 50 ohm off is still 560 ohm, and corrected the program and the guide. The back of the
+  board went on saying "high impedance by software"; a look at the final render caught it, after the order files were made. (ECP5-white-rabbit, 2026-12-26)
 - **The back of a board of building blocks is its manual.**  Jason (AMOD-and-RFMOD Prompt 18): "When someone is
   screwing things into the board, it's far easier to read the silkscreen in front of them than it is to look up stuff on
   github and try to make sure they are looking at the correct list for the correct board."  Under each tile, on the

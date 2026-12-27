@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 63 | 34 KB (~9k tokens) | 2026-12-26 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 64 | 34 KB (~9k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -120,10 +120,11 @@ the evidence and how to check it.
 - A letter with a descender changes the silk's clearances
 - A tiny board's silkscreen is planned with the parts
 
-**[Back side as a manual](silkscreen.md#back-side-as-a-manual)** (8 rules, newest 2026-10-28)
+**[Back side as a manual](silkscreen.md#back-side-as-a-manual)** (9 rules, newest 2026-12-26)
 
 - The user's instructions go on the back
 - The back silkscreen is the students' manual
+- After a review of the circuit, read the printed manual again, line by line
 - The back of a board of building blocks is its manual
 - The warnings that prevent damage go on the front as well
 - Mirrored text: let KiCad measure it
