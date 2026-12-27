@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 80 | 42 KB (~10k tokens) | 2026-12-25 |
+| [placement.md](placement.md) | Placement | 80 | 43 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -97,7 +97,7 @@ the evidence and how to check it.
 - Read every hand-placed part's pads back from the board
 - A placer's model of the back must be KiCad's
 
-**[Fiducials and layer markers](placement.md#fiducials-and-layer-markers)** (2 rules, newest 2026-12-16)
+**[Fiducials and layer markers](placement.md#fiducials-and-layer-markers)** (2 rules, newest 2026-12-26)
 
 - Fiducials: three on the board, at three corners and as far apart as possible, and three more at the corners of a box round each fine-pitch part (Rosenberg)
 - Layer markers: each copper layer's number in copper on that layer, all at one spot, so the fab (and anyone holding the board against a light) can

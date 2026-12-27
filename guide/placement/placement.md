@@ -263,6 +263,11 @@
     for discs free of copper, silkscreen and courtyards on both sides; the slot band
     that the enclosure hides is a good home for the layer numbers (and for JLCPCB's
     order number), not for fiducials, which the assembler's camera must see.
+  - **The pours must know the fiducials too.** A netless dot is only another piece of copper to a zone, so the
+    pour fills to its clearance, 0.2 mm, inside a mask opening of 0.5 mm round the dot: a second bright ring for
+    the camera. The placer and the router kept clear, DRC was clean, and nobody saw it until the plots were measured. Give each fiducial a
+    rule area without pour on both outer layers, a little wider than the opening, and measure the plotted files: an
+    opening that bares more than one piece of copper is the sign. (a BGA board, 2026-12-26; found before the order)
   - **Reserve the layer markers' spot in the floorplan, before placing.** After the route
     there may be no room (CostasLink-FMC rev B, 2026-12-16). On the routed 8-layer card,
     a scan found no 10 × 2.2 mm patch clear of tracks, pads and vias on every layer. That
