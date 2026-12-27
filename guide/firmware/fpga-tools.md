@@ -171,6 +171,10 @@
     An outside reviewer caught it, counting nine from the clock domains; the tool's own log ("promoting clock net",
     the DCCA line of the utilisation table) said eleven. Read the count from the log, never from the source.
     (ECP5-white-rabbit, 2026-12-24; nothing built, so the eleven were never loaded)
+  - **Which clock is the ninth is luck, and a count is not enough: read the placed design.** On another board it was the feedback of the converters' PLL, in a file already released; twenty scenarios of the simulated board had passed, since they
+    run the source. A one-second script in the build now asks nextpnr's own files three things: every net under "promoting clock net" also stands under "routing clock net"; every PLL tile in the `.cfg` that has an input
+    has an arc to its `CLKFB`; the log has no "Hold/min time violation", which nextpnr only warns of while it calls the clock met. It takes each of the three away in memory first and must notice. Keep one faulty
+    placement to try such a check on. (a private radar receiver board, 2026-12-26, read in the files)
   - **In Migen and LiteX the attribute is a tuple on the signal:** `sig.attr.add(("noglobal", 1))`. A plain string
     that is not in LiteX's own table is dropped without a word. Put it on every name the net has (the pad's signal
     and the clock domain's), then look for `(* noglobal = 1 *)` in the Verilog and for the net's absence from the

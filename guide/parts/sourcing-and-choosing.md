@@ -182,6 +182,8 @@
     width and height when it exchanges x and y. In the drawing's frame every number can be read back against the figure.
   - Say in the generator which way up each figure stands: outline, land and pin-out can each stand another way in one data sheet.
   - Numbers, centres and pitch were all right, so a check of pin numbers or pad centres passes. Compare each pad's width and height with the terminal's.
+    A check for a whole board: lay the assembler's drawing of the part over yours, and ask for each pad how much of the one area the other covers, both ways. Take all pads of one number together (a cooling pad may be drawn as nine), and plant a turned,
+    a shrunk and a shifted pad: a check of centres missed the first two. (a private radar receiver board, 2026-12-26)
   - **Take the terminals for that from the outline drawing, a second figure.** A check made from the land drawing repeats the misreading and agrees with it.
 - **A footprint copied from another board is an unchecked footprint, however often it was copied.** A copy carries the fault, and looks like a second witness for it. Three so far: a Pmod
   socket mirrored end to end, a barrel jack's outline 2.35 mm out, an oscillator's pads turned by 90 degrees.

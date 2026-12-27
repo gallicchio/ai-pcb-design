@@ -200,6 +200,9 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
 - **Test a label's place against the board's outline, not against its bounding box.** CostasLink-FMC rev C is a T: three designators were printed in the air beside its tongue, because the
   placer asked only whether they lay inside the box round the whole board. Deflate the outline polygon by 0.3 mm and ask it for the text's corners and the middles of its sides. A gate then reads
   every visible text of the finished board the same way (`gen/pin_marks.py` on_board, `tools/marks_check.py`). (2026-12-26, found in a review; KiCad's DRC said nothing)
+- **In a row of equal jacks, ask of every label which jack is nearest.** Four equal edge jacks and a small test jack stood 10 to 17 mm apart on one edge; the placer had put each name where there was room, and the names
+  of two of the three antenna jacks stood nearer to a bare amplifier's test jack (6 mm from it, 15 from their own). The build now stops when a jack's name is nearer to another jack than to its own, or more than 4 mm away. (a private radar receiver board, 2026-12-26, seen on the picture of
+  the board after several reviews had passed it)
 - **Region labels** sit **inside** the box, under its top edge, never in the line: a
   name cut into a line that two boxes share reads as either box's, and "ADC B IN" ended
   up halfway between ADC A and ADC B (ECP5 P14, P26). A label for a box must not look

@@ -260,6 +260,9 @@ standards and app notes, with the arithmetic checked.
   amplifiers by the ground-lead temperature, 85 C for the PA, and ADI rates its RF chips at 85 C ambient. The card
   needs 2 m/s of air across it. A single line, watts over area times about 25 W/m2/K, would have said so at
   planning, when a lower PA supply or a spreader was still cheap. (CostasLink-FMC rev B, 2026-12-08)
+  - **Then once more in its box, and ask what the box is painted with.** Blank aluminium radiates about a tenth of what paint or anodizing does, and in still air radiation is half of the way out. 13 W on 198 x 119 mm, air of 25 C:
+    mean 50 C on the open bench, 85 in a closed box of blank sheet (136 x 119 x 250 mm), 77 painted outside only, 59 black inside and outside, 50 with a small fan inside as well. The box had been drawn, priced and put into the order list
+    before anybody asked. (a private radar receiver board, 2026-12-26; calculated, the board's part of the model within 25 % of six makers' theta-JA figures, nothing measured)
 - **Model the cover's heat transfer per case, not as one number.** A passive cover gives a lower h in still air (the
   lab, about 3.2 W/m^2K) than in prop wash (about 4.3). Two heater layouts accepted with one h = 4.0 for every case
   went from 1.4 C to 2.4-2.8 C of worst swing once each case had its own h. The pod also went over its heater budget.

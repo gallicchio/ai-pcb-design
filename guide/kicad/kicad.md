@@ -318,6 +318,7 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   A courtyard check on each side alone cannot see it. (RabbitEars, 2026-12-23.)
   Such holes are pads, not vias, so an order note that counts vias, and a fill-and-cap request, miss them too. Take them out of the footprint and lay ordinary vias; the release
   stops at any plated hole in a footprint that should have none (`mfg/make_release.py`). (RabbitEars, 2026-12-24.)
+  KiCad's Mini-Circuits FV1206 filters carry them in their small ground lands, where the paste is, too. (a private radar receiver board, 2026-12-26.)
 - **Schematic parity reports every unconnected pin of a part drawn in units.** The netlist export names the net
   `unconnected-(U100J-PL23A-PadA2)`, the comparison expects `unconnected-(U100-...)`. Take the unit's letter out when
   the board is made (97 of 97 differences on an FPGA). (ECP5-white-rabbit, KiCad 10, 2026-12-24)
