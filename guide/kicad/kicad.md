@@ -91,9 +91,9 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
     `board.Save()` also writes the `.kicad_pro` again with all of KiCad's defaults: put your own back. A check that fills a copy and compares areas finds all this.
     (ECP5-white-rabbit, 2026-12-24)
   - **The board's one "hole clearance" serves vias and bare holes alike, and the bare ones want more:** JLCPCB asks 0.2 mm from a hole without plating to
-    copper. The vias were at 0.17, and so the pours came to 0.170 mm of ten such holes with a clean DRC. The cure is a rule with
-    `(constraint hole_clearance (min 0.2mm))` and `(condition "A.Pad_Type == 'NPTH, mechanical'")`; set to 0.25 on a copy it gave 115 violations, so it is
-    obeyed. (ECP5-white-rabbit, 2026-12-24)
+    copper. With vias at 0.17 the pours came to 0.170 mm of ten such holes, DRC clean. Cure: a rule with
+    `(constraint hole_clearance (min 0.2mm))` and `(condition "A.Pad_Type == 'NPTH, mechanical'")`. (ECP5-white-rabbit, 2026-12-24)
+    A looser rule for a socket's pads: add `(layer outer)`, or planes obey it. (ECP5-2ADC-2DAC, 2026-12-26)
   - `FOOTPRINT.SetField()` with a new name (LCSC, MPN) creates a **visible field on
     F.SilkS**. Hide it and move it to F.Fab, or 400 silkscreen DRC errors appear.
   - `SetBold(False)` resets a text's stroke to size/8. Call it before
