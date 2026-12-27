@@ -250,6 +250,10 @@
   three more at the corners of a box round each fine-pitch part (Rosenberg). JLCPCB adds
   its own on the rails of the panels it makes, but marks on the board itself are what
   align a fine-pitch part.
+  - **Let a check count them on the finished board, on every face that is assembled.** ECP5-white-rabbit went through its
+    reviews and to its order files with none at all, because each check looked at what was there (2026-12-26). JLCPCB's pages, read that
+    day: a 1 mm dot in a 2 mm opening, 5 mm from the edge (3.35 mm at the least), three in an L, on both faces if both
+    are assembled, and a pair beside a ball grid of 0.8 mm or less ([its page](https://jlcpcb.com/blog/pcb-fiducials)).
 - **Layer markers:** each copper layer's number in copper on that layer, all at one spot,
   so the fab (and anyone holding the board against a light) can tell the layer order
   (Rosenberg).
