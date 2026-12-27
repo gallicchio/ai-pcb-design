@@ -261,7 +261,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   Set the board's least hole (`min_through_hole_diameter`) to 0.3 mm, so that DRC stops the next one. (EGGdyCurrents, 2026-12-25; tried with one via and one pad put back to 0.25: both caught)
   Then look at the paste: holes that stood between the stencil's windows under an exposed pad now reach under them, eight of them on Hertz to Heart's LP5036, and DRC says nothing. Put the windows between the holes, but not under a PowerPAD TSSOP: it stands off the board, and TI prints over its vias. (EGGdyCurrents, 2026-12-26)
 - **Look up every part's moisture level: it decides "Bake Components" either way.** RP2350 (QFN-60) and LP5036: level 1, No. WS2812B-2020-V6: 5a,
-  24 hours out of its bag: Yes, about $8. (HertzToHeart, 2026-12-24; BenchPower's notes said No, 2026-12-26)
+  24 hours out of its bag: Yes, about $8. "Within 168 hours" is level 3. (HertzToHeart, BenchPower, ECP5-2ADC-2DAC, 2026-12-26)
 - **A release script that skips parts with no LCSC code silently drops consigned parts.** List consigned parts in the
   BOM and CPL with JLCPCB's code where one exists (even at stock 0) and a consignment CSV beside them. List hand-fitted
   mechanical parts separately (mfg/make_release.py). (DroneChirp-TXR rev B, 2026-11-23)
