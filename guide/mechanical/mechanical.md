@@ -70,6 +70,11 @@
     go through the board, so where the back is free the line can leave there and come up by a via beside the block: 19 vias, no part moved (ECP5-white-rabbit, 2026-12-26).
   - **An SFP cage's side walls and rear corners too.** TE's drawing of the cage (C-2007198, sheet 3) hatches the strips where only the chassis's ground may be. The connector's supplies crossed them on the front
     of two cages, 3.3 V under the wall of a grounded box; a check of the cage's mouth alone passed. Ground pour on the strips, the supplies below on an inner layer. (ECP5-white-rabbit, 2026-12-26, found in review)
+- **Metal under a connector can be live, so look at photographs of its underside.** An upright DC jack (XKB DC-012-5A-2.0) stands on the rivet of its centre pin and on that pin's flat
+  foot, a strip 3.5 mm wide and 0.4 mm proud of the plastic, at the 12 V input. The layout had ground pour, a ground via and a signal under it, with mask alone between them and every
+  plug pushed in pressing on it. The maker's drawing shows the foot only as an unlabelled step in the side view; the distributors' photographs of the back show it at a glance. Every gate
+  had passed, since all of them took the metal under a connector for ground. The cure is a pour of the foot's own net under it, wider by the play of the pins in their slots, on that
+  face, and nothing else there. `tools/shell_ink.py` now lists such feet and fails on another net's copper. (CostasLink-FMC rev C, 2026-12-26, found in review)
 - **A plated hole whose inner pads are removed has planes at the via clearance from its wall.** All thirteen SMA centre pins, holes of 1.30 mm drilled some 0.15 mm larger, had ground and 3.3 V planes 0.17 mm from the
   hole, and DRC was silent, since the board's least hole clearance is made for vias. Give plated holes of parts a rule of their own, 0.3 mm, and planes 0.35. (ECP5-white-rabbit, 2026-12-26, found in review)
 - **Read the drawing for the board it assumes, too.** The same drawing is for a 0.8 mm board: on 1.6 mm the legs end

@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 57 | 25 KB (~6k tokens) | 2026-12-26 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 72 | 43 KB (~11k tokens) | 2026-12-26 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 73 | 44 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -119,7 +119,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (44 rules, newest 2026-12-26)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (45 rules, newest 2026-12-26)
 
 - When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean
@@ -165,6 +165,7 @@ the evidence and how to check it.
 - The distance to an empty shape is NaN, and NaN compares false both ways
 - Judge the file that is sent with a reader that shares nothing with its writer
 - Walk the gates again when the design is thought finished, and on the plotted files
+- A check that finds its parts by a list of names must stop at a name it does not know
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-15)
 

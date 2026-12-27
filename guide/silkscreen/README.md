@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 62 | 34 KB (~8k tokens) | 2026-12-26 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 63 | 34 KB (~9k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -91,7 +91,7 @@ the evidence and how to check it.
 - Never print a document's section numbers on copper
 - A jack's name says whose port it is
 
-**[Polarity and pin-1 marks](silkscreen.md#polarity-and-pin-1-marks)** (8 rules, newest 2026-12-24)
+**[Polarity and pin-1 marks](silkscreen.md#polarity-and-pin-1-marks)** (9 rules, newest 2026-12-26)
 
 - Never drop a library's silkscreen by a crude test
 - A mark that somebody will solder by gets a gate on the finished board, not in the library
@@ -100,6 +100,7 @@ the evidence and how to check it.
 - Ask which parts can go on turned round, from the pads
 - Measure the mark as the board house prints it
 - Then ask what is printed over it
+- Keep text off drawn mask openings as well as off pads
 - References give way, marks do not
 
 **[Trimmer direction marks](silkscreen.md#trimmer-direction-marks)** (2 rules, newest 2026-10-25)

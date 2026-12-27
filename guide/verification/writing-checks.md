@@ -232,6 +232,9 @@
 - **Walk the gates again when the design is thought finished, and on the plotted files.** Eight reviews had come and been answered, and the last ones said to order BenchRF. The walk through `gates.md` found
   no fiducial (one review had named it and was answered with the fab's rails), loose pour under the title block, 5 V bare under the USB shell, 3.3 V 0.2 mm from the wall of all seven screw holes, and shell legs that nobody was asked to solder; a sister
   board's session found the lights' moisture level. None was a fault of the circuit, and none is what a reader of schematics looks for. (BenchRF, 2026-12-26)
+- **A check that finds its parts by a list of names must stop at a name it does not know.** The ink under upright SMA jacks went by two footprint names; the next revision gave two jacks a
+  slimmer footprint, and they were passed over with "ok" while four lines ran bare under their bases. Match by the start of the name or by the part, and fail on any part of that kind that is
+  neither on the list nor on a list of exceptions with a reason. (CostasLink-FMC rev C `tools/shell_ink.py`, 2026-12-26, found in review)
 
 ## Gate inputs and frames
 

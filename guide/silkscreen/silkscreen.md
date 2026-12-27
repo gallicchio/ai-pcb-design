@@ -298,6 +298,8 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
 - **Then ask what is printed over it.** Every one of the 80 library marks survived the pads; 67 had a reference
   designator's text across them, because every reference stood where the library puts it on a board with room for
   half of them. "Cosmetic silkscreen is fine" had hidden a functional fault: a mark under text is no mark. (CostasLink-FMC, 2026-11-27)
+- **Keep text off drawn mask openings as well as off pads.** The bare strip for a shield's solder line took the top off "DC IN 11-15V 3A" and a quarter of three designators: the label
+  tools knew pads only. A check measures each text's ink against every opening on its face, pad or drawn, and fails at 3 % lost (`tools/marks_check.py`). (CostasLink-FMC rev C, 2026-12-26, found in review)
 - **References give way, marks do not.** Each reference goes beside its own part where it covers no mask opening,
   no mark, no other part's courtyard and no other text, the turnable parts' first; one with no such place is not
   printed (the placement file and the fabrication layer still carry it). A library mark under 0.1 mm2 (the 0.3 mm
