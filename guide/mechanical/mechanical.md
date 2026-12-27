@@ -298,6 +298,9 @@
   - Design for a real one and check it against its **drawing**. ECP5 was 8 mm short of
     its Hammond extrusion, so the SMAs would not have reached the end plate (ECP5 #2).
   - Check part heights against the floor and slot positions (ECP5 #4).
+  - **Heights with the plugs in, and the holes of one part against each other.** A script had proved length and width of a board in its box, and nobody asked for the third direction: 10 mm standoffs under a network jack of 13.3 mm and a supply
+    plug of 28 with its wires' bend, 5 mm of room where the network plug goes in, and after the repair a bracket's hole on top of a standoff's. Now the script asks for all of them. (a private radar receiver board, 2026-12-26, found before the
+    box was made)
   - **Ask for the vendor's 3D model, and slice it** (FreeCAD: `shape.common()` with thin
     boxes; a `BoundBox` of curved faces is loose, `distToShape` is exact). NorComp's
     plug model showed what its drawing does not: pins 1.0 mm wide for their first

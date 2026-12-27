@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 48 | 39 KB (~10k tokens) | 2026-12-26 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 48 | 40 KB (~10k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -78,7 +78,7 @@ the evidence and how to check it.
 - A board that grows past its host is fine
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces
 
-**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (11 rules, newest 2026-12-25)
+**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (11 rules, newest 2026-12-26)
 
 - Enclosures: Design for a real one and check it against its drawing
 - Check every cover against the placement with a script

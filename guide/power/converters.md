@@ -57,6 +57,10 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
   A buck converter with inner compensation has such a maximum too: the TLV62569 is proven to 47 uF (its table 4), and an FPGA core's supply had 120 on it, where 54 is enough (estimate).
   The other way round, a chip with a regulator inside asks for its own at the pin: the RTL8211F wants 4.7 uF and 100 nF within 5 mm of pin 29 and says that without them the chip "will" be
   damaged; its 10 uF stood 21 mm away. (ECP5-white-rabbit, 2026-12-26, found in review)
+  What stands behind a ferrite bead counts too: 31 uF in all on another LP5907, two of the values copied with a circuit from a board that had them. (a private radar receiver board, 2026-12-26, found in review)
+- **A constant-on-time buck holds the valley of its feedback ripple, so its output lies above what the divider says.** An LM5013 wants ripple at its feedback pin and gets it from an RC on purpose; the average is then higher by half of it, times
+  the divider's ratio. A 6 V rail set by 453k and 113k came to 6.41 V with every tolerance, over amplifiers that stand 6.27. Put the ripple, least and most, into the script that adds up the tolerances. (a private radar receiver board, 2026-12-26,
+  from the data sheet)
 - **Read a boost converter's input limit for the start, not only for the run.** A TPS61022 takes 5.5 V, but at most 4.8 V while its output is still under 0.7 V (its sheet, 6.3 and 8.3): from a bus of 4.9 to
   5.35 V it would have started outside its limits every time. A Schottky diode from input to output lifts the output first. (ECP5-white-rabbit, 2026-12-26, found in review)
 - **If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is
