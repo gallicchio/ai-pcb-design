@@ -64,6 +64,8 @@
   - **Vertical coaxial jacks count too, and on a routed board a square of silkscreen ink is the cure that moves no copper.** Under fifteen
     grounded SMA and barrel jacks 54 tracks and vias of 13 other nets ran bare under mask, the 12 V bus among them. An ink patch over them,
     cut out round every pad by the fab's ink clearance, is a second layer (`tools/shell_ink.py`, a check and the fix; CostasLink-FMC, 2026-12-24).
+    **Count the jack's own signal too.** That check skips the nets of the jack itself, and a line that leaves an MMCX jack on the face the jack stands on runs under its own grounded base: five of six bench jacks on a
+    reviewed head had it. Measured from pin to shell with an ohmmeter, a fault there is found before power. (DroneSAR-C, `tools/under_metal.py`, 2026-12-26)
 - **Read the drawing for the board it assumes, too.** The same drawing is for a 0.8 mm board: on 1.6 mm the legs end
   inside the slots and are soldered from the top only, and a 6.4 mm tall receptacle then wants the housing to take
   the cable's leverage. (GPiBridge rev B, 2026-11-21)

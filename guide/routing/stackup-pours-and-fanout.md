@@ -315,6 +315,8 @@ The copper a board needs before any router runs: layers, planes and pours, the e
 - **A fine-pitch chip is one by its pitch, not by its pin count.** The fan-out and the placer's via lanes both asked
   six or eight pads; an SC70's five are 0.65 mm apart. Its signal pin had an escape lane and no via, and two parts
   on the back stood where the via would go. (CostasLink-FMC, 2026-11-27)
+- **A via in a pad of a 0.4 mm pitch row puts its hole 0.175 mm from the next pad**, where JLCPCB's page asks 0.20 mm from a hole to a track and says nothing of a pad. DRC is silent if the board's own limit was set for the case. It was kept on
+  thirteen pads of an RTL8211F: the copper gap is 0.10 mm, and a hole that wanders by its 0.075 mm ring stays in its own copper. Know the number before the fabricator asks. (DroneSAR-D, measured on the plots, 2026-12-26)
 - **An eMMC BGA-153 at 0.5 mm pitch needs via-in-pad at JLCPCB.** Dog-bones don't fit. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 
 ## Vias in pads and exposed paddles

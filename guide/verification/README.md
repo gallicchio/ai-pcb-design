@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 57 | 25 KB (~6k tokens) | 2026-12-26 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 67 | 41 KB (~10k tokens) | 2026-12-26 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 70 | 42 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -119,7 +119,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (39 rules, newest 2026-12-26)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (42 rules, newest 2026-12-26)
 
 - When a check leaves out "the part's own nets", ask those separately
 - Exempt by size or by role, never by reference letter
@@ -159,6 +159,9 @@ the evidence and how to check it.
 - A solder-mask check measures two distances, and the second one against every piece of copper, pours included
 - Start a simulated board as a person does: cold, and at once. Make its readings as late and as few as the chip's
 - Judge each land of a pad number by itself
+- Ask of every gate what it skipped, before what it found
+- The distance to an empty shape is NaN, and NaN compares false both ways
+- Judge the file that is sent with a reader that shares nothing with its writer
 - Walk the gates again when the design is thought finished, and on the plotted files
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-15)

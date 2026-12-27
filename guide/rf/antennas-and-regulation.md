@@ -12,6 +12,8 @@
   - A custom antenna is simulated with the real stack-up, the board's ground plane and
     the enclosure (openEMS; NEC2 for wire antennas), then measured. FR4's Dk (4.2-4.7)
     and loss tangent (about 0.02) vary from lot to lot.
+- **A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it.** 25 MHz, the Ethernet and USB crystal, has its 63rd at 1575.0 MHz, inside
+  GPS's 2 MHz; 50 MHz has its 32nd at 1600. Whether it hurts is a matter of level and distance: compare each satellite's C/N0 with the boards off, on and transmitting, before anything relies on the fix. (DroneSAR, 2026-12-26; arithmetic, not measured)
 - **Harmonics:** keep the vendor's low-pass at the PA output, and look at the harmonics
   with a spectrum analyser.
 - **Regulatory (US):** a certified module keeps its FCC ID only with its own or its

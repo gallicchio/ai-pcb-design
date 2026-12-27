@@ -217,6 +217,13 @@
 - **Judge each land of a pad number by itself.** A socket's four shell legs, an edge jack's legs on two faces and an exposed pad cut into windows are one number each. A mask test that took the
   sum of the lands' openings passed a leg that was covered, because its brothers were open. Take the worst land, ask both faces, and plant one covered leg of several. (BenchRF, 2026-12-26; true of BenchPower's
   copy too)
+- **Ask of every gate what it skipped, before what it found.** One evening on one pair of boards: a check that "nothing but ground lies near a screw hole" had asked tracks, vias and outer pours, and the 3.3 V plane inside stood 0.21 mm
+  from the wall of all four; "0.20 mm from every via" was measured on the inner layers, and outside 13 stood at 0.175; a heat model failed its own limit and nobody knew, because no build ran it. Write into the check's last line how
+  many things of each kind it asked, and let the build run every script that can fail. (DroneSAR, 2026-12-26)
+- **The distance to an empty shape is NaN, and NaN compares false both ways.** `distance(hole, copper - pads) >= 0.2` failed a good board as soon as a tile of the pour lay wholly inside a pad; written the other way round it would have passed
+  a bad one. Say what an empty rest means before asking its distance. (DroneSAR-D, `tools/plotted.py`, 2026-12-26)
+- **Judge the file that is sent with a reader that shares nothing with its writer.** The head's placement file was checked by the functions that had written it. The second board's judge, which lays the assembler's drawings on the plotted pads,
+  found nothing wrong in it and saw all 948 planted turns and shifts, cathodes included: a sister board's tool is a second opinion that already exists. (DroneSAR, 2026-12-26)
 - **Walk the gates again when the design is thought finished, and on the plotted files.** Eight reviews had come and been answered, and the last ones said to order BenchRF. The walk through `gates.md` found
   no fiducial (one review had named it and was answered with the fab's rails), loose pour under the title block, 5 V bare under the USB shell, 3.3 V 0.2 mm from the wall of all seven screw holes, and shell legs that nobody was asked to solder; a sister
   board's session found the lights' moisture level. None was a fault of the circuit, and none is what a reader of schematics looks for. (BenchRF, 2026-12-26)

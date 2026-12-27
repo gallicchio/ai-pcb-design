@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 79 | 47 KB (~12k tokens) | 2026-12-26 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 47 KB (~12k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -102,10 +102,12 @@ the evidence and how to check it.
 - A clean-up that runs only under a one-off flag must run at every build
 - A committed generated file must come out the same on every run
 
-**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (15 rules, newest 2026-12-26)
+**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (17 rules, newest 2026-12-26)
 
 - A second board from the same pipeline
 - When one board's script reuses another's, assert which folder each shared module came from
+- Two boards that share a release script share its scratch files
+- With both seeds set KiCad may still write the same items in another order
 - Board IDs: To tell variants apart in one firmware image, look first for a resistor that both boards already have in the same place, and fit i
 - A board's placement record is not a shared file, even if its code is generic
 - The next revision's netlist beside the released one, from the same generator

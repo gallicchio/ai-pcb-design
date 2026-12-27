@@ -351,6 +351,9 @@ standards and app notes, with the arithmetic checked.
     survive, or an eFuse, which also limits inrush;
   - a TVS. A 12 V, 5 A brick can make a dropped paper clip across two pads hot enough
     to burn a finger.
+  - **Ask the reverse-polarity transistor for its pulse rating: a battery pushed on to the plug fills the input capacitors through its body diode before the gate has any say.** 100 uF behind a 6S pack drew 70 to 145 A for some
+    20 us in likely cases, 288 A in the worst corner, through a part rated for 60 A in pulses; two reviews had looked at its steady current only. Simulate pack, lead (0.15 to 1 uH, 10 to 30 mohm), fuse and capacitor (its
+    series resistance decides), and hold against it the diode's pulse limit, the fuse's I2t and the voltage behind. A 200 A part in the same package cost $0.65 more. (DroneSAR-D, `sim/plug_in.py`, 2026-12-26; simulated)
 - **An input switch that slows the inrush works its MOSFET in the linear region: check the switch-on current against
   the safe-operating-area diagram's DC line, at the highest input voltage.** (BenchPower, 2026-12-23) A gate
   capacitor sets it: I = C_bus x I_gate / C_gate. With 2.4 mF on a 12 V bus the first value, 22 nF, gave 5.9 A into a

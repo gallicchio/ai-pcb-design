@@ -42,7 +42,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 36 | 21 KB (~5k tokens) | 2026-12-26 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 58 | 31 KB (~8k tokens) | 2026-12-25 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 44 KB (~11k tokens) | 2026-12-25 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 67 | 44 KB (~11k tokens) | 2026-12-26 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 68 | 45 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -290,7 +290,7 @@ the evidence and how to check it.
 - After routing, count the pieces of each supply pour, and keep the router off the supply layers
 - No copper on any layer between a card edge and the tips of its contacts, and no contact that gets its net from there
 
-**[Fine-pitch fan-out](stackup-pours-and-fanout.md#fine-pitch-fan-out)** (15 rules, newest 2026-12-09)
+**[Fine-pitch fan-out](stackup-pours-and-fanout.md#fine-pitch-fan-out)** (16 rules, newest 2026-12-26)
 
 - Every chip's fan-out before any chip's local nets, and a planned line runs straight out of a fine pin for the fan band's depth before it turns
 - Plan every fine-pitch chip's fan-out; never leave it to the router
@@ -306,6 +306,7 @@ the evidence and how to check it.
 - A fan-out pattern's own checks must be exact, and its spots must be reserved before anything else is placed
 - Do not give a latency net's pin a fan-out via
 - A fine-pitch chip is one by its pitch, not by its pin count
+- A via in a pad of a 0.4 mm pitch row puts its hole 0.175 mm from the next pad
 - An eMMC BGA-153 at 0.5 mm pitch needs via-in-pad at JLCPCB
 
 **[Vias in pads and exposed paddles](stackup-pours-and-fanout.md#vias-in-pads-and-exposed-paddles)** (4 rules, newest 2026-12-08)

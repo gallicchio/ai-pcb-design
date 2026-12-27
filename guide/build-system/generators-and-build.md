@@ -326,6 +326,9 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   had silently run a whole drawing section five times.
 - **When one board's script reuses another's, assert which folder each shared module came from.** Both boards had a `circuit.py`; an import that put the other board's folder first in
   `sys.path` silently gave the wrong circuit. (DroneSAR-D, 2026-12-25)
+- **Two boards that share a release script share its scratch files.** Both exported the part positions to one `build/pos.csv`; a run that read while another wrote saw no parts at all, one time in six. Give each run a temporary folder. (DroneSAR, 2026-12-26)
+- **With both seeds set KiCad may still write the same items in another order** (two screw holes changed places: 16,594 lines of diff, a new hash, and a good release called old). Compare the files as sets of top-level items without
+  their uuids; if they are equal, keep the old file. (DroneSAR-C, `tools/same_board.py`, 2026-12-26)
 - **Board IDs.** To tell variants apart in one firmware image, look first for a
   resistor that both boards already have in the same place, and fit it with a different
   value or to the other rail (GPiBridge's DC pull-up, 10 k up, became the Lite's 1 k

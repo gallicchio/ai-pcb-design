@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 15 | 11 KB (~3k tokens) | 2026-12-25 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 16 | 12 KB (~3k tokens) | 2026-12-26 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 46 KB (~11k tokens) | 2026-12-26 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 74 | 41 KB (~10k tokens) | 2026-12-26 |
 
@@ -55,9 +55,10 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (15 rules, newest 2026-12-25)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (16 rules, newest 2026-12-26)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
+- A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it
 - Harmonics: keep the vendor's low-pass at the PA output, and look at the harmonics with a spectrum analyser
 - Regulatory (US): a certified module keeps its FCC ID only with its own or its listed antennas
 - For a transmitter that is not a certified module, find the rule that authorizes the transmission before choosing the band, and read the rule's own text
