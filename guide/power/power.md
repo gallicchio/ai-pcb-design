@@ -339,7 +339,7 @@ standards and app notes, with the arithmetic checked.
   - **5 V from USB does it too, and small regulators are the part that minds.** Three TPS7A20 (6.5 V absolute maximum) on a
     bare VBUS saw 7.0 V at plug-in in SPICE. 0.47 ohm in series and 1 uF at the socket brought it to 5.0 V, for 0.13 V at
     full load. (BenchRF, 2026-12-23, simulated)
-  - A bead in place of the resistor is no cure: it saturates. 600 ohm at 100 MHz (0.2 ohm at DC) and 4.7 uF: 5.3 to 6.9 V over cables and corners, on a part that bears 6.5; 10 uF: 6.2 at most. (BenchPower, 2026-12-26, estimate)
+  - A bead in place of the resistor is no cure: it saturates. 600 ohm at 100 MHz (0.2 ohm at DC) and 4.7 uF: 5.3 to 6.9 V over cables and corners, on a part that bears 6.5. 10 uF: 6.2, and past USB's 10 uF for a device with the 0.1 beside it. 0.47 ohm in the bead's place: 5.7. (BenchPower, 2026-12-26, estimate)
 - **A regulator with a large output capacitor needs a way out when its input is shorted.** With VBUS shorted in SPICE the
   outputs stood 2.2 V above the inputs and up to 12 A flowed back. One Schottky diode before all the regulators cut the
   difference to 0.01 V. Simulate the collapse, not only the unplugging, which was harmless. (BenchRF, 2026-12-23, simulated)
