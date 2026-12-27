@@ -123,6 +123,8 @@ numbers: they follow under "Gates added on DroneChirp".
 14. The design equations asserted against the netlist's values (`guide/schematic/`, "Values").
 15. Fiducials and layer markers present; paste openings on exactly the pads that need
     them (Rosenberg, §5).
+    - **Two questions in one row get one answer.** BenchPower's table of gates answered this row with its 3809 paste openings, all right, and never said that the board
+      had no fiducial. Answer each half by its own number: "7 fiducials; 3809 openings". (2026-12-26)
 16. Copper balance (each layer's copper fraction, by quadrant) and current capacity:
     each high-current net's narrowest track against its current (IPC-2221, `guide/power/`) and
     its drop at full current, ground return included.

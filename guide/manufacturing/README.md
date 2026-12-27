@@ -119,7 +119,7 @@ the evidence and how to check it.
 - What an 8-layer, impedance-controlled order costs at JLCPCB (a real quote, DroneChirp-ECP5, 2026-12-01)
 - Every different design on an assembled panel costs a whole set-up fee, and a word in the silkscreen makes a different design
 - On 4 layers a hole under 0.3 mm costs about $43 an order
-- Look up the moisture level before paying for baking
+- Look up every part's moisture level: it decides "Bake Components" either way
 - A release script that skips parts with no LCSC code silently drops consigned parts
 - Make a release in a side folder, and let it take the old one's place only when every check has passed
 - A press-fit part needs "Press-Fit Hole: Yes" and its hole sizes in the PCB remark

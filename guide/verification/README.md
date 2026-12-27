@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 57 | 24 KB (~6k tokens) | 2026-12-26 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 61 | 38 KB (~10k tokens) | 2026-12-26 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 62 | 39 KB (~10k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -119,7 +119,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (33 rules, newest 2026-12-26)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (34 rules, newest 2026-12-26)
 
 - Exempt by size or by role, never by reference letter
 - Prove every release gate can fail, and tie the proof to the checker's own md5
@@ -150,6 +150,7 @@ the evidence and how to check it.
 - An input that floats only in some states passes every netlist check
 - Processes that share a cache file must write it whole or not at all
 - Before two variants of one test run side by side, give each its own build files, and check that the two builds differ
+- A check that needs the board in another form exports it itself, every time
 - A release is stale when its scripts have changed, not only when its board has
 - A table of names inside a check is itself checked: a key that matches nothing fails
 - A solder-mask check measures two distances, and the second one against every piece of copper, pours included

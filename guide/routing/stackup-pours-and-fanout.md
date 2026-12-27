@@ -204,6 +204,13 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   giving the router the other inner layer cured it. Then rows of the board's own ground stitching vias cut the
   narrow supply strips through, so mark the strips as no-stitching areas. A script that prints every filled
   outline's box and area finds both in a second. (RabbitEars, 2026-12-23.)
+- **No copper on any layer between a card edge and the tips of its contacts, and no contact that gets its net from there.** The ground pour of an SFP module ran up to 0.5 mm from the edge, as the
+  edge rule allows, and so in front of the contacts that are set back to mate later: 0.2 mm wide before the two 3.3 V contacts, 0.6 mm before the signals, with only solder mask over it. KiCad has nothing against it.
+  JLCPCB's page on gold fingers asks for that area to be opened completely in the mask and says that it "can not have copper": opened, a live host's spring joins its 3.3 V to ground on the way in.
+  - **Asking for all of it to be removed would have cut a net:** one contact ("module present", to ground) had no via of its own and hung on that strip. Before any request to take copper away, cut it in the polygons and
+    look whether each contact still reaches a via.
+  - The check: on every layer, copper from the edge to 0.2 mm behind the longest tip, contacts themselves excepted, must be nothing; and each contact on a poured net has a via or a track at its inner end.
+  - (RabbitEars, 2026-12-26, two days after the order; an outside reviewer had seen the strip before it, in a side remark.) Source: https://jlcpcb.com/help/article/jlcpcb-gold-fingers
 
 ## Fine-pitch fan-out
 

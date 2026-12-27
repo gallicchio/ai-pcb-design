@@ -10,8 +10,8 @@ The rules of this topic that have cost a board, an order or a week when missed.
 - [Mains stays off the board](power.md#input-protection-and-mains)
 - [Budget a rail in the board's worst state, not its working one](power.md#rail-current-budgets)
 - [Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,](power.md#decoupling-and-rail-impedance)
-- [Every line that turns power on needs a resistor that holds it off with its driver blank](power.md#fail-safe-enables-and-cut-offs)
-- [List what a heater's over-temperature cut-off actually stops, failure by failure](power.md#fail-safe-enables-and-cut-offs)
+- [Every line that turns power on needs a resistor that holds it off with its driver blank](fuses-and-limits.md#fail-safe-enables-and-cut-offs)
+- [List what a heater's over-temperature cut-off actually stops, failure by failure](fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - [A DAC's internal reference at a gain of two needs a supply of twice the reference](power.md#rail-current-budgets)
 - [An I2C expander with two supplies has an order](power.md#rail-current-budgets)
 - [Gate a part's supply and you must also gate whatever drives its inputs](power.md#input-protection-and-mains)
@@ -36,8 +36,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 19 | 11 KB (~3k tokens) | 2026-12-25 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 5 | 4 KB (~1k tokens) | 2026-12-25 |
-| [power.md](power.md) | Power, current and heat | 80 | 48 KB (~12k tokens) | 2026-12-24 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 11 | 9 KB (~2k tokens) | 2026-12-26 |
+| [power.md](power.md) | Power, current and heat | 75 | 44 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -103,13 +103,22 @@ the evidence and how to check it.
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (5 rules, newest 2026-12-25)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (6 rules, newest 2026-12-26)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
 - A current monitor that switches an outlet off must read for longer than a board's start lasts
 - A converter's programmable current limit has an error in millivolts, not in percent: at a small setting it is the whole setting
 - A limit in firmware beside a limit in a chip: compare the firmware's number with the chip's least, not its typical
 - A series resistor "that burns instead of the track" is a heater: work out its watts at the full supply
+- An over-voltage comparator lets go lower than it trips: hold the release against the highest NORMAL voltage, also after a trip while the switch was off
+
+**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (5 rules, newest 2026-12-24)
+
+- Every line that turns power on needs a resistor that holds it off with its driver blank
+- List what a heater's over-temperature cut-off actually stops, failure by failure
+- Trace every path from a switched rail back to its own enable
+- Pull-ups that hang on a power-good load it: work out its level with every branch pulled low
+- A TVS diode's stand-off voltage is not what it lets through
 
 ### [Power, current and heat](power.md)
 
@@ -174,7 +183,7 @@ the evidence and how to check it.
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
 
-**[Input protection and mains](power.md#input-protection-and-mains)** (29 rules, newest 2026-12-24)
+**[Input protection and mains](power.md#input-protection-and-mains)** (29 rules, newest 2026-12-26)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -205,12 +214,4 @@ the evidence and how to check it.
 - A USB device with its own supply must know whether the host's port is on
 - Work out what a P-FET on the USB path does at plug-in
 - A supply pin that draws milliamps should take the battery as it is; do not name it by a voltage the other board must make
-
-**[Fail-safe enables and cut-offs](power.md#fail-safe-enables-and-cut-offs)** (5 rules, newest 2026-12-24)
-
-- Every line that turns power on needs a resistor that holds it off with its driver blank
-- List what a heater's over-temperature cut-off actually stops, failure by failure
-- Trace every path from a switched rail back to its own enable
-- Pull-ups that hang on a power-good load it: work out its level with every branch pulled low
-- A TVS diode's stand-off voltage is not what it lets through
 <!-- index:end -->

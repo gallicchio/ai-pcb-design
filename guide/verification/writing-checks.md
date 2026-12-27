@@ -177,6 +177,9 @@
   models reading their data sheets the other way. Both compiled to one `cosim.vvp`; run after each other that was right, and from the evening the test script began to run them
   together either could have simulated the other's build and still said "all ok". Found by reading, before it had been run so. Now each has its own name, and the two files and the two printouts were compared.
   (DroneSAR, 2026-12-26)
+- **A check that needs the board in another form exports it itself, every time.** RabbitEars' test of live copper against its metal shell read a JSON of the copper that a field solve had made from a frozen copy of
+  the board, with 26 more vias and another gate than the board that was ordered. It said "0 faults" of the wrong board. Nothing was wrong on the right one, but nobody had looked. Now one small function exports the present
+  board and returns it (2 s), and a check that is pointed at another copy prints which. (RabbitEars `tools/copper_now.py`, 2026-12-26)
 - **A release is stale when its scripts have changed, not only when its board has.** The folder kept the board file's sha256 and nothing else, so the check said that the release was of this
   board for a day and a half, while its notes and its Gerber zip lacked the request for tabbed assembly rails that the script had been given seven hours after they were made. Keep two sums: the board's, and one over every
   script and table that turns it into the order's files. A changed comment then asks for a needless new release, which costs a minute. (DroneSAR's `tools/release_age.py`, proved with a changed script and a changed board, 2026-12-26)

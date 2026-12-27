@@ -34,3 +34,46 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   at the least lay inside the comparator's hysteresis (it closes again only under 5.02 to 5.37 V), 10 mV under the trip with the converter's
 - **A series resistor "that burns instead of the track" is a heater: work out its watts at the full supply.** 100 ohm in a battery's pin to a second board had 6.8 W to take on a short at 26 V, in an 0603, beside
   a live connector. The other board had 100 ohm of its own for surges, so this one only cost voltage. A resettable fuse of the same size (50 mA held, 60 V, 0805) opens and comes back. (DroneSAR-D, 2026-12-25)
+- **An over-voltage comparator lets go lower than it trips: hold the release against the highest NORMAL voltage, also after a trip while the switch was off.** The TPS25947x trips at 1.20 V and
+  releases at 1.09 V, 9 % lower. DroneSAR-D's switch would not have closed again at its normal 6.12 V; a BenchPower port could stay at 0 V on 5.1 to 5.25 V once its supply had stood at 9 V. Whether
+  the comparator remembers through EN low its data sheet does not say: that became a bring-up step, with both answers in the simulator. (DroneSAR-D and BenchPower, 2026-12-26, from the data sheet; not measured)
+
+## Fail-safe enables and cut-offs
+
+- **Every line that turns power on needs a resistor that holds it off with its driver blank.** On DroneChirp the four
+  heater set lines ran from MCU pins straight to gate inputs. With the MCU unprogrammed (as JLCPCB ships it), in
+  reset or halted by a debugger, a floating input could turn a heater loop fully on, and the over-temperature limit
+  was written by the same firmware. Two reviews and the schematic's own note had passed it. For each enable, ask
+  what it does with the MCU blank and the FPGA unconfigured, and check the netlist, not the note. (DroneChirp, 2026-11-26)
+  - **A blank MCU isn't high-impedance: it runs its ROM bootloader.** A blank STM32G0 does, and the bootloader's UART
+    TX (PA9) idles high, so two of those lines would be driven on, where a pull-down does nothing. Read the
+    bootloader's pin table (ST's AN2606) before giving any of its pins a power-enabling job.
+  - **Arm power from a pin the firmware must raise:** feed the interlock's pull-up from an MCU pin with a pull-down,
+    so blank, reset or bootloader all mean off.
+- **List what a heater's over-temperature cut-off actually stops, failure by failure.** It acts through the zone's
+  sensors and the heaters' gates, so it can miss the failures that matter (DroneChirp, 2026-12-01; plate model):
+  - **A pass device stuck at half supply:** the zone's sensors never reached the trip level for two of four groups on
+    each board, so the junction sat at its fault value for good. Give that case its own Tj line (under the part's
+    maximum, the margin reported), and a firmware trip: measured current over the command for 2 s disarms.
+  - **A shorted pass device:** gating the set point does nothing, and a fuse can't tell the short from full heat
+    (1.3-1.4 x full scale). On a 40 C day it took the zone's 85 C-rated parts 10-25 C over. Only a switch on the
+    heater feed, opened by the arm line the over-temperature alert pulls, ends it.
+  - **Count that switch's on-resistance in the low-corner heater budget:** on the pod each 25 mohm cost about 0.4 C
+    of the set point's cold-end window.
+- **Trace every path from a switched rail back to its own enable.** An interlock's diode and 10k from the switched 3.3 V rail
+  to the enable line made 1.5 V against the line's 10k pull-down, and the regulators need under 0.4 V to switch off: once
+  on, the rail kept itself on when the FPGA let go. Size the pull-down against everything that can pull up (1k here), and
+  work it out for "was on, controller gone", not only for a cold start. (a private radar receiver board, 2026-12-23)
+- **Pull-ups that hang on a power-good load it: work out its level with every branch pulled low.** Two hub resets, each
+  through 10 k from a power-good that itself had 10 k to 3.3 V, dragged it to 1.66 V when firmware held both hubs in reset,
+  under the 2.0 V that the two other hubs' resets need. The same resistors at 47 k leave 2.2 V. (BenchPower, GPT-6.3 Astra's review, 2026-12-23)
+- **A TVS diode's stand-off voltage is not what it lets through.** An SMF20A stands 20 V, conducts from 22 V and lets 32 V pass
+  at its rated surge; behind it were a fuse good for 28 V and a converter good for 25. Write down the clamping voltage beside
+  the absolute maximum of what it protects, and say which events it is for. (BenchPower, the same review, 2026-12-23)
+  **That clamping voltage belongs to the rated peak current, and a resistor before the diode changes the sum.** An
+  SMAJ26A clamps at 42.1 V at 9.5 A and breaks down at 31.9 V at most at 1 mA: 1.07 V for each ampere between. Behind
+  100 ohm a lead that rings to twice a 6S pack (50.4 V) sends 0.18 A: 32.1 V at a regulator good for 36 V, which a
+  reviewer had compared with the 42.1 V. The claim was true and unproved: it cited a distributor's listing. Put the
+  diode's own data sheet on file, write the sum where the claim stands, and mark what the sheet does not give (no
+  temperature coefficient: 6 % was taken for 85 C, 34.0 V). (DroneSAR, Kimi K3.1 Pro's review, 2026-12-24; computed,
+  not tried)

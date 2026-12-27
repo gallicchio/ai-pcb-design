@@ -19,7 +19,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Run-time code gets the board's numbers from a generated module: [build-system/generators-and-build.md](../build-system/generators-and-build.md#one-source-of-truth-per-fact)
 - Bring the board up on a PC before it has power: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#the-simulated-bench)
 - Never loosen a firmware test's bound to make it pass: [verification/gates.md](../verification/gates.md#gates-added-on-dronechirp)
-- Every line that turns power on needs a resistor that holds it off with its driver blank: [power/power.md](../power/power.md#fail-safe-enables-and-cut-offs)
+- Every line that turns power on needs a resistor that holds it off with its driver blank: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - An ADC ID divider referenced to the ADC's own supply is ratiometric: [analog/accurate-analog.md](../analog/accurate-analog.md#comparators-level-shifting-and-dividers)
 - Never route flight-critical wiring through a payload board: [planning/before-the-schematic.md](../planning/before-the-schematic.md#payload-safety-and-radio-silence)
 

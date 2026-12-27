@@ -408,6 +408,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   written with the typical figure. Each row for a threshold now has three numbers: typical, latest, and the input it must start from. (ECP5-white-rabbit, 2026-12-24)
 - **A finding may hold two faults: answer each sentence.** A review's finding on eight chips' rotation ended "Also: the solder-mask web between the balls is 0.09 mm". The table of answers dealt with the
   rotation and called the finding done; the web was under JLCPCB's limit, and stood for two more days in files ready to order. Give every "also" a row of its own. (BenchPower, 2026-12-26)
+  - **Read the reviewer's tables and dimension lists too, not only its numbered findings.** RabbitEars' table of answers had a row for each of 52 numbered findings. Two more faults, ground copper in front of the gold contacts
+    and two parts in the mouth of the host's connector, stood as single sentences in a layout census and a dimension ledger, and were found again by the author after the order. (RabbitEars, 2026-12-26)
 - **A review finding about an RF part's placement is a change, not a bench item.** (CostasLink rev A, 2026-10-29)
   - **Rev A:** reviewers flagged the decoupling distances before the order (REVA_CHANGES 35). They were carried as "to confirm", and the bench confirmed them.
 - **Redo a reviewer's sum before using its number: the doubt can be right where the number is wrong.** A reviewer saw

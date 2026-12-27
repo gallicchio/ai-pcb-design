@@ -42,7 +42,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 35 | 21 KB (~5k tokens) | 2026-12-25 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 58 | 31 KB (~8k tokens) | 2026-12-25 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 44 KB (~11k tokens) | 2026-12-25 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 66 | 43 KB (~11k tokens) | 2026-12-25 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 67 | 44 KB (~11k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -265,7 +265,7 @@ the evidence and how to check it.
 - JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable
 - JLCPCB's stack-ups for any layer count and thickness can be read from the public query behind its impedance page
 
-**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (20 rules, newest 2026-12-23)
+**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (21 rules, newest 2026-12-26)
 
 - A pour's membership test must use its outline, not its bounding box
 - Never route ground, or a rail with a plane or pour, "whole" as a net
@@ -287,6 +287,7 @@ the evidence and how to check it.
 - A field of vias makes one hole of the ground planes under it
 - After routing, join every piece of the ground pour that no via or plated pad reaches,
 - After routing, count the pieces of each supply pour, and keep the router off the supply layers
+- No copper on any layer between a card edge and the tips of its contacts, and no contact that gets its net from there
 
 **[Fine-pitch fan-out](stackup-pours-and-fanout.md#fine-pitch-fan-out)** (15 rules, newest 2026-12-09)
 
