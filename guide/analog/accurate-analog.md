@@ -118,5 +118,5 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
 - **A hysteresis resistor is a load on the threshold at DC.** It goes from the output, whose two levels average to some voltage of their own, to the divider that sets the threshold: behind a
   TLV3801, whose LVDS output lies about 1.2 V, the threshold was 0.495 of the DAC's voltage less 0.595 V, where the divider alone gives 0.6 of it less 0.976 V. Solve the node with every resistor on it, the output at both levels, and take the mean and the
   difference: the first is the threshold, the second the hysteresis. (ECP5-white-rabbit, 2026-12-26, found in review)
-- **A calibration resistor from an FPGA pin to an input keeps loading it.** The pin drives low when it is not in use, so "50 ohm off" was 535 ohm. Letting the pin go instead puts its clamp on the jack, and its
+- **A calibration resistor from an FPGA pin to an input keeps loading it.** The pin drives low when it is not in use, so "50 ohm off" was 560 ohm at the jack. Letting the pin go instead puts its clamp on the jack, and its
   capacitance behind the resistor: say in the guide what the jack is, or put a switch there. (ECP5-white-rabbit, 2026-12-26)
