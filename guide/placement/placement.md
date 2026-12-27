@@ -260,8 +260,10 @@
   - **On a board that also has drawn copper with a net (launch tapers as `gr_poly`), make the fiducials footprints, not drawn circles.** KiCad 10.0.7 plots the drawn shapes one after another
     and clears only the aperture's function between them, so a netless circle keeps the net name of the shape before it: BenchRF's three marks were called a jack's net in the Gerber
     file, which a fab's netlist test may take for an open. DRC, the board file and the picture show nothing. `Fiducial:Fiducial_1mm_Mask2mm`, board-only and left out of BOM and
-    placement, gives no parity warning and is plotted with an empty net. Drawn circles alone are fine: three sister boards' plots name no net at theirs. Any check of the plots compares each
-    written net name (`%TO.N`) with the copper it lies on. (BenchRF, 2026-12-26, found before the order)
+    placement, gives no parity warning and is plotted with an empty net. (BenchRF, 2026-12-26, found before the order)
+  - **A drawn mark that has a net in the board file has been touched.** On a private radar receiver board a track ran 0.125 mm into a mark beside the FPGA; the circle took the track's net, and the
+    next mark, clean itself, was plotted under that name. Ask three things of every mark: no net in the board file, no name (`%TO.N`) in force where the plot draws it (only `%TD*%` clears one, not
+    `%TD.AperFunction*%`), and one piece of copper in its opening. (2026-12-26)
   - **In a generated board, layer markers are netless graphics** (ECP5 build 31): a `gr_text` on each copper
     layer; drawn circles make fiducials the same way, with the exception above. No symbol, no parity warning, no BOM or CPL row. Both must be known
     to everything that places or routes: the placer's keep-out list, the router's
