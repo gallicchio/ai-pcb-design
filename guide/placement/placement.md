@@ -257,12 +257,13 @@
 - **Layer markers:** each copper layer's number in copper on that layer, all at one spot,
   so the fab (and anyone holding the board against a light) can tell the layer order
   (Rosenberg).
-  - **Fiducials are footprints, not drawn circles.** KiCad 10.0.7 writes a drawn copper circle into the Gerber file under the net name of the pad
-    plotted before it: BenchRF's three marks were called a jack's net, which a fab's netlist test reads as an open or a short. DRC, the board file and the picture
-    show nothing. `Fiducial:Fiducial_1mm_Mask2mm`, board-only and left out of BOM and placement, gives no parity warning and is plotted with an empty net. Whoever keeps drawn
-    circles greps the plot for `%TO.N` before them, and any check of the plots compares each written net name with the copper it lies on. (BenchRF, 2026-12-26, found before the order)
+  - **On a board that also has drawn copper with a net (launch tapers as `gr_poly`), make the fiducials footprints, not drawn circles.** KiCad 10.0.7 plots the drawn shapes one after another
+    and clears only the aperture's function between them, so a netless circle keeps the net name of the shape before it: BenchRF's three marks were called a jack's net in the Gerber
+    file, which a fab's netlist test may take for an open. DRC, the board file and the picture show nothing. `Fiducial:Fiducial_1mm_Mask2mm`, board-only and left out of BOM and
+    placement, gives no parity warning and is plotted with an empty net. Drawn circles alone are fine: three sister boards' plots name no net at theirs. Any check of the plots compares each
+    written net name (`%TO.N`) with the copper it lies on. (BenchRF, 2026-12-26, found before the order)
   - **In a generated board, layer markers are netless graphics** (ECP5 build 31): a `gr_text` on each copper
-    layer. No symbol, no parity warning, no BOM or CPL row. Markers and fiducials must be known
+    layer; drawn circles make fiducials the same way, with the exception above. No symbol, no parity warning, no BOM or CPL row. Both must be known
     to everything that places or routes: the placer's keep-out list, the router's
     obstacle grid (the fine-grid rebuild included) and the silkscreen's occupancy map,
     or a track or a label lands on them. Pick the spots by scanning the previous build

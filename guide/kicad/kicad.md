@@ -130,8 +130,8 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
 - **pcbnew 10.0.7 from Python** (op-amp board, 2026-10-24):
   - `pcbnew.STROKE_PARAMS` is not exposed to SWIG, so a dashed line cannot be set by stroke style: draw
     the dashes as individual segments (and clip each around pads and wire crossings yourself).
-  - A fiducial as a filled `PCB_SHAPE` circle passes DRC and gets a wrong net name in the Gerbers: use a footprint
-    (`guide/placement/`, "Fiducials").
+  - A fiducial can be a filled `PCB_SHAPE` circle on F.Cu (r 0.5) and one on F.Mask (r 1.0); DRC accepts it. Not beside
+    drawn copper that has a net (`guide/placement/`, "Fiducials").
   - `kicad-cli pcb drc --severity-all` lists warnings in the same `[rule]:` form as errors; a build that
     counts lines starting with "[" stops on `silk_over_copper` warnings too, which is the right call on a
     board whose silkscreen is the point.
