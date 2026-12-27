@@ -154,6 +154,8 @@ numbers: they follow under "Gates added on DroneChirp".
     pour's 0.2 mm without a warning.  Bind generated designs' classes by exact name from the
     generator's own list of the nets.  Again on a private radar receiver board (2026-12-23): `USB_DP` where
     KiCad had `Net-(U502-DP)`; the skew rule passed for having nothing to judge.
+    And on GPiBridge, whose `/USB_D[PM+-]$/` and bus pattern left two classes empty on two built boards and two drawn ones
+    (2026-12-26). Its `tools/net_check.py` now asks each supply, bus line and USB net for its class by what is on the net, with an emptied class planted.
 21. **Every exposed pad's and tab's via count against its datasheet's land pattern**, the
     small ones too (CostasLink build 17: 2 × 2 where the ADL5380 draws 3 × 3, none in the
     LNA's paddle or the SOT-89 tabs).  Again on a private radar receiver board (2026-12-23), six

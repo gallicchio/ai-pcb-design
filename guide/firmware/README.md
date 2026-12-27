@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 80 | 48 KB (~12k tokens) | 2026-12-26 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 26 KB (~7k tokens) | 2026-12-26 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
-| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 19 | 11 KB (~3k tokens) | 2026-12-26 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 20 | 12 KB (~3k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
 
@@ -207,7 +207,7 @@ the evidence and how to check it.
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 
-**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (19 rules, newest 2026-12-26)
+**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (20 rules, newest 2026-12-26)
 
 - An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
@@ -225,6 +225,7 @@ the evidence and how to check it.
 - After every mend of an I2C bus read back each chip's settings, and judge a sensor by readings that change
 - To free an I2C bus after a restart, clock only while SDA is held low, then send START and STOP
 - After a multiplexer has switched, throw away what the ADC's queue already holds
+- Work out a divider into the RP2350's ADC with the input at 100 k, the least its data sheet promises
 - Give an SPI converter's wires the controller's weakest drive that still meets its timing
 - Test every way in that the documents name, on the board as it runs
 - Open-drain on an RP2350

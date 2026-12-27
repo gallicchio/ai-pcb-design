@@ -344,9 +344,16 @@
   into its .scad while its STLs and its clearance check stayed a round old. (DroneChirp, 2026-12-01)
 - **Include a plugged-in cable's overmold in a housing's collision check.** A hand-turned screw head beside a
   standing USB-C would have blocked the cable. (GPiBridge rev B, 2026-11-21)
+  - **And put the whole screw into it, head, neck and thread, tight and backed out, against every solid, the board's connectors too.** The same board's check tested the heads
+    against the lid and the cable, and only the shank against the parts. It said "no overlap" while the right-hand head stood 1.5 mm inside the USB-C's shell, one screw of the two whose places had set
+    the board's width. The cure turned the connector and laid the board out again. `enclosure/housing_b.py` now tries four kinds of screw and proves itself on the old place of the
+    connector. (GPiBridge rev B, found by an outside review, 2026-12-24; before an order)
   - **And check it against the board's own parts.** A mated JST-GH plug reaches 3 mm out over the board, only 0.39 mm above it (JST's "Assembly layout"). An
     0402 capacitor, 0.5 mm high, stood 1.3 mm in front of one header; the footprint's courtyard does not show it. The part is left off.
     (DroneChirp-TXR, 2026-12-24, found by a reviewer's eye; `mech/plug_check.py` now asks it of every connector)
+- **A connector's flange hole may be the bore of a hollow rivet: cut the maker's 3D model through it before you write a drill size.** NorComp's 24-pin ribbon plug shows a 3.05 mm hole, too small
+  for the M3.5 lock screws of an instrument. Our notes said to open it to 3.7 mm. The model has a steel eyelet there, 3.85 mm outside with a 4.8 mm rim: 3.7 mm leaves a skin of 0.08 mm that tears and
+  turns with the drill. 4.1 to 4.2 mm takes the eyelet out whole. (GPiBridge rev B, 2026-12-26, from the model; not drilled yet)
 - **A milled shell fits at the shop's default tolerance except for a few named sizes, and those are marked on the drawing.** Choose the nominal sizes so that ISO 2768-m at
   its worst still goes into the cage and round the board. The first draft claimed that for every size, and an outside review showed that a 0.45 mm latch
   post, the seat of a thermal pad and the board's seat cannot live with +-0.1: fifteen sizes now ask for +-0.05 or +-0.1. JLCCNC applies a tighter tolerance only where the drawing marks
