@@ -87,6 +87,7 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
 | MSK12C02 slide switch C431540 | 0, datum 0.251 mm | the same fit |
 | The op-amp's rev A preview (2026-10-29), all **read**: DSIC02LSGET C54949 on its own 2-way footprint; KF301-5.0-2P / 3P C474881 / C474882 with the wire openings to the edge; B5819W C8598 and 1N4148W C81598 on KiCad's `D_SOD-123`; RH-5019 loop C5199800; R2512 C2934068 | +270; +180; 0; 0; 0 | Jason: "Everything else looked fine" |
 | Bourns 3362P C52754333 on a footprint with pins 1/3 at y +1.27 and 2 at -1.27 | 0, read, **but its body is not centred on its pins** | pads fit within 0.04 mm, yet the preview showed JLCPCB's body 1.3 mm off the op-amp's printed box and Jason nudged it: see "A pad fit cannot see the body" |
+| BenchRF rev A's 19, on KiCad's own footprints: SOT-23-6 (USBLC6 C7519, SN74LVC2G17 C10429), QFN-24 PE43711 C470929, DFN-8 AD8317 C578693, DHVQFN-16 74HC595BQ C730243, TSSOP-14/-16 (TLV9004 C2058050, ADS7828 C701650) +270; 4x0402 array C25725 +90; QFN-24 PE42482 C5121458, TQFN-32 MAX2871 C7458627, WSON-6 TMP117 C699536, WS2812B-2020 C52917434, B5819W C64885, M7 C95872, crystal C5128505, SiT oscillator C70743 and three without polarity 0 | as predicted by pin number, all **read** | BenchRF's preview, 2026-12-28: each dot's pixels put on the board, nearest pad looked up (scale from the pads' pitch) |
 
   Third-party rotation tables disagree with each other: GPSDO took one and got two wrong,
   one of them on 59 placements. List every unverified footprint in a

@@ -34,7 +34,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 25 | 36 KB (~9k tokens) | 2026-12-25 |
+| [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 25 | 36 KB (~9k tokens) | 2026-12-28 |
 | [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 45 | 48 KB (~12k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
@@ -44,7 +44,7 @@ the evidence and how to check it.
 
 ### [CPL rotations and the placement preview](cpl-rotations-and-preview.md)
 
-**[CPL rotations](cpl-rotations-and-preview.md#cpl-rotations)** (21 rules, newest 2026-12-25)
+**[CPL rotations](cpl-rotations-and-preview.md#cpl-rotations)** (21 rules, newest 2026-12-28)
 
 - JLCPCB's engineers ask about polarity before production
 - Check a CPL rotation by overlaying their drawing on your pads, posts included

@@ -15,8 +15,8 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     Plan a multi-design panel inside it from the start; turn a tall board 90° if that
     is what fits (OWLternating Current: 323.6 × 154.2 mm became 245.2 × 223.2 mm).
   - **Standard PCBA loads a feeder for every Extended code, up to a ceiling of $132.33:** ECP5's
-    cart had it for 49 codes (2026-10-08), BenchPower's for 75 (2026-12-28). $2.70 a code fits
-    below it, unproven: where the ceiling starts is not known. So merging Extended codes saves
+    cart had it for 49 codes (2026-10-08), BenchPower's for 75, and BenchRF's
+    36 cost $93.00 (2026-12-28): $2.58 a code below it. So merging Extended codes saves
     the fee on a board with few of them, and nothing on one with 75.
   - **Locating posts.** JLCPCB's own drawing of a part can put its posts somewhere other
     than the maker's land pattern does (the MSK12C02 slide switch: 0.30 mm further from
