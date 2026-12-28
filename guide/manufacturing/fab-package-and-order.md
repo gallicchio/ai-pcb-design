@@ -240,7 +240,7 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   that differed mostly in their sayings came to $592.45 where the model said $228.47, and Jason did not order: "This is too expensive for me to order today".
   - **Assembly:** the "Panel" line is the set-up fee times (designs - 1): Standard $25.56 for one side and $51.12 for both, Economic $8.18
     (JLCPCB's assembly price page, updated 2026-10-22; the cart's 8 x $25.75 = $206.00 agrees). Three boards' scripts had it as a flat $8.21.
-  - **Bare panel:** a second line, also called "Panel", $132.33 for nine designs; no formula is published. If it goes by the designs beyond the first, $16.54 each.
+  - **Bare panel:** a second line, also called "Panel", $16.54 for each design beyond the first: $132.33 for nine, $16.54 for two (GPiBridge, 2026-12-28).
   - **What counts:** "if the traces/silkscreen/ solder mask in your PCB is different, as long as it can be separated" (their page "different design in your PCB files").
     So copies of one board, and what makes each its own is added by hand afterwards.
   - **Make the build prove that the copies are copies.** Part numbers in the silkscreen are enough to make eight equal boards eight designs, and so is one track that a router
