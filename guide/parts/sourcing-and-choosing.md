@@ -215,10 +215,12 @@
   - a 50 mA chip inductor was drawn where a 600 mA power inductor was required (ECP5 4b);
   - check resistor power at the worst-case input (ECP5 R2).
 - **A substitute is chosen by its maker's data sheet, not by the shop's attribute column.** Looking for a crystal of at most 50 ohm in the ABM8-272-T3's place, JLCPCB's listing offered one with
-  40 ohm (C7294549) and one with 50 (C258938); both makers' sheets say 80. No 12 MHz crystal of 3.2 x 2.5 mm in stock there was under 60 ohm by its own sheet. (BenchRF, 2026-12-27)
-  - For an RP2350 without Raspberry Pi's crystal: 10 pF, C0 of 3 pF at most, and a drive level of 300 uW or more, because the 1 k drives even their own to its 200 uW limit (computed). JWT CF4012M00010,
-    C5765982, meets that; at 80 ohm it needs 60 % more transconductance to start. `PICO_XOSC_STARTUP_DELAY_MULTIPLIER` 64, and a few ABM8-272-T3 in the drawer: they go on the same pads.
-    Not measured. `sim/spice/inout.py crystal` in BenchRF compares crystals in the board's own circuit.
+  40 ohm (C7294549) and one with 50 (C258938); both makers' sheets say 80. The column leaves good ones out as well: it shows none for C5261127, whose sheet says 50, so open the sheets of the
+  rows without a figure too. (BenchRF and BenchPower, 2026-12-28)
+  - **Compare crystals by R1 x (1 + C0/CL)^2 at the board's own load, not by R1 alone:** it is what the oscillator must overcome. For an RP2350 without Raspberry Pi's crystal: Starwave X322541201210A,
+    C5128505, 65 ohm at most but C0 only 1.3 pF, asks for as much as theirs with 50 ohm and 3 pF (0.14 against 0.15 mA/V, computed on the board's copper). An 80 ohm one with 3 pF asks for 60 % more.
+    It is made for 12 pF, so on Raspberry Pi's 15 pF capacitors it runs some 60 ppm fast: nothing to USB, much to a radio. Not measured; a few ABM8-272-T3 in the drawer go on the same pads.
+    `sim/spice/inout.py crystal` in BenchRF compares crystals in the board's own circuit. (Found by BenchPower.)
 - **The part is its attributes, not its value field** (GPSDO, 2026-10-10). Rev A and
   rev B carried F2002 as "1.1A PPTC", and its code C70076 is the nSMD050-24V: 0.5 A
   hold, 1 A trip, under the 643 mA heater it fuses. Read every protection and power

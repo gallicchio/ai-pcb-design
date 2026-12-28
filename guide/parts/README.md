@@ -60,7 +60,7 @@ the evidence and how to check it.
 - JLCPCB stocks hinged-lid microSD sockets
 - A JLCPCB listing's minimum order
 
-**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (19 rules, newest 2026-12-27)
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (19 rules, newest 2026-12-28)
 
 - Every code is checked against its description
 - The part must fit the copper, and that is asked of every part
