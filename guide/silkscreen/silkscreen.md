@@ -271,6 +271,11 @@ Jason read the five boards' renders and could not tell what most tiles did or wh
   anyone holding the board had no cathode end to check D501 by (2026-10-08). Clip against
   the pad's real outline plus the fab's silk-to-pad clearance, and count each footprint's
   silk lines in and out of the writer.
+  **A fix here does not reach the writers already copied from it.** A private radar receiver board's writer was copied before this rule and
+  still had the square: three diodes without a cathode bar, and a 47 uF can whose "+" lost one stroke, seen only in the pictures of
+  JLCPCB's preview, on the day of the order. Its release now fails unless every two-pad diode, LED and polarized capacitor has a line
+  across the part at pin 1's end, or two strokes that cross. The first version of that check counted any ink that was longer at one end, and
+  passed the faulty board: try such a check on the board that had the fault. (2026-12-28)
 - **A mark that somebody will solder by gets a gate on the finished board, not in the library.** A writer copied from the last board
   removed all top silkscreen from footprints, for the art's sake. 32 LEDs to be soldered at home had no cathode mark; a reader found
   it. The bar was then added to the footprint, the build passed with DRC clean, and the board still had none: only the render showed it.
