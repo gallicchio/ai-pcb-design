@@ -135,6 +135,7 @@
     cancel, and to take a new order. That order held its last 8 ONET8501P, a discontinued chip, and the shelf showed 0.
   - Its assembly terms do not say what becomes of a cancelled order's parts. Its "file replacement" (asked of customer service; the old order is
     cancelled and refunded) reserves them for 48 hours, "whenever possible": have the scarce codes confirmed in writing first, and the new files ready.
+  - How it ended: no new Gerber file for the placed order, no reservation of the 8 chips. The order went on with the faulty copper, to be mended by hand.
   - So look for what cannot be changed later before paying, and ask first whether a fault can be mended by hand on the finished boards.
 - **Check the stock of every specialised chip before committing a new revision to it, and again on the day of the
   order.** Every SOIC-20 listing of the SN75161B at JLCPCB showed 0 on the day rev B's release was made. (GPiBridge rev B, 2026-11-21)
