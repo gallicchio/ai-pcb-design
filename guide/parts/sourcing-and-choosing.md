@@ -87,6 +87,9 @@
   `check_outputs.check_codes`): MPN prefix, value ("1kΩ", "100pF") and package ("0805", "SOT-23") must all
   appear in the API's description, from the gitignored cache; offline, it notes the date the codes were
   last checked rather than failing.
+- **JLCPCB's columns for a crystal can contradict its maker's sheet: read the sheet before substituting.** Of three 12 MHz crystals listed with 40 or 50 ohm, two had
+  80 ohm in the sheet and one 65. Compare what the oscillator sees at worst, R1 (1 + C0/CL)^2, not R1 alone: 65 ohm with 1.3 pF equals 50 ohm with 3 pF. And ask whether JLCPCB has a
+  drawing of the substitute: a four-pad 3225 turned by 90 degrees still touches all four lands. (ABM8-272-T3 oversold, -185 free with 1,143 listed; BenchPower and BenchRF, 2026-12-28)
 - **Basic parts where good enough** (Jason, CostasLink-FMC, 2026-11-26: "If you don't need the Extended parts,
   and you're quite sure that Basic parts are good enough, switch to basic parts").
   - The fee is per code. Moving some of a line's uses saves nothing unless all of them move.

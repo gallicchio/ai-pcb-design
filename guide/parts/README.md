@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 65 | 41 KB (~10k tokens) | 2026-12-27 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 66 | 41 KB (~10k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -41,9 +41,10 @@ the evidence and how to check it.
 - Re-query stock on the day of the order
 - A line can run out AFTER the order is placed
 
-**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (15 rules, newest 2026-12-27)
+**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (16 rules, newest 2026-12-28)
 
 - The build re-reads every LCSC code against JLCPCB's own description
+- JLCPCB's columns for a crystal can contradict its maker's sheet: read the sheet before substituting
 - Basic parts where good enough
 - JLCPCB's 0402 basics (10 k C25744, 1 k C11702, 470 C25117, 1.5 k C25867, 100 n C1525, 1 n C1523) and the 0603 10 ohm (C22859) and 1 uF (C15849) are the
 - Choose the small package first, and look for it under every name
