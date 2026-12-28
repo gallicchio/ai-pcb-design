@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 64 | 39 KB (~10k tokens) | 2026-12-27 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 65 | 41 KB (~10k tokens) | 2026-12-27 |
 
 ## Every rule, by file and heading
 
@@ -59,7 +59,7 @@ the evidence and how to check it.
 - JLCPCB stocks hinged-lid microSD sockets
 - A JLCPCB listing's minimum order
 
-**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (18 rules, newest 2026-12-26)
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (19 rules, newest 2026-12-27)
 
 - Every code is checked against its description
 - The part must fit the copper, and that is asked of every part
@@ -68,6 +68,7 @@ the evidence and how to check it.
 - A footprint copied from another board is an unchecked footprint, however often it was copied
 - A check that prints a miss and passes is no check
 - Ratings: Read voltage, current and power off the code's own description: - a 50 mA chip inductor was drawn where a 600 mA power inductor wa
+- A substitute is chosen by its maker's data sheet, not by the shop's attribute column
 - The part is its attributes, not its value field
 - Packages: 0805 or 0603 for hand rework and probing, unless the datasheet or the density says otherwise (GPSDO P6, Icepi P16)
 - A fetched footprint can carry the board edge

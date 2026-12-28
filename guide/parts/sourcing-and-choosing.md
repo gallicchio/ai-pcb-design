@@ -124,6 +124,8 @@
     6.8 k 0402, a 220 nF 0402, the OPA847IDBVR. Another went from 40 328 to 74 in four days.
   - The rule: check the free count, for the codes a board orders, on the day you pay. AMOD's stock gate now uses
     `min(stockCount, canPresaleNumber)` and ignores codes no BOM orders (a dropped tile's crystal had none free).
+  - A stock that looks deep is no comfort: Raspberry Pi's 12 MHz crystal ABM8-272-T3 went from 1,351 free to 185 oversold in 30 hours, with 1,143 still shown "in stock", between a finished
+    release and the evening it was to be paid (BenchRF, 2026-12-27). Six other boards of Jason's name it. So make the release again within the hour of the upload, however fresh the files are.
   - Swap for the same value and package; for an IC the same die on another reel (OPA847IDBVT for IDBVR).
     Or on a tray: FT2232HL-REEL had 52 listed and 117 fewer than none free, FT2232HL-TRAY 11 free. That board's release said "stock 55, ok": it read the listed number.
     Its check now fails on the free one, and was seen to fail before the code was swapped (ECP5-white-rabbit, 2026-12-24).
@@ -209,12 +211,17 @@
 - **Ratings.** Read voltage, current and power off the code's own description:
   - a 50 mA chip inductor was drawn where a 600 mA power inductor was required (ECP5 4b);
   - check resistor power at the worst-case input (ECP5 R2).
+- **A substitute is chosen by its maker's data sheet, not by the shop's attribute column.** Looking for a crystal of at most 50 ohm in the ABM8-272-T3's place, JLCPCB's listing offered one with
+  40 ohm (C7294549) and one with 50 (C258938); both makers' sheets say 80. No 12 MHz crystal of 3.2 x 2.5 mm in stock there was under 60 ohm by its own sheet. (BenchRF, 2026-12-27)
+  - For an RP2350 without Raspberry Pi's crystal: 10 pF, C0 of 3 pF at most, and a drive level of 300 uW or more, because the 1 k drives even their own to its 200 uW limit (computed). JWT CF4012M00010,
+    C5765982, meets that; at 80 ohm it needs 60 % more transconductance to start. `PICO_XOSC_STARTUP_DELAY_MULTIPLIER` 64, and a few ABM8-272-T3 in the drawer: they go on the same pads.
+    Not measured. `sim/spice/inout.py crystal` in BenchRF compares crystals in the board's own circuit.
 - **The part is its attributes, not its value field** (GPSDO, 2026-10-10). Rev A and
   rev B carried F2002 as "1.1A PPTC", and its code C70076 is the nSMD050-24V: 0.5 A
   hold, 1 A trip, under the 643 mA heater it fuses. Read every protection and power
   part's ratings (hold and trip current, voltage, power) off the code's own attributes
   (`jlc_api.by_code(code)` in GPSDO's `mfg/`) and compare them with the value printed
-  on the sheet. (A case of "Ratings".)
+  on the sheet. (A case of "Ratings".) The attributes can be wrong themselves: see the rule above.
 - **Packages.** 0805 or 0603 for hand rework and probing, unless the datasheet or the
   density says otherwise (GPSDO P6, Icepi P16). Prefer solderable packages that are
   common everywhere.
