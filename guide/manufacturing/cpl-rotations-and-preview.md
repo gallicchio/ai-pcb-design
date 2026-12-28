@@ -12,6 +12,9 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   on it and the neighbour it runs to, check the datasheet's marking end, and say which end of the part
   their mark should be on.  Keep their picture in the board's mfg/jlcpcb_order/ and record the answer
   where the rotation is recorded, so the next order knows the question was asked and settled.
+- **The parts page before the preview: compare every row with the BOM by a script, and do not mind "N parts detected, N + k confirmed".** Rows with a yellow mark ("processing of this component is
+  difficult") can come unticked; tick them by hand. Three orders (110 rows / 111 confirmed, 110 / 111, 197 / 199) then counted more than there are, probably each such row twice, and the box beside "Select" kept a dash
+  with every row ticked. What counts: every row ticked, the codes and places those of the BOM and the position file, the quantity at least boards x places. (BenchRF, BenchPower and a private radar receiver board, 2026-12-28)
 - **Check a CPL rotation by overlaying their drawing on your pads, posts included.**
   Transform every pad of JLCPCB's land pattern (`easyeda.py <code>`) by the upload CPL's
   (x, y, rotation, counter-clockwise) and measure each against the board's pads.  A pin row
