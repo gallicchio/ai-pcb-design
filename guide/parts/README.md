@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 66 | 41 KB (~10k tokens) | 2026-12-28 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 65 | 41 KB (~10k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -44,7 +44,7 @@ the evidence and how to check it.
 **[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (16 rules, newest 2026-12-28)
 
 - The build re-reads every LCSC code against JLCPCB's own description
-- JLCPCB's columns for a crystal can contradict its maker's sheet: read the sheet before substituting
+- JLCPCB's columns can contradict the maker's sheet: read the sheet before substituting, a crystal's above all
 - Basic parts where good enough
 - JLCPCB's 0402 basics (10 k C25744, 1 k C11702, 470 C25117, 1.5 k C25867, 100 n C1525, 1 n C1523) and the 0603 10 ohm (C22859) and 1 uF (C15849) are the
 - Choose the small package first, and look for it under every name
@@ -60,7 +60,7 @@ the evidence and how to check it.
 - JLCPCB stocks hinged-lid microSD sockets
 - A JLCPCB listing's minimum order
 
-**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (19 rules, newest 2026-12-28)
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (18 rules, newest 2026-12-26)
 
 - Every code is checked against its description
 - The part must fit the copper, and that is asked of every part
@@ -69,7 +69,6 @@ the evidence and how to check it.
 - A footprint copied from another board is an unchecked footprint, however often it was copied
 - A check that prints a miss and passes is no check
 - Ratings: Read voltage, current and power off the code's own description: - a 50 mA chip inductor was drawn where a 600 mA power inductor wa
-- A substitute is chosen by its maker's data sheet, not by the shop's attribute column
 - The part is its attributes, not its value field
 - Packages: 0805 or 0603 for hand rework and probing, unless the datasheet or the density says otherwise (GPSDO P6, Icepi P16)
 - A fetched footprint can carry the board edge

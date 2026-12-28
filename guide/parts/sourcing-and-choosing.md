@@ -87,9 +87,12 @@
   `check_outputs.check_codes`): MPN prefix, value ("1kΩ", "100pF") and package ("0805", "SOT-23") must all
   appear in the API's description, from the gitignored cache; offline, it notes the date the codes were
   last checked rather than failing.
-- **JLCPCB's columns for a crystal can contradict its maker's sheet: read the sheet before substituting.** Of three 12 MHz crystals listed with 40 or 50 ohm, two had
-  80 ohm in the sheet and one 65. Compare what the oscillator sees at worst, R1 (1 + C0/CL)^2, not R1 alone: 65 ohm with 1.3 pF equals 50 ohm with 3 pF. And ask whether JLCPCB has a
-  drawing of the substitute: a four-pad 3225 turned by 90 degrees still touches all four lands. (ABM8-272-T3 oversold, -185 free with 1,143 listed; BenchPower and BenchRF, 2026-12-28)
+- **JLCPCB's columns can contradict the maker's sheet: read the sheet before substituting, a crystal's above all.** Of 12 MHz crystals listed with 40 and 50 ohm two had 80 ohm in the sheet (C7294549,
+  C258938) and one 65; and one listed without a figure has 50 (C5261127), so open those sheets too. (ABM8-272-T3 oversold, -185 free with 1,143 listed; BenchPower and BenchRF, 2026-12-28)
+  - **Compare what the oscillator sees at worst, R1 (1 + C0/CL)^2 with the board's own load as CL, not R1 alone:** 65 ohm with 1.3 pF equals 50 ohm with 3 pF; 80 ohm with 3 pF asks for 60 % more.
+  - Ask whether JLCPCB has a drawing of the substitute: a four-pad 3225 turned by 90 degrees still touches all four lands.
+  - What both boards take on an RP2350 in the place of Raspberry Pi's: Starwave X322541201210A, C5128505. It is made for 12 pF, so on 15 pF capacitors it runs some 60 ppm fast (estimate): nothing to
+    USB, much to a radio. Not measured; a few ABM8-272-T3 in the drawer go on the same pads. `sim/spice/inout.py crystal` in BenchRF compares crystals in the board's own circuit.
 - **Basic parts where good enough** (Jason, CostasLink-FMC, 2026-11-26: "If you don't need the Extended parts,
   and you're quite sure that Basic parts are good enough, switch to basic parts").
   - The fee is per code. Moving some of a line's uses saves nothing unless all of them move.
@@ -214,19 +217,12 @@
 - **Ratings.** Read voltage, current and power off the code's own description:
   - a 50 mA chip inductor was drawn where a 600 mA power inductor was required (ECP5 4b);
   - check resistor power at the worst-case input (ECP5 R2).
-- **A substitute is chosen by its maker's data sheet, not by the shop's attribute column.** Looking for a crystal of at most 50 ohm in the ABM8-272-T3's place, JLCPCB's listing offered one with
-  40 ohm (C7294549) and one with 50 (C258938); both makers' sheets say 80. The column leaves good ones out as well: it shows none for C5261127, whose sheet says 50, so open the sheets of the
-  rows without a figure too. (BenchRF and BenchPower, 2026-12-28)
-  - **Compare crystals by R1 x (1 + C0/CL)^2 at the board's own load, not by R1 alone:** it is what the oscillator must overcome. For an RP2350 without Raspberry Pi's crystal: Starwave X322541201210A,
-    C5128505, 65 ohm at most but C0 only 1.3 pF, asks for as much as theirs with 50 ohm and 3 pF (0.14 against 0.15 mA/V, computed on the board's copper). An 80 ohm one with 3 pF asks for 60 % more.
-    It is made for 12 pF, so on Raspberry Pi's 15 pF capacitors it runs some 60 ppm fast: nothing to USB, much to a radio. Not measured; a few ABM8-272-T3 in the drawer go on the same pads.
-    `sim/spice/inout.py crystal` in BenchRF compares crystals in the board's own circuit. (Found by BenchPower.)
 - **The part is its attributes, not its value field** (GPSDO, 2026-10-10). Rev A and
   rev B carried F2002 as "1.1A PPTC", and its code C70076 is the nSMD050-24V: 0.5 A
   hold, 1 A trip, under the 643 mA heater it fuses. Read every protection and power
   part's ratings (hold and trip current, voltage, power) off the code's own attributes
   (`jlc_api.by_code(code)` in GPSDO's `mfg/`) and compare them with the value printed
-  on the sheet. (A case of "Ratings".) The attributes can be wrong themselves: see the rule above.
+  on the sheet. (A case of "Ratings".) The attributes can be wrong themselves: "JLCPCB's columns can contradict", above.
 - **Packages.** 0805 or 0603 for hand rework and probing, unless the datasheet or the
   density says otherwise (GPSDO P6, Icepi P16). Prefer solderable packages that are
   common everywhere.
