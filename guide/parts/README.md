@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 67 | 43 KB (~11k tokens) | 2026-12-28 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 43 KB (~11k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -41,10 +41,11 @@ the evidence and how to check it.
 - Re-query stock on the day of the order
 - A line can run out AFTER the order is placed
 
-**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (18 rules, newest 2026-12-28)
+**[JLCPCB stock and search](sourcing-and-choosing.md#jlcpcb-stock-and-search)** (19 rules, newest 2026-12-28)
 
 - The build re-reads every LCSC code against JLCPCB's own description
 - A small leadless chip that the assembler does not have need not stop the order: leave it off, solder it by hand, and keep its paste
+- Read the moisture level (MSL) of every chip, not of the LEDs alone
 - Search a substitute resistor by its ohms, never by the digits in the old part's number
 - JLCPCB's columns can contradict the maker's sheet: read the sheet before substituting, a crystal's above all
 - Basic parts where good enough

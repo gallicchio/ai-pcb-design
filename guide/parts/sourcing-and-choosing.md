@@ -93,6 +93,8 @@
   such places in the script, so that the check still stops for every other one; a word in the Assembly remark ("no part on U1, but do print paste"); a simulation or a reading of the firmware with
   the place empty, so that the board comes up without the chip; and a sheet that says what to measure on the empty lands first (a depletion-mode amplifier's gate voltage before its drain). Not tried
   on a board yet. (a private radar receiver board, 2026-12-28)
+- **Read the moisture level (MSL) of every chip, not of the LEDs alone.** One order's baking note named an RGB LED (level 3, 7 days out of its bag) and missed an RFFC5071A mixer at level 5, 48 hours
+  (its data sheet, rev. E). Choosing "Yes" at JLCPCB's Bake Components opens a text box: name each part with its level there, and 60 C for an LED. (a private radar receiver board, 2026-12-28)
 - **Search a substitute resistor by its ohms, never by the digits in the old part's number.** UNI-ROYAL's 0402WGF620KTCE is 6.2 ohm: three digits and a letter for the multiplier, K = 0.01. Read as
   "620K" or "62 k" it finds parts that fit the lands and break the circuit. Compare value, tolerance and temperature coefficient of both codes in the assembler's own table. (a private radar receiver board, 2026-12-28)
 - **JLCPCB's columns can contradict the maker's sheet: read the sheet before substituting, a crystal's above all.** Of 12 MHz crystals listed with 40 and 50 ohm two had 80 ohm in the sheet (C7294549,
