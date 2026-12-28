@@ -87,6 +87,14 @@
   `check_outputs.check_codes`): MPN prefix, value ("1kΩ", "100pF") and package ("0805", "SOT-23") must all
   appear in the API's description, from the gitignored cache; offline, it notes the date the codes were
   last checked rather than failing.
+- **A small leadless chip that the assembler does not have need not stop the order: leave it off, solder it by hand, and keep its paste.** (Any other place left empty gets none.) Paste
+  printed and melted by the assembler gives every 0.3 x 0.2 mm lead the right
+  amount, more even than any from a syringe; afterwards it takes only flux, warmth from below and hot air. Four things go with it: a named list of
+  such places in the script, so that the check still stops for every other one; a word in the Assembly remark ("no part on U1, but do print paste"); a simulation or a reading of the firmware with
+  the place empty, so that the board comes up without the chip; and a sheet that says what to measure on the empty lands first (a depletion-mode amplifier's gate voltage before its drain). Not tried
+  on a board yet. (a private radar receiver board, 2026-12-28)
+- **Search a substitute resistor by its ohms, never by the digits in the old part's number.** UNI-ROYAL's 0402WGF620KTCE is 6.2 ohm: three digits and a letter for the multiplier, K = 0.01. Read as
+  "620K" or "62 k" it finds parts that fit the lands and break the circuit. Compare value, tolerance and temperature coefficient of both codes in the assembler's own table. (a private radar receiver board, 2026-12-28)
 - **JLCPCB's columns can contradict the maker's sheet: read the sheet before substituting, a crystal's above all.** Of 12 MHz crystals listed with 40 and 50 ohm two had 80 ohm in the sheet (C7294549,
   C258938) and one 65; and one listed without a figure has 50 (C5261127), so open those sheets too. (ABM8-272-T3 oversold, -185 free with 1,143 listed; BenchPower and BenchRF, 2026-12-28)
   - **Compare what the oscillator sees at worst, R1 (1 + C0/CL)^2 with the board's own load as CL, not R1 alone:** 65 ohm with 1.3 pF equals 50 ohm with 3 pF; 80 ohm with 3 pF asks for 60 % more.
