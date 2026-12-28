@@ -14,11 +14,10 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
     customer's risk": it warps through two reflows, and an engineering question follows.
     Plan a multi-design panel inside it from the start; turn a tall board 90° if that
     is what fits (OWLternating Current: 323.6 × 154.2 mm became 245.2 × 223.2 mm).
-  - **Standard PCBA loads a feeder for every Extended code** ($2.70 each on ECP5's real
-    cart, 2026-10-08: 49 codes, $132.33; see "Itemise it as JLCPCB's cart does, and
-    calibrate every line on a real order"). Corrected by that cart: the help pages of
-    2026-10-07 had been read as $1.53 for every distinct part, Basic or Extended alike,
-    the Extended-only fee being Economic PCBA's. Every Extended code merged saves it.
+  - **Standard PCBA loads a feeder for every Extended code, up to a ceiling of $132.33:** ECP5's
+    cart had it for 49 codes (2026-10-08), BenchPower's for 75 (2026-12-28). $2.70 a code fits
+    below it, unproven: where the ceiling starts is not known. So merging Extended codes saves
+    the fee on a board with few of them, and nothing on one with 75.
   - **Locating posts.** JLCPCB's own drawing of a part can put its posts somewhere other
     than the maker's land pattern does (the MSK12C02 slide switch: 0.30 mm further from
     the pins). Make each hole take both, and check every NPTH post against their drawing.
@@ -182,11 +181,11 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   - **Itemise it as JLCPCB's cart does, and calibrate every line on a real order** (ECP5,
     2026-10-08: 5 PCBs, 2 assembled, $616.06 in the cart; 2026-10-09 with every option set:
     $727.90, PCB $159.17, PCBA $566.41, depanel $2.32; the model gives $615.97 and $727.89).
-    JLCPCB's components line runs 0.66 % above the API's price breaks for the same
-    quantities, on both carts; no per-line rule explains it (attrition stacked on the
-    feeder minimum overshoots, rounding each line to the cent recovers a fifth), so it is a
-    calibrated markup (`PARTS_MARKUP`) until JLCPCB's per-line BOM page shows the cause. Fixed per
-    order: 6-layer engineering $33, confirm production file $1.05, Standard PCBA setup $51.50
+    JLCPCB's components line ran 0.66 % above the API's prices on both, unexplained; BenchPower's
+    (2026-12-28, 110 codes, $439.71) is the API's to the cent, with no markup: the larger of parts
+    needed + `lossNumber` and `leastPatchNumber`. That cart (200 x 150 mm, one side, $790.67) also shows the
+    stack-up fee ($33.08) not growing with the board, 0.2 mm holes at $20.51 plus the 4-wire test
+    ($18.66), and no fixture. Fixed per order: 6-layer engineering $33, confirm production file $1.05, Standard PCBA setup $51.50
     and stencil $16.54 (both sides), hand-soldering labour $3.61, PCB assembly fixture
     $16.54, packaging $0.51, special components $0.12, depanel $2.32. Scaled: the 158 x 119
     6-layer ENIG board $2.64 a PCB; feeder loading $2.70 per Extended code (49: $132.33);
