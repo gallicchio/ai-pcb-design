@@ -140,6 +140,9 @@
     `min(stockCount, canPresaleNumber)` and ignores codes no BOM orders (a dropped tile's crystal had none free).
   - A stock that looks deep is no comfort: Raspberry Pi's 12 MHz crystal ABM8-272-T3 went from 1,351 free to 185 oversold in 30 hours, with 1,143 still shown "in stock", between a finished
     release and the evening it was to be paid (BenchRF, 2026-12-27). Six other boards of Jason's name it. So make the release again within the hour of the upload, however fresh the files are.
+  - **A finished board that waits needs every line asked again, not only the thin ones.** Within two days a bead with 11,605 free was 1,456 oversold and a clock buffer fell from 660 to 49
+    (DroneSAR, 2026-12-28); the list by hand of "few left" parts named neither. If the order waits weeks for sourced parts, buy the scarce shelf parts into the own library first.
+  - The bead's automotive grade was free (Murata BLM31KN121SH1L for SN1L). Compare the two data sheets, not the listings: JLCPCB says 20 mohm for the one and 9 for the other, Murata 9 for both.
   - Swap for the same value and package; for an IC the same die on another reel (OPA847IDBVT for IDBVR).
     Or on a tray: FT2232HL-REEL had 52 listed and 117 fewer than none free, FT2232HL-TRAY 11 free. That board's release said "stock 55, ok": it read the listed number.
     Its check now fails on the free one, and was seen to fail before the code was swapped (ECP5-white-rabbit, 2026-12-24).
