@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 47 KB (~12k tokens) | 2026-12-28 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 48 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -36,7 +36,7 @@ the evidence and how to check it.
 
 ### [Generators, sources of truth and the build](generators-and-build.md)
 
-**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (14 rules, newest 2026-12-26)
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (14 rules, newest 2026-12-29)
 
 - Every generator is a step of the one build command: `grep` the build script for each script in `gen/`
 - One command makes everything

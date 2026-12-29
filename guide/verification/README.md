@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 58 | 27 KB (~7k tokens) | 2026-12-29 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 77 | 46 KB (~12k tokens) | 2026-12-29 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 77 | 47 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -172,7 +172,7 @@ the evidence and how to check it.
 - A reader and its test made by one hand share that hand's misunderstanding: take the pattern from the source once, and count losses against what was asked for
 - Profile a slow gate before splitting it, and hold the fast one to the old one's text
 
-**[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-15)
+**[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-29)
 
 - Pad checks: Check pad positions against KiCad's own pcbnew (`check_pads_kicad.py`), because rotation conventions have bitten every board
 - A generated symbol can be incomplete, and every existing check passes

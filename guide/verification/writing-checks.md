@@ -282,6 +282,11 @@
   - The thermal and heater gates read the main tree's netlist for every revision-10 run. It was two revisions old:
     824 parts against 994, with other heater transistors and shunts.
   - Pass the board's netlist explicitly and record its md5 in the gate output.
+  - The committed netlist file must be the sheets' own. Part numbers were edited into the sheets and the board 90
+    minutes after the last export; for five days the pin audit passed on the old part and had no table at all for the
+    ordered one, and KiCad's parity said nothing, because it reads the sheets. `tools/netlist_fresh.py` exports again
+    into a scratch folder and compares part by part (4 s); it is a release gate, proved with a changed part number.
+    (DroneChirp-TXR, found in a redraw, 2026-12-29)
 
 ## Pin audit against the distributor
 

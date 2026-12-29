@@ -87,6 +87,9 @@ Boards here are generated: Python writes the KiCad files and one command rebuild
   The generator run plain placed 334 of 690 parts elsewhere. Found only because a new silkscreen step was tested
   by rebuilding the board; the test to keep: run the generator with nothing set and compare the placement with
   the shipped board's, part for part. (CostasLink-FMC, 2026-11-27)
+  The same for the schematic: a pod's generator run plain still drew the circuit two releases old over `hardware/`, because
+  the newer revisions had been drawn with an argument into folders of their own. It was found before a redraw, by running it in a copy
+  and comparing netlists. When a revision is adopted, make it the default and have the generator refuse the others. (DroneChirp-TXR, 2026-12-29)
 - **After a change in a generator, compare the output with the last commit, form by form, without the identities.** Paste was taken off a hand-soldered jack in the footprint's
   source, everything was rebuilt, every check passed, and the board still had the paste: the library was written by a step that nobody had run. A comparison that said "nothing
   gone, nothing new" showed it. Let the board build write its own library first. And look at the paste layer of every part that is soldered later by hand: domes of
