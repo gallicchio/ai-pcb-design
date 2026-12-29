@@ -240,6 +240,9 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   it conducts again at its limit, until something else switches it off), and a right limit under a wrong reason ("only three at 60 W" for heat, where the input's 240 W is the reason).
   Hertz to Heart and GPiBridge, the same day: some 250 boxes, three readers, some 75 points. New kinds: what is true of the last revision, or of the sister board the text was copied
   from ("one layer, no via"); a connector said to answer whose receive pin no program reads; a chip's erratum given as the reason for a resistor it has nothing to do with.
+  A private radar receiver board, the same day: 265 boxes, one reader, 28 corrected. New kinds: figures from the design script where the firmware programs others (a synthesizer's loop
+  drawn for 20 MHz and 6.9 mA, run at 50 MHz and 2.5 mA): hold a chip's settings against the code that writes them; a line said to rest high whose pull-up hangs on a supply that is off
+  just then; a feature told as present that the interface could carry and no program does yet.
   Prove that the redraw changed nothing else: `guide/verification/gates.md`, "Prove that a redrawn schematic".
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).

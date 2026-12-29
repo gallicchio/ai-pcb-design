@@ -200,6 +200,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   The script that lists the slides now refuses a name used twice. (DroneSAR, `tutorial/anim_board.py` walk_in, 2026-12-28)
 - **Let the program that saves a film pace its captions and refuse a text that leaves the picture.** A fresh reader could not finish the captions of eleven films. The saver now counts the words, holds each caption for its words
   at 3.5 a second, and stops on any text that crosses the edge; nobody has to remember either. Then look at a sheet of frames all the same: a label lying on a curve passes both. (DroneSAR, `tutorial/draw.py`, 2026-12-28)
+- **The schematic in a README: a page a picture, small enough for git.** GitHub shows a README's PNG at once and a ten-page PDF only page by page. `pdftoppm -r 150` on KiCad's PDF, then 96 colours with PIL's
+  `quantize` and no dither: about 220 kB a page, 1 mm text readable, 2.3 MB for ten pages up to 866 mm wide. With 32 colours thin green wires turn grey. If `.gitignore` names such
+  pictures, the README's links work here and are dead on GitHub: `git ls-files` every linked file. (a private radar receiver board, 2026-12-29)
 - **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;
