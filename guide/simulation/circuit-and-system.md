@@ -244,6 +244,14 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
 - **A delay budget ends at the antenna, not at the board's edge.** 9.4 ns from jack to jack was right, and yet a station that transmits while it receives needs a filter in front of the receive jack against its own
   transmitter: 0.6 to 1.8 ns that no table held. List what must stand between the board and the world for the thing to work at all, with its delay, loss and noise. (CostasLink-FMC, `sim/concept/own_transmitter.py`,
   2026-12-29; computed)
+- **Put your own lab's antennas into the link simulation, as measured.** Two grid dishes sold as 24 dBi gave 19 to 22, facing each other 16 m apart on a network analyzer, so the range was 1.1 to 1.9 km and not 2.0. They also
+  added two things that no list had: copies of the signal 1 and 2 ns late, each about 18 dB down, and 1.6 ns of delay in each pass. Divide the cables out first: an early copy at -1 ns was the cables' own. The file of a
+  measurement made for another purpose is often enough. (CostasLink-FMC, `sim/concept/measured_air.py`, 2026-12-29; antennas measured, messages simulated)
+- **Limits that were found one at a time may all spend the same reserve: run every known fault together once.** Echo, noise, own transmitter, drift and bent grid had each been judged alone, against the same half step. Together
+  the coarse grid still made no error in 43 200 messages, and the fine one some, which moved its settling time from 1.2 to 1.65 ns. (CostasLink-FMC, `sim/concept/everything.py`, 2026-12-29; simulated)
+- **A sliding filter invents data beyond the end of its array.** scipy's `minimum_filter1d` mirrors the first samples unless told otherwise, so "the level that lasts 1 ns" was found over 0.5 ns at the start of every
+  record, and what an echo leaves behind came out up to twice too large. Pass `mode="constant"`, and draw the waveform beside the number: the picture for a talk showed that the number could not be right.
+  (CostasLink-FMC, `sim/concept/over_the_air.py`, 2026-12-29)
 
 - **Simulate the load switched off, too.** A supply switch was sized with its amplifier drawing 156 mA all the way down. In
   use the amplifier's gate is already off, it draws nothing, and nothing emptied the drain: over 5 ms above 1 V, where the

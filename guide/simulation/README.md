@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 103 | 44 KB (~11k tokens) | 2026-12-29 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 106 | 46 KB (~11k tokens) | 2026-12-29 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 73 | 37 KB (~9k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
@@ -82,7 +82,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (22 rules, newest 2026-12-29)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (25 rules, newest 2026-12-29)
 
 - Put the bench in the setting the firmware uses, and tune no constant on another
 - A bench that reads a clocked model at the very clock edge races it
@@ -95,6 +95,9 @@ the evidence and how to check it.
 - Give each simulated chip the faults its data sheet allows, or the bring-up program is written for a chip that nobody sells
 - Add up everything that takes from a decision's margin, not the noise alone
 - A delay budget ends at the antenna, not at the board's edge
+- Put your own lab's antennas into the link simulation, as measured
+- Limits that were found one at a time may all spend the same reserve: run every known fault together once
+- A sliding filter invents data beyond the end of its array
 - Simulate the load switched off, too
 - Judge a stimulus by what it was made into, and print the limit beside the error
 - Build the model from the finished netlist, or compare the two before quoting a result
