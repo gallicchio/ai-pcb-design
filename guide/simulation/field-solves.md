@@ -161,6 +161,13 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   made, that each port's box holds a mesh line along both of its sides; and one pass over all stored solves, 159 passive ports, that prints
   those which do not read -50. One was absent. (Ports that hear less than -50 dB read other values and are sound: there the current is
   the stray field's.) (DroneSAR-C, 2026-12-28)
+- **Count the vias that no mesh line meets, after meshing, and stop on the first.** A barrel of 0.25 mm between two lines 0.3 to 0.5 mm apart is not in the solve, and
+  openEMS says nothing. Windows with 0.15 mm steps had lost none of 323; coarser ones had lost 137 of 722 round three shield cans and 162 of 281 in a strip across the board. What it did hung on the
+  question. Four test lines on a coupon seemed to lose 0.3 dB at 9 and 10 GHz, as the ground beside each fence, without its outer row of vias, was a duct open from 8 GHz (a quarter wave across);
+  a can's ring moved by 4 MHz, and the loop gain round its amplifier by 0.6 to 1.8 dB. Stand a lost barrel on the nearest crossing of two lines as a wire, put that choice into the result's name, and
+  solve again whatever a decision hangs on. Compare two such runs by their raw signals over the same time: a fit to a record cut short invented 17 dB. (DroneSAR, 2026-12-29)
+- **Rehearse a measurement on solved data before the board is ordered.** The coupon's rungs were solved whole, jack to jack, and put through the same thru-reflect-line sum as the analyzer's files will be: it gave back the line that was put
+  in up to 8 GHz and nonsense at 10, the frequency the coupon is for. The cure was one more row of ground vias: no strip of ground wider than 3 mm without one at 10 GHz. (DroneSAR-X coupon, 2026-12-29, computed)
 - **A layer thinner than a mesh step needs lines on both faces and in its middle, and a test that they are there.** A 0.1 mm absorber sheet under a metal cover had
   a line at its face and one at the cover; the mesher merged the two, half of the sheet's only cell was metal, and the solve said that the sheet did nothing (quality of the ring unchanged). The formula 1/Q = mu'' t / h said 5.5, and
   that is all that made it look wrong: with the lines in place the ring was gone. Assert after merging that every height asked for still has a line, and hold a cure's effect against a hand formula before believing "no effect".

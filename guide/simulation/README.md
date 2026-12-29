@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 106 | 46 KB (~11k tokens) | 2026-12-29 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 73 | 37 KB (~9k tokens) | 2026-12-29 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 75 | 39 KB (~10k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -190,7 +190,7 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (19 rules, newest 2026-12-29)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (21 rules, newest 2026-12-29)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -207,6 +207,8 @@ the evidence and how to check it.
 - Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run
 - Cut a window where the line is plain: not through an opening in the plane, and with every layer that joins its nets
 - Ask every passive port of every solve for its own resistance: voltage over current must be -50 ohm
+- Count the vias that no mesh line meets, after meshing, and stop on the first
+- Rehearse a measurement on solved data before the board is ordered
 - A layer thinner than a mesh step needs lines on both faces and in its middle, and a test that they are there
 - Balance the power of every solved section: a lumped port takes in whatever copper lies in its box
 - A lumped port has a reflection of its own: solve it alone, and read the waves on the line
