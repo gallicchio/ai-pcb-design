@@ -92,6 +92,7 @@ are TXR's release candidates.
 | ERC and netlist | ERC at every severity; netlist exported with a relative source path | `GPiBridge/tools/sch_check.py` | generic | works: 49 lines, in every G repo |
 | text on the sheet | Text over text or wires, or off the sheet. FMC's `tools/sch_text_check.py` asks it of the plotted PDF | `earth-nmr-pcb/scripts/check_schematic.py` | generic | works: a gate in the S repos |
 | the circuit written twice | Netlist against a second statement of the circuit; sees joins that ERC passes | `earth-nmr-pcb/scripts/check_circuit.py` | specific (AMOD's: tables) | works: a gate in 5 S repos |
+| a redraw changed nothing | Two netlists compared by groups of pins (KiCad's automatic names do not count); two gerber folders by what they draw | `HertzToHeart/tools/netlist_diff.py`, `gerber_diff.py` | generic | works: 210 parts, 15 files |
 | what ERC passes | A pin off its wire, a part shorted or half-connected, a net swallowed by a rail, a chip without power, two drivers | `GPSDO-PYNQ-Z2/gen/check_netlist.py`, `check_paths.py` | generic | works: two orders |
 | net check | One-pin nets, named paths walked hop by hop, pads with no net, FPGA balls against the plan | `DroneChirp-TXR/tools/net_check.py` + config | tables | gate: fault planted. Smaller ones: Z2, OWL (works) |
 | same circuit after a redraw | Netlist compared with a baseline; a frozen netlist with its diff | `DroneChirp-TXR/tools/netlist_same.py`, `netlist_freeze.py` | generic | gate: both DroneChirp boards |

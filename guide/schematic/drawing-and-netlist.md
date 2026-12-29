@@ -238,6 +238,9 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   computed with the fuse already warm; cold it is 16): let the simulation print the bound itself, under that name; and one mode told as what the board always does.
   BenchPower, the same day: 237 boxes, two readers, some 55 points. New kinds: a mechanism told only up to its first step ("the fuse opens within a microsecond and stays open": 30 us later
   it conducts again at its limit, until something else switches it off), and a right limit under a wrong reason ("only three at 60 W" for heat, where the input's 240 W is the reason).
+  Hertz to Heart and GPiBridge, the same day: some 250 boxes, three readers, some 75 points. New kinds: what is true of the last revision, or of the sister board the text was copied
+  from ("one layer, no via"); a connector said to answer whose receive pin no program reads; a chip's erratum given as the reason for a resistor it has nothing to do with.
+  Prove that the redraw changed nothing else: `guide/verification/gates.md`, "Prove that a redrawn schematic".
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:

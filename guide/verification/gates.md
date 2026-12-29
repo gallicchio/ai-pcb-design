@@ -244,6 +244,18 @@ numbers: they follow under "Gates added on DroneChirp".
     filter's lands (0.48 pF, 8 dB of return loss at the amplifier) and a dummy load (3 dB) had passed the board's 21 gates and every review. **Ask a rule of every pad the physics
     applies to, not of the package it was learned on.**
 
+## After a change that should change nothing
+
+- **Prove that a redrawn schematic is the same circuit, and that the fab files draw the same board.** Twelve sheets were drawn anew on a finished design, two on a design whose
+  order was already uploaded. (Hertz to Heart and GPiBridge, 2026-12-29)
+  - The circuit: compare parts (value, footprint, order code) and nets **as groups of pins**, from both netlists. KiCad's automatic names change when a symbol is split into units or
+    a pin's name is drawn otherwise, so a comparison by name reports faults that are none. `HertzToHeart/tools/netlist_diff.py HEAD`.
+  - The copper: every gerber's text changes (net names, dates, aperture numbers), so a file comparison says only "different". `HertzToHeart/tools/gerber_diff.py OLD NEW` counts lines,
+    flashes, regions and holes with their apertures' shapes: 15 files, 0 features. BOM and placement file must be the same byte for byte.
+  - **While an order waits for payment, work in a clone** and copy back only the sheets, generators and documents. Check the uploaded files' and the boards' sha256 before and after.
+  - Two revisions that share a generator: compare the old revision's sheets **as the generator writes them**, from a checkout of the last commit and from the tree. The committed files
+    went through `kicad-cli sch upgrade` and differ in their first line.
+
 ## Gates added on DroneChirp
 
 - **Never loosen a firmware test's bound to make it pass.** Find what moved, and plant each test's fault to show it

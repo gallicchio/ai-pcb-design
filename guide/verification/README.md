@@ -38,7 +38,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 58 | 27 KB (~7k tokens) | 2026-12-29 |
+| [gates.md](gates.md) | The gates every build runs | 59 | 28 KB (~7k tokens) | 2026-12-29 |
 | [writing-checks.md](writing-checks.md) | Writing checks that can fail | 77 | 47 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
@@ -97,6 +97,10 @@ the evidence and how to check it.
 - The plotted copper laid over the copper that was simulated
 - Open every copper neck under 0.1 mm and join the nets again
 - Every pad on an RF net as a capacitor
+
+**[After a change that should change nothing](gates.md#after-a-change-that-should-change-nothing)** (1 rule, newest 2026-12-29)
+
+- Prove that a redrawn schematic is the same circuit, and that the fab files draw the same board
 
 **[Gates added on DroneChirp](gates.md#gates-added-on-dronechirp)** (8 rules, newest 2026-11-26)
 
