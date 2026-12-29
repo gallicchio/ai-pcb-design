@@ -348,6 +348,7 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   Again on two generated boards the same day: 26 sheets, no wrong pin, some 60 findings by three readers who had not written the notes. (DroneSAR `tools/sheet_words.py`, ten planted faults, ten found)
   **While nothing is ordered, read the notes that admit a thin margin as a list of work.** "A bridge here would short the clock", "about 1.5 uF is left where 2.2 are asked" and "for the second version" stood on the sheets of a board
   that could still be changed for nothing. Seven of them were mended in an hour. (DroneSAR head, 2026-12-29)
+  Then give the changed sentences alone to a fresh reader: of 120, twelve were still wrong, and two had been true before they were "corrected". (CostasLink-FMC rev C, 2026-12-29)
 - **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
 - **Keep the symbols' IDs in a file (reference to UUID) before redrawing a sheet.** The board's footprints name them, so with new IDs an unchanged board fails its parity check. With the file, ten pages could be laid out anew after
   the board was ordered: same nets, same parts, same board file. (BenchPower `gen/symbol_ids.json`, 2026-12-29)
