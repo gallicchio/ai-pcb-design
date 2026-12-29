@@ -137,6 +137,10 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 - **Choose a can by its first resonance, before the placement.** A can is a cavity: with the board in it, 38 x 25 x 6 mm first rings at 6.7 GHz, 26 x 26 x 5 mm at 7.6. The
   next size in the catalogue rang inside a 5.65 to 5.925 GHz band. Two smaller cans, or one long narrow one, beat one large square one. Compute
   c / 2 x sqrt((1/a)^2 + (1/b)^2), lowered for the share of the height that is board. (DroneSAR-C, `sim/can_modes.py`, 2026-12-24; computed)
+- **A can that rings outside your band can still make an oscillator: ask what gain the amplifier under it has at the ring.** DroneSAR's 38 x 25 x 6 mm can rings at 6.97 GHz, clear of its sweep, where its 5.8 GHz power
+  amplifier still has 16 to 19 dB. Solved whole, the output comes back to the input at -20 to -28 dB: 1 to 13 dB short of oscillating. Cure: magnetic sheet under the cover, 1/Q = mu'' t / h (0.5 mm with mu'' 0.65 in 6 mm:
+  Q 18 by the formula and in the solve, 20 dB clear). One run, input pin driven, gives the way back from every pin; put mesh lines on the sheet's face. At bring-up look past the band, cover off, then on.
+  (DroneSAR, `sim/field/can.py`, 2026-12-29; solved, not measured)
 - **Count a fence side by side: the ground on each side of a line needs vias of its own, and a via across the line is none.** Between two parallel
   lines the strip of top ground had 19 mm without a via. It rang at 4.1 GHz, half a wave (about 78 GHz divided by the mm between the vias, on FR-4 with a 0.21 mm prepreg, from two solves): 12 % of the power gone, 0.6 dB of loss, and the two lines
   coupled at -22 dB where they had -40. Three vias took all of it away (field solves). The fence pass had skipped the strip because a via stood near,
