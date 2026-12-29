@@ -46,7 +46,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 18 | 14 KB (~3k tokens) | 2026-12-29 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-29 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 77 | 45 KB (~11k tokens) | 2026-12-29 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 78 | 46 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -226,7 +226,7 @@ the evidence and how to check it.
 - Ask of every clock in which phase it returns after a new lock
 - Compute an analog loop's phase margin from the netlist, not from its description
 
-**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (27 rules, newest 2026-12-24)
+**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (28 rules, newest 2026-12-29)
 
 - Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's sampling included
 - The decision SNR of a zero-IF arm is P / (kTF B), B its baseband noise bandwidth
@@ -248,6 +248,7 @@ the evidence and how to check it.
 - Change a link's band at the antenna, not in the radio
 - For a decision on a multi-level signal, a comparator's dispersion matters more than its delay
 - A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector
+- The bought board's own traces belong in the latency sum, as a number and not as a guess
 - A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies
 - Two-way time transfer cancels only what is reciprocal
 - A path shared by the transmitter and the local oscillator does not cancel in two-way time transfer

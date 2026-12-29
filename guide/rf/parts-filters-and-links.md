@@ -391,6 +391,15 @@
 - **A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector.** 222 mm
   here, 1.5 ns, however it is divided between RF line and baseband. Work it out before chasing detours, and before
   growing the board. (CostasLink-FMC, 2026-11-26)
+- **The bought board's own traces belong in the latency sum, as a number and not as a guess.** The row "connector and carrier's traces" of a clockless FMC card stood at 0.6 ns for both ways, marked as a guess, and
+  no review asked about it. It is 3.1, five times that, and the sum went from 9.4 to 11.9 ns. Nothing on the card can win that back, and one requirement that had looked met is now missed on paper.
+  - **A dimensioned photograph already bounds it.** The user guide's picture gives 117 mm between a ZCU102's FPGA and its FMC connector: 0.8 ns each way at the least, by a straight line. Length-matched wires come to about twice
+    the straight line there, 1.5 ns.
+  - **An echo measures it in two minutes, with nothing plugged in.** One FPGA pin at 1.8 V and 2 mA (112 ohm) drives the open wire and reads itself. The step gets a third of the way and waits; the wave doubled at the open
+    end carries it over the input's threshold. Send the same edge once after a long rest and once a few ns after the last one, when the pin has not settled and crosses at once: the difference is the wire, there and back, and the chip's own
+    delays fall out. 34 pins gave 1.46 to 1.53 ns of board each way, once Vivado's package delays were taken off.
+  - Try the weak pull-ups and pull-downs first, to see that nothing else drives the pins. A line that ends in a chip shows no echo, which is the control.
+  - (CostasLink-FMC, `gateware/fastpath/wires`, 2026-12-29; measured on one board.)
 - **A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies.** Jitter per edge
   is the comparator's input noise over the slope at the crossing (2 pi f Vpk). A 10 MHz +7 dBm sine halved by a
   50 ohm divider gives 22 mV/ns, so 0.3 mV of noise is 14 ps. Times 580 to a 5.8 GHz carrier, inside an 80 kHz

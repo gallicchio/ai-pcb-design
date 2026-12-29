@@ -241,7 +241,7 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
 - **Add up everything that takes from a decision's margin, not the noise alone.** A link was given 32 dB because noise asked for it. The parts' fixed errors (carrier leak, quadrature, two amplifiers' gains, compression,
   overshoot) were each "small", and nobody had summed them against the half step between messages. Drawn from their data sheets for 100 boards, they left 0.43 of the 0.50 step on a
   grid of 3 x 3 and 0.29 on one of 5 x 5, and only with the leak trimmed again after 10 °C. (CostasLink-FMC, `sim/concept/points.py`, 2026-12-29; computed)
-- **A delay budget ends at the antenna, not at the board's edge.** 9.4 ns from jack to jack was right, and yet a station that transmits while it receives needs a filter in front of the receive jack against its own
+- **A delay budget ends at the antenna, not at the board's edge.** A sum from jack to jack was made leg by leg, and yet a station that transmits while it receives needs a filter in front of the receive jack against its own
   transmitter: 0.6 to 1.8 ns that no table held. List what must stand between the board and the world for the thing to work at all, with its delay, loss and noise. (CostasLink-FMC, `sim/concept/own_transmitter.py`,
   2026-12-29; computed)
 - **Put your own lab's antennas into the link simulation, as measured.** Two grid dishes sold as 24 dBi gave 19 to 22, facing each other 16 m apart on a network analyzer, so the range was 1.1 to 1.9 km and not 2.0. They also
