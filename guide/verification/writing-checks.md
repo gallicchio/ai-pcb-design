@@ -243,6 +243,9 @@
   The runner holds a table: board, gate number, question, command. It lists the check scripts in the folder, and a script that is neither in the table nor excused by name is a fault. Side by side they
   take 30 s, so they are run after every change. DroneSAR `tools/gates.py`. (DroneSAR, 2026-12-26)
 
+- **A reader and its test made by one hand share that hand's misunderstanding: take the pattern from the source once, and count losses against what was asked for.** A recording's reader took "transmitting" to be set in every packet of a
+  sweep; the simulated recordings, written by the same author, had it so, and the hardware clears it in the last one: every real sweep would have been thrown away. The pattern now comes from the gateware's own simulation and both use it. The
+  same evening a program judged a satellite receiver's record by the spacing it saw, so a record with every second message lost was "0 missing"; it now asks for the rate that was set. (DroneSAR, 2026-12-29)
 - **Profile a slow gate before splitting it, and hold the fast one to the old one's text.** One board's check of the plotted copper took 6 minutes,
   and its planted-fault twin 8. 90 % of it was one line: every hole asked shapely's `STRtree` for the copper it touches, and each answer walked a
   plane's outline of thousands of corners again. Asked the other way, `STRtree(holes).query(copper)`, each plane is prepared once for

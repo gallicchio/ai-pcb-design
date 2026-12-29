@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 80 | 48 KB (~12k tokens) | 2026-12-26 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 26 KB (~7k tokens) | 2026-12-26 |
-| [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 23 | 10 KB (~2k tokens) | 2026-12-25 |
+| [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 20 | 12 KB (~3k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
@@ -179,7 +179,7 @@ the evidence and how to check it.
 
 ### [Latched parts behind I2C expanders](latched-parts.md)
 
-**[Latched parts behind I2C expanders](latched-parts.md#latched-parts-behind-i2c-expanders)** (23 rules, newest 2026-12-25)
+**[Latched parts behind I2C expanders](latched-parts.md#latched-parts-behind-i2c-expanders)** (24 rules, newest 2026-12-29)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
@@ -200,6 +200,7 @@ the evidence and how to check it.
 - Blame no part while a shared stop or reset line is low, or was a moment ago
 - Make a stop latch, and let it be cleared only with the number of the stop that was seen
 - An over-temperature limit has to let the permitted load through
+- Take a sensor's "data ready" by its level as well as by its edge, if it stays up until it is read
 - Check the CRC and the status word that a converter sends anyway
 - Test the write order in a host model
 - An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port

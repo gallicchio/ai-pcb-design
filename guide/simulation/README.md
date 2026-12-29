@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 100 | 42 KB (~10k tokens) | 2026-12-28 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 100 | 42 KB (~11k tokens) | 2026-12-29 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 71 | 36 KB (~9k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
@@ -82,7 +82,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (19 rules, newest 2026-12-28)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (19 rules, newest 2026-12-29)
 
 - Put the bench in the setting the firmware uses, and tune no constant on another
 - A bench that reads a clocked model at the very clock edge races it

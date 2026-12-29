@@ -229,6 +229,9 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   point of the ADC's clock a setting passed that failed 11 of 720 once the start was random. A zero-phase (FFT mask)
   filter shows a strong pulse before it arrives, and sent the search for the best timing the wrong way. Start each
   filter and hold capacitor at its resting value, not at 0: a level that began at 0 V looked like an enormous pulse. (a private radar receiver board, simulated, 2026-12-23)
+  - **A rule about timing needs its worst moment brought about on purpose.** "Nothing moves on the sensor's wires during a sweep" had a planted fault that was found every time, until the sensor was started 3 ms sooner and the
+    same fault passed: ten readings had happened to include one in the 27 us that matter. The model now has a mode in which its data come 14 us before each sweep, measured on the pause before, and the test
+    fails if that did not happen at least twice. (DroneSAR, `ism330_model.v`, 2026-12-29)
 
 - **Simulate the load switched off, too.** A supply switch was sized with its amplifier drawing 156 mA all the way down. In
   use the amplifier's gate is already off, it draws nothing, and nothing emptied the drain: over 5 ms above 1 V, where the

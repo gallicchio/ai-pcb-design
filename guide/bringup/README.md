@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 41 | 23 KB (~6k tokens) | 2026-12-26 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 39 | 36 KB (~9k tokens) | 2026-12-29 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 40 | 36 KB (~9k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -106,12 +106,13 @@ the evidence and how to check it.
 - For the meter, give a series resistor whose drop is a lesson a loop at each end
 - A board can measure its own analog chain, and found the slewing stage that way
 
-**[Test points and monitor taps](design-for-bringup.md#test-points-and-monitor-taps)** (4 rules, newest 2026-12-22)
+**[Test points and monitor taps](design-for-bringup.md#test-points-and-monitor-taps)** (5 rules, newest 2026-12-28)
 
 - Plug in; don't solder or hold
 - A monitor tap's series resistor is its divider and its load
 - Every test point is an MMCX jack; U.FL only where there really is no room for MMCX
 - Tap the node nothing else reaches
+- A power limit that belongs to one board is a register with a key, and safe after every reset
 
 **[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (11 rules, newest 2026-12-29)
 

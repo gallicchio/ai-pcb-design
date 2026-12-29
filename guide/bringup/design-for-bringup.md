@@ -153,6 +153,10 @@
   handbook said "The squared signal has no test point". Rev B taps it: 1 kΩ with its pad
   on the track, the U.FL 2.5 mm from the helper clock and 6 mm from the squarer's input.
 
+- **A power limit that belongs to one board is a register with a key, and safe after every reset.** An amplifier's gain differs by 6.5 dB from part to part, so the setting that gives 250 mW on one board overdrives the next. The
+  controller holds the least attenuation that a host may ask for: 14 dB down after reset, changed only by a write that carries a key, and set from that board's own measured table. A host that forgets it sends too little, never too
+  much. (DroneSAR, `gateware/`, 2026-12-28; simulated)
+
 ## Bring-up plans and documents
 
 - **Before the step that joins two boards of one kind, ask what must differ between them** (ECP5-white-rabbit,

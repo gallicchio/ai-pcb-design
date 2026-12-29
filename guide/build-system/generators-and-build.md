@@ -246,7 +246,7 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
     same floats, bit for bit, and an EM model's geometry XML is byte-identical before and after.
 - **A cache keyed on a file's size and mtime must also record what its numbers mean.** When the reader changed from
   page positions to the design frame, a cache written by an older copy of the reader would have been read in the wrong
-  frame. The new reader refuses a moved board's cache unless it carries the new key. (KiCad 10, DroneChirp-TXR, 2026-12-01)
+  frame. The new reader refuses a moved board's cache unless it carries the new key. (KiCad 10, DroneChirp-TXR, 2026-12-01; two more in DroneSAR, 2026-12-28: kept images that did not say with what isolation they were made)
 - **A pad table keyed by pad number loses pads.** A vertical SMA jack's four legs are all pad "2";
   a USB-C's four shell pads are all "SH".  Keyed by (ref, number) they collapse to one, and a router
   or a silk clipper that reads that table puts vias and silk on the three it cannot see.  Keep

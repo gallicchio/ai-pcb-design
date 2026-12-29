@@ -42,6 +42,10 @@
   Solved whole, the upper pair of patches fed 9 to 14 degrees late and the beam leaned 2 to 3 degrees, by an amount that hung on where the screws held the arm to a few tenths
   of a millimetre. "Keep metal away from the back" had been written on the panel's page; it had to say "anything but air". The pod's clash check now
   fails on any solid within 1.5 mm of a feed line. (DroneSAR, `antenna/sim/tol_cover.py`, 2026-12-28; solved, not measured)
+- **Leave the solder mask off a patch that sits on a thin board over air, or put it into the model.** Four patches on 0.6 mm FR-4 over 3 mm of air at 5.8 GHz: 0.03 mm of mask on that board's two faces moves them down
+  by 44 to 50 MHz, and on the ground plane under them by 10. The band has 275 MHz and the panel had 75 to 85 to spare on that side. No solve had the mask and the generator put it everywhere by default. A window 5 mm round
+  each patch on both faces takes it away; a script reads it back from the plotted mask, and the order says that it is meant. The same arithmetic says **measure the thin board's thickness when it comes**: 0.1 mm of 0.6
+  is 80 to 86 MHz, more than 0.1 mm of air (25 to 48). (DroneSAR, `antenna/sim/tol_join.py`, 2026-12-29; solved, not measured)
 - **Before trusting an antenna's simulated frequency, solve it on three meshes, and solve a built and measured antenna of the same kind the same way.** An
   antenna of curved 2 mm tracks came out at 2.96, 3.04 and 3.08 GHz with 2, 3 and 4 cells across a track: still climbing, and headed for 3.2. A published 5.8 GHz antenna of the
   same shape, whose maker shows measurements, came out 7, 3.5 and 2.4 % low on the same meshes. With those factors our three meshes agreed within 1 %: 3.16 GHz.
@@ -85,6 +89,9 @@
   sideways in the plane its field lies in, so H to H suffers one above the other and V to V side by side. Four patches at 5.8 GHz, 216 mm between centres along the track: V to V -50 dB; with a
   sheet half way that reaches 20 mm in front of them -57, the sending panel's gain and beam unchanged. 150 mm along and 150 mm up, no sheet: all four ways -59 or better. Back to back at
   150 mm: -28. One panel's solved near field gives any placement by reciprocity in seconds; full solves of two agreed within 1 dB. (DroneSAR, `antenna/sim/couple.py`, 2026-12-25; solved, not measured)
+  - **Then solve the pair again with what stands round it.** Tubes, printed plastic, three boards, a heat plate and four leads took 6 of those 57 dB, the aircraft's rails and legs 1 more, no one part more than 2: a leak
+    that far down is a sum of small waves, and each new surface adds one. What helped was the largest of them, over the sheet's front edge: 35 mm of sheet in front of the panels for 20 gave 5 dB back in every case,
+    for 0.2 dB of gain. A figure for two bare panels had stood on six pages for three days. (DroneSAR, `antenna/sim/tol_solve.py`, 2026-12-28; solved, not measured)
 - **Make a patch antenna's air gap out of a short spacer and shims.** Over 3 mm of air at 5.8 GHz, 0.1 mm more gap moves both polarizations down by about 30 MHz, on the finished
   panel and undoably; a bought spacer's own +-0.1 mm is a fifth of a 275 MHz band. Start 0.5 mm short with 0.5 mm of shims, so that both ways are open. (DroneSAR, 2026-12-25; solved, not measured)
 - **Give a patch antenna's feed a path to ground at DC, and print on the board that it is there.** Slot-fed patches leave the line floating, and dry wind or a rotor can charge it. A thin line a quarter wave

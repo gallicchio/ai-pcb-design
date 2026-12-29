@@ -70,6 +70,10 @@
   clears the stop that somebody pressed a second ago (BenchPower `:STOP:CLEar n`, 2026-12-23).
 - **An over-temperature limit has to let the permitted load through.** A thermistor limit of 65 C was a guess; a heat model put the
   sensor at 82 C with every output inside its rating, so the unit would have shut down in normal use (BenchPower, 2026-12-23, computed).
+- **Take a sensor's "data ready" by its level as well as by its edge, if it stays up until it is read.** A motion sensor was set up over SPI before the recording was switched on; its line was already high, no edge ever came, and
+  the flight would have had no motion record at all. One read that goes wrong does the same in the middle. The reader now also reads when the line has stood for more than half a period with nothing asked, and counts it.
+  Every test had passed: the model of the sensor was switched on after the recording, which no flight does. Write the test in the order of the first flight's own script.
+  (DroneSAR, `gateware/rtl/imu.v`, 2026-12-29; found by writing that script, simulated)
 - **Check the CRC and the status word that a converter sends anyway.** An ADC whose data line hangs on a pull-up reads -1
   count in every channel, a good 0.0000 V on a live input. (ADS131M08; BenchPower, the same review, 2026-12-23)
 - **Test the write order in a host model** of the expander and the part, and check that breaking the order fails the

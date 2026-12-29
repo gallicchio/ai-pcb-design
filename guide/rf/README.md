@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 17 | 12 KB (~3k tokens) | 2026-12-28 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 18 | 14 KB (~3k tokens) | 2026-12-29 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 47 KB (~12k tokens) | 2026-12-29 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 77 | 45 KB (~11k tokens) | 2026-12-29 |
 
@@ -55,7 +55,7 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (17 rules, newest 2026-12-28)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (18 rules, newest 2026-12-29)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it
@@ -65,6 +65,7 @@ the evidence and how to check it.
 - Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
 - Solve an antenna with the plate, screws and cables that will hold it
 - Keep everything but air 1.5 mm off an antenna's feed lines: plastic is part of a line it touches
+- Leave the solder mask off a patch that sits on a thin board over air, or put it into the model
 - Before trusting an antenna's simulated frequency, solve it on three meshes, and solve a built and measured antenna of the same kind the same way
 - An antenna's outline is a loop
 - RF over a twisted pair

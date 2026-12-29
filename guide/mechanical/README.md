@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 51 | 43 KB (~11k tokens) | 2026-12-26 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 52 | 43 KB (~11k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -80,7 +80,7 @@ the evidence and how to check it.
 - A board that grows past its host is fine
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces
 
-**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (12 rules, newest 2026-12-26)
+**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (13 rules, newest 2026-12-29)
 
 - Enclosures: Design for a real one and check it against its drawing
 - Check every cover against the placement with a script
@@ -94,6 +94,7 @@ the evidence and how to check it.
 - Look up the washer, not only the screw head, before calling a mounting hole safe
 - Before anything is printed, build the whole assembly as solids and test every pair for a clash, cables included; draw the pictures from the same solids
 - A sheet-metal cage has round inner corners
+- Derive a motion sensor's axes by script from the board file and the mechanics, never by looking at a drawing
 
 **[Bending modes under a printed cover](mechanical.md#bending-modes-under-a-printed-cover)** (5 rules, newest 2026-12-25)
 

@@ -191,6 +191,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   ground, fitted for each opening so that the voltage has no step. Store the field small (one complex amplitude per point; every frame is made from it: 130 kB).
   **And films from several folders that go into one folder for the talk need one name each:** a second `echo` was about to write over the first tutorial's film.
   The script that lists the slides now refuses a name used twice. (DroneSAR, `tutorial/anim_board.py` walk_in, 2026-12-28)
+- **Let the program that saves a film pace its captions and refuse a text that leaves the picture.** A fresh reader could not finish the captions of eleven films. The saver now counts the words, holds each caption for its words
+  at 3.5 a second, and stops on any text that crosses the edge; nobody has to remember either. Then look at a sheet of frames all the same: a label lying on a curve passes both. (DroneSAR, `tutorial/draw.py`, 2026-12-28)
 - **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;

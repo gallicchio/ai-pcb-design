@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 47 KB (~12k tokens) | 2026-12-26 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 47 KB (~12k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -77,7 +77,7 @@ the evidence and how to check it.
 - When two tables of one data sheet disagree, record both with their lines
 - Reading agents: give them the schema, a checker and one worked example, and nothing to decide
 
-**[Generator structure and hygiene](generators-and-build.md#generator-structure-and-hygiene)** (13 rules, newest 2026-12-09)
+**[Generator structure and hygiene](generators-and-build.md#generator-structure-and-hygiene)** (13 rules, newest 2026-12-28)
 
 - Choose the sheet and the board's place on it before the first route, and write page, origin and title block from one generator constant
 - Every tool must ask the file where its board is

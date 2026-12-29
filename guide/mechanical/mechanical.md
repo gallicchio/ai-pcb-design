@@ -384,6 +384,10 @@
 - **A sheet-metal cage has round inner corners.** A box with sharp long edges, sized to the cage's width and height, touches there first. Chamfer the long edges
   (SFP: up to R0.65, so 0.6 x 45 degrees). (RabbitEars, 2026-12-24.)
 
+- **Derive a motion sensor's axes by script from the board file and the mechanics, never by looking at a drawing.** The board that carries it hangs face down in the stack, and "the parts look up" was believed for an hour. The test reads
+  the footprint's place, side and turn, the data sheet's axes and the pod's own transform, and compares the result with the table in the firmware; a wrong sign puts metres into a path that is wanted to 3 mm. At the bench,
+  tilt the whole pod by hand each way before the first flight. (DroneSAR, `processing/test_motion.py`, 2026-12-29)
+
 ## Bending modes under a printed cover
 
 - **Estimate it with the cover on, and model how the cover reaches the frame, not only its mass.** (DroneChirp, 2026-12-01)
