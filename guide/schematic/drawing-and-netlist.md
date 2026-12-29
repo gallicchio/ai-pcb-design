@@ -321,6 +321,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
 - **pdftotext's word box is about 2.6 times the font's size** for KiCad's stroke font. Two lines of one note overlap
   as boxes by 40 % of a box, a reference stacked on its value by 56 %: an overlap test on boxes must ask how close
   the boxes' centres are (glyphs meet under about one font size, 0.35 of a box), not whether the boxes touch. (CostasLink-FMC rev B, 2026-12-01)
+  **Ask it about boxes too:** a word that stands in no note and comes nearer than 0.3 mm to one. No pair of words overlaps there, so the check above passes, and the eye sees a chip's name run into a note.
+  The page's sheet file, named at the bottom right, has every note's place and size. (CostasLink-FMC `tools/sch_text_check.py`, 2026-12-29: two in 23,736 words)
 - **Record a label's text where KiCad draws it, in every direction** (same day). The schematic generator's note
   placer keeps notes off every recorded text. A global or hierarchical label pointing down was recorded above its
   point, by the rule written for labels pointing left and right. So a chip's note was placed across the flag, and
