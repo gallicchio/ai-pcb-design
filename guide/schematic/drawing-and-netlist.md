@@ -351,6 +351,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   **While nothing is ordered, read the notes that admit a thin margin as a list of work.** "A bridge here would short the clock", "about 1.5 uF is left where 2.2 are asked" and "for the second version" stood on the sheets of a board
   that could still be changed for nothing. Seven of them were mended in an hour. (DroneSAR head, 2026-12-29)
   Then give the changed sentences alone to a fresh reader: of 120, twelve were still wrong, and two had been true before they were "corrected". (CostasLink-FMC rev C, 2026-12-29)
+  **Work out every time and current a note gives from the parts beside it, then look up what the chip asks for.** "RST: ~10 ms after power" stood beside 4.7 k and 1 uF, which reach a high level after 4.4 ms, and the
+  RTL8211F asks for a reset of at least 10. Five reviews and a working gigabit link had passed it. 4.7 uF gives 20 ms, and 12 at the capacitor's worst. (ECP5-2ADC-2DAC, 2026-12-29; from the data sheet, no fault seen)
 - **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
 - **Keep the symbols' IDs in a file (reference to UUID) before redrawing a sheet.** The board's footprints name them, so with new IDs an unchanged board fails its parity check. With the file, ten pages could be laid out anew after
   the board was ordered: same nets, same parts, same board file. (BenchPower `gen/symbol_ids.json`, 2026-12-29)
