@@ -250,6 +250,11 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   error in the receive chain's gain. (CostasLink-FMC, 2026-11-26)
 - **Clip the solved region out of the extraction.** A segment extractor does not see a zone of the signal net (the
   launch's taper) and would see the pad as a 1.2 pF plate; cut the net's copper at the block's port plane. (CostasLink-FMC, 2026-11-26)
+- **Join a solved block where the solve's port was, and prove it with the block's delay.** The jack's block came from a solve whose
+  port stood 8.4 mm from the board's edge; the chain took over at the end of the drawn launch, 4.8 mm in. So 3.6 mm of line was
+  in the solve and in the extraction both, for a month, and moved the as-laid gains by 0.1 to 0.2 dB. The block's group delay
+  gives it away in one line: 69 to 72 ps where the launch alone is about 50. Write the port's distance beside the file, and let
+  the script that joins compare the two. (CostasLink-FMC, 2026-12-28; found by solving a plain line both ways)
 - **De-embed a vendor amplifier file's test-board shunts when the board has its own.** Mini-Circuits' PMA3 files were
   measured on the test board with the reference circuit fitted ("no port extension"): its shunt parts at the pins are
   inside the file. Take them off (Y at each port minus the shunt's admittance, from the maker's measured part file, a

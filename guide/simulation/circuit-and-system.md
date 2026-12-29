@@ -252,6 +252,11 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   number stood in the notes for a day as something the real loop did. Add what the rounding leaves over to the next half period. An odd step in a noiseless
   simulation is worth a division: the smallest unit of time, over the period, times how long the loop looks. (ECP5-white-rabbit `gateware/g2/two_nodes.cpp`, 2026-12-24)
 
+- **A signal-to-noise ratio has a bandwidth: write it beside the number, and use that bandwidth wherever the number is used.** One study
+  found that a decision needs 32.1 dB, counted over the noise in the link budget's 200 MHz, with the receiver's true 276 MHz already
+  allowed for. Another took the 32.1 dB over the noise in 276 MHz, so the 1.4 dB went in twice and the weakest usable signal stood at -55
+  dBm instead of -57. Every script passed, and a slide showed it. A reader who compared two pictures' footers found it.
+  (CostasLink-FMC, 2026-12-28; computed)
 - **A model's operating point is read from the firmware's constants, never copied beside them.** A thermal timing model took a delay chip's
   drift at "code about 20" (4.6 ps/C). The firmware scanned codes 480 to 543, where the same data-sheet table gives 8.3 to 11.5 ps/C, so the
   drift in the flip-flop's eye was 7.4 to 9.3 ps against a 7.0 ps limit, not the 4.8 ps the gate had passed. Two audits found it from

@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 96 | 39 KB (~10k tokens) | 2026-12-28 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 69 | 34 KB (~9k tokens) | 2026-12-25 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 97 | 40 KB (~10k tokens) | 2026-12-28 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 70 | 35 KB (~9k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -80,7 +80,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (18 rules, newest 2026-12-28)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (19 rules, newest 2026-12-28)
 
 - Put the bench in the setting the firmware uses, and tune no constant on another
 - A bench that reads a clocked model at the very clock edge races it
@@ -99,6 +99,7 @@ the evidence and how to check it.
 - Fit a switching node's model to a published waveform before believing its overshoot
 - Look at the gates when a simulated change lowers an overshoot
 - A simulated clock rounded to whole time units is a tuning quantiser: carry the remainder
+- A signal-to-noise ratio has a bandwidth: write it beside the number, and use that bandwidth wherever the number is used
 - A model's operating point is read from the firmware's constants, never copied beside them
 
 **[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (18 rules, newest 2026-12-25)
@@ -215,12 +216,13 @@ the evidence and how to check it.
 - Print the largest step between neighbouring cells, and look where a line's edge is
 - Print every copper edge that has no mesh line of its own
 
-**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (11 rules, newest 2026-12-25)
+**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (12 rules, newest 2026-12-28)
 
 - A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation
 - Find a leak's way with barriers in the model before you name its cure
 - A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
 - Clip the solved region out of the extraction
+- Join a solved block where the solve's port was, and prove it with the block's delay
 - De-embed a vendor amplifier file's test-board shunts when the board has its own
 - Gate a whole chain on absolute gain, not on a difference of ripples
 - An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance

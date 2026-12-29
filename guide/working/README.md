@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 38 | 18 KB (~5k tokens) | 2026-12-28 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 38 | 19 KB (~5k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 

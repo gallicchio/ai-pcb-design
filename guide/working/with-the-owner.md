@@ -180,6 +180,11 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     bits and over the air". One animation teaches one process, from its simplest case, one thing added at a time, with a caption that says
     in words what was added. `tutorial/anim.py` there draws frames with the stills' own style and models, refuses text that leaves the
     slide, and writes a GIF for the README, an MP4 for a talk, a still of the last frame, and a sheet of six frames to look at.
+  - Then give it to a fresh reader with every picture, and ask for five lists: numbers that disagree, wrong physics, terms used before
+    they are explained, pointers to the wrong section, faults you can see in the pictures. Six minutes of one agent on 26 clips and 37
+    slides found some 50 points. They included an animation that contradicted the slide under it, a limit with its bandwidth counted
+    twice, and "nothing steady oscillates that fast" in a talk for radio astronomers. Check each point at its source before changing
+    anything: a few were not faults. (CostasLink-FMC, 2026-12-28)
 - **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;
