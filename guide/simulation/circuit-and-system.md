@@ -233,6 +233,18 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
     same fault passed: ten readings had happened to include one in the 27 us that matter. The model now has a mode in which its data come 14 us before each sweep, measured on the pause before, and the test
     fails if that did not happen at least twice. (DroneSAR, `ism330_model.v`, 2026-12-29)
 
+- **Give each simulated chip the faults its data sheet allows, or the bring-up program is written for a chip that nobody sells.** The simulated I/Q modulator of a 5.8 GHz
+  card had no carrier leak. The self-test judged its first message before it trimmed the leak, and passed on the simulated board every time. The part's sheet gives a leak
+  of about -21 dBm there, as large as the whole distance to the next decision threshold: every good board would have failed at its first point. Go down the sheet's table and put each
+  typical offset, leak, gain error and drift into the model before the program's order of steps is fixed; then the order (trim first, judge after) comes out by itself.
+  (CostasLink-FMC, `gateware/bringup/tb/test_board.py`, test `leak`, 2026-12-29; simulated)
+- **Add up everything that takes from a decision's margin, not the noise alone.** A link was given 32 dB because noise asked for it. The parts' fixed errors (carrier leak, quadrature, two amplifiers' gains, compression,
+  overshoot) were each "small", and nobody had summed them against the half step between messages. Drawn from their data sheets for 100 boards, they left 0.43 of the 0.50 step on a
+  grid of 3 x 3 and 0.29 on one of 5 x 5, and only with the leak trimmed again after 10 °C. (CostasLink-FMC, `sim/concept/points.py`, 2026-12-29; computed)
+- **A delay budget ends at the antenna, not at the board's edge.** 9.4 ns from jack to jack was right, and yet a station that transmits while it receives needs a filter in front of the receive jack against its own
+  transmitter: 0.6 to 1.8 ns that no table held. List what must stand between the board and the world for the thing to work at all, with its delay, loss and noise. (CostasLink-FMC, `sim/concept/own_transmitter.py`,
+  2026-12-29; computed)
+
 - **Simulate the load switched off, too.** A supply switch was sized with its amplifier drawing 156 mA all the way down. In
   use the amplifier's gate is already off, it draws nothing, and nothing emptied the drain: over 5 ms above 1 V, where the
   data sheet wants it at zero before the gate supply goes. A 470 ohm bleed takes 2 ms. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
