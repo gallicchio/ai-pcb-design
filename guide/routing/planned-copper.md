@@ -310,3 +310,7 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
 - **A new supply line on a plane's layer cuts the plane.** A 0.8 mm line through the 5 V plane left two LED pads on an island in one routing
   variant after another, though the router counted every net whole: it takes a plane for granted. Judge variants by DRC, not by the router's count.
   (EGGdy Currents, 2026-12-24)
+- **Keep every via that is not ground 0.5 mm from a land that is soldered by hand.** Five signal vias stood 0.17 to 0.28 mm from the lands of shield frames, under solder mask alone, and every rule of KiCad's passed them: a frame is
+  soldered with a big iron and much solder, and a bridge shorts a clock or a serial line to ground under a lid. Tell the router, and let a gate measure it with a planted via. (DroneSAR head, `tools/rf_gates.py`, "by hand", 2026-12-29)
+- **Bind a keep-out round an opened ground to signals and rails, not to ground vias.** In2 has to be whole where In1 is open under an RF pad. The keep-out, drawn wide enough to hold a track off, also pushed ground vias away from stretches
+  that had been solved with them, and the solves were void. It is lifted now before the ground vias are laid. (DroneSAR head, `signals_only` in `gen/copper.py`, 2026-12-29)

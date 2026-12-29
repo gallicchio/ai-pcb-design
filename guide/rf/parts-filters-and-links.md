@@ -16,6 +16,8 @@
   whose self-resonance is above the band (CostasLink: LQW15AN6N8, 6.8 nH, ≥ 6.0 GHz, 400 Ω-1.5 kΩ across
   4.9-6 GHz, ~0.05 dB).  A multilayer 0402 of the same value (LQG15HS: 3.4-4.5 GHz) is capacitive there.
   - Put it on the jack's side of the DC block, so it drains the cable's static.
+    Ask it of every antenna jack by name: a head's two transmit jacks had only a block, though its receive jacks had their coil.
+    10 k in 0402 on the line, In1 open under it, does it too: 41 dB of return loss at 5.8 GHz, 47 without. (DroneSAR, solved, 2026-12-29)
   - Anchor it by hand on the line.  A rule placer stood it 4 mm off, a stub that would detune the line
     once fitted.  Keep any stub under ~0.05 of a wavelength.
 - **Read the gain block's P1dB at the operating frequency, for the largest constellation
@@ -68,6 +70,7 @@
   route is off; and "all off, terminated" is one code of sixteen (V4 high, V1 to V3 low), not "V4 high". Hold that code with resistors, so
   that a board with no firmware is terminated, and park a common pin on a load throw from firmware. (BenchRF's pin audit, 2026-12-23; from the data
   sheet, not measured)
+- **A logic buffer that drives a 50 ohm jack wants a series capacitor.** Without one it holds up the load's direct current: 30 to 37 mA where its sheet recommends 24. With 100 nF it is 17 mA either way. (DroneSAR's clock jack, computed, 2026-12-29)
 - **Size a jack's blocking capacitor for the charge it passes when DC is plugged in live, not only for its corner.** 100 nF at 25 V puts 2.5 uC through
   the RF switch behind it, whose 1 kV human-body rating is 0.1 uC. 10 nF is a tenth of that and still 1.6 ohm at 10 MHz. Print "connect DC first, then
   switch it on" as well. (BenchRF, 2026-12-23; the switch's true pulse limit is not published)

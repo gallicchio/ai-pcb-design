@@ -21,9 +21,9 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 43 | 28 KB | 2026-12-29 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 4 | 126 | 81 KB | 2026-12-29 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 27 | 48 KB | 2026-12-29 |
-| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 3 | 168 | 108 KB | 2026-12-29 |
-| [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 231 | 143 KB | 2026-12-26 |
-| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 2 | 68 | 48 KB | 2026-12-29 |
+| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 3 | 169 | 108 KB | 2026-12-29 |
+| [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 233 | 144 KB | 2026-12-29 |
+| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 2 | 68 | 49 KB | 2026-12-29 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 65 | 36 KB | 2026-12-29 |
 | [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 181 | 84 KB | 2026-12-29 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
