@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 52 | 43 KB (~11k tokens) | 2026-12-29 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 52 | 44 KB (~11k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 

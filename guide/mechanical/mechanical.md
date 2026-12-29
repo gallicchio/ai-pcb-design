@@ -332,6 +332,8 @@
   - **Measure engraved text's strokes**, not its height. DejaVu Sans Bold at 2.6 mm has
     0.42 mm horizontal bars, under MJF's 0.5 mm guideline for engraved detail.
 - **Check every cover against the placement with a script:** each part's height, and each connector's mating plug. (DroneChirp, 2026-11-26)
+  - **Let the script measure the heights; never type in "the tallest part".** EGGdyCurrents' check compared the cover with the USB socket's 3.26 mm and passed for five days, while two JST SH sockets (BM03B-SRSS-TB, 4.25 mm)
+    stood through its 3.4 mm of air. Its `tools/parts_height.py` exports the board's parts as glTF and gives each one's height in 5 s; a part without a model fails. (2026-12-29, found by a reader who compared the files)
   - On the pod, the PETG cover's 7.0 mm roof ran 2.5 mm into its 9.65 mm GNSS SMA jacks, and nobody noticed for a
     whole round of release candidates. A checker (`mech/check_cover.py`) that exits 1 on any interference found it in
     minutes.
