@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 64 | 35 KB (~9k tokens) | 2026-12-28 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 64 | 35 KB (~9k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -35,7 +35,7 @@ the evidence and how to check it.
 
 ### [Silkscreen and board text](silkscreen.md)
 
-**[Identity and part names](silkscreen.md#identity-and-part-names)** (7 rules, newest 2026-12-02)
+**[Identity and part names](silkscreen.md#identity-and-part-names)** (7 rules, newest 2026-12-29)
 
 - Identity: the board name; "by Jason Gallicchio and Claude"; the URL; the date; and "rev A", the least prominent of these (Lorenz P1, P5, GPSDO P10)
 - ICs: Name them by function and part number ("MPY634 multiplier", "op-amp LF412"), along with the component values (Lorenz P1, P3)
