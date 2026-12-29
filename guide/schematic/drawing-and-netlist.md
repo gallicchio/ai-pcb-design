@@ -213,7 +213,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   - a page of the size its longest chain needs (KiCad's paper "User"), not the next A size up with an empty half.
   Writing the reasons is a review: thirteen sheets turned up a jack whose range on the silkscreen was the last revision's, a changeover that restarts the board, and
   a count of parts that was wrong in the notes. **Checks that pay:** no wire through a heading, no part or label on a frame's edge, every arrow ends on a wire or a part. A
-  frame's edge through a coil's name passes every overlap check that knows only texts and symbols.
+  frame's edge through a coil's name passes every overlap check that knows only texts and symbols. Two more found 13 and 22 places on sheets that had passed all of these:
+  no wire through a part's name, value or body (a ground pin's stub crossed by the enable line; a line drawn across a resistor), and no net label, frame included, on a part.
 - **A box states a fact that no netlist check tests: have a reader who did not write it hold each one against its source.** DroneSAR, 2026-12-29: 24 sheets
   drawn anew, KiCad's netlist the same as the model's, no error, no overlap. Two readers, given only the sheets, the data sheets and the scripts, then checked some 245
   boxes: 40 sentences were wrong or loose, and four older notes had been wrong for days. The kinds, most frequent first:
@@ -223,6 +224,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   - a value copied from an older page of the project that had never been mended: mend the page as well, or it comes back.
   **What keeps them true afterwards:** levels and tones in a box are computed by the design's own scripts when the sheet is drawn; the lines "IN" and "OUT" under a title
   are read off the sheet's labels, with the other sheet's name; what one bench test proves is cited with its log, not from memory.
+  CostasLink-FMC, the same day: 373 boxes, two readers, some 60 corrected, among them a plan told as a fact ("the FPGA sets"), a supposed size ("a resonance in the
+  band"), a stale step (46 uV for 95). One led to the bring-up program: a threshold with 35 mV to spare on a good board.
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:

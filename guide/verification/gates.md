@@ -112,7 +112,9 @@ numbers: they follow under "Gates added on DroneChirp".
      (check 4 at the top of this page);
    - stock and price fetched with a timestamp.
 9. CPL native plus JLC-corrected, with `PLACEMENT_CHECKS.txt`.
-10. The revision and date on the silkscreen match the source of truth. A release is
+10. The revision and date on the silkscreen match the source of truth. Read them off the board file, every text
+    with "rev X" or a date in it: a board grown out of the last revision's file keeps its letter. CostasLink-FMC's rev C said "rev B" on its back for days while a step
+    renewed the date beside it (2026-12-29); its `tools/marks_check.py` asks now, with two planted faults. A release is
     stamped DRAFT until the date is a real date. **The printed date is not older than git's last change of the board file**
     (`git log -1 --format=%cs -- BOARD`): two boards said the 24th and had been changed on the 26th. (DroneSAR, 2026-12-26)
 11. Every rail's width measured by net from the shipped file against the rule.

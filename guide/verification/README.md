@@ -38,7 +38,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 58 | 26 KB (~7k tokens) | 2026-12-28 |
+| [gates.md](gates.md) | The gates every build runs | 58 | 27 KB (~7k tokens) | 2026-12-29 |
 | [writing-checks.md](writing-checks.md) | Writing checks that can fail | 77 | 46 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
@@ -59,7 +59,7 @@ the evidence and how to check it.
 - Tool: `tools/pin_audit/pin_audit.py` does this
 - DRC: At least as strict as JLCPCB's rules for the chosen stackup, at every severity, 0 errors, with schematic parity
 
-**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (36 rules, newest 2026-12-28)
+**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (36 rules, newest 2026-12-29)
 
 - ERC clean (the warnings understood), with the netlist exported
 - Every symbol pin checked against the datasheet figure, and these two checks run as scripts that fail the build ("Checks no board s
