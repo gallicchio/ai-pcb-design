@@ -73,7 +73,12 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
 - **Define the metric on the figure,** not only in the README. (DroneChirp-TXR, 2026-11-24)
 - **The same names go into the data files' keys** ("old"/"new" in a JSON is as bad as in a legend), so a figure
   redrawn from them later still says which is which. (DroneChirp-TXR, 2026-11-24)
-- **Check the rendered PNG for clipped titles and notes** before sending it. (DroneChirp-TXR, 2026-11-24)
+- **Check the rendered PNG for clipped titles and notes** before sending it (DroneChirp-TXR, 2026-11-24), and let the
+  script look first. A save helper can ask the renderer for every text's box, refuse a figure whose text leaves the
+  canvas, and name any two labels that overlap: `text_faults` and `save` in DroneChirp-ECP5's `tutorial/style.py`
+  refused the heated-zone slide three times running for labels off its right edge (2026-12-28). It does not see a
+  label lying on a curve or beside a tick label, so the look is still owed: that evening's budget chart had group
+  names over its tick labels and passed the check.
 - **Write the page the collaborators need while you wait on them** (same day). The order waited on collaborators
   for the detector inputs and trigger outputs, with nothing sent to them. One page fixes that: each circuit as
   fitted, with numbers from the data sheets; the part swaps that change it without a new layout (bridging a

@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 37 | 16 KB (~4k tokens) | 2026-12-26 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 37 | 17 KB (~4k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -38,7 +38,7 @@ the evidence and how to check it.
 - One conversation that plans several boards is kept whole in a `shared/` directory that is byte for byte the same in each board's repository
 - In a repository that will be public, a prompt that names a private project is logged with the name replaced, and the owner is told
 
-**[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (7 rules, newest 2026-12-10)
+**[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (7 rules, newest 2026-12-28)
 
 - Every image and infographic shown to the user goes in the repo
 - Name what is compared, not when
