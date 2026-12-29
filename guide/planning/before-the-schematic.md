@@ -234,6 +234,10 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   a burst out of a sweep works only behind a real anti-alias filter: with one pole a fold was 14 dB down and the cut cost 16
   to 18 dB, with four poles 0.5 to 2.3 dB. A listen-only flight measures all of it and transmits nothing.
   (DroneSAR, review of 2026-12-24; a model from the literature, nothing measured)
+- **What is strong enough to spoil an FMCW image is strong enough to be seen in the sweep; take it out, and never leave the hole.** The receiver hears 3 MHz of a 265 MHz sweep at a time, so an emitter that doubles the image's noise stands 19 dB
+  over the noise while the sweep crosses it. Find it as what the neighbouring sweeps do not foretell. In a whole simulated recording a suburb's Wi-Fi added 5.2 dB to the image: hits cut to zero 21.7 (the strong echoes smear), filled from six
+  neighbours 1.2, a weighted least-squares fit of the ground 0.2. Clocks of the payload's own computer count too: ten tones of -97 dBm at the jack cost 3 dB, so put "listen with everything on, nothing sent" into the bring-up.
+  (DroneSAR, `processing/interference.py`, 2026-12-29; simulated)
 - **Never route flight-critical wiring through a payload board.** Read a GNSS receiver on a port the autopilot doesn't
   use. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
   - A u-blox receiver's per-port message rates and its I2C port's 1.5 s timeout mean the payload can't disturb the

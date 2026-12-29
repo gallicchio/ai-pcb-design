@@ -139,8 +139,8 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   c / 2 x sqrt((1/a)^2 + (1/b)^2), lowered by the board under it: 2 % in two cans solved whole. A guess about the parts had said 6 %. (DroneSAR-C, `sim/can_modes.py`,
   2026-12-24 and 29; computed)
 - **A can that rings outside your band can still make an oscillator: ask what gain the amplifier under it has at the ring.** DroneSAR's 38 x 25 x 6 mm can rings at 6.97 GHz, clear of its sweep, where its 5.8 GHz power
-  amplifier still has 16 to 19 dB. Solved whole, the output comes back to the input at -20 to -28 dB: 1 to 13 dB short of oscillating. Cure: magnetic sheet under the cover, 1/Q = mu'' t / h (0.5 mm with mu'' 0.65 in 6 mm:
-  Q 18 by the formula and in the solve, 20 dB clear). One run, input pin driven, gives the way back from every pin; put mesh lines on the sheet's face. At bring-up look past the band, cover off, then on.
+  amplifier still has 16 to 19 dB. Solved whole between 50 ohm ends, the loop is 13 to 0 dB short of oscillating; with the filter behind it, which reflects 40 % at 7 GHz, up to 4 dB over. Cure: magnetic sheet under the cover,
+  1/Q = mu'' t / h (0.1 mm with mu'' 11: 21 dB short). Join the real loads at the ring, not 50 ohm. At bring-up look past the band, cover off, then on. At 10 GHz nearly every can rings inside the amplifier's band.
   (DroneSAR, `sim/field/can.py`, 2026-12-29; solved, not measured)
 - **Count a fence side by side: the ground on each side of a line needs vias of its own, and a via across the line is none.** Between two parallel
   lines the strip of top ground had 19 mm without a via. It rang at 4.1 GHz, half a wave (about 78 GHz divided by the mm between the vias, on FR-4 with a 0.21 mm prepreg, from two solves): 12 % of the power gone, 0.6 dB of loss, and the two lines

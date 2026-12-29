@@ -161,6 +161,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   made, that each port's box holds a mesh line along both of its sides; and one pass over all stored solves, 159 passive ports, that prints
   those which do not read -50. One was absent. (Ports that hear less than -50 dB read other values and are sound: there the current is
   the stray field's.) (DroneSAR-C, 2026-12-28)
+- **A layer thinner than a mesh step needs lines on both faces and in its middle, and a test that they are there.** A 0.1 mm absorber sheet under a metal cover had
+  a line at its face and one at the cover; the mesher merged the two, half of the sheet's only cell was metal, and the solve said that the sheet did nothing (quality of the ring unchanged). The formula 1/Q = mu'' t / h said 5.5, and
+  that is all that made it look wrong: with the lines in place the ring was gone. Assert after merging that every height asked for still has a line, and hold a cure's effect against a hand formula before believing "no effect".
+  (DroneSAR, `sim/field/fieldmodel.py`, 2026-12-29)
 - **Balance the power of every solved section: a lumped port takes in whatever copper lies in its box.** A port drawn
   between the two pads of a choke stood over a ground via: a tenth of its box was ground copper, which put 73 ohm
   from the line to ground that is not on the board. The section's loss came out 2.4 dB more than its resistors explain,

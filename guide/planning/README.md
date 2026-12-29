@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 42 | 27 KB (~7k tokens) | 2026-12-28 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 43 | 28 KB (~7k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -82,10 +82,11 @@ the evidence and how to check it.
 - An estimate given to the user is a file with each piece's source
 - Mass can be estimated from the netlist
 
-**[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (8 rules, newest 2026-12-24)
+**[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (9 rules, newest 2026-12-29)
 
 - List everything else on the airframe that transmits, against the payload's band
 - In a band shared with Wi-Fi, put a number on the other users before choosing where to fly
+- What is strong enough to spoil an FMCW image is strong enough to be seen in the sweep; take it out, and never leave the hole
 - Never route flight-critical wiring through a payload board
 - Near radio telescopes, nothing radiates without an explicit command
 - A second band means reading its rules from the text again: the list of emissions changes with the band
