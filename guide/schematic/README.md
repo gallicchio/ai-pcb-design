@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 65 | 46 KB (~11k tokens) | 2026-12-29 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 67 | 47 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -74,7 +74,7 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (20 rules, newest 2026-12-29)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (22 rules, newest 2026-12-29)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f
@@ -93,6 +93,8 @@ the evidence and how to check it.
 - A net that leaves its tile needs a board-wide name
 - Check the checker's text geometry
 - pdftotext's word box is about 2.6 times the font's size
+- A mirrored symbol has its left pins on the right
+- Keep the symbols' IDs in a file (reference to UUID) before redrawing a sheet
 - Record a label's text where KiCad draws it, in every direction
 - Do not round a label's place to the grid
 - The overlap check catches wide symbols

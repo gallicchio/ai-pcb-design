@@ -236,6 +236,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   a diagram's colours must be the product's own (two instruments stood in each other's LED colours); "every port" that holds for one kind of port only.
   EGGdy Currents, the same day: about 257 sentences, two readers, 35 points. New kinds: a safety bound taken from a milder case ("within 14 C, whatever the firmware does" was
   computed with the fuse already warm; cold it is 16): let the simulation print the bound itself, under that name; and one mode told as what the board always does.
+  BenchPower, the same day: 237 boxes, two readers, some 55 points. New kinds: a mechanism told only up to its first step ("the fuse opens within a microsecond and stays open": 30 us later
+  it conducts again at its limit, until something else switches it off), and a right limit under a wrong reason ("only three at 60 W" for heat, where the input's 240 W is the reason).
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:
@@ -333,6 +335,11 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   the boxes' centres are (glyphs meet under about one font size, 0.35 of a box), not whether the boxes touch. (CostasLink-FMC rev B, 2026-12-01)
   **Ask it about boxes too:** a word that stands in no note and comes nearer than 0.3 mm to one. No pair of words overlaps there, so the check above passes, and the eye sees a chip's name run into a note.
   The page's sheet file, named at the bottom right, has every note's place and size. (CostasLink-FMC `tools/sch_text_check.py`, 2026-12-29: two in 23,736 words)
+  **Ask the generator about everything that is not a pair of words:** a wire or a pointer's arrow through any text (net names too, not only references and values), and a ground symbol that touches a body.
+  The PDF's words had passed; these found 12 crossings and 33 such grounds on ten pages. (BenchPower `laid_out()` in `gen/sch.py`, each with a planted fault: `gen/draw.py --planted`, 2026-12-29)
+- **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
+- **Keep the symbols' IDs in a file (reference to UUID) before redrawing a sheet.** The board's footprints name them, so with new IDs an unchanged board fails its parity check. With the file, ten pages could be laid out anew after
+  the board was ordered: same nets, same parts, same board file. (BenchPower `gen/symbol_ids.json`, 2026-12-29)
 - **Record a label's text where KiCad draws it, in every direction** (same day). The schematic generator's note
   placer keeps notes off every recorded text. A global or hierarchical label pointing down was recorded above its
   point, by the rule written for labels pointing left and right. So a chip's note was placed across the flag, and
