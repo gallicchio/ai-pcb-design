@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 41 | 23 KB (~6k tokens) | 2026-12-26 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 40 | 36 KB (~9k tokens) | 2026-12-29 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 42 | 38 KB (~9k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -138,7 +138,7 @@ the evidence and how to check it.
 - A test runs where its part is in specification, and the plan names the supply it runs from
 - Step one channel at a time, with the other at rest, as well as both together
 
-**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (7 rules, newest 2026-12-28)
+**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (9 rules, newest 2026-12-29)
 
 - Bring the board up on a PC before it has power
 - The first bugs a board finds are in the code no simulator runs
@@ -146,5 +146,7 @@ the evidence and how to check it.
 - Run the bench procedures against the RTL, live
 - Play the plan's own calls through the driver into the RTL
 - Tooling: (op-amp board bring-up plan, 2026-11-15) - A Python signal handler that raises does nothing while a ctypes library (ngspice) holds
+- Write the first real use of the thing as a page of commands, before the boards are ordered, and look for the command behind every sentence that says "the firmware does"
+- Two clocks that name the same second differently are held against each other by the data, not by a header
 - Build the pretend board from the circuit's own model, not from the program that will talk to it
 <!-- index:end -->

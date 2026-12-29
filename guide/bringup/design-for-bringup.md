@@ -362,6 +362,15 @@
   - A scope trace that is flat must not be zoomed into its own noise by an autoranging loop, and a DC level can be
     cancelled by the scope's offset only as far as that volts/div allows (SDS2104X Plus: +-2 V up to 100 mV/div,
     +-20 V up to 1 V/div). Read DC levels in two looks, coarse then offset, and stop zooming at a floor.
+- **Write the first real use of the thing as a page of commands, before the boards are ordered, and look for the command behind every sentence that says "the firmware does".** Gates and tests see what
+  somebody wrote; they pass over what nobody did. A drone radar had 37 gates, planted faults in every checker and a simulated flight, and its page "from the bench to the first image" still found three
+  things that the documents gave as done: the call sign in Morse that the licence asks for (and the logic could not have keyed one: it let the amplifier on only inside a sweep, which two bring-up steps
+  also needed otherwise); the thermometer, power detector and memory on the board, read by nobody, beside an amplifier that runs 22 C under its limit; and the step from the GNSS program's answer to the
+  track. Search the plan for "the firmware", "the controller", "the host", and put the function's name behind each. (DroneSAR, 2026-12-29; an hour and a half for all three, and the first ran on a real FPGA the same
+  morning)
+- **Two clocks that name the same second differently are held against each other by the data, not by a header.** GPS time runs 18 s ahead of UTC (since 2017); RTKLIB writes the first by default, NMEA
+  sentences and most recordings the second. At 5 m/s that is 90 m, and every later step ran without a complaint. The converter now lays the precise positions on the receiver's own rough ones, second by
+  second, and stops with the shift that would fit. (DroneSAR, 2026-12-29, tried with files under the wrong header)
 - **Build the pretend board from the circuit's own model, not from the program that will talk to it.** Addresses, dividers, shunts and which expander bit does what come from the netlist, so a
   wrong constant in the program shows as a wrong reading. Then give the pretend board 16 faults, one at a time (a dead rail, a jack without its termination, a clock 100 ppm off), and require
   each to be named by the bring-up program, and the good board to pass. (ECP5-white-rabbit, 2026-12-24)
