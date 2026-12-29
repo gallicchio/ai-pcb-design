@@ -37,6 +37,11 @@
 - **Solve an antenna with the plate, screws and cables that will hold it.** A bare 2 mm FR-4 plate, 120 mm wide, behind a slot antenna at
   9.4 GHz left the match alone (under -20 dB) and took 3 dB from the gain in the worst direction: a sheet that lies along the field leads the wave away. Strips no
   wider than the antenna itself cost nothing. Look at the least gain in any direction, not at the match. (a private radar receiver board, 2026-12-25)
+- **Keep everything but air 1.5 mm off an antenna's feed lines: plastic is part of a line it touches.** A printed arm (PETG, permittivity taken as 2.8) lay on a 50 ohm
+  microstrip on the back of a patch panel. The wave under it is 9 % slower and the line 8 % lower in impedance; 0.2 mm of air halves that, 1.5 mm brings it under 1 %.
+  Solved whole, the upper pair of patches fed 9 to 14 degrees late and the beam leaned 2 to 3 degrees, by an amount that hung on where the screws held the arm to a few tenths
+  of a millimetre. "Keep metal away from the back" had been written on the panel's page; it had to say "anything but air". The pod's clash check now
+  fails on any solid within 1.5 mm of a feed line. (DroneSAR, `antenna/sim/tol_cover.py`, 2026-12-28; solved, not measured)
 - **Before trusting an antenna's simulated frequency, solve it on three meshes, and solve a built and measured antenna of the same kind the same way.** An
   antenna of curved 2 mm tracks came out at 2.96, 3.04 and 3.08 GHz with 2, 3 and 4 cells across a track: still climbing, and headed for 3.2. A published 5.8 GHz antenna of the
   same shape, whose maker shows measurements, came out 7, 3.5 and 2.4 % low on the same meshes. With those factors our three meshes agreed within 1 %: 3.16 GHz.

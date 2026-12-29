@@ -44,9 +44,9 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 16 | 12 KB (~3k tokens) | 2026-12-26 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 17 | 12 KB (~3k tokens) | 2026-12-28 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 46 KB (~12k tokens) | 2026-12-26 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 74 | 41 KB (~10k tokens) | 2026-12-26 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 76 | 43 KB (~11k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -55,7 +55,7 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (16 rules, newest 2026-12-26)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (17 rules, newest 2026-12-28)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it
@@ -64,6 +64,7 @@ the evidence and how to check it.
 - For a transmitter that is not a certified module, find the rule that authorizes the transmission before choosing the band, and read the rule's own text
 - Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
 - Solve an antenna with the plate, screws and cables that will hold it
+- Keep everything but air 1.5 mm off an antenna's feed lines: plastic is part of a line it touches
 - Before trusting an antenna's simulated frequency, solve it on three meshes, and solve a built and measured antenna of the same kind the same way
 - An antenna's outline is a loop
 - RF over a twisted pair
@@ -185,7 +186,7 @@ the evidence and how to check it.
 - Solve the copper as laid before ordering a radio board, even where every match was computed
 - Rate the next chip against an amplifier's table at your supply, plus saturation
 
-**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (12 rules, newest 2026-12-24)
+**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (14 rules, newest 2026-12-28)
 
 - Make a multi-throw switch pair's geometry do the decoding
 - A filter switched between bands has to be refitted with the switch in it
@@ -197,6 +198,8 @@ the evidence and how to check it.
 - An RF switch's control pins can face into its own bank
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
 - Every throw of a switch that follows a power amplifier ends in a part that can take the amplifier's power, or the logic refuses that state
+- Above 2 GHz a resistor to ground is not a load: build a dummy load as a ladder of small ones, and solve it on its own copper
+- A filter's data sheet holds on the maker's test board: give its lands the same capacitance to ground, not more and not the least
 - A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and maximum before a limit is a number in the firmware
 - A 6.35 mm ceramic notch in a filter row needs the arms on one side
 

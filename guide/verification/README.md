@@ -38,7 +38,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 57 | 26 KB (~6k tokens) | 2026-12-26 |
+| [gates.md](gates.md) | The gates every build runs | 58 | 26 KB (~7k tokens) | 2026-12-28 |
 | [writing-checks.md](writing-checks.md) | Writing checks that can fail | 76 | 46 KB (~11k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
@@ -59,7 +59,7 @@ the evidence and how to check it.
 - Tool: `tools/pin_audit/pin_audit.py` does this
 - DRC: At least as strict as JLCPCB's rules for the chosen stackup, at every severity, 0 errors, with schematic parity
 
-**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (35 rules, newest 2026-12-26)
+**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (36 rules, newest 2026-12-28)
 
 - ERC clean (the warnings understood), with the netlist exported
 - Every symbol pin checked against the datasheet figure, and these two checks run as scripts that fail the build ("Checks no board s
@@ -96,6 +96,7 @@ the evidence and how to check it.
 - Every accurate analog net
 - The plotted copper laid over the copper that was simulated
 - Open every copper neck under 0.1 mm and join the nets again
+- Every pad on an RF net as a capacitor
 
 **[Gates added on DroneChirp](gates.md#gates-added-on-dronechirp)** (8 rules, newest 2026-11-26)
 

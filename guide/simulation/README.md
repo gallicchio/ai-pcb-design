@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 97 | 40 KB (~10k tokens) | 2026-12-28 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 70 | 35 KB (~9k tokens) | 2026-12-28 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 98 | 41 KB (~10k tokens) | 2026-12-28 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 71 | 36 KB (~9k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -102,12 +102,13 @@ the evidence and how to check it.
 - A signal-to-noise ratio has a bandwidth: write it beside the number, and use that bandwidth wherever the number is used
 - A model's operating point is read from the firmware's constants, never copied beside them
 
-**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (18 rules, newest 2026-12-25)
+**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (19 rules, newest 2026-12-28)
 
 - Generate the bench from KiCad's netlist
 - Give every rail its regulator's own rise and its own voltage
 - Firmware polls a rail's monitor up to a time limit; it does not wait a fixed time
 - Run the corners of the converters' and memories' timing as whole-board runs,
+- Work out a synthesizer's divider input at the tuning rail, not only inside the band: that is where an unlocked loop waits
 - A PLL's feedback goes through a real clock buffer in the model,
 - Block RAM and registers start at zero on the chip and undefined in a simulator
 - A scenario that did not get its settings must fail, not run on the defaults
@@ -181,7 +182,7 @@ the evidence and how to check it.
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (17 rules, newest 2026-12-25)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (18 rules, newest 2026-12-28)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -197,6 +198,7 @@ the evidence and how to check it.
 - A window with metal walls shorts every pour that reaches them
 - Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run
 - Cut a window where the line is plain: not through an opening in the plane, and with every layer that joins its nets
+- Ask every passive port of every solve for its own resistance: voltage over current must be -50 ohm
 - Balance the power of every solved section: a lumped port takes in whatever copper lies in its box
 - A lumped port has a reflection of its own: solve it alone, and read the waves on the line
 - Solve every corner before writing a tolerance or a correction rule down

@@ -185,6 +185,12 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     slides found some 50 points. They included an animation that contradicted the slide under it, a limit with its bandwidth counted
     twice, and "nothing steady oscillates that fast" in a talk for radio astronomers. Check each point at its source before changing
     anything: a few were not faults. (CostasLink-FMC, 2026-12-28)
+- **A field solve of the board's own copper makes the best film of what a signal is, once it is drawn as a voltage.** For people who had never met a wave on a
+  circuit board: 24 mm of a 5.8 GHz receiver from above, the wave running through filter, amplifier and balun into the mixer, one part after another, with one sentence
+  each. The solver's field jumps wherever the ground under a pad is opened, and a newcomer reads that as a fault of the board. Multiply it by the distance to the
+  ground, fitted for each opening so that the voltage has no step. Store the field small (one complex amplitude per point; every frame is made from it: 130 kB).
+  **And films from several folders that go into one folder for the talk need one name each:** a second `echo` was about to write over the first tutorial's film.
+  The script that lists the slides now refuses a name used twice. (DroneSAR, `tutorial/anim_board.py` walk_in, 2026-12-28)
 - **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;

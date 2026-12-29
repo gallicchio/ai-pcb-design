@@ -276,6 +276,12 @@ What each of these found was a fault of the board, the firmware or the bench tha
   negative rail with 10 uF and no load took over a second to go away, and the second start began from there.
 - **Run the corners of the converters' and memories' timing as whole-board runs,** and let the bench check setup and hold at the
   chip's pins. A phase that depends on the FPGA's own routing is measured on the board by reading the pads back, not calculated.
+- **Work out a synthesizer's divider input at the tuning rail, not only inside the band: that is where an unlocked loop waits.** Until it is programmed the charge pump is off,
+  and the loop amplifier's input current (60 nA into 4.7 nF: 13 V a second) takes the tuning voltage to one rail. An oscillator made for 5.5 to 6.1 GHz stood at 6.24 GHz there, where its
+  buffer had 2.75 dB less gain. In band 0.7 of 100 boards drawn from the data sheets' limits were under the divider's -5 dBm; at the rail 13 were. A divider that misses edges
+  reads "too slow" and pushes the voltage further up, so such a board locks only if it wakes at the lower rail. Moving the tap's resistor from 115 to 91 ohm centred the
+  spread in the window: 2 of 100, for 0.27 dB elsewhere. The spread was 11 dB wide in a window of 10, so no typical figure would have shown it.
+  (DroneSAR-C, `sim/tolerance.py`, 2026-12-28; computed, nothing measured)
 - **A PLL's feedback goes through a real clock buffer in the model,** or the phase it reports is not the board's.
 - **Block RAM and registers start at zero on the chip and undefined in a simulator.** Say which in the bench, and give every address and
   counter register its starting value in the Verilog: a false alarm there hides the true ones. A capture memory's write address without one

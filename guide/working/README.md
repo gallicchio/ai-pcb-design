@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 38 | 19 KB (~5k tokens) | 2026-12-28 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 39 | 20 KB (~5k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -64,13 +64,14 @@ the evidence and how to check it.
 - Give a family of boards one letter each, and name a tile by its letter and a number, in lower case
 - A rename must never move a name onto something else
 
-**[README as a showcase](with-the-owner.md#readme-as-a-showcase)** (6 rules, newest 2026-12-28)
+**[README as a showcase](with-the-owner.md#readme-as-a-showcase)** (7 rules, newest 2026-12-28)
 
 - Content: (Jason, DroneChirp, 2026-11-26) - 3D renders of the board (top and bottom) and of its enclosure, if it has one; - a short motivati
 - Credit and contact: "Designed by Jason Gallicchio and Claude", linking CLAUDE_CODE_CHAT.md, and his contact line at the very bottom
 - Upkeep: keep a script (`tools/readme_figures.py`) that regenerates the renders from the current board, and refresh them at every release
 - A picture that shows what the thing does needs a scene, not only KiCad's render of the bare board
 - A tutorial teaches the technique first; the board gives it numbers and a destination
+- A field solve of the board's own copper makes the best film of what a signal is, once it is drawn as a voltage
 - Check each README number against its source, not against your own notes
 
 **[Tasks left to a person](with-the-owner.md#tasks-left-to-a-person)** (5 rules, newest 2026-11-25)

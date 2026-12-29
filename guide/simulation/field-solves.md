@@ -155,6 +155,12 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   window without the third layer left a pull-up supply in two pieces, and the synthesizer's pin seemed 7 dB mismatched. Look at the port's own impedance and
   at every net's pieces inside the window before believing a bad figure. (BenchRF, 2026-12-24, openEMS)
 
+- **Ask every passive port of every solve for its own resistance: voltage over current must be -50 ohm.** A 50 ohm port
+  0.2 mm wide fell between two mesh lines, 0.29 mm apart there: openEMS 0.37 left it out and said nothing. All else in that solve was
+  right; the figure at that port was 15 dB low, which looks like a design that has changed. Two guards: an assertion after the mesh is
+  made, that each port's box holds a mesh line along both of its sides; and one pass over all stored solves, 159 passive ports, that prints
+  those which do not read -50. One was absent. (Ports that hear less than -50 dB read other values and are sound: there the current is
+  the stray field's.) (DroneSAR-C, 2026-12-28)
 - **Balance the power of every solved section: a lumped port takes in whatever copper lies in its box.** A port drawn
   between the two pads of a choke stood over a ground via: a tenth of its box was ground copper, which put 73 ohm
   from the line to ground that is not on the board. The section's loss came out 2.4 dB more than its resistors explain,

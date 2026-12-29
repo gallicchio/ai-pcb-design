@@ -235,6 +235,12 @@ numbers: they follow under "Gates added on DroneChirp".
 35. **Open every copper neck under 0.1 mm and join the nets again.** KiCad's connection_width warning does not say whether it matters: most such
     necks close a ring whose other side holds. Erode the fills by half the width, rebuild the connections with tracks, vias and pads, and
     list any net that falls apart (target 0). Run it once at 0.5 mm as well, to see it fail. (a private radar receiver board, 2026-12-23)
+36. **Every pad on an RF net as a capacitor:** its area as a plate over the next ground below, less the same length of line; at most 0.05 pF over
+    at 6 GHz, or an entry with its reason. And whole ground on the layer beneath under every opening made in the first ground on purpose. A plate's figure is 1.3 to
+    1.5 times too low (edges), so this gate finds a wrong pad and does not say how it behaves. First run 2026-12-28 on DroneSAR's head (`tools/rf_gates.py`): the
+    rule "open the ground under a part in the line" had been kept for all 26 parts in 0402 that had taught it, and asked of nothing else. A harmonic
+    filter's lands (0.48 pF, 8 dB of return loss at the amplifier) and a dummy load (3 dB) had passed the board's 21 gates and every review. **Ask a rule of every pad the physics
+    applies to, not of the package it was learned on.**
 
 ## Gates added on DroneChirp
 

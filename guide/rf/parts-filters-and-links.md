@@ -138,12 +138,30 @@
   spare throw ended in one 49.9 ohm 0402 "so that it is terminated". An 0402 is a sixteenth of a watt; the amplifier
   puts 0.12 W into it at the setting the dummy load was allowed, and 0.30 W at the lowest setting allowed anywhere.
   The interface called the state "a spare throw, 50 ohm" and no rule named it, so the controller would have switched
-  the amplifier on there if asked. Size the termination for the power (0805 or larger), or leave the throw out of
-  every table of states; on a laid-out board the cure is one term in the gate that enables the amplifier, the same
+  the amplifier on there if asked. Size the termination for the power (several small parts sooner than one large
+  one above 2 GHz: the ladder, below), or leave the throw out of every table of states; on a laid-out board the cure is one term in the gate that enables the amplifier, the same
   refusal in the driver, and the rule in the model the controller is tested against. Show the test failing first:
   asked for sweeps on that throw, the logic sent eight before the change and none after. For each state of each
   switch ask what it connects and what that may dissipate, the unused states too.
   (DroneSAR-C, 2026-12-24; found by a walk of every path, simulated, nothing built)
+- **Above 2 GHz a resistor to ground is not a load: build a dummy load as a ladder of small ones, and solve it on its own
+  copper.** Every resistor to ground carries about 1 nH in its body and its via, 38 ohm at 5.8 GHz, and its land is a
+  capacitor. Two of 100 ohm in 0805 side by side, 1.3 mm from a transmit switch, returned **3 dB** at 5.8 GHz (9 ohm,
+  not 50); opening the first ground under their lands gave 5.5 dB, four of 200 ohm in 0402 gave 8 dB. **Five 0402 in a
+  ladder (200 to ground, 16.5 in the line, 100 to ground, 22 in the line, 49.9 to ground) over opened ground: 21 dB**, with
+  no part taking more than a quarter of the power, four of the five values basic parts at JLCPCB, and no more room than
+  the pair. The wave has lost most of its power before it meets the last resistor, so that one's faults hardly show. Choose
+  values with a small circuit (1.05 nH a resistor, 0.07 pF a land, fitted to a solve of the simpler load), then solve the
+  drawn board. No gate had asked: the circuit's check sees 50 ohm at DC. Ask every termination on an RF net for its
+  return loss at its own frequency. (DroneSAR-C, 2026-12-28; solved in openEMS, nothing measured)
+- **A filter's data sheet holds on the maker's test board: give its lands the same capacitance to ground, not more and not
+  the least.** A 9 W ceramic low-pass (LFCN-6000+) has end lands of 1.80 by 1.04 mm. On the maker's board, named on the data sheet
+  (0.508 mm of RO4350B over solid ground), such a land solves to 0.105 pF; on a six-layer board with ground 0.21 mm down it was 0.48 pF,
+  and the amplifier in front of it saw 8 dB of return loss where the filter alone has 19. The first ground opened under
+  each land and 0.10 mm round it, over a whole second ground, gives 0.098 pF and 17 dB; with 0.20 mm round it 0.077, which is not
+  better but another filter. Set a row of ground vias between the two openings, or they are a way round the filter at the
+  harmonic (-37 dB without, -47 with). The drawing for this is usually a line of small print: "Demo Board TB-270, Suggested PCB
+  Layout PL-137". (DroneSAR-C, 2026-12-28; both boards solved with one script, nothing measured)
 - **A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and
   maximum before a limit is a number in the firmware.** "4 dB is 250 mW" came from typical gains. The amplifier's
   data sheet gives 29.5 to 36 dB at 5.8 GHz (32 typical), the buffer before it a minimum 3.1 dB under its typical
