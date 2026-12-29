@@ -89,3 +89,22 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
   - a target that holds SDA: by hand, begin to read a register that is 0 and stop after two clocks.
   - The proof: three plain transfers that run into their time limit, or SDA read low. Then the firmware's own next transfer must mend it. On an RP2354A 24 breaks of 24
     were real and 24 were mended, for one failed transfer each. (HappyBFieldDay, 2026-12-25, `firmware/trial/`; measured on one chip.) Topic: firmware (rp2350), or verification.
+
+- **Ask the schematic checker for a symbol that lies on another symbol: neither the netlist nor
+  the ERC sees one.** The helper that ends every unwired pin took the pin's side from the
+  library symbol. For a chip drawn mirrored (`mirror y`) left is right, so a pin's ground was
+  drawn inside the chip's own body: connected, 0 ERC items, netlist the same as the model, and on
+  the page the pin ended in nothing. Swap left and right for a mirrored part, and compare every
+  symbol's box with every other's (0.6 mm of slack, `PWR_FLAG`s left out). The same check found a
+  ground on the corner of each of six comparators. (ECP5-white-rabbit, 2026-12-29.) Topic:
+  schematic, under "Symbols and IC drawing".
+
+- **Lay a generated sheet out from measures, not from coordinates.** Seventeen sheets with typed
+  places for headings and notes had to be moved by hand whenever a circuit grew. Now each section
+  is a function of its corner. The first pass draws every circuit far from the others only to
+  measure it; then the page's program chooses the smallest paper of the A series on which all the
+  frames fit, and the largest letters for the boxes; the second pass draws. A sheet is then a
+  list: rows and columns of sections, each with its heading, its circuit and its boxes. Numbers
+  in the boxes come from the design's own table, so a changed resistor changes the sentence.
+  (ECP5-white-rabbit, `gen/page.py`, 2026-12-29.) Topic: schematic, under "Flow, sheets and
+  wires".
