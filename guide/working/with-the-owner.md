@@ -207,6 +207,14 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;
   - an older power figure left in the design notes.
+  - **Then let a script hold them:** a table of sentence (a pattern), true value and the file it comes from, run at every build, with each number
+    planted one too high. BenchPower's `tools/readme_check.py` has 26. **Before correcting a count, run the thing it counts:** "12 steps run on the simulated
+    board" was right although 15 are written, for 3 need a hand-held meter. (BenchPower, 2026-12-29)
+  - **Ask of each headline load whether the firmware allows it.** "110 C with three supplies at 60 W and 5 V at 8 A" was 248 W by a budget that stops
+    at 228: a sound bound, but the page has to call it one. (BenchPower, 2026-12-29)
+- **A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell.** A Molex USB-A body reached 1.2 mm
+  further back than the Connfly part and hid the print "5V 2A" in every picture, though on the board it stands clear. Hold print against the maker's
+  drawing, and cut the stand-in to it. (BenchPower, `tools/render3d/scene.py`, 2026-12-29)
 
 ## Tasks left to a person
 
