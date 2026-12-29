@@ -234,6 +234,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   Ask the readers also for what is missing. Half a rule reads as a whole one: "quiet at this edge" where the host's agreement asks for both edges.
   BenchRF, the same day: about 265 boxes, two readers, 44 points. New kinds: an arrow meant as "looks this way" is read as "points at": draw it towards the thing named;
   a diagram's colours must be the product's own (two instruments stood in each other's LED colours); "every port" that holds for one kind of port only.
+  EGGdy Currents, the same day: about 257 sentences, two readers, 35 points. New kinds: a safety bound taken from a milder case ("within 14 C, whatever the firmware does" was
+  computed with the fuse already warm; cold it is 16): let the simulation print the bound itself, under that name; and one mode told as what the board always does.
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:
