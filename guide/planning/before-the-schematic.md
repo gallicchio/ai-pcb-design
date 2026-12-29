@@ -186,6 +186,12 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
     TMP117s) on the existing sensor bus restored the rails and added four thermometers, with no pins.
   - A negative rail reads on a positive-only monitor through a divider to the positive rail.
 
+- **An error budget lists the terms that are not electronics.** A budget for a drone transmitter's time of sending had fifteen electronic
+  and atmospheric terms and came to 11.8 ps. It lacked the lever arm between the two antennas on the airframe (0.6 m and 1 degree of attitude:
+  17.5 ps, the largest term of all), the antenna's carrier wind-up as the drone yaws (1.76 ps a degree) and the ionosphere. An auditor told to
+  ask "what is not in this list" found all three, and the total became 22.5 ps. Mark each term as published, computed, bounded or assumed, and
+  print what share of the squared sum the assumed ones carry (85 % here). (DroneChirp-ECP5, audit of 2026-12-28; a model)
+
 **A price marked "unverified" is a decision waiting to happen** (DroneChirp-TXR, 2026-11-24)
 
 - **Check the price before building on the part.** Rev B's filter study chose a notch part whose price it had marked

@@ -67,6 +67,17 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   blocks", in [fast-digital](../fast-digital/fast-digital.md)), a bring-up step that could not tell its two causes apart,
   and a licence notice that the released bitstream had outrun.
 
+- **An audit by fresh agents, one topic each, told to trust no number and to rederive it from the data sheets and the copper with their own
+  scripts, finds what the builders' own gates cannot** (Jason, DroneChirp, 2026-12-28: "checks of all assumptions, from the conceptual level,
+  through the circuit and component choices, down to the layout and 3D electromagnetic simulation"). Seven auditors in one evening found six
+  rank-A items on a board whose every release gate passed. None needed more than tracks or a BOM line. What made it work:
+  - a written brief with ranks: A, the board fails at its purpose or a number that will be shown is wrong; B, it costs margin; C, a document
+    is untrue; OK, checked and it holds. The OK rows are worth as much as the faults: they say what was looked at;
+  - "every number names its script and its output file", each auditor writing in a folder of its own;
+  - one named editor for each shared file (one auditor owned the timing budget; the others sent it their terms);
+  - a second task for each auditor: carry out your own cures that need no copper, and list the rest as "before the order";
+  - an index page with the findings, the copper list and what is the owner's to decide (`docs/audit_2026-12-28/README.md`).
+
 - **Before ordering a board that follows a published design, hold a review from first principles: one agent designs from the
   requirements alone, one lists what was taken over with the reason on record.** Six agents on a drone radar's RF head, each
   with one question and no sight of the others: a clean-sheet design, forbidden to open the repository or the published

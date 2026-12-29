@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 41 | 26 KB (~7k tokens) | 2026-12-25 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 42 | 27 KB (~7k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -69,9 +69,10 @@ the evidence and how to check it.
 
 - Decode the off-board part's order code before trusting "a 10k linear track"
 
-**[Budgets, estimates and prices](before-the-schematic.md#budgets-estimates-and-prices)** (9 rules, newest 2026-11-25)
+**[Budgets, estimates and prices](before-the-schematic.md#budgets-estimates-and-prices)** (10 rules, newest 2026-12-28)
 
 - Count the microcontroller's free pins before promising a feature; put telemetry on I2C
+- An error budget lists the terms that are not electronics
 - Check the price before building on the part
 - When a part's real price or lead time moves the board's cost by a large factor, stop and ask,
 - Simulate the cheaper neighbours too

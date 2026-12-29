@@ -252,6 +252,12 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   number stood in the notes for a day as something the real loop did. Add what the rounding leaves over to the next half period. An odd step in a noiseless
   simulation is worth a division: the smallest unit of time, over the period, times how long the loop looks. (ECP5-white-rabbit `gateware/g2/two_nodes.cpp`, 2026-12-24)
 
+- **A model's operating point is read from the firmware's constants, never copied beside them.** A thermal timing model took a delay chip's
+  drift at "code about 20" (4.6 ps/C). The firmware scanned codes 480 to 543, where the same data-sheet table gives 8.3 to 11.5 ps/C, so the
+  drift in the flip-flop's eye was 7.4 to 9.3 ps against a 7.0 ps limit, not the 4.8 ps the gate had passed. Two audits found it from
+  different ends. The scan moved to codes 16 to 79, and the model takes the worst code of the range that the firmware's own file gives.
+  (DroneChirp-ECP5, audit of 2026-12-28; computed)
+
 ## The whole board, run by its real gateware and firmware
 
 What each of these found was a fault of the board, the firmware or the bench that no block's own test had shown. (a private radar receiver board, 2026-12-23)
@@ -326,6 +332,15 @@ What each of these found was a fault of the board, the firmware or the bench tha
   - Put no-fill rule areas on F and B over every thermal bridge, keeping the tracks.
   - Keep crossing signals on the layers next to the plane that stays whole across the bridge.
   - Extract each bridge's per-layer copper fraction from the board before judging thermal.
+- **Take every part that crosses a thermal model's insulated boundary from the placement, not from memory.** A heated zone's plate model had
+  the four jacks at the board's end and not the two antenna jacks that stand inside the zone with their plugs in the wind. An audit with its
+  own model, built from the placement file, found them: each an estimated 0.028 W/K at 10 m/s. With them the zone needed 9.9 W of the 9 W it
+  has, and the timing drift went from 3.5 ps to 4.4-5.8 ps against a 4.6 ps limit. A foam sleeve on each plug cures it, with no copper.
+  (DroneChirp-ECP5, audit of 2026-12-28; computed, the loss an estimate)
+  - A check that would have caught it: list every footprint inside the zone's outline that reaches the cover's wall or the open air, and fail
+    if the model has no loss for one.
+  - The same audit found that the cover's side walls and the sun on a dark roof were in no case of the model. Write the list of what the model
+    leaves out where its results are quoted.
 - **Compute a heat plate at its drawn shape before a design leans on it.** A plate against a radar head's bare back, guessed at 0.30 W/K, gave its amplifier 128 C. Drawn (2 mm aluminium, a 1 mm pad, what the
   connector and the jacks leave free, one wing in the air) it is 0.13 W/K and 148 C, against a limit of 170, and a part at the top of its data sheet's current passes the limit again. Solve plate, pad and board as sheets on
   one grid (2 s). It also said what helps: air through the gap 10 degrees, fins 8, a bigger wing 1 or 2. (DroneSAR, 2026-12-24, `sim/plate.py`; computed, not measured)

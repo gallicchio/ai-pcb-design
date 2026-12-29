@@ -168,6 +168,18 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     lights' colours from what it drives them with, and makes the copper glow between the switches it closes. The script says so when the README no longer shows
     those commands. The picture then cannot claim what the firmware does not do. (BenchRF, 2026-12-24)
   - A light made bright comes out white. An emission of 1.5 to 2.5 on a black, dull surface keeps its colour under Blender's AgX; at 18 all of them were white. (BenchRF, 2026-12-24)
+- **A tutorial teaches the technique first; the board gives it numbers and a destination.** A README's "how it works" had grown simulated
+  results, margins and audit findings into every step. The owner, preparing a talk for physicists who had not built radio electronics: "Maybe
+  less in the way of detailed simulated results, and more in the way of tutorial educational explanations for people learning about these
+  techniques for the first time. This PCB can serve there mostly to give those tutorials specific numbers and a specific destination."
+  (Jason, DroneChirp-ECP5, 2026-12-28)
+  - Each step became "the idea", written for someone who has never met it, and "on this board", with the slide and the numbers.
+  - The margins, the assumed values and the audit's findings moved to one linked page (`docs/TUTORIAL_NOTES.md`). The script that holds the
+    README's sentences against the pictures' numbers reads that page too, so a moved sentence stays checked.
+  - He also asked for "animations and explanations of the basic processes that the PCB implements, from concept to what's happening with
+    bits and over the air". One animation teaches one process, from its simplest case, one thing added at a time, with a caption that says
+    in words what was added. `tutorial/anim.py` there draws frames with the stills' own style and models, refuses text that leaves the
+    slide, and writes a GIF for the README, an MP4 for a talk, a still of the last frame, and a sheet of six frames to look at.
 - **Check each README number against its source, not against your own notes.** Three of mine were wrong (CostasLink-FMC, 2026-11-26):
   - threshold steps "under 1 mV" (the DAC's step is 1.2 mV over 5 V);
   - "10 dB of gain to spare" claimed for both chains, where only the transmitter's was documented;

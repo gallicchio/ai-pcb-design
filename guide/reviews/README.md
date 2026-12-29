@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 25 | 46 KB (~11k tokens) | 2026-12-26 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 26 | 47 KB (~12k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
 
@@ -41,9 +41,10 @@ the evidence and how to check it.
 - Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the sheets and not your conclusions
 - Give a fresh agent the commit, the standard's text and leave to break the code: it finds what the author's tests cannot see
 
-**[Outside review rounds](design-reviews.md#outside-review-rounds)** (5 rules, newest 2026-12-26)
+**[Outside review rounds](design-reviews.md#outside-review-rounds)** (6 rules, newest 2026-12-28)
 
 - Before the order, give one fresh reader the questions above the board: is this the right architecture, will it work with what it must join, could it pass its standard,...
+- An audit by fresh agents, one topic each, told to trust no number and to rederive it from the data sheets and the copper with their own scripts, finds what the builder...
 - Before ordering a board that follows a published design, hold a review from first principles: one agent designs from the requirements alone, one lists what was taken o...
 - Give the order's files to a reviewer of their own, with the release folder and the data sheets and nothing of the design's history
 - Outside reviews: When the board is ready, write a brief for other LLMs and keep everything about the reviews under one `design_reviews/` directory
