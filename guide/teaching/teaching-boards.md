@@ -162,6 +162,17 @@ these boards is built yet, so the how-to below is untried.
   four diodes drawn beside it on the silk (`Tile.draw_line`, `draw_arc`) are the lesson.  Check the drawing's topology
   on a high-resolution render: the ring runs A to C to B to D, the LO across one opposite pair, the RF across the other. (AMOD and RF-MOD, 2026-10-28)
 
+## Tutorials and slides made from a design
+
+- **Before a tutorial goes in front of specialists, have somebody who did not write it hold every sentence against the code and the data sheets. A script that
+  recomputes its numbers is not enough: it shares their assumptions.** DroneSAR's three tutorials had some 200 numbers recomputed by a script at every change, all right;
+  two fresh readers still found 47 sentences wrong or loose (2026-12-29). The page said that the sweep climbs in 100,000 steps of 2.65 kHz, and the script agreed, because
+  it too took one step for each phase comparison; the driver's registers make 50,000 of 5.3 kHz. So:
+  - take a number from what is written into the chip (the driver's own registers, the gateware's constants), not from the simulation's parameters;
+  - ask of each explanation what else it would imply: "echoes add up because every sweep starts with the same phase" sounded right, and the mixer takes that phase out;
+  - look twice at "every", "always", "exactly" and at what a program is said to record or use: a power figure in each packet was called the empty side's, and no program read it;
+  - where a picture draws a part as ideal (a balun, a splitter), say so in the picture.
+
 ## Schematic symbols drawn in silk
 
 - **A transistor symbol a novice can read** (op-amp board, after Jason, twice: "the arrows on your

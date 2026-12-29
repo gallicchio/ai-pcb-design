@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 42 | 24 KB (~6k tokens) | 2026-12-26 |
+| [teaching-boards.md](teaching-boards.md) | Boards for learners and children | 43 | 25 KB (~6k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -74,6 +74,10 @@ the evidence and how to check it.
 - An NPN/PNP push-pull in one unmirrorable package needs one crossing
 - A book circuit as a lab instrument: say what it is good for, circuit by circuit
 - Draw what is inside a module
+
+**[Tutorials and slides made from a design](teaching-boards.md#tutorials-and-slides-made-from-a-design)** (1 rule, newest 2026-12-29)
+
+- Before a tutorial goes in front of specialists, have somebody who did not write it hold every sentence against the code and the data sheets. A script that recomputes i...
 
 **[Schematic symbols drawn in silk](teaching-boards.md#schematic-symbols-drawn-in-silk)** (6 rules, newest 2026-10-24)
 
