@@ -29,6 +29,10 @@ Quirks of tools that are neither KiCad nor a simulator: fetching from the web, P
 
 ## FreeCAD
 
+- **`freecadcmd` returns 0 when the script it ran has crashed**: it prints `Exception while processing file: ... [...]` and ends as if all were well.
+  A build that starts it must take that line for a failure as well as the exit status; and a proof by planted faults must not count a crash as a fault
+  found. On DroneSAR's pod (2026-12-29) a name used before it was defined stopped all four runs of the clash check in their first second, and the build
+  ended with 0; only the missing "no overlap" lines showed it. *(How checked: the same crash after the change gives 1, and 17 planted faults are still found.)*
 - **FreeCAD 1.1's `transformGeometry` fails on NorComp's STEP** (`Geom_RectangularTrimmedSurface::U1==U2`): use
   `transformShape` for a rigid move. (GPiBridge rev B, 2026-11-21)
 

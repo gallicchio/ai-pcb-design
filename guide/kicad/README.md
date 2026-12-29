@@ -36,7 +36,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [kicad.md](kicad.md) | KiCad 10 | 83 | 48 KB (~12k tokens) | 2026-12-26 |
-| [other-software.md](other-software.md) | Other software | 8 | 4 KB (~1k tokens) | 2026-12-09 |
+| [other-software.md](other-software.md) | Other software | 9 | 4 KB (~1k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -166,8 +166,9 @@ the evidence and how to check it.
 - Inkscape 1.x hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus
 - Ghostscript's PDFs differ every run
 
-**[FreeCAD](other-software.md#freecad)** (1 rule, newest 2026-11-21)
+**[FreeCAD](other-software.md#freecad)** (2 rules, newest 2026-12-29)
 
+- `freecadcmd` returns 0 when the script it ran has crashed
 - FreeCAD 1.1's `transformGeometry` fails on NorComp's STEP
 
 **[Wine and serial ports](other-software.md#wine-and-serial-ports)** (1 rule, newest 2026-11-21)
