@@ -73,15 +73,15 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
 - **Finish a chip after wiring it, not before.** A helper that gives every unwired pin its stub and label must run
   last on each chip: run first, it labels the pin the next line is about to wire, and the two run on top of each
   other (a DAC chain's SDO, a modulator's RF output). (CostasLink-FMC rev B, 2026-12-01)
-- **A root sheet as a block diagram, eleven sheets** (same day, Prompt 71; the DroneChirp rule above at this size). The
-  connector's sheet as the hub on the left, the other ten in one column facing it. Nets between neighbours are
-  straight wires between facing edges, and the rest are rails in a channel beside the column, with stubs to them.
-  Search the column's order, each side's bundle order and the rails' order for the fewest stubs crossing a rail
-  (146 here; the control sheets fan out to everything, so no order does much better). Turn each shared net's global
-  labels into hierarchical ones after every sheet is drawn, and name each net once on the root with a global label
-  on a short leader: a net joined only by sheet pins is named "/NAME" by KiCad, and the board's nets are "NAME".
-  Compare the new netlist with the old one, names and all; it came out identical. A bottom-edge sheet pin's name
-  wants the left pin's justification, or KiCad draws it outside the box. (CostasLink-FMC, 2026-12-09)
+- **A root sheet as a block diagram follows the signal, and only signals are wires on it.** Three weeks earlier the same board's root had
+  the connector's sheet as a hub, the other ten in a column, and all 132 shared nets as wires, their order searched for the fewest crossings:
+  correct, and it told a reader nothing, since half its lines were chip selects, the serial bus and status. Now the receiver
+  stands top left, the FPGA's side at the right, the transmitter bottom left, and the fast path runs through all three in one colour as captioned
+  bundles; housekeeping nets end in flags that name the sheet they lead to, sorted by that sheet; the boxes show the chain inside them.
+  - Turn each shared net's global labels into hierarchical ones after every sheet is drawn, and name each net once on the root with a global label
+    on a short leader: a net joined only by sheet pins is named "/NAME" by KiCad, and the board's nets are "NAME". Compare the new netlist with
+    the old one, names and all.
+  - A bottom-edge sheet pin's name wants the left pin's justification, or KiCad draws it outside the box. (CostasLink-FMC, 2026-12-09 and 2026-12-29)
 
 - **Draw a switch matrix's root sheet as its signal flow, from the plan that places the switches.** Boxes for the sheets, inside them the switches and
   jacks as coloured shapes, and one colour an instrument from its jack to every port; the generator reads the throws from the same table as the board,
@@ -203,7 +203,17 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
     to the resistor, sideways if need be: "I can read small amounts of sideways text".
 - **Why boxes.** Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC =
   5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: fit for all but the
-  ZED-F9T").
+  ZED-F9T"). The best ones answer the question a visitor asks, and name what was not done and its price: "WHY NO DAC", "WHY PAIRS, AND ALL OF
+  THEM ALWAYS ON", "WHY NO FILTER IN THE LINE: it would hold the edge back by 0.6 to 1.8 ns". Three to six lines.
+- **Frame each section, and give each colour of box one meaning.** Jason, of a generated schematic that was correct and hard to read: "annotated with
+  helpful boxes about what each section does and why this is the correct way to do". What thirteen sheets then got (CostasLink-FMC, 2026-12-29):
+  - a title that says what the page does, one line under it, and the colours' key;
+  - a dashed frame a section, headed by a name and its chain in words ("GAIN: first amplifier -> attenuator -> second amplifier");
+  - yellow: what the part is and how its pins are set; blue: why this way; green: the level at one node, with an arrow to it; red: a limit a person can break;
+  - a page of the size its longest chain needs (KiCad's paper "User"), not the next A size up with an empty half.
+  Writing the reasons is a review: thirteen sheets turned up a jack whose range on the silkscreen was the last revision's, a changeover that restarts the board, and
+  a count of parts that was wrong in the notes. **Checks that pay:** no wire through a heading, no part or label on a frame's edge, every arrow ends on a wire or a part. A
+  frame's edge through a coil's name passes every overlap check that knows only texts and symbols.
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:
@@ -304,6 +314,9 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   point, by the rule written for labels pointing left and right. So a chip's note was placed across the flag, and
   the PDF's word-overlap check, which keys on how far two words' boxes overlap, passed it once and failed it on a
   later run. Check all four directions against the exported PDF. (CostasLink-FMC, 2026-12-10)
+- **Do not round a label's place to the grid.** Reference and value were asked for 0.3 mm above and below a part's middle; the writer rounded both to 1.27 mm, so
+  they fell on each other on every resistor, and the overlap check, which used the places asked for, saw nothing. Texts need no grid: write them as asked, and let the check read the
+  numbers that go into the file. (CostasLink-FMC, 2026-12-29)
 - **The overlap check catches wide symbols.** A ferrite bead's or GDT's body is wider than a resistor's, so the
   default "text to the right" lands on it: give those fields explicit positions. (meteor-passive-radar, 2026-12-15)
 

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 62 | 40 KB (~10k tokens) | 2026-12-26 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 64 | 42 KB (~10k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -37,7 +37,7 @@ the evidence and how to check it.
 
 ### [The schematic as a drawing and as a netlist](drawing-and-netlist.md)
 
-**[Flow, sheets and wires](drawing-and-netlist.md#flow-sheets-and-wires)** (12 rules, newest 2026-12-25)
+**[Flow, sheets and wires](drawing-and-netlist.md#flow-sheets-and-wires)** (12 rules, newest 2026-12-29)
 
 - Flow: Signals go left to right and power comes from the top
 - No disappearing labels: A label that vanishes and reappears elsewhere is allowed only for power and ground
@@ -48,7 +48,7 @@ the evidence and how to check it.
 - Redrawing a generated schematic with wires, the circuit unchanged
 - A schematic drawn from a model can still be drawn by hand
 - Finish a chip after wiring it, not before
-- A root sheet as a block diagram, eleven sheets
+- A root sheet as a block diagram follows the signal, and only signals are wires on it
 - Draw a switch matrix's root sheet as its signal flow, from the plan that places the switches
 - KiCad paints a sheet's filled shapes in an order of its own, and all lines after them
 
@@ -74,10 +74,11 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (17 rules, newest 2026-12-25)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (19 rules, newest 2026-12-29)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f
+- Frame each section, and give each colour of box one meaning
 - Limits at every connector
 - Labels in a row stand alike
 - Nothing overlaps anything: No text, reference or value overlaps a symbol, wire, box or other text, and everything stays inside the page border
@@ -92,6 +93,7 @@ the evidence and how to check it.
 - Check the checker's text geometry
 - pdftotext's word box is about 2.6 times the font's size
 - Record a label's text where KiCad draws it, in every direction
+- Do not round a label's place to the grid
 - The overlap check catches wide symbols
 
 **[Checks every schematic gets](drawing-and-netlist.md#checks-every-schematic-gets)** (3 rules, newest 2026-12-26)
