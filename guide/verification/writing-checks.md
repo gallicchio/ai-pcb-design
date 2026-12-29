@@ -243,6 +243,13 @@
   The runner holds a table: board, gate number, question, command. It lists the check scripts in the folder, and a script that is neither in the table nor excused by name is a fault. Side by side they
   take 30 s, so they are run after every change. DroneSAR `tools/gates.py`. (DroneSAR, 2026-12-26)
 
+- **Profile a slow gate before splitting it, and hold the fast one to the old one's text.** One board's check of the plotted copper took 6 minutes,
+  and its planted-fault twin 8. 90 % of it was one line: every hole asked shapely's `STRtree` for the copper it touches, and each answer walked a
+  plane's outline of thousands of corners again. Asked the other way, `STRtree(holes).query(copper)`, each plane is prepared once for
+  all its holes: 35 s each, the same output to the letter, planted faults included. Splitting it over two processes, tried first, had
+  only halved it. Gates that only read the finished board can also run side by side, if the runner hashes the board before and after.
+  (CostasLink-FMC, 2026-12-28; shapely 2)
+
 ## Gate inputs and frames
 
 - **Pad checks.** Check pad positions against KiCad's own pcbnew
