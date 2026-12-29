@@ -226,6 +226,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   are read off the sheet's labels, with the other sheet's name; what one bench test proves is cited with its log, not from memory.
   CostasLink-FMC, the same day: 373 boxes, two readers, some 60 corrected, among them a plan told as a fact ("the FPGA sets"), a supposed size ("a resonance in the
   band"), a stale step (46 uV for 95). One led to the bring-up program: a threshold with 35 mV to spare on a good board.
+  BenchRF, the same day: about 265 boxes, two readers, 44 points. New kinds: an arrow meant as "looks this way" is read as "points at": draw it towards the thing named;
+  a diagram's colours must be the product's own (two instruments stood in each other's LED colours); "every port" that holds for one kind of port only.
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:
