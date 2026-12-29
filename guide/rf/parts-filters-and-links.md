@@ -104,6 +104,8 @@
 
 ## Lumped filter design and layout
 
+- **A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz.** An ADRF5019 stands 35, 27 and 23 dBm; at 9.4 GHz its curve takes 3 dB off, so keeping
+  only +3.3 V alive in standby bought 1 dB, and an always-on -2.5 V from a charge pump 9. Ask what shines on the antenna while the radio sleeps. (a private radar receiver board, 2026-12-29)
 - **Make a multi-throw switch pair's geometry do the decoding.** (DroneChirp-TXR, 2026-11-22)
   - Two SP4Ts face each other across a filter bank, one turned 180 degrees from the other. Each row then meets the
     second switch on the throw whose code is the bitwise inverse of the first's (ADRF5040: RF1<->RF4, RF2<->RF3).

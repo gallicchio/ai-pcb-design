@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 21 | 12 KB (~3k tokens) | 2026-12-26 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 11 | 9 KB (~2k tokens) | 2026-12-26 |
-| [power.md](power.md) | Power, current and heat | 75 | 46 KB (~12k tokens) | 2026-12-29 |
+| [power.md](power.md) | Power, current and heat | 75 | 47 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 

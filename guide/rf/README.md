@@ -46,7 +46,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 18 | 14 KB (~3k tokens) | 2026-12-29 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-29 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 79 | 47 KB (~12k tokens) | 2026-12-29 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 80 | 47 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -190,8 +190,9 @@ the evidence and how to check it.
 - Solve the copper as laid before ordering a radio board, even where every match was computed
 - Rate the next chip against an amplifier's table at your supply, plus saturation
 
-**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (14 rules, newest 2026-12-28)
+**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (15 rules, newest 2026-12-29)
 
+- A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz
 - Make a multi-throw switch pair's geometry do the decoding
 - A filter switched between bands has to be refitted with the switch in it
 - A narrow stop band inside a wide pass band needs a tapped resonator
