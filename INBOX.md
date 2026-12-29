@@ -114,3 +114,16 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
     part why it and not another.
   (ECP5-white-rabbit, `gen/page.py`, 2026-12-29.) Topic: schematic, under "Flow, sheets and
   wires".
+
+- **Hold a box that says where a part stands against the board file, and count a budget from the
+  model in the build.** Seventeen sheets, two readers who had not written them, 49 points, no wrong
+  part or net. Three kinds not yet in the list:
+  - where a part stands: a thermometer "beside the transceivers" was 39 mm from them, a series
+    resistor "beside the FPGA" 32 mm: measure from pad to pad;
+  - what the gateware does, told from the plan: "gives the edge a time" by a 21 ps carry chain
+    where today's bitstream gives 2 ns. Say "today", and what is a later step;
+  - a sum made before the circuit it adds up: the power budget said 16.8 W at most, 18.9 when
+    counted from the model, and four files quoted four figures. It is now a step of the build:
+    each part on a rail must be named by a row, and a file that quotes another total fails it.
+  (ECP5-white-rabbit, `sim/power_budget.py`, 2026-12-29.) Topic: schematic, under the rule that a
+  box states a fact that no netlist check tests.
