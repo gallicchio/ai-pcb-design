@@ -209,7 +209,8 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   JLCPCB's page on gold fingers asks for that area to be opened completely in the mask and says that it "can not have copper": opened, a live host's spring joins its 3.3 V to ground on the way in.
   - **Asking for all of it to be removed would have cut a net:** one contact ("module present", to ground) had no via of its own and hung on that strip. Before any request to take copper away, cut it in the polygons and
     look whether each contact still reaches a via.
-  - The check: on every layer, copper from the edge to 0.2 mm behind the longest tip, contacts themselves excepted, must be nothing; and each contact on a poured net has a via or a track at its inner end.
+  - The check: on every layer, copper from the edge to 0.2 mm behind the longest tip, contacts themselves excepted, must be nothing; and each contact on a poured net has a via or a track at its inner end
+    (RabbitEars `gen/board.py`, `in_front()`, proved with the strip put back).
   - (RabbitEars, 2026-12-26, two days after the order; an outside reviewer had seen the strip before it, in a side remark.) Source: https://jlcpcb.com/help/article/jlcpcb-gold-fingers
 
 ## Fine-pitch fan-out

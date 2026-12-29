@@ -19,7 +19,8 @@ mistake with an input level or a plug direction (GPSDO P7).
 Where there is room, print in this priority:
 1. **The date,** YYYY-MM-DD, or at least YYYY-MM. It is the revision mark people can read; "revB" alone is worse,
    and the day needn't be exact, since he won't send two versions to JLCPCB in one month. Stamp the release
-   build's date. (Jason, DroneChirp, 2026-12-01)
+   build's date. (Jason, DroneChirp, 2026-12-01) **When the board file is corrected after its order, change the mark in the same commit:** RabbitEars' ordered boards short the
+   host's 3.3 V to ground in the cage and the corrected ones do not, and until 2026-12-29 both files said "rev A" and neither board had a word on it. The circuit may keep its letter: sheets "A", board "A.1".
 
 2. **The board's name.**
 3. **"Jason Gallicchio".**

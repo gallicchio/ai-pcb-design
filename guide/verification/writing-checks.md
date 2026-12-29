@@ -205,7 +205,8 @@
   the narrowest strip of mask between two openings was 0.12 mm, which is good, and a check of that alone would have passed. The distance from each opening to the nearest
   copper of another net was 0.025 mm at 296 ball openings of a 0.8 mm pitch grid, to the ground pour, where the fabricator asks 0.09 mm: the footprint opened the mask 0.075 mm round
   each land and the pour had filled in between the balls. KiCad's DRC says nothing about it while the project's `solder_mask_to_copper_clearance` is 0, which is its default. Set it to the
-  fabricator's 0.09 mm: on ECP5-white-rabbit, with the same footprint, DRC then named 47 of 175 places, so it is a first line and not the measurement. Measure on the plotted layers, since that is where the pour is.
+  fabricator's 0.09 mm: on ECP5-white-rabbit, with the same footprint, DRC then named 47 of 175 places, so it is a first line and not the measurement. **KiCad 10 behaved as if it measured from the pad and not from its opening:** on a board whose openings are 0.03 mm larger than the pads, a via 0.081 mm
+  from an opening in the plots was not named at 0.09 or 0.10, only at 0.115 (RabbitEars, 2026-12-29). Measure on the plotted layers, since that is where the pour is, and let the release refuse on it.
   An opening equal to the land leaves 0.10 mm and changes no copper. The margin alone does not tell: a 256-ball part with the same margin, 0.32 mm lands and no pour
   on that face measured 0.115 mm, and the fabricator's X-ray pictures of its first revision show no bridge (ECP5-2ADC-2DAC); the same
   footprint with tracks laid closer to its lands measured 0.062 mm, 137 places under the limit, in a release that had passed DRC (DroneSAR-D, 2026-12-26).
