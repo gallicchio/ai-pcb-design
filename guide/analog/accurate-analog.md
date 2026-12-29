@@ -75,6 +75,10 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   gave 93 degrees and changed the band by under 0.1 dB. Read the data sheet for "decompensated" and a minimum gain, take gain and phase off
   its curves, and make the sum a build step that reads the values from the circuit. Every level, supply and pin check had passed. (DroneSAR-C,
   2026-12-23, found by an independent review; computed, not measured)
+  - **Choose its value by the step and by the gain margin together; the phase margin alone hides the trouble.** On the same amplifier at a gain of 1.8, with 402 ohm
+    and 2.3 pF at each summing node: nothing across the 402 ohm gave 29 % of overshoot, 48 degrees and 6.3 dB. 1 pF gave the best step (9 %) and the best phase margin
+    (71 degrees) with 2.6 dB of gain margin left. 0.5 pF was fitted: 17 %, 63 degrees, 5.0 dB, about the gain margin of the maker's own gain-of-2 circuit (5.3).
+    `sim/baseband.py` stops under 4.5 dB. (CostasLink-FMC, 2026-12-29; computed)
 - **Look for instability at more than one DC level.** A class-B output's loop gain is lowest inside its dead band. In
   the model the uncompensated amplifier is quiet with the output at 0 V and oscillates at 10 V p-p with it at 3 V. A
   stability test at rest, or a handbook exercise that says "watch it ring" without saying where the output sits, sees

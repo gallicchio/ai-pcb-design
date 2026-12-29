@@ -88,9 +88,10 @@ What the fab can make, the BOM and its cost, the order form, the release folder 
   slot at up to 1.70 mm of board. Take the paste layer off those pads in the footprint; copper and mask stay. Found in a review of
   the order's files, not at the fab. (BenchRF, 2026-12-24)
   - The same for a part that is not fitted. An unfitted 0 ohm that selects a regulator's 1.6 V step had paste on both lands: bridged,
-    the amplifier's 5.0 V rail is 6.6 V. Two reviewers of the order's files found the paste; neither could know what the resistor did.
-    The generator takes the paste off every part that is marked not fitted or left out of the position file, and a check fails on any
-    that has it (`tools/mask_check.py`, proved by putting the paste back). (DroneSAR-C, 2026-12-24)
+    the amplifier's 5.0 V rail is 6.6 V. Two reviewers found the paste; neither could know what the resistor did.
+    The generator takes the paste off every part marked not fitted or left out of the position file, puts it back when
+    one becomes fitted (CostasLink-FMC's did not, 2026-12-28), and a check fails on any
+    that has it (`tools/mask_check.py`, proved with paste put back). (DroneSAR-C, 2026-12-24)
 - **Where paste is printed onto holes in a pad, the order's remark names those holes by diameter and count.** A QFN-24's centre pad
   had nine 0.25 mm holes under its nine paste windows. They are pads of the footprint, so the drill file listed all 252 as component
   holes (`ComponentDrill`), apart from the 3,231 vias, and the remark asked to fill "the vias". Left open, each drinks part of its

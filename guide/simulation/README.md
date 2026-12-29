@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 98 | 41 KB (~10k tokens) | 2026-12-28 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 100 | 42 KB (~10k tokens) | 2026-12-28 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 71 | 36 KB (~9k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
@@ -32,9 +32,11 @@ the evidence and how to check it.
 
 ### [Circuit and system simulation](circuit-and-system.md)
 
-**[Simulate the circuit the copper makes](circuit-and-system.md#simulate-the-circuit-the-copper-makes)** (31 rules, newest 2026-12-24)
+**[Simulate the circuit the copper makes](circuit-and-system.md#simulate-the-circuit-the-copper-makes)** (33 rules, newest 2026-12-28)
 
 - Before a maker's SPICE model is asked about stability, compare its open loop with the data sheet's curves where the question is
+- Ask an amplifier's model for its data sheet's own closed-loop figures before using its bandwidth, its noise or its step
+- Take the capacitance of a slow-looking net from its laid length, about 0.1 pF a millimetre, and never by hand
 - Take each part out of an extracted model in turn: a part whose removal changes nothing is not in it
 - Model an LM358-class output 2 V from each rail
 - 0.29 mm CPWG; - the 0.25 mm gap held along every millimetre

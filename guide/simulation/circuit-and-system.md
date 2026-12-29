@@ -8,6 +8,14 @@ ngspice, power and thermal models, Monte Carlo, and what makes a simulation beli
   one extra pole at 2.1 GHz: 0.6 dB and -110 degrees at 765 MHz. The same maker's data sheet draws 7 dB and -180 degrees there, a plateau that makes the part oscillate at low
   noise gain. By the model a circuit that oscillates by the curves has 84 degrees of margin. Read the library as text first: the poles are plain R and C. Where they
   disagree, work from the curves and look for the line on the bench. (DroneSAR-C, `sim/if_stability.py`, 2026-12-24)
+- **Ask an amplifier's model for its data sheet's own closed-loop figures before using its bandwidth, its noise or its step.** For three months every simulation of a radio's
+  baseband took a THS4541 for one pole at gain-bandwidth over noise gain, 320 MHz. The sheet has 500 MHz and 10 % of overshoot at that gain; a pole cannot overshoot, so no
+  simulation could show that a step came back 0.6 of a grid square too far, past a threshold at 0.5. An integrator with a delay, fitted to the crossover and phase margin
+  the sheet tabulates for three gains, gave the bandwidths within 16 % and the overshoot within 1 %. (CostasLink-FMC, `sim/baseband.py`, 2026-12-28; computed)
+- **Take the capacitance of a slow-looking net from its laid length, about 0.1 pF a millimetre, and never by hand.** CostasLink rev A's received edge was measured at 11.5 to 15.8 ns
+  where its model said 6.6, and stayed unexplained for two months. The model had 3 pF at a node behind 240 ohm; the board has 133 mm of track there, 15 pF, and 37 to
+  151 mm more in front of it. With the copper in, the model gives 14.4 ns. The rule above is for paths where a millimetre matters; this one is for every net driven from
+  100 ohm or more that has to be quick. (CostasLink-FMC, `sim/concept/edge.py`, 2026-12-28; the measurement rev A's, the cause computed, not yet confirmed on the bench)
 - **Take each part out of an extracted model in turn: a part whose removal changes nothing is not in it.** A 3 dB pad on a routed board cost 1.4 dB in the model. Its two
   shunt resistors stood on the middle of a track, and the extraction joins copper at a track's ends only; nothing said that two nodes hung free. With the track ending at each
   pad the model gave 3.0 dB. A minute's loop over all parts shows it. (CostasLink-FMC, 2026-12-24)

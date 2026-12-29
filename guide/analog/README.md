@@ -24,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [accurate-analog.md](accurate-analog.md) | Accurate analog | 25 | 13 KB (~3k tokens) | 2026-12-26 |
+| [accurate-analog.md](accurate-analog.md) | Accurate analog | 25 | 13 KB (~3k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -45,7 +45,7 @@ the evidence and how to check it.
 - Set a converter driver's gain by the source's rails, not by its full-scale signal
 - Where a finger rests on a sensor, keep the amplifier a finger's width away
 
-**[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (6 rules, newest 2026-12-23)
+**[Op-amps and stability](accurate-analog.md#op-amps-and-stability)** (6 rules, newest 2026-12-29)
 
 - Every op amp's supply range and input common-mode range against the rail it is on
 - A class-B output stage needs diodes in its current limiter

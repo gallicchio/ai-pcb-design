@@ -88,7 +88,7 @@ the evidence and how to check it.
 - A hole under another part's body: tent its ring on that side
 - JLCPCB's slot rules: no unplated slot under 1.0 mm wide, and a plated slot should be at least twice as long as it is wide
 
-**[Paste layer](fab-package-and-order.md#paste-layer)** (6 rules, newest 2026-12-24)
+**[Paste layer](fab-package-and-order.md#paste-layer)** (6 rules, newest 2026-12-28)
 
 - Paste: check the paste layer
 - A library footprint can be right in copper and wrong in paste
