@@ -129,7 +129,7 @@ the evidence and how to check it.
 - When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean
 - Exempt by size or by role, never by reference letter
-- Read the list of exceptions as a list of suspects
+- Read the list of exceptions as a list of suspects, and fail on an entry that nothing needs
 - Prove every release gate can fail, and tie the proof to the checker's own md5
 - Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
 - A check must not take its frame from where the generator took its own
