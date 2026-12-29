@@ -361,3 +361,7 @@
   **The formulas too, not only the constants:** the program and the pretend board had the same line for an input's threshold, and both left out the hysteresis resistor, which loads the divider: 0.6 of the
   DAC's voltage where the circuit gives 0.495. The bring-up would have called six good inputs bad, and every test passed. The pretend board now solves the resistor network node by node from the
   netlist's values, and the program keeps its formula. Any sum that stands in both is not tested. (ECP5-white-rabbit, 2026-12-26, found in review)
+  **And the time constants.** A program moved a comparator's threshold and read the comparator 0.2 ms later; the pin's filter, 1 kohm and 1 uF, takes 1 ms, so a good board would have stopped at its
+  first comparator. Forty-two tests passed: the pretend board had no filter there, and to save time it gave its slow parts fifty times the time that had gone by, waits of 0.2 ms included. Take every
+  RC on a pin that a program sets from the netlist, and let a wait shorter than the slowest of them pass at its true length. Then give each part the error its data sheet allows (offsets, a common
+  level) before writing the calibration that is to remove it: on a perfect pretend board a calibration cannot fail. (CostasLink-FMC, 2026-12-28)
