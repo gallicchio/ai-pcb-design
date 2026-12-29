@@ -234,8 +234,15 @@
   **So let each level in the simulated board name the computation it comes from, and never the program under test.** A guard against overload read a log detector and took it for the line. The detector hangs on that line
   by 1 kohm into 51 ohm, 26 dB down, and the simulated board had the same mistake, so the guard's test passed; on a real board it would have let 20 dB too much through. Two more errors of 10 dB, one each way, hid each other at
   the converter. With the levels taken from the copper as laid, a good board failed another step at once. (CostasLink-FMC, 2026-12-29; computed and simulated)
+  The transmitter's level had been missed in that round, 10 dB too weak; put right hours later, it made a good board fail the self-test: go through all of the levels, not the one that caught you.
+  **The same for a logic pattern: take "what the lines say at rest" from the netlist.** Four of eight comparators watched the negative leg of a pair. A module that waits for the lines to leave their rest pattern had that pattern wrong,
+  and simulation, routed simulation and a run on a real FPGA all passed, each fed with the module's own belief. On the card it would never have answered. (the same day)
   Three more came out of a module's plan by asking the netlist about each line: the antenna jack's pin was "open or a short" where a coil to ground makes it always a short; four I2C chips were to answer on the bench,
   and their pull-ups are the host's; a probe was sent to a coil of another stage. (RabbitEars, 2026-12-26)
+
+- **A path that is too fast for the bench can time itself.** Lead its output back to its input, invert once on the way, and count: half the period is once round. Leave out one
+  part at a time (one comparator, one output pair) and the late one shows. Put the counter and the inverting table into the first bitstream; it costs a cable. A threshold off the middle moves the two
+  edges opposite ways, and their mean stays. (CostasLink-FMC, 2026-12-29: 12 ns, the method's own error 2 to 3 ps; simulated only)
 
 ## The table of tests
 

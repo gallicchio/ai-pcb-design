@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 41 | 23 KB (~6k tokens) | 2026-12-26 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 42 | 38 KB (~9k tokens) | 2026-12-29 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 43 | 39 KB (~10k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -114,7 +114,7 @@ the evidence and how to check it.
 - Tap the node nothing else reaches
 - A power limit that belongs to one board is a register with a key, and safe after every reset
 
-**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (11 rules, newest 2026-12-29)
+**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (12 rules, newest 2026-12-29)
 
 - Before the step that joins two boards of one kind, ask what must differ between them
 - A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one
@@ -127,6 +127,7 @@ the evidence and how to check it.
 - Two boards that both stamp and send can measure each other: cross two equal cables and take half the difference
 - A test between two boards must first prove that the cables cross
 - Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist
+- A path that is too fast for the bench can time itself
 
 **[The table of tests](design-for-bringup.md#the-table-of-tests)** (7 rules, newest 2026-12-25)
 

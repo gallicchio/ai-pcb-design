@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 26 | 47 KB (~12k tokens) | 2026-12-28 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 27 | 48 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -50,12 +50,13 @@ the evidence and how to check it.
 - Outside reviews: When the board is ready, write a brief for other LLMs and keep everything about the reviews under one `design_reviews/` directory
 - A reviewer can misname itself
 
-**[Acting on review findings](design-reviews.md#acting-on-review-findings)** (6 rules, newest 2026-12-26)
+**[Acting on review findings](design-reviews.md#acting-on-review-findings)** (7 rules, newest 2026-12-29)
 
 - A review package says what it leaves out
 - A reason why a limit may be passed is itself a sum: do it
 - A threshold row is checked at its worst corner, not at its typical value
 - A finding may hold two faults: answer each sentence
+- After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote...
 - A review finding about an RF part's placement is a change, not a bench item
 - Redo a reviewer's sum before using its number: the doubt can be right where the number is wrong
 
