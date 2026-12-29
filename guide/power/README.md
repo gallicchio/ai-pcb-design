@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
-| [converters.md](converters.md) | Converters, regulators and current sensing | 21 | 12 KB (~3k tokens) | 2026-12-26 |
+| [converters.md](converters.md) | Converters, regulators and current sensing | 22 | 13 KB (~3k tokens) | 2026-12-29 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 11 | 9 KB (~2k tokens) | 2026-12-26 |
 | [power.md](power.md) | Power, current and heat | 75 | 47 KB (~12k tokens) | 2026-12-29 |
 
@@ -76,7 +76,7 @@ the evidence and how to check it.
 
 ### [Converters, regulators and current sensing](converters.md)
 
-**[Converters, bridges and current sensing](converters.md#converters-bridges-and-current-sensing)** (15 rules, newest 2026-12-26)
+**[Converters, bridges and current sensing](converters.md#converters-bridges-and-current-sensing)** (16 rules, newest 2026-12-29)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
@@ -91,6 +91,7 @@ the evidence and how to check it.
 - If a bridge's supply never gives up on a short, make the short impossible in hardware: one drive pin, squared before it is split
 - Take the voltage of a resonant tank from ground, not across its capacitor
 - Leave the bootstrap capacitor out of the switching node's pour
+- "Within 5 mm of the pin" is a rule about copper, so measure it along the copper
 - An INA3221 stands 26 V on its inputs, so a raw supply jack reaches it through a divider
 - Gate every regulator fed from 5 V with the FPGA's own 3.3 V
 

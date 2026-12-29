@@ -449,6 +449,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 - **Four reviewers in parallel spent a month's Copilot credits and the additional budget in 67 minutes** (16,966
   credits, about $170). Two were stopped mid-run. One month of that plan's included credits holds one Astra run (about $46). Check the remaining credits first, run two at a time, and tell each reviewer to write every finding
   into its report the moment it is verified: Astra did and kept its findings; Carbon kept only a skeleton. (CostasLink-FMC, 2026-12-16)
+- **At its highest effort a reviewer spends the budget on the first question.** Kimi K3 used $14.50 on one letter of a brief of twelve and parts of two others, and its findings table was still
+  empty. Put first what nobody has looked at, and keep a dollar back: resumed with "no more checks, write up what you have", it gave seven true findings for $0.40. (ECP5-white-rabbit, 2026-12-29)
 - **The author's review: run every gate and read its numbers.** "Every gate met" in a handoff is a claim about
   tools that can themselves be wrong (NaN, a stale constant, a skipped pin). Each outside reviewer who found a real
   fault found it by running a script and reading its output. (CostasLink-FMC, 2026-12-16)

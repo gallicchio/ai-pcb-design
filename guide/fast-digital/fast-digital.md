@@ -223,7 +223,10 @@ Compact models (series L, then shunt C on the far side):
 - **Clocks:** inner layers between planes, away from board edges and connectors,
   series-terminated at the source, one load per output (or a fan-out buffer), nothing
   routed under a crystal or oscillator, a ground guard round the crystal. Clock jitter
-  caps an ADC's SNR at −20·log10(2π·f_in·t_jitter).
+  caps an ADC's SNR at −20·log10(2π·f_in·t_jitter). **Make "nothing under an oscillator" a check of the finished
+  board:** the router had taken an I2C clock, written all the time, under the very oscillator it tunes and 0.15 mm beside
+  a transceiver's reference clock; three reviews passed it. Take the area between the middles of the part's lands, allow
+  ground and its own nets. (ECP5-white-rabbit, `cans` in `tools/check_board.py`, 2026-12-29, Kimi K3's review)
 - **Simultaneous switching:** spread a wide bus over banks with enough ground pins, and
   terminate it.
 - **EMC:** every cable is an antenna.

@@ -21,7 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 27 | 48 KB (~12k tokens) | 2026-12-29 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 28 | 48 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -60,10 +60,11 @@ the evidence and how to check it.
 - A review finding about an RF part's placement is a change, not a bench item
 - Redo a reviewer's sum before using its number: the doubt can be right where the number is wrong
 
-**[Design review through Copilot CLI](design-reviews.md#design-review-through-copilot-cli)** (6 rules, newest 2026-12-24)
+**[Design review through Copilot CLI](design-reviews.md#design-review-through-copilot-cli)** (7 rules, newest 2026-12-29)
 
 - Which outside reviewers to run
 - Four reviewers in parallel spent a month's Copilot credits and the additional budget in 67 minutes
+- At its highest effort a reviewer spends the budget on the first question
 - The author's review: run every gate and read its numbers
 - Check the leftover findings, not only the severe ones
 - Give an outside reviewer a made copy, outside the repository, not a clone

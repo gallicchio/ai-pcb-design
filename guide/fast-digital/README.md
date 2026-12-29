@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 56 | 27 KB (~7k tokens) | 2026-12-29 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 56 | 28 KB (~7k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -85,7 +85,7 @@ the evidence and how to check it.
 - Check that each pair's two DC blocks sit side by side
 - Match differential pairs in delay, not length, and keep both legs on one layer class
 
-**[Clocks, switching noise and EMC](fast-digital.md#clocks-switching-noise-and-emc)** (3 rules)
+**[Clocks, switching noise and EMC](fast-digital.md#clocks-switching-noise-and-emc)** (3 rules, newest 2026-12-29)
 
 - Clocks: inner layers between planes, away from board edges and connectors, series-terminated at the source, one load per output (or a fan-
 - Simultaneous switching: spread a wide bus over banks with enough ground pins, and terminate it

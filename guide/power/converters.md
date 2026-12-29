@@ -74,6 +74,9 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
 - **Leave the bootstrap capacitor out of the switching node's pour.** The convex hull of "every pad of SW" reached over to the capacitor and cut the converter's input pin from its own
   input capacitor. Pour SW between the chip and the coil, give the capacitor a line of its own where the maker's layout has it (LM61460: between pins 12 and 13), and check that each input capacitor
   meets the input pin on the front without a via. The same check found a SOT-23-5 converter turned with its switch pin away from the coil. (ECP5-white-rabbit, 2026-12-24)
+- **"Within 5 mm of the pin" is a rule about copper, so measure it along the copper.** A 4.7 uF put 1.6 mm from an RTL8211F's converter pin, to close a finding, reached it only through two
+  vias and the inner layer; its sheet (9.1.1) forbids vias there and says that a breach damages the chip. The 100 nF beside it had the pin's own copper: exchanging the two values cured it, with no
+  part moved. (ECP5-white-rabbit, 2026-12-29, Kimi K3's review)
 - **An INA3221 stands 26 V on its inputs, so a raw supply jack reaches it through a divider**, or it watches a rail
   behind the converter instead. (ECP5-white-rabbit, 2026-12-24)
 - **Gate every regulator fed from 5 V with the FPGA's own 3.3 V.** One that starts first drives an unpowered FPGA's
