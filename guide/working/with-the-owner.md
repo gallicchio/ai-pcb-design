@@ -155,6 +155,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   line at the very bottom. (Jason, DroneChirp, 2026-11-26)
 - **Upkeep:** keep a script (`tools/readme_figures.py`) that regenerates the renders from the current board, and
   refresh them at every release. Keep every number sourced, and say plainly what is still open. (Jason, DroneChirp, 2026-11-26)
+  **Let a check ask whether the pictures are of the present board:** the render script writes the board file's hash (without its `uuid`s) beside the pictures, and the
+  README's number check compares. Without it a README showed yesterday's board for a day: a limit on the silkscreen that had just been found wrong and corrected, and
+  the old revision's name on the back. (CostasLink-FMC, 2026-12-29)
 - **A picture that shows what the thing does needs a scene, not only KiCad's render of the bare board.** Blender, run by a script from the
   design files, with the printed parts, the light and the motion from the simulation (EGGdy Currents, 2026-12-24, `tools/render_scene.py`). What cost time:
   - KiCad's `pcb render` shows the copper pink through a white mask, whatever the stack-up's colours. Paint the board yourself from its copper,
@@ -185,6 +188,10 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     slides found some 50 points. They included an animation that contradicted the slide under it, a limit with its bandwidth counted
     twice, and "nothing steady oscillates that fast" in a talk for radio astronomers. Check each point at its source before changing
     anything: a few were not faults. (CostasLink-FMC, 2026-12-28)
+  - **And give the README, alone, to a reader from the audience's own field who must say back how the thing works, marking each guess.** The guesses are the page's holes.
+    A quantum physicist's reading found the first one in the first minute: the page said "whoever answers fast enough must be there", which two accomplices with
+    ordinary messages disprove, and never said that this is what the photon is for. It had passed every reader of the tutorials, because they had read the
+    tutorials. (CostasLink-FMC, 2026-12-29)
 - **A field solve of the board's own copper makes the best film of what a signal is, once it is drawn as a voltage.** For people who had never met a wave on a
   circuit board: 24 mm of a 5.8 GHz receiver from above, the wave running through filter, amplifier and balun into the mixer, one part after another, with one sentence
   each. The solver's field jumps wherever the ground under a pad is opened, and a newcomer reads that as a fault of the board. Multiply it by the distance to the
