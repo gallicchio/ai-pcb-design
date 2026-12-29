@@ -13,6 +13,9 @@
   - **Look at the inner planes too, and give the hole a clearance of its own, 0.5 mm.** KiCad's rule left a 12 V, 20 A plane 0.2 mm from an unplated M3 hole's wall: JLCPCB's least, with a steel
     screw going in. `pad.SetLocalClearance` on the hole's pad does it on every layer. (BenchPower, 2026-12-26, measured on the board file; BenchRF the same day: 3.3 V at 0.2 mm at all
     seven holes, ground on the layers above and below it, passed by eight reviews. The plotted-file check now asks 0.5 mm of every unplated hole over 3 mm)
+  - **A plated part hole wants 0.3 mm to the inner planes, and a pin without inner rings gets a via's 0.2.** JLCPCB's page (2026-12-29): "Inner layer PTH pad hole to copper clearance 0.3 mm",
+    "Inner layer via hole" 0.2. With the unused rings removed, KiCad keeps the plane at the board's least hole clearance and reports nothing: SMA pins stood at 0.20 on six layers of two boards. A rule
+    `hole_clearance (min 0.35mm)` on `A.Pad_Type == 'Through-hole' && A.Hole_Size_X >= 0.6mm && B.Type == 'Zone'`, layer inner, does it. (DroneChirp-ECP5 and -TXR, measured on the board files, KiCad 10.0.7)
 - **A row of sockets in the middle of a long edge needs a foot under it.** A 1.55 mm board held at corner screws 191 mm apart bends 2 to 4 mm there under 10 N on a plug, 700 to 1100
   microstrain; ceramic capacitors are at risk from about 1000. An estimate, a simple beam with 50 to 80 mm of the board helping: strain = 6 F L / (4 w t^2 E). Every other check looked at the holes and none at the span
   between them. Without a case: rubber feet as high as the columns, named in the bring-up's list. (BenchPower, 2026-12-26)

@@ -40,7 +40,7 @@ the evidence and how to check it.
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
-**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (15 rules, newest 2026-12-26)
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (15 rules, newest 2026-12-29)
 
 - Check footprints at 1:1
 - A square pin needs a hole for its diagonal
