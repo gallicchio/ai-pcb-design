@@ -283,6 +283,9 @@ Getting every part the right way round on JLCPCB's line, and proving it before p
   - On the bottom side it was untested until ECP5 build 34 (below). ECP5-2ADC-2DAC stores
     its bottom SOT-23-5s mirrored left-right, while the Icepi parts behind `BOTTOM_FLIP`
     are mirrored top-bottom. Look hardest at those in the preview.
+  - **A part that sits only on the back, a quarter turn from KiCad's drawing: predict 180 less the fitted turn, not the turn plus 180.** The two agree at 0 and 180, so ECP5-2ADC-2DAC's rule passed on every part until the
+    first "-BL" SOT-23-6 on a back: half a turn round, ground and supply of a protection array swapped. A second script that lays JLCPCB's drawing on the finished placement file pad by pad found it, sharing none of the
+    rule. When a rule is a formula, test it at all four turns. (a private radar receiver board, 2026-12-29; its cure agrees with this file's table, not yet with a preview)
   - **A generated board may store its bottom side the other way round** (ECP5,
     2026-10-06). KiCad's own flip mirrors a footprint's pads top-to-bottom; ECP5's writer
     mirrors them left-to-right, which is a top-bottom mirror turned half way round, so the
