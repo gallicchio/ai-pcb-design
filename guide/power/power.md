@@ -354,6 +354,9 @@ standards and app notes, with the arithmetic checked.
     survive, or an eFuse, which also limits inrush;
   - a TVS. A 12 V, 5 A brick can make a dropped paper clip across two pads hot enough
     to burn a finger.
+  - **That P-MOSFET protects nothing while a second source holds the rail behind it up.** USB fed a 6 V rail through its own switch; the current came back through the buck's coil and the body diode of its high-side transistor,
+    the input rail stood at 4 V, and a gate tied to ground turned the P-MOSFET on: 4 V on the open input connector, and a reversed supply would have been let in, limited only by the transistor's threshold, under the fuse's rating.
+    Give the gate a zener of 4 to 5 V in series and a resistor to the source, so that it is off below the lowest real input. Earlier reviews had read the circuit; writing "blocks when it is reversed" beside it and asking "always?" found it. (a private radar receiver board, 2026-12-29)
   - **Ask the reverse-polarity transistor for its pulse rating: a battery pushed on to the plug fills the input capacitors through its body diode before the gate has any say.** 100 uF behind a 6S pack drew 70 to 145 A for some
     20 us in likely cases, 288 A in the worst corner, through a part rated for 60 A in pulses; two reviews had looked at its steady current only. Simulate pack, lead (0.15 to 1 uH, 10 to 30 mohm), fuse and capacitor (its
     series resistance decides), and hold against it the diode's pulse limit, the fuse's I2t and the voltage behind. A 200 A part in the same package cost $0.65 more. (DroneSAR-D, `sim/plug_in.py`, 2026-12-26; simulated)
