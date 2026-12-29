@@ -102,9 +102,15 @@ rules in [MAINTAINING.md](MAINTAINING.md), and never start a new board with entr
 - **Lay a generated sheet out from measures, not from coordinates.** Seventeen sheets with typed
   places for headings and notes had to be moved by hand whenever a circuit grew. Now each section
   is a function of its corner. The first pass draws every circuit far from the others only to
-  measure it; then the page's program chooses the smallest paper of the A series on which all the
-  frames fit, and the largest letters for the boxes; the second pass draws. A sheet is then a
-  list: rows and columns of sections, each with its heading, its circuit and its boxes. Numbers
-  in the boxes come from the design's own table, so a changed resistor changes the sentence.
+  measure it; then the page's program tries every width and takes the page of least area
+  between 1.3 and 1.75 times as wide as high; the second pass draws. A sheet is then a list: rows
+  and columns of sections, each with its heading, its circuit and its boxes. Numbers in the boxes
+  come from the design's own table, so a changed resistor changes the sentence.
+  - The first version took the smallest A size that fitted. Pages came out half empty with small
+    circuits, and the owner sent the same request again. Cut to its content (KiCad's paper
+    "User") an A2 page became 425 x 352 mm, and at full view everything on it is larger.
+  - Put the finished pages beside the example the owner named, at one scale, before saying "done".
+    That showed what no check asks for: limits in large letters at each jack, and for each main
+    part why it and not another.
   (ECP5-white-rabbit, `gen/page.py`, 2026-12-29.) Topic: schematic, under "Flow, sheets and
   wires".
