@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 56 | 27 KB (~7k tokens) | 2026-12-25 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 56 | 27 KB (~7k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -101,7 +101,7 @@ the evidence and how to check it.
 - On an ECP5 the clamps to the bank's supply are always there on the left and right banks, and off by default on the top and bottom ones and bank 8
 - A line simulation that marks lines without failing the build is read once
 
-**[Straps and safe idle states](fast-digital.md#straps-and-safe-idle-states)** (6 rules, newest 2026-12-24)
+**[Straps and safe idle states](fast-digital.md#straps-and-safe-idle-states)** (6 rules, newest 2026-12-29)
 
 - Straps against an FPGA that is still configuring
 - A control whose idle must be safe rests where an absent host leaves it

@@ -198,6 +198,8 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
 
 ## Labels beside what they name
 
+- **A label that finds no room for its arrow, with another connector as near, stops the build.** "IN4 -2..+5V" stood nearer to a 5 V output's jack than to IN4, and the placer had dropped the arrow in silence. A shorter
+  label under its own jack was the cure. (CostasLink-FMC `gen/jack_labels.py`, 2026-12-29)
 - **Test a label's place against the board's outline, not against its bounding box.** CostasLink-FMC rev C is a T: three designators were printed in the air beside its tongue, because the
   placer asked only whether they lay inside the box round the whole board. Deflate the outline polygon by 0.3 mm and ask it for the text's corners and the middles of its sides. A gate then reads
   every visible text of the finished board the same way (`gen/pin_marks.py` on_board, `tools/marks_check.py`). (2026-12-26, found in a review; KiCad's DRC said nothing)

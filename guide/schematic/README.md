@@ -6,8 +6,8 @@ Read before drawing or generating a schematic, and before calling one done.
 
 The rules of this topic that have cost a board, an order or a week when missed.
 
-- [Pins: Check every pin of every generated symbol against the datasheet's pin figure](drawing-and-netlist.md#pin-checks-and-netlist-walks)
-- [Every host line needs a level of its own when the host is not there](drawing-and-netlist.md#resting-levels-of-control-lines)
+- [Pins: Check every pin of every generated symbol against the datasheet's pin figure](checks-and-resting-levels.md#pin-checks-and-netlist-walks)
+- [Every host line needs a level of its own when the host is not there](checks-and-resting-levels.md#resting-levels-of-control-lines)
 
 ## Rules filed elsewhere
 
@@ -28,12 +28,38 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 67 | 48 KB (~12k tokens) | 2026-12-29 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 14 | 12 KB (~3k tokens) | 2026-12-26 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 54 | 36 KB (~9k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
+
+### [Checks on the schematic: pins, netlist walks, resting levels](checks-and-resting-levels.md)
+
+**[Checks every schematic gets](checks-and-resting-levels.md#checks-every-schematic-gets)** (3 rules, newest 2026-12-26)
+
+- The checks every schematic gets
+- ERC passes a sheet from which parts are missing
+- Check that every footprint named exists, at the time the sheet is drawn
+
+**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (7 rules, newest 2026-12-25)
+
+- Pins: Check every pin of every generated symbol against the datasheet's pin figure
+- Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock
+- A filter drawn by hand is checked by its nets, not its picture
+- Read every page of a BGA's ball map
+- Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6
+- Tie a strap to the supply its limit is written against
+- A mode pin can demand wiring as well as a level: check the two together
+
+**[Resting levels of control lines](checks-and-resting-levels.md#resting-levels-of-control-lines)** (4 rules, newest 2026-12-26)
+
+- Every host line needs a level of its own when the host is not there
+- Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees
+- A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone
+- A USB bridge's spare JTAG-side pins are modem outputs until a program changes the mode: wire a reset only to one that is an input in both
 
 ### [The schematic as a drawing and as a netlist](drawing-and-netlist.md)
 
@@ -74,7 +100,7 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (22 rules, newest 2026-12-29)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (23 rules, newest 2026-12-29)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f
@@ -93,32 +119,10 @@ the evidence and how to check it.
 - A net that leaves its tile needs a board-wide name
 - Check the checker's text geometry
 - pdftotext's word box is about 2.6 times the font's size
+- Hold every comment against the netlist, the board and the README before the order
 - A mirrored symbol has its left pins on the right
 - Keep the symbols' IDs in a file (reference to UUID) before redrawing a sheet
 - Record a label's text where KiCad draws it, in every direction
 - Do not round a label's place to the grid
 - The overlap check catches wide symbols
-
-**[Checks every schematic gets](drawing-and-netlist.md#checks-every-schematic-gets)** (3 rules, newest 2026-12-26)
-
-- The checks every schematic gets
-- ERC passes a sheet from which parts are missing
-- Check that every footprint named exists, at the time the sheet is drawn
-
-**[Pin checks and netlist walks](drawing-and-netlist.md#pin-checks-and-netlist-walks)** (7 rules, newest 2026-12-25)
-
-- Pins: Check every pin of every generated symbol against the datasheet's pin figure
-- Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock
-- A filter drawn by hand is checked by its nets, not its picture
-- Read every page of a BGA's ball map
-- Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6
-- Tie a strap to the supply its limit is written against
-- A mode pin can demand wiring as well as a level: check the two together
-
-**[Resting levels of control lines](drawing-and-netlist.md#resting-levels-of-control-lines)** (4 rules, newest 2026-12-26)
-
-- Every host line needs a level of its own when the host is not there
-- Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees
-- A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone
-- A USB bridge's spare JTAG-side pins are modem outputs until a program changes the mode: wire a reset only to one that is an input in both
 <!-- index:end -->

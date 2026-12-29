@@ -1,0 +1,136 @@
+# Checks on the schematic: pins, netlist walks, resting levels
+
+## Checks every schematic gets
+
+- **The checks every schematic gets** (Rosenberg). Run them from the netlist in the build
+  (`guide/verification/gates.md`, gates 13-14), and read their lists:
+  - **One-pin nets** fail, except a deliberate test pad: a label typed once is an
+    unconnected pin.
+  - **One name per rail.** "VCC" on one sheet and "+5V" on another, or "GND", "DGND" and
+    "AGND", are three nets that look like one. Print every power net with its pin count
+    and the sheets it appears on.
+  - **One ground net, poured as one plane,** even when a datasheet draws AGND and DGND
+    apart: a split makes return currents detour round it. The exception is real
+    galvanic isolation (the Lorenz board's isolated DC/DC).
+  - **Copied blocks** bring their net names with them; a repeated name silently merges
+    two nets.
+  - **Inductive loads** (relays, solenoids, motors, PCB coils, electromagnets) each have
+    a path for their current when the switch opens: a freewheel diode, a bridge's body
+    diodes, or a clamp rated for the peak current (`guide/power/`).
+  - **A comparator or logic input on a connector** gets a series resistor sized to the
+    input clamp's current limit at the worst signal a student can plug in (TLV3501:
+    10 mA; 1 kΩ for a 10 V generator). An AC-coupling capacitor is a short at the
+    signal's frequency, not a limiter (ECP5 CLK IN, build 31).
+  - **Polarized parts** the right way round, and every capacitor rated above the
+    worst-case voltage across it, with margin.
+  - **Coupled windings:** transformer and coupled-inductor dots, and common-mode chokes
+    wired common-mode.
+  - **A single coil can have a direction too.** The RP2350's core regulator misbehaves with its coil the wrong way
+    round (hardware design guide, "inductor"): the dot goes to the 1.1 V end. A two-pin part with a dot is a polarized
+    part: make its direction a check on the netlist. All three on one board were turned, after the pad numbers had been
+    copied and the drawing had not. When the turn is put right, look at the copper again: the pour that led to the old
+    pad now ends on the other one. (BenchPower, layout review, 2026-12-23)
+  - **No floating inputs:** unused logic inputs, op-amp sections (wired as grounded
+    followers) and ADC channels go to a defined level.
+  - **Values.** "10" typed for "10k" is a classic. Assert each design equation against
+    the values the netlist really carries (gain, cut-off, divider ratio, LED current,
+    time constant), as the Lorenz board's 147 assertions re-derive its equations.
+  - **Each equation's inputs: the guaranteed figure, at the operating point, through what
+    the next stage really sees** (CostasLink's design review, Prompt 18; four reviewers found
+    one each):
+    - the datasheet row for the operating frequency (the ADL5611's 6 GHz P1dB, 16.0 dBm, sat
+      in a 5.8 GHz budget whose row says 12.8);
+    - the minimum or maximum, not the typical (the THS4541's input range is VS+ − 1.3 V
+      guaranteed, VS+ − 1.2 V typical; the HMC536's isolation and P0.1dB were printed on the
+      silkscreen at their typicals);
+    - a supply's drop at every series part's maximum resistance from the lowest supply the
+      board is promised (a PTC's R1max, a FET's RDS(on) max, the bead), and a pin's bias
+      current through the divider that biases it (the ADL5375's 2 × 41 µA lifted a 0.5 V
+      divider to 0.61 V);
+    - a detector's gain as its load sees it: a switch that passes one leg of a pair against
+      mid-supply passes half the differential swing (CostasLink's Kd was 2× too high, the loop
+      ran at 2.05 kHz and ζ 0.48).
+  - **Ratings:** every part within its voltage, current and power at the worst-case
+    input and temperature (`guide/parts/`).
+  - **Options where unsure:** an empty footprint for the alternative, and a configuration that
+    software can set rather than a jumper (`guide/bringup/`, "Remote first"; `guide/planning/`, "Think five steps ahead").
+  - **The drawing:** few wire crossings, sheets in order from input to output, and a
+    block diagram first when there are many sheets. Rosenberg allows labels for buses
+    and MCU I/O; Jason's rule above (wires, not labels) stands.
+- **ERC passes a sheet from which parts are missing.** A driver's sheet was drawn with none of its 36 LEDs, since the loop looked them up under the wrong key; each output
+  had its label and stub, and KiCad 10.0.7 reported nothing new. The picture showed it, and a check that walks the design's own table
+  (output, name, colour, fitted or not) through the netlist now does. Plant the fault "a part left out" in that check. (HappyBFieldDay, 2026-12-26, `tools/net_check.py`)
+- **Check that every footprint named exists, at the time the sheet is drawn.** One eFuse's package has no footprint
+  in KiCad: better to know on the first day. (CostasLink-FMC, 2026-11-25)
+
+## Pin checks and netlist walks
+
+- **Pins.** Check every pin of every generated symbol against the datasheet's pin
+  **figure**. ECP5 found, all with checks passing:
+  - an FDA's output pair swapped, making positive feedback;
+  - a mini-HDMI with type-A numbering;
+  - a SOT-23-6 EEPROM numbered like a SOIC;
+  - a bit-reversed DAC port;
+  - a TCXO's ground drawn as an enable;
+  - a photodiode whose LCSC footprint has pad 1 = anode where KiCad's symbol has pin 1 =
+    cathode;
+  - three header pin-name lists printed in reverse;
+  - a three-die LED (HL-AF-5060S22OC) whose generated symbol called pins 4-6 the anodes:
+    the datasheet's circuit and JLCPCB's drawing ("+" at pins 1-3) both say 1-3, and the
+    pumpkins would never have lit (OWLternating Current). Check every diode's anode
+    against the datasheet **and** JLCPCB's drawing of the LCSC part.
+- **Trace every path** with a netlist walk (`trace_paths.py`): signal paths end to end,
+  power from the input to every pin, every configuration and strap pin, every clock.
+- **A filter drawn by hand is checked by its nets, not its picture** (CostasLink, Prompt 31).  Both
+  ADS1115 "10 k / 100 nF" input filters had the capacitor hanging from the SOURCE end of the line, so
+  100 nF sat on the fast arms' outputs; the blue box said 160 Hz and five reviewers read the box.  For
+  every RC at a chip's pin, assert in the netlist that the capacitor is on the pin's net and the
+  resistor between the pin and the source (`tools/net_check.py` can walk it); a fresh-eyes review with
+  the netlist as ground truth found it in an hour.
+- **Read every page of a BGA's ball map.** An eMMC symbol stopped at ten VSS balls; the eleventh was on the next page. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6.** KiCad's centre-tapped transformer symbol
+  numbers 1-5. Renumber the symbol's pins in the generated library (primary dot 6, primary 4, secondary dot 1,
+  centre tap 2, secondary 3) so the netlist meets the pads. (meteor-passive-radar, 2026-12-15)
+
+- **Tie a strap to the supply its limit is written against.** An ADC's output-enable was strapped to the digital 1.8 V while its
+  absolute maximum is the analog 1.8 V plus 0.3 V, and the two rails have no fixed order at power-up. The voltages are equal,
+  so ERC and every level check pass. For each strap read the pin's own line in the absolute-maximum table, and put the net's
+  name in the netlist check. The same table catches a clock driven into a chip whose supply is still off. (a private radar receiver board, GPT-6.3 Astra's review, 2026-12-23)
+- **A mode pin can demand wiring as well as a level: check the two together.** The AD9238's SHARED_REF was tied high, which its data
+  sheet allows only with REFT_A joined to REFT_B and REFB_A to REFB_B outside the chip. They had separate capacitors and no
+  connection. Each channel's gain then moved with the other channel's level, by up to 88 codes of 4096 (measured). The gate had
+  passed it because its own table said "SHARED_REF (high)": written from the schematic, not the data sheet. For each mode pin read
+  the paragraph that describes the mode, not only the pin table, and make the check compare the level with the nets the mode
+  needs (`check_pairs.py`, "ADC reference mode"). The cause rests on the data sheet and the measured pattern; no repaired board
+  has proved it yet. (ECP5-2ADC-2DAC, rev A and the first rev B release, 2026-12-25)
+
+## Resting levels of control lines
+
+- **Every host line needs a level of its own when the host is not there.** Writing the driver's per-board pin profiles
+  (what each line does with the FPGA's pin high-impedance) was a second review of the nine boards (ECP5-2ADC-2DAC bring-up plan, 2026-11-15):
+  - two chip selects with no pull-ups, so two parts could drive one MISO;
+  - clock and logic inputs of CMOS parts with no pull-downs, on boards that run from USB with no host at all;
+  - a laser's blanking line whose resting state was "on";
+  - a load switch whose own pull-down lets go after its first "on".
+  - **The rule:** for each line, write down what the tile does with the line floating, low and high, and give it the
+    resistor that makes floating the safe one. A board that must work with no host is in that state all the time.
+- **Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees.** On the receiver's side the two resistors divide.
+  An FT2232H's settings memory (93LC56B) had 2.2 k from its data output to EEDATA and the 10 k pull-up on EEDATA: a zero of 0.2 V arrived as 0.77 V,
+  0.88 V with a 40 k pull-up in the chip, where the chip accepts 0.8 V. FTDI's pin table puts the 10 k on the memory's output. (DroneSAR found it,
+  2026-12-25, in a circuit copied from ECP5-2ADC-2DAC, whose reviews had all passed it; two more boards had it)
+- **A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone.**
+  An RP2350 pad has its pull-down on while the chip is in reset, blank or in its boot ROM: 36 to 113 k at 3.3 V. A 10 k pull-up on the wire
+  that resets five I2C expanders left that wire at 0.78 of the supply at the worst, where the expanders read high from 0.7: 0.27 V of margin on
+  a wire across the board, in exactly the states where no firmware can help. 3.4 k gives 0.91. Then look at what the faster RC changes: the
+  wire's rise went from 1 ms to 0.34 ms, and two planted faults in the firmware's wait for it were no longer noticed, because the simulated
+  board stepped in 0.5 ms and the real chips now answer before the firmware can ask one. The model got finer steps and the test a slower wire.
+  (BenchPower, second review, 2026-12-24; from the data sheets, not measured)
+  - The same day, on a wire the review had passed: two debug probes' SWDIO had 100 k to 3.3 V and the probe's own pad behind 100 ohm. It stood
+    at 0.9 to 1.75 V at a buffer that is low under 0.8 V and high above 1.37, and not only in reset: Raspberry Pi's debugprobe leaves the pad as
+    the reset left it until a debugger first connects. 10 k now. No test had seen it, because the emulated board gave pads only to the chip whose
+    program it ran. **Give every chip on the emulated board its pads' reset state,** also those that are only looked at from outside.
+    (BenchPower, 2026-12-24; emulated, not measured)
+- **A USB bridge's spare JTAG-side pins are modem outputs until a program changes the mode: wire a reset only to one that is an input in both.** With a blank or no EEPROM both
+  channels of an FT2232H start as serial ports. There ADBUS4 is DTR# and ADBUS2 RTS#, both outputs, and a PC that opens the port pulls DTR# low. One board had
+  ADBUS4 through 1 k on its FPGA's PROGRAMN, pulled up by 4.7 k: about 0.6 V while anything holds that port open, so the FPGA would sit unconfigured. ADBUS7 (RI#) is an
+  input as a serial port and GPIOL3 under JTAG. (ECP5-white-rabbit's drawing, 2026-12-26, before its order; from the data sheet's pin table, not tried)

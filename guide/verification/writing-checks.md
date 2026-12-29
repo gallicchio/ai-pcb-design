@@ -13,6 +13,9 @@
   resistor's pad over 0.9 mm as in the current's way. Two tables that exempt the same thing for the same reason pass
   the same fault together.
 
+- **Read the list of exceptions as a list of suspects.** Three faults of one board stood each in a check's exemptions, with a reason that had once been true: three thermistors "at the power amplifier, the demodulator,
+  the oscillators" that all stood at the converter 20 to 40 mm away; a pull-up on another supply than the drivers it holds off; resistor arrays that the sheets drew as single parts. A person who held every comment
+  against the netlist and the copper found them. For a part whose place is its purpose, check the distance to the part it serves. (CostasLink-FMC `tools/pin_distance.py` NEAR, 2026-12-29)
 - **Prove every release gate can fail, and tie the proof to the checker's own md5** (DroneChirp-TXR RC2.1, 2026-12-01).
   - For each gate, copy the repository to scratch and run the gate twice: unbroken, where it must pass, and with one
     fault of its kind planted, where it must fail with a line that names that fault. Examples: a track segment deleted,

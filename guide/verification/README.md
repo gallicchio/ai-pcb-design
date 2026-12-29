@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 59 | 28 KB (~7k tokens) | 2026-12-29 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 77 | 47 KB (~12k tokens) | 2026-12-29 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 78 | 48 KB (~12k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -124,11 +124,12 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (49 rules, newest 2026-12-29)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (50 rules, newest 2026-12-29)
 
 - When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean
 - Exempt by size or by role, never by reference letter
+- Read the list of exceptions as a list of suspects
 - Prove every release gate can fail, and tie the proof to the checker's own md5
 - Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
 - A check must not take its frame from where the generator took its own
