@@ -280,6 +280,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts** (an amplifier's 0.3 pF
   output match reads as 8 dB return loss between two 50 Ω ports). Use it to find copper faults (a 30 mm detour at
   67 Ω, a pad), and the cascade with the measured files to judge the chain. (CostasLink-FMC, 2026-11-26)
+- **Ask each stretch between two devices for its own match, beside the chain's gain.** The gate on a whole chain asks for gain, and gain hides a reflection: about 10 % of the power turned back at each
+  antenna jack cost 0.5 dB, and so passed for a month. That wave goes up the antenna's cable, and the antenna returns a little of it: a copy of every message, 16 dB down with a 14 dB antenna and short cables.
+  The check by sections had existed since rev A, was in no gate, and read -300 dB on three sections after a change of the layout: a track that ended on another track's side counted as open. **A reading that no board can give is a
+  fault of the check: chase it.** The cure moved no copper. The DC block and the amplifier's shunt coil are the match's two free values (100 → 1.5 pF, 18 → 2.7 nH: 11 → 22 dB of return loss). (CostasLink-FMC, 2026-12-29, simulated)
 - **Calibrate the solver on the maker's own evaluation board before you let it move a power stage's match.** A stage that wants 2 to 5 Ω sees 0.2 nH as a shift of 5 to 8 % in frequency, and a
   lumped port at its pin adds about that much. A solve of a board as laid put a 3.0 GHz match (TQP7M9103, SOT-89) at 2.7 GHz and 10 dB of gain at the band's end, against 15 dB from the line
   model that had placed the parts. The data sheet has the maker's stack-up, line, land pattern, part distances and measured results for two bands: drawn from it and solved with the same ports (half a

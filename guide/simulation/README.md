@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 100 | 42 KB (~11k tokens) | 2026-12-29 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 71 | 36 KB (~9k tokens) | 2026-12-28 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 72 | 37 KB (~9k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -220,7 +220,7 @@ the evidence and how to check it.
 - Print the largest step between neighbouring cells, and look where a line's edge is
 - Print every copper edge that has no mesh line of its own
 
-**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (12 rules, newest 2026-12-28)
+**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (13 rules, newest 2026-12-29)
 
 - A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation
 - Find a leak's way with barriers in the model before you name its cure
@@ -231,6 +231,7 @@ the evidence and how to check it.
 - Gate a whole chain on absolute gain, not on a difference of ripples
 - An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance
 - A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts
+- Ask each stretch between two devices for its own match, beside the chain's gain
 - Calibrate the solver on the maker's own evaluation board before you let it move a power stage's match
 - The 50 Ω copper is laid first and never moved, so check it before the routing finishes
 - The as-laid chain's shortfall, localised by sections
