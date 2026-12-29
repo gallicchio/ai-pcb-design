@@ -47,6 +47,11 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   - hop a low-impedance or slow net to the other layer, never a high-impedance node (`guide/routing/`, "Threading tracks between pads");
   - never a high-impedance node, a loop filter or a fast node on a monitor mux (`guide/bringup/`).
 
+- **A line smaller than one step of the converter needs dither, and a converter's offset register is a free source of it.** Eight of a 14-bit converter's bits reached the FPGA. A test tone moved the input by a tenth of
+  one of those steps, and the receiver's noise by no more, so one record showed it at anything from nothing to twice its size, by where the DC offset stood between two steps. The AD9251 adds a number to its fourteen bits before
+  the lower six are dropped (register 0x10): eight records with offsets an eighth of a step apart, and the mean of the eight amplitudes was the line's size to 0.2 %, 40 dB above what was left without the tone.
+  Check first how much noise reaches the converter: half a step rms does the same by itself. (CostasLink-FMC `clfmc.py` `faint()`, 2026-12-29; simulated board)
+
 ## Op-amps and stability
 
 - **Every op amp's supply range and input common-mode range against the rail it is on**

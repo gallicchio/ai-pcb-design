@@ -45,8 +45,8 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 17 | 12 KB (~3k tokens) | 2026-12-28 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 46 KB (~12k tokens) | 2026-12-26 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 76 | 43 KB (~11k tokens) | 2026-12-28 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 71 | 47 KB (~12k tokens) | 2026-12-29 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 77 | 45 KB (~11k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -143,7 +143,7 @@ the evidence and how to check it.
 - A tap's pad goes directly on its line,
 - A tap line ending at a reflective switch is an open stub when not selected
 
-**[Laying out the RF chain](lines-launches-and-layout.md#laying-out-the-rf-chain)** (17 rules, newest 2026-12-26)
+**[Laying out the RF chain](lines-launches-and-layout.md#laying-out-the-rf-chain)** (17 rules, newest 2026-12-29)
 
 - Put the long run on the baseband side, not the RF side
 - A 50 Ω line needs a neck into a 0.5 mm pitch pin
@@ -165,7 +165,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters and low-latency links](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (18 rules, newest 2026-12-24)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (19 rules, newest 2026-12-29)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -179,6 +179,7 @@ the evidence and how to check it.
 - A PA's bias pin is part of its rating
 - The makers' own application circuits are the first source for RF values
 - A bias tee's RF bypass belongs at the RF choke's cold end, judged with its mounting inductance; a capacitor at a power choke's cold end can make things worse
+- Two gain stages on one supply rail are one circuit: ask whether the pair is stable with the rail as laid, not each stage alone
 - "Absorptive" is a claim about a switch's throws. Look for what its common pin shows when nothing is selected, and which control code gives the state
 - Size a jack's blocking capacitor for the charge it passes when DC is plugged in live, not only for its corner
 - An ESD diode at a jack with a blocking capacitor goes on the chip's side of the capacitor, at 0 V DC

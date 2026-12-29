@@ -227,6 +227,9 @@
 - **Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist.** Eleven faults came out of a
   plan and tools whose own tests all passed: a step that a good board fails, three checks that a bad one passes, a command that does not parse as printed.
   A simulated board written by the tools' author shares the author's beliefs. (the same, 2026-12-24)
+  **So let each level in the simulated board name the computation it comes from, and never the program under test.** A guard against overload read a log detector and took it for the line. The detector hangs on that line
+  by 1 kohm into 51 ohm, 26 dB down, and the simulated board had the same mistake, so the guard's test passed; on a real board it would have let 20 dB too much through. Two more errors of 10 dB, one each way, hid each other at
+  the converter. With the levels taken from the copper as laid, a good board failed another step at once. (CostasLink-FMC, 2026-12-29; computed and simulated)
   Three more came out of a module's plan by asking the netlist about each line: the antenna jack's pin was "open or a short" where a coil to ground makes it always a short; four I2C chips were to answer on the bench,
   and their pull-ups are the host's; a probe was sent to a coil of another stage. (RabbitEars, 2026-12-26)
 

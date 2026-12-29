@@ -367,7 +367,8 @@ The faults this simulation, and the gates that measure their causes, should have
   - **The parts:** rev A's three ADL5611 chokes are LQW18AN43NG00D, self-resonant at 2.7 GHz or above (Murata). At 5.8 GHz each is a capacitor of about 340 Ω.
   - **What happened:** each went to a +5V_RF via 0.8 mm from its cold pad, with no capacitor within 5.4-13.6 mm. The 68 pF the schematic drew "beside" the receive chokes was placed 36 mm away.
   - **The risk:** RF on the plane can reach the other chain. On rev A it did not, measurably (the next bullet), but only because of the stack.
-  - **The rule:** on the cold pad, via in pad, put a capacitor that is series-resonant near the band (a few pF in 0402) and a 68-100 pF. Then a ferrite or a resistor to the rail.
+  - **The rule:** on the cold pad, via in pad, put the bypass. Then a ferrite or a resistor to the rail. A few pF there and the next capacitor millimetres away resonate below the band, where the amplifier still
+    has gain: fit 1 nF, or both side by side, and check two stages on one rail together (`parts-filters-and-links.md`, "Two gain stages on one supply rail"; 2026-12-29, before that this rule asked for a few pF and 68-100 pF).
 - **One supply island per RF chain, and ground under the RF lines.**
   - **Rev A's plane:** +5V_RF was one 86 x 44 mm island under both chains. Every choke and every relief window under an ADL5611 pad opened onto it.
   - **What the bench found:** a transmitter leak entering the receiver after its step attenuator, at -53 dBm at RX MON. It capped the attenuator's range at 23 dB and swamped the chain above 5.86 GHz (REVB row 10).

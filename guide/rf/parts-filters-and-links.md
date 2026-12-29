@@ -54,6 +54,15 @@
   that capacitor at the RF choke's pad on wide copper (two in parallel, each with its own via), keep the power
   choke for low frequencies, and leave a feed's choke unfitted where the feed is not used. Before adding an RF
   part a reviewer proposes, model it over its parasitics. (CostasLink-FMC design review round 1, 2026-12-16)
+- **Two gain stages on one supply rail are one circuit: ask whether the pair is stable with the rail as laid, not each stage alone.** Each PMA3-83LN+ of a receiver is
+  unconditionally stable by its maker's files, and a review had concluded that the chain is. But the second stage's output runs through its choke, its bias strip, the
+  rail and the first stage's choke back to its own input's side. The maker's circuit puts 10 pF and 10 nF at the choke's cold end, side by side; here the 10 pF stood at the
+  choke and the 10 nF 10 mm further on. That strip and the 10 pF are a parallel resonance near 800 MHz, where the parts have 21 dB each and the antenna is anything.
+  - Computed with the makers' six files and the meshed copper: the pair's mu fell to -0.22 at 755 to 915 MHz (stable into any load needs over 1). **1 nF in place of the 10 pF: 1.037, as good as a perfect rail.** 100 pF only
+    moved the resonance to 290 MHz; 4.7 ohm toward the rail was not enough by itself.
+  - Above a few GHz an 0402 is an inductor whatever its value, so the larger one costs the band nothing.
+  - How to ask: one two-port from the first input to the last output with the bias network joined, mu or mu' from 10 MHz to the part's last gain; the outer ports are the antenna's and the load's.
+    (CostasLink-FMC `sim/aslaid/rail_loop.py`, a gate that plants the 10 pF at each run, 2026-12-29; computed, not measured)
 - **"Absorptive" is a claim about a switch's throws. Look for what its common pin shows when nothing is selected, and which control code gives
   the state.** The PE42482's 50 ohm resistors are drawn on the throws only, so an instrument wired to a common pin sees an open when its
   route is off; and "all off, terminated" is one code of sixteen (V4 high, V1 to V3 low), not "V4 high". Hold that code with resistors, so
