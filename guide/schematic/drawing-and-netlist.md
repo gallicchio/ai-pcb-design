@@ -214,6 +214,15 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   Writing the reasons is a review: thirteen sheets turned up a jack whose range on the silkscreen was the last revision's, a changeover that restarts the board, and
   a count of parts that was wrong in the notes. **Checks that pay:** no wire through a heading, no part or label on a frame's edge, every arrow ends on a wire or a part. A
   frame's edge through a coil's name passes every overlap check that knows only texts and symbols.
+- **A box states a fact that no netlist check tests: have a reader who did not write it hold each one against its source.** DroneSAR, 2026-12-29: 24 sheets
+  drawn anew, KiCad's netlist the same as the model's, no error, no overlap. Two readers, given only the sheets, the data sheets and the scripts, then checked some 245
+  boxes: 40 sentences were wrong or loose, and four older notes had been wrong for days. The kinds, most frequent first:
+  - a limit of the wrong sort: the 1 dB point given as the most a mixer bears, a pulse rating as a rating, a typical value as a most;
+  - "every", "all", "never": eight rails of which seven are measured; a clock the FPGA "never" gives, except on the bench;
+  - a sign or a factor in a rule of thumb: a fast crystal makes distances too long, not short; 3 mm of distance or of path;
+  - a value copied from an older page of the project that had never been mended: mend the page as well, or it comes back.
+  **What keeps them true afterwards:** levels and tones in a box are computed by the design's own scripts when the sheet is drawn; the lines "IN" and "OUT" under a title
+  are read off the sheet's labels, with the other sheet's name; what one bench test proves is cited with its log, not from memory.
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:

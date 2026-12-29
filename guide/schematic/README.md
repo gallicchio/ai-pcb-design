@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 64 | 42 KB (~10k tokens) | 2026-12-29 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 65 | 43 KB (~11k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -74,11 +74,12 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (19 rules, newest 2026-12-29)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (20 rules, newest 2026-12-29)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f
 - Frame each section, and give each colour of box one meaning
+- A box states a fact that no netlist check tests: have a reader who did not write it hold each one against its source
 - Limits at every connector
 - Labels in a row stand alike
 - Nothing overlaps anything: No text, reference or value overlaps a symbol, wire, box or other text, and everything stays inside the page border
