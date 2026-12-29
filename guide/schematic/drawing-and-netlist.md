@@ -226,6 +226,12 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   are read off the sheet's labels, with the other sheet's name; what one bench test proves is cited with its log, not from memory.
   CostasLink-FMC, the same day: 373 boxes, two readers, some 60 corrected, among them a plan told as a fact ("the FPGA sets"), a supposed size ("a resonance in the
   band"), a stale step (46 uV for 95). One led to the bring-up program: a threshold with 35 mV to spare on a good board.
+  RabbitEars, the same day: some 270 texts, two readers, some 45 corrected. Three kinds were new, and each looked sourced:
+  - silence read as a value: "wakes at 600 mV [ds]", where the sheet only takes 600 mV as its tables' condition and names no reset state. The chip cannot be written to, so
+    its output may be half of what the host was promised. Mark such a thing "not in the sheet" and make it a line of the bring-up;
+  - the front page's figure at another working point: "95 dB at 1 kHz" is for 20 mA; the curve at our 100 mA says about 80, and 70 at 10 kHz, where the steps are;
+  - a number that the drawing takes from the design's own script is only as good as the script: 20 dB of gain, "read from its curve", was 22 at our frequency.
+  Ask the readers also for what is missing. Half a rule reads as a whole one: "quiet at this edge" where the host's agreement asks for both edges.
   BenchRF, the same day: about 265 boxes, two readers, 44 points. New kinds: an arrow meant as "looks this way" is read as "points at": draw it towards the thing named;
   a diagram's colours must be the product's own (two instruments stood in each other's LED colours); "every port" that holds for one kind of port only.
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
