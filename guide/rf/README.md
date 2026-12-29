@@ -45,7 +45,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 18 | 14 KB (~3k tokens) | 2026-12-29 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 47 KB (~12k tokens) | 2026-12-29 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-29 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 77 | 45 KB (~11k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
