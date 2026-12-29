@@ -234,6 +234,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   Ask the readers also for what is missing. Half a rule reads as a whole one: "quiet at this edge" where the host's agreement asks for both edges.
   BenchRF, the same day: about 265 boxes, two readers, 44 points. New kinds: an arrow meant as "looks this way" is read as "points at": draw it towards the thing named;
   a diagram's colours must be the product's own (two instruments stood in each other's LED colours); "every port" that holds for one kind of port only.
+  A third look measured what boxes say of places and lengths on the board file: "100 nF at each pin" was 4.5 to 5.2 mm at four pins. No parity check reads that. The block was copied
+  from a board whose own rev B had moved those capacitors to 0.7 mm: before copying a block, compare it with its board's newest revision.
   EGGdy Currents, the same day: about 257 sentences, two readers, 35 points. New kinds: a safety bound taken from a milder case ("within 14 C, whatever the firmware does" was
   computed with the fuse already warm; cold it is 16): let the simulation print the bound itself, under that name; and one mode told as what the board always does.
   BenchPower, the same day: 237 boxes, two readers, some 55 points. New kinds: a mechanism told only up to its first step ("the fuse opens within a microsecond and stays open": 30 us later
