@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 43 | 26 KB (~7k tokens) | 2026-12-30 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 46 | 28 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -77,9 +77,12 @@ the evidence and how to check it.
 - Check each README number against its source, not against your own notes
 - A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell
 
-**[Documents for a student and an assistant](with-the-owner.md#documents-for-a-student-and-an-assistant)** (1 rule, newest 2026-12-30)
+**[Documents for a student and an assistant](with-the-owner.md#documents-for-a-student-and-an-assistant)** (4 rules, newest 2026-12-30)
 
 - A repository is written for two readers: a student, and an AI assistant that the student points at it to ask questions at every level,
+- Let one tool write the cost tables from the boards' own files
+- In a page on use, mark every step designed, simulated or not built, and look each claim up again before the commit
+- A limit or a piece of history quoted from memory costs half a minute to read at its source
 
 **[Tasks left to a person](with-the-owner.md#tasks-left-to-a-person)** (5 rules, newest 2026-11-25)
 

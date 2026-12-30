@@ -215,6 +215,19 @@ Running the agent's own machinery on a shared workstation.
   `git status --short` before and `git show --stat HEAD` after show a stranger's file at once. The safety net is a
   repository check that scans every file git would take, not only the files you wrote. (a private radio project,
   2026-12-30)
+- **Before committing a sub-agent's hand-back, sort its files by size and ask of the largest whether they are the
+  project's own work.** One hand-back of 144 files held 46,925 lines of numbers that a script had read off a maker's
+  curves: the maker's data in another format, which that project's notice keeps out of the repository. `git show --stat`
+  sorted by lines showed it, after the commit and before any push; the commit was amended, the file ignored, and the
+  build told to make it again from the data sheet. A fitted model of one's own may stay. (a private radio project,
+  2026-12-30)
+- **A check whose output passes through a pipe no longer stops the commit behind `&&`.**
+  `check.py | tail -1 && git commit ...` committed while the check reported one problem, because `&&` saw `tail`'s exit
+  status. Run the check on a line of its own and test its status, or set `pipefail`. (a private radio project,
+  2026-12-30; the problem was another agent's transient file and was not in the commit)
+- **KiCad's lock file holds the host's and the user's name.** While a sub-agent has a board open, `~name.kicad_pro.lck`
+  lies untracked beside it, and a privacy scan that reads every file git would take reports it. Ignore `*.lck` from the
+  first commit. (KiCad 10.0.7, 2026-12-30)
 
 ## Scratch trees and clones
 

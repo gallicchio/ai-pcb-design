@@ -248,9 +248,28 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     tested, how it is used, and what is not known.
   - **Say plainly what does not exist yet.** "The board switches in 2 us", of a board that nobody has built, comes back to
     a student as a fact.
-  - How to check it (proposed, not yet tried): a script asks each page for its status and its list of questions, and each
-    figure for the sentences under it; then a fresh assistant answers a list of a student's questions from the
-    repository alone, naming the page for each answer. What it cannot answer, or answers too boldly, is the work left.
+  - **Check it with a script, and plant faults in the script.** One that asks each page for a status line, its list of
+    questions, a sentence of at least 60 characters under each picture, links that lead somewhere, a line in the index,
+    and a board's page for its sections on cost, making, use and what is not known, found 35 faults in 15 pages on its
+    first run. Writing the missing sentence under one picture showed that the picture was two revisions old: a block
+    diagram with two amplifiers where the schematic had one. The script's own first planted fault was missed (a caption
+    removed: the next paragraph counted as the caption). (a private radio project, 2026-12-30)
+  - Still proposed, first run under way: a fresh assistant answers a list of a student's questions from the repository
+    alone, naming the page for each answer. What it cannot answer, or answers too boldly, is the work left.
+- **Let one tool write the cost tables from the boards' own files.** Fix in the shared specification which files every
+  board's folder holds (a parts list with fixed columns, a cost file, an outline file with connectors and heights), and
+  one roll-up reads them all: parts of each board at 1, 10 and 100, its five dearest lines, each unit, a system. Its first
+  run showed what no page had said: the hub's sum left out its three radio modules, and the mast antenna's two bare
+  boards cost twenty times its parts at the one public price that was read. Print beside every sum what is not in it;
+  "nothing known to be missing" was the tool's first wording and was wrong within a minute. (a private radio project,
+  2026-12-30)
+- **In a page on use, mark every step designed, simulated or not built, and look each claim up again before the
+  commit.** Seven claims of about 40 in a first draft did not match the boards' pages: where a key is stored, a fuse's
+  cut-off, the power classes, two row numbers, a section number, a boot note. (a private radio project, 2026-12-30)
+- **A limit or a piece of history quoted from memory costs half a minute to read at its source.** A fetch agent given
+  the address and three exact questions returned a regulation's table rows, a standard's sentences and a patent's
+  wording; the pages then cite paragraph and date where they had said "remembered". One remembered reason was not in
+  the standard as stated, and the page now quotes what the standard does say. (a private radio project, 2026-12-30)
 
 ## Tasks left to a person
 
