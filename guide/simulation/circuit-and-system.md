@@ -332,6 +332,10 @@ What each of these found was a fault of the board, the firmware or the bench tha
   said "ready". On the board the receiver runs through the converters' training, its offset tracker follows the constant test patterns, and it then hears nothing for 6 ms. Only a second start,
   without the shortcut, showed it. Run every start-up shortcut's scenario once more with the shortcut off, or start twice. The same run showed a time that lay after "now" taken from it unsigned: a job due in half an
   hour ran at once, at every restart. (a private radar receiver board, 2026-12-24)
+- **Simulate the state the board will live in, and every special value of a setting, not only a handy one.** Of a radio's 35 link cases
+  32 had the two clocks 10 to 40 ppm apart, and there an error turned with the carrier and averaged to nothing. The other three had one clock and passed at the one
+  distance they tried. White Rabbit holds both clocks at one frequency, which is its normal state: the error stood still, and at other distances the result was wrong by up to 9 steps of 86 ps. For each offset, phase, length or
+  rate that a bench fixes, run zero, equal and exactly periodic too, each from several starting phases (RabbitEars, 2026-12-30).
 - **Drive the net, not a name for it.** The bench pressed a button by writing to an alias made for reading, so the button was never pressed and the test waited for ever. After every press check that the
   board saw it.
 - **Take every power stage through every loss of supply:** button off, watchdog, blank FPGA, input lost and back, each with that stage on. Most runs had been made with it switched off to save time.

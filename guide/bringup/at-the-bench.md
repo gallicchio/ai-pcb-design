@@ -195,6 +195,11 @@
   the second then lies between two known times. (the same board, 2026-12-29)
 - **A check deletes its old result file before it starts.** One that read the verdict from a file said "right" for a source that no longer compiled. (the same board, 2026-12-29)
 
+- **One reading in a hundred is wrong: measure the distances between the wrong ones before suspecting the chip.** Four FPGA boards each gave
+  1 to 2 % wrong correlator sums, which looked like timing or damaged memory. The wrong ones came every 43,904 words; one register, left by the program before, meant one step
+  in 43,823. The new program kept a copy of that register, started the copy at 0, and so never wrote the 0 it was told to. A program that writes only
+  changes reads the hardware's state first (RabbitEars, 2026-12-30).
+
 ## Hand assembly and rework
 
 - **Symmetric connectors need a check, not just a mark.** A 2 × 12 grid solders in

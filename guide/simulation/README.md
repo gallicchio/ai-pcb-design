@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 106 | 46 KB (~11k tokens) | 2026-12-29 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 107 | 46 KB (~12k tokens) | 2026-12-30 |
 | [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 75 | 39 KB (~10k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
@@ -110,7 +110,7 @@ the evidence and how to check it.
 - A signal-to-noise ratio has a bandwidth: write it beside the number, and use that bandwidth wherever the number is used
 - A model's operating point is read from the firmware's constants, never copied beside them
 
-**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (19 rules, newest 2026-12-28)
+**[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (20 rules, newest 2026-12-30)
 
 - Generate the bench from KiCad's netlist
 - Give every rail its regulator's own rise and its own voltage
@@ -125,6 +125,7 @@ the evidence and how to check it.
 - A shortened wait shortens everything
 - Slowing one clock in the bench to save time breaks the models that watch it
 - A bench that stops or speeds up a block during start-up hides how that block recovers
+- Simulate the state the board will live in, and every special value of a setting, not only a handy one
 - Drive the net, not a name for it
 - Take every power stage through every loss of supply
 - An I/Q path's image is set by the tolerance of its two filters, so run the Monte Carlo on the pair
