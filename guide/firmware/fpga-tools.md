@@ -212,5 +212,13 @@
   (UG473 p. 12: "even if write enable is Low"); Lattice's ECP5 guide speaks only of writes. So list the memories that are filled once, or only by the bitstream (tables, programs, filters), and are read with a clock
   that can stop, switch or be recovered from a line. For each: hold the read enable low from a clock that keeps running until that clock is steady, or fill it again after every link-up. Never make a memory's
   clock in plain logic: use `DCCA` or `DCSC`. One chip at room temperature: it can happen, how often is not known. (ECP5-white-rabbit on ECP5-2ADC-2DAC, measured, 2026-12-29; `gateware/ecp5_bench` there)
+- **A clock that comes from a chip without power is noise, and it puts input gearboxes out of step for good.** Each `IDDRX2F` counts the edge clock by itself, so one that counts a short pulse its neighbours miss hands
+  its bit over a sample early or late until the FPGA is loaded again. On an LFE5U-25F with pulses of about 0.5 to 9 ns laid over a 250 MHz clock, pins had moved at 64 % of 430,000 starts. With `ECLKSYNCB`'s stop held
+  from a clock that keeps running until the converter is up, and the reset of `CLKDIVF` and the gearboxes let go before the clock (Lattice's order, FPGA-TN-02035), at none. The same noise behind that divider spoilt no
+  block RAM in 422 rounds of 0.17 s. The noise was made on purpose: how much an undriven LVDS pair makes, a board has to show. (a private radar receiver board, measured on another ECP5 board, 2026-12-29)
+- **A training pattern that is the same for every sample cannot see a pin that is a whole sample off.** Eyes, each bit alone and the wrong-bit mask all came out right in simulation with one pin's gearbox put out of step. Ask
+  once more with a pattern that turns over from sample to sample, in both orders. (the same board, simulated, 2026-12-29)
+- **yosys takes a name used before its declaration for a new wire that nothing drives, and builds the bitstream; Icarus stops.** Put `` `default_nettype none `` into every file, benches too, and simulate before loading.
+  (the same board, 2026-12-29)
 - **An ECP5 output delay tap (`DELAYF`) is about 27 ps, not the nominal 25:** 27.3 and 27.0 in two builds, a line through all 128 taps, speed grade 6, room
   temperature, one board. Over the whole line that is 0.25 ns, so measure it where the end matters. (the same bench, 2026-12-25)

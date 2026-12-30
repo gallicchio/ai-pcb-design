@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [at-the-bench.md](at-the-bench.md) | At the bench | 41 | 23 KB (~6k tokens) | 2026-12-26 |
+| [at-the-bench.md](at-the-bench.md) | At the bench | 44 | 24 KB (~6k tokens) | 2026-12-29 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 44 | 40 KB (~10k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
@@ -60,7 +60,7 @@ the evidence and how to check it.
 - A rule that ends a probe walk early must not fire on the first odd reading
 - A photo cannot show whether a header has a shunt on it
 
-**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (20 rules, newest 2026-12-25)
+**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (23 rules, newest 2026-12-29)
 
 - A motor's ohmmeter reading is high
 - Before calling a dip the chain's response, check that it follows a knob in the path
@@ -82,6 +82,9 @@ the evidence and how to check it.
 - A shared bench needs a record of who holds what
 - A board with switching regulators draws less current as its input rises
 - The first USB plug-in tells a silent device from a broken one
+- Before a run of hours, write down how many errors chance alone will give, or the first one will look like a fault
+- Two counters read one after the other over a console are not read at the same moment
+- A check deletes its old result file before it starts
 
 **[Hand assembly and rework](at-the-bench.md#hand-assembly-and-rework)** (5 rules, newest 2026-12-24)
 

@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 66 | 41 KB (~10k tokens) | 2026-12-25 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 38 | 28 KB (~7k tokens) | 2026-12-29 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 41 | 29 KB (~7k tokens) | 2026-12-29 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 16 | 8 KB (~2k tokens) | 2026-12-29 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 20 | 12 KB (~3k tokens) | 2026-12-26 |
@@ -148,7 +148,7 @@ the evidence and how to check it.
 - Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken
 - Compare the configuration clock with the flash's limit for the command the FPGA uses, not with its headline speed
 
-**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (14 rules, newest 2026-12-29)
+**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (17 rules, newest 2026-12-29)
 
 - Gateware written for a bring-up should need the least of its host
 - Run a new board's gateware on an older board with the same FPGA and Ethernet chip before the new one is ordered, and feed one channel past the converters
@@ -163,6 +163,9 @@ the evidence and how to check it.
 - A Zynq UltraScale+ design without the processor's block (PS8) stops the Linux that runs beside it, however it is loaded
 - Step the phase of only one output of an ECP5 PLL, and leave PHASESEL constant
 - A block RAM can lose words though nothing writes to it: its read clock has only to glitch while the address moves
+- A clock that comes from a chip without power is noise, and it puts input gearboxes out of step for good
+- A training pattern that is the same for every sample cannot see a pin that is a whole sample off
+- yosys takes a name used before its declaration for a new wire that nothing drives, and builds the bitstream; Icarus stops
 - An ECP5 output delay tap (`DELAYF`) is about 27 ps, not the nominal 25
 
 ### [Latched parts behind I2C expanders](latched-parts.md)

@@ -188,6 +188,12 @@
   swapped still makes the host log an attach and then enumeration errors. Nothing at all in the kernel log, on any
   port, means no pull-up: no PHY supply, no clock, held in reset, or a cable with no data wires. Read the kernel log
   (`journalctl -k -f`) while the cable goes in. (ECP5-2ADC-2DAC board A, 2026-11-16)
+- **Before a run of hours, write down how many errors chance alone will give, or the first one will look like a fault.** A receiver's judge had counted no error over 0.95 MHz in 1.8 million pulses, so the night's check asked for
+  none, and the second minute showed one. The same Verilog, simulated for the weakest and shortest pulses only and weighted by how often they come, gave 1.25 in a million: some 54 in a night's 43 million. Now the check is
+  that number with its spread, and a limit on the largest error. (a private radar receiver board, 2026-12-29)
+- **Two counters read one after the other over a console are not read at the same moment.** The firmware wrote its card in between, and a check of 3 ms called 7 ms of pause a fault. Read the first one again after the second:
+  the second then lies between two known times. (the same board, 2026-12-29)
+- **A check deletes its old result file before it starts.** One that read the verdict from a file said "right" for a source that no longer compiled. (the same board, 2026-12-29)
 
 ## Hand assembly and rework
 
