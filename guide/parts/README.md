@@ -22,12 +22,33 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 45 KB (~11k tokens) | 2026-12-30 |
+| [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 9 | 6 KB (~1k tokens) | 2026-12-30 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 46 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
+
+### [Parts: distributors, evaluation hardware and sellers' terms](distributors-and-evaluation-kits.md)
+
+**[Sellers' terms on use](distributors-and-evaluation-kits.md#sellers-terms-on-use)** (1 rule, newest 2026-12-30)
+
+- Read the parts store's and the board assembler's terms on end use at the start of a project, not on the day of the order
+
+**[Finding price and stock](distributors-and-evaluation-kits.md#finding-price-and-stock)** (4 rules, newest 2026-12-30)
+
+- Look for prices and stock where automated requests are answered
+- Search by the full order code before writing "not sold" or "no price found"
+- For a dear or unobtainable RF part, search the specification, not the part number
+- A data sheet on a distributor's server can be older than the maker's
+
+**[Evaluation boards, modules and bench accessories](distributors-and-evaluation-kits.md#evaluation-boards-modules-and-bench-accessories)** (4 rules, newest 2026-12-30)
+
+- A maker's test board has its own name: find it on the part's page
+- Before planning chip filters on test boards, look for the same filter in a connector case
+- Do not take a module's title for its frequency range: find the row "frequency" in its own table
+- Read connector genders in the drawing, not in the title line, and check the connector family at all
 
 ### [Parts: sourcing from JLCPCB/LCSC and choosing real components](sourcing-and-choosing.md)
 
@@ -84,7 +105,7 @@ the evidence and how to check it.
 - Check that an LED is not taped face down
 - "C0G" and "NP0" are one dielectric
 
-**[Data sheets](sourcing-and-choosing.md#data-sheets)** (4 rules, newest 2026-12-24)
+**[Data sheets](sourcing-and-choosing.md#data-sheets)** (4 rules, newest 2026-12-30)
 
 - Datasheets go in `datasheets/`, gitignored for copyright
 - Documents the user drops in are sorted the same day

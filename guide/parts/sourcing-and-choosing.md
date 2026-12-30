@@ -301,6 +301,9 @@
     LCSC's copies come through JLCPCB's file endpoint (`tools/jlc_datasheet.py <code>`). By 2026-12-23 the parts
     search gives the link in a new field, `dataManualFileAccessIdUrl`, good for 30 minutes: ask afresh for each file
     (BenchPower `tools/fetch_datasheets.py`; the old field is empty, which looks like "no data sheet").
+  - **After a scripted download, check that each file is what its name says.** Nine requests to Mini-Circuits with `%2B`
+    for the plus sign in a part's name returned 118-byte "403 Forbidden" pages saved as `.pdf`; the same address with a
+    literal `+` worked. `file -b *.pdf` finds them in a second. (a private radio project, 2026-12-30)
   - **Read the small parts' sheets as well, before the layout.** On BenchPower the last 21, put off as "common parts",
     moved the inrush (the MOSFET's operating area), the 5 V rail (LEDs' 5.3 V limit), and the holes of the 20 A
     connector. (2026-12-23)

@@ -1,0 +1,63 @@
+# Parts: distributors, evaluation hardware and sellers' terms
+
+## Sellers' terms on use
+
+- **Read the parts store's and the board assembler's terms on end use at the start of a project, not on the day of the
+  order.** They differ, and some rule out whole kinds of project (all read on the sellers' own pages, 2026-12-30):
+  - LCSC's customer compliance statement, clause 9: the buyer shall not use the products "for any military purposes"
+    (a long page; two automated readers gave this wording, so read the clause yourself).
+  - Seeed's export compliance statement: the buyer certifies "civil end-uses", and no use in missiles, rocket systems or
+    "unmanned air vehicles of any range or payload".
+  - Ebyte prints "strictly prohibited for military or life-safety use" on its product pages.
+  - DigiKey's conditions make the buyer responsible for export licences and say the parts are not authorized for
+    aircraft or life-safety uses: a disclaimer at the buyer's risk, not a ban.
+  - Mouser's, Mini-Circuits', JLCPCB's and Waveshare's pages refused an automated reader or were not found: read them
+    in a browser.
+
+  What it costs when found late: a design that leans on parts only one store sells, or on that store's assembler, can
+  become unbuildable for its real use after months of work. So: say plainly in the plan what the board is for; hold
+  that against each seller's terms before the first part is chosen; give every part a source at a general distributor;
+  and if the terms exclude the use, do not order there. This is an engineer's reading, not legal advice, and export rules
+  are a separate question that wants a qualified person. (a private radio project, 2026-12-30)
+
+## Finding price and stock
+
+- **Look for prices and stock where automated requests are answered.** On 2026-12-30 Mouser, TME, Newark, RobotShop
+  and Crowd Supply returned "403 Forbidden" to a command-line request, and Findchips a page with no offers. Octopart's
+  search page (`octopart.com/search?q=<part>`) came back complete: distributor, stock number, stock and price by
+  quantity. Mini-Circuits' shop pages, LCSC's product data and JLCPCB's parts search also answered, and DigiKey
+  refused the command line but answered a page-fetch tool. Mark a figure seen through a collector as second hand, and
+  look once more on the seller's page before paying. (a private radio project, 2026-12-30)
+- **Search by the full order code before writing "not sold" or "no price found".** Twice in one day a short name found
+  nothing and the code with its suffix found the part: a radio chip said to be absent from the assembler's store was
+  there as `LR2021IMLTRT` (C49421489, 1,016 pieces), and a power transistor "without price or stock" had a
+  distributor's page under `MAPC-A1001-AD000` (factory order, 8 pieces at least, 28 weeks). The first would have led
+  to hand-supplied parts. Look a part up again at the store just before the schematic is drawn, even if a note of the
+  same week says it is not there. (a private radio project, 2026-12-30)
+- **For a dear or unobtainable RF part, search the specification, not the part number.** "50 V, 30 to 1200 MHz, input
+  matched, 5 x 6 mm" found two makers' counterparts of a transistor with a 28-week lead time, one with 731 in stock at
+  a third of the price. Then read each data sheet before calling one a drop-in for another: of two with the same
+  outline, one feeds the gate on pin 1. (a private radio project, 2026-12-30)
+- **A data sheet on a distributor's server can be older than the maker's.** One was Rev. A, marked pre-production,
+  while the maker listed a Rev. B four months younger that would not download. Write the revision beside every number
+  taken, and list the newer one as a file to fetch by hand. (a private radio project, 2026-12-30)
+
+## Evaluation boards, modules and bench accessories
+
+- **A maker's test board has its own name: find it on the part's page.** The board for Mini-Circuits PHA-202+ is
+  TB-962+, not TB-PHA-202+; for the LFCN filters it is TB-270; for Skyworks SKY13416-485LF it is
+  SKY13416-485LF-EVB. Guessed names found nothing and would have been written down as "not sold". (shop pages,
+  2026-12-30)
+- **Before planning chip filters on test boards, look for the same filter in a connector case.** A Mini-Circuits LFCN
+  chip costs US$ 5.40 and the mounted test board of the similar LFCG-1400+ US$ 155.74; the VLF series with SMA
+  connectors costs US$ 33.81. It is a different product with the same cutoff names, so the final board is still
+  measured with the chips. (maker's shop, 2026-12-30)
+- **Do not take a module's title for its frequency range: find the row "frequency" in its own table.** A module sold
+  as "150-960 MHz full band" states 850 to 930 MHz in its specification: the chip tunes the wide range, the matching
+  network on the module does not. Other makers sell one module per band for the same chip. An evaluation kit for one
+  band still answers what is made inside the chip (lock time, the loss just after a step, as a difference) and cannot
+  answer what the board makes (sensitivity, output power, harmonics out of band). (product pages, 2026-12-30)
+- **Read connector genders in the drawing, not in the title line, and check the connector family at all.** A fixed
+  attenuator headed "SMA Female" has one male and one female end in its drawing, so pads chain without adapters. A 2 W
+  termination that a search lists among SMA parts has an N connector. Open the drawing of every accessory before the
+  list is final. (maker's data sheets, 2026-12-30)
