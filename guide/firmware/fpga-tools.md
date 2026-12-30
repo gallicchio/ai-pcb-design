@@ -5,6 +5,12 @@
 - **Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it.** Vivado's free edition builds the XC7Z012S and the XCZU7EV; the ZCU102's XCZU9EG needs
   the Enterprise edition, and its licence files are tied to a network card. Vivado says so only after minutes, at synthesis. Until the licence is there, build the same design for the nearest part of the same family,
   speed grade and transceiver that the free edition takes: it proves the wizard's settings, the size and the timing. Never work round the tie. (Vivado 2024.1; RabbitEars, 2026-12-24)
+- **A 7-series GTP that samples something other than ordinary data needs `RXLPMOSINTNTRLEN` high.** The wizard ties it low and UG482 v1.9 does not explain it.
+  Low, the receiver's threshold stays wherever its last reset left it, up to 200 mV off: a one-bit receiver on the clock-recovery hold was deaf at 253 to 377 mV after most resets.
+  High, 96 of 96 looks read 50.0 % ones, and links ran down to 126 mV. When a receiver is moody, count the ones of a ten-and-ten pattern at small swing, then bring out the inputs that the
+  wizard ties off, one register bit each: all eleven took one build of ten minutes and a run of two (RabbitEars on two Brain-1s, 2026-12-30).
+- **Read the gateware with every tool that will build it, each time it changes.** Verilator, Icarus and Yosys all took `wire a, b = x;`; Vivado refuses it, and for a night two of three hosts could not have been
+  built. `xvlog` alone reads the whole core in a second (RabbitEars, 2026-12-30).
 - **The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference.** Two buffers of one frequency are two clocks, and logic that serves both lanes from the first
   has no timed path to the second. Timing was met and nothing warned. Point every lane's user clocks at the first lane's buffer after generating the core, and let the build script fail when more
   than one buffer drives the transceivers' user-clock pins. (gtwizard 3.6, Vivado 2024.1; RabbitEars, 2026-12-24)

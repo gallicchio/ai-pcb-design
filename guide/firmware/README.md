@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 66 | 41 KB (~10k tokens) | 2026-12-25 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 41 | 29 KB (~7k tokens) | 2026-12-29 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 43 | 30 KB (~8k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 16 | 8 KB (~2k tokens) | 2026-12-29 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 20 | 12 KB (~3k tokens) | 2026-12-26 |
@@ -121,9 +121,11 @@ the evidence and how to check it.
 
 ### [FPGA tools and bring-up gateware](fpga-tools.md)
 
-**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (24 rules, newest 2026-12-25)
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (26 rules, newest 2026-12-30)
 
 - Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
+- A 7-series GTP that samples something other than ordinary data needs `RXLPMOSINTNTRLEN` high
+- Read the gateware with every tool that will build it, each time it changes
 - The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference
 - In Vivado's simulator, do not index single bits out of a very wide vector inside a loop
 - Vivado builds a processor with an empty memory when it cannot open the `$readmemh` file, and only a critical warning says so
