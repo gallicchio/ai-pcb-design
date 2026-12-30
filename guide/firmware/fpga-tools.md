@@ -203,7 +203,14 @@
 - **Step the phase of only one output of an ECP5 PLL, and leave PHASESEL constant.** With CLKOS and CLKOS2 of one `EHXPLLL` stepped in turn, each time
   PHASESEL had gone to the other output and back, both moved one step more, always later, whatever PHASEDIR said. Asked for +50 and -61 ppm, the clocks ran
   +0.00 and -111.01; each alone was exact to 0.01 ppm. A control loop on top of it locked once in four tries, which looked like a fault of the loop. FPGA-TN-02200
-  does not mention it; the cause is not known. Two steered clocks take two PLLs, which were then exact together. Put it into the simulated PLL as well: the model
+  does not mention it; the cause is not known. Two steered clocks take two PLLs, which were then exact together. It is the change of PHASESEL that does it: one output stepped 1.07 million times
+  with PHASESEL left alone gave none too many and none too few (a private radar receiver board, on the same board, 2026-12-29). Put it into the simulated PLL as well: the model
   written from the note passed the faulty design. (ECP5-white-rabbit on ECP5-2ADC-2DAC's LFE5U-25F, measured with counters, 2026-12-25; `gateware/ecp5_bench` there)
+- **A block RAM can lose words though nothing writes to it: its read clock has only to glitch while the address moves.** 16 `DP16KD` of an LFE5U-25F, write enable low, lost 959 words in
+  some 790 rounds of 0.17 s when short pulses lay over their read clock at any moment, and none when the address stood still, when the read port was disabled, or with a clean clock. Pulses, gaps and pairs of
+  edges a nanosecond or more apart did nothing in a thousand million tries; closer edges and slivers do it. The word stays wrong until it is written again, and nothing reports it. Xilinx says so for the 7 series
+  (UG473 p. 12: "even if write enable is Low"); Lattice's ECP5 guide speaks only of writes. So list the memories that are filled once, or only by the bitstream (tables, programs, filters), and are read with a clock
+  that can stop, switch or be recovered from a line. For each: hold the read enable low from a clock that keeps running until that clock is steady, or fill it again after every link-up. Never make a memory's
+  clock in plain logic: use `DCCA` or `DCSC`. One chip at room temperature: it can happen, how often is not known. (ECP5-white-rabbit on ECP5-2ADC-2DAC, measured, 2026-12-29; `gateware/ecp5_bench` there)
 - **An ECP5 output delay tap (`DELAYF`) is about 27 ps, not the nominal 25:** 27.3 and 27.0 in two builds, a line through all 128 taps, speed grade 6, room
   temperature, one board. Over the whole line that is 0.25 ns, so measure it where the end matters. (the same bench, 2026-12-25)
