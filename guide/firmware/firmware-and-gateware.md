@@ -63,6 +63,13 @@
   - **What it cannot find:** anything about the real transceiver, the pins' timing or the count of global clocks. Say so beside the result.
   - A shorter reset and a shorter gate for the frequency counters, from one switch in the environment, made it fit. Build that variant into its own folder so
     that it can never be taken for the bitstream's source.
+- **Start a block at every phase of every counter that runs on between its runs.** A down-converter counted the 20 clock cycles of a sample all the time and set that count to zero
+  at a start. At 3 of the 20 places a start could fall, a strobe of the old count slipped past the reset: twice every sample of that recording came half a sample late, once the samples
+  were numbered wrongly, and no status bit said so. The tests had tried three places, all good ones; a whole-system simulation met a bad one only because an unrelated command had moved
+  its start. The test now starts at each of the 20, with both faults planted. (DroneChirp, 2026-12-30; simulated, and met on the bench: the old design failed 1 of 20 starts, at one of
+  the three places named; the new one none of 30)
+  - **Many starts in a row do not try every phase if the clocks are locked.** With the processor and the samples on one PLL, 40 starts in one session all fell on the same parity, where
+    nothing was wrong. Loading the design again before each start reached 17 of the 20 places in 30 starts. Record the phase of each trial, so that you see which were tried.
 - **Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against.** For a radio module, 109 faults
   (each pin of the control parts open, each control net stuck low or high) took two and a half minutes on six cores. (RabbitEars, 2026-12-24; simulated, no board)
   - Four faults left the transmitter on after the program had noticed something wrong: it raised the alarm and stopped, but did not take back what it had armed. Now one function shuts everything, and every alarm calls it.

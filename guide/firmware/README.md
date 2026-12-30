@@ -28,8 +28,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 66 | 41 KB (~10k tokens) | 2026-12-25 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 43 | 30 KB (~8k tokens) | 2026-12-30 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 67 | 42 KB (~11k tokens) | 2026-12-30 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 45 | 31 KB (~8k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 16 | 8 KB (~2k tokens) | 2026-12-29 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 20 | 12 KB (~3k tokens) | 2026-12-26 |
@@ -52,9 +52,10 @@ the evidence and how to check it.
 - Logic clocked by the board it controls needs a second clock that watches the first
 - Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (44 rules, newest 2026-12-25)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (45 rules, newest 2026-12-30)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
+- Start a block at every phase of every counter that runs on between its runs
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
 - Test a bus slave against a master that keeps the standard to the letter; a home-made master and a home-made slave can be wrong together
 - A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
@@ -150,8 +151,10 @@ the evidence and how to check it.
 - Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken
 - Compare the configuration clock with the flash's limit for the command the FPGA uses, not with its headline speed
 
-**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (17 rules, newest 2026-12-29)
+**[Bring-up gateware](fpga-tools.md#bring-up-gateware)** (19 rules, newest 2026-12-30)
 
+- LiteX's serial boot fails without a word if a frame is longer than the UART's receive FIFO
+- The OSS CAD Suite brings its own `lsusb`, which knows no `-d`
 - Gateware written for a bring-up should need the least of its host
 - Run a new board's gateware on an older board with the same FPGA and Ethernet chip before the new one is ordered, and feed one channel past the converters
 - When a stream loses a packet, read the PC's own port before looking at the board
