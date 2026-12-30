@@ -14,6 +14,7 @@
   - **A part of its own library that is out of stock can also be pre-ordered; compare the two prices.** The cart files it under "Pre-order" by itself: the catalogue price is paid first, the real one is confirmed within 48 hours and binds then, and what
     cannot be bought is refunded. Global Sourcing has its own search and shows a firm price; take its "Cut Tape" row, since the reel's row has a minimum of thousands. For four parts it was 13 and 20 % cheaper and 15 and 44 % dearer, and two were not offered at all.
     Distributors' own prices from a web search say little: JLCPCB's quote for the same reel or tape was about 1.3 to 2 times as high. Pre-ordered pieces mix with shelf stock of the same number, not with globally sourced or sent-in ones.
+    The smallest pre-order is `preMinPurchaseNum` in the parts API, so a script can say it before the cart does: 80 for the HHM1907B1 balun (10 cents each), 1 for the ADL5380, both as the cart had them. (DroneSAR, 2026-12-30)
     (JLCPCB's help pages of 2026-09-09 and one order of 28 parts, 2026-12-30; ECP5-white-rabbit)
   - So consign what is made to order, what you already own, or a parcel of many dear parts. Digi-Key does ship straight to JLCPCB: a student of Jason's did it, "a pain, but worked" (Jason,
     2026-12-26). A forum post that says it does not (EEVblog, 2026-06-30) is wrong at least for that order.
