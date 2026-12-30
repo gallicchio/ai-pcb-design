@@ -140,8 +140,8 @@
 ## Bring-up gateware
 
 - **LiteX's serial boot fails without a word if a frame is longer than the UART's receive FIFO.** At 3 Mbaud bytes come faster than the boot program on a 62.5 MHz VexRiscv takes them, and
-  `litex_term`'s frames of up to 255 bytes overran a FIFO of 128: the boot program answered the magic word and then took no frame. Frames of 60 bytes loaded 35 kB in under 3 s. At 115,200 baud the
-  fault does not show, so a simulation or a first try at the slow rate proves nothing. (DroneChirp-ECP5's bench design on ECP5-2ADC-2DAC, 2026-12-30; measured)
+  `litex_term`'s frames of up to 255 bytes overran a FIFO of 128: the boot program answered the magic word and then took no frame. Frames of 60 bytes loaded 35 kB in under 3 s. At 115,200 baud
+  the processor has 26 times as long for each byte and should keep up (not tried), so a first try at the slow rate proves nothing. (DroneChirp-ECP5's bench design on ECP5-2ADC-2DAC, 2026-12-30; measured at 3 Mbaud)
 - **The OSS CAD Suite brings its own `lsusb`, which knows no `-d`** and lists every device: a script that counted one board's USB interface with `lsusb -d` counted 41. Call `/usr/bin/lsusb`
   by its path once the suite's environment is loaded. (the same day; the suite of 2026)
 - **Gateware written for a bring-up should need the least of its host.** `pmodbench` runs from the host board's
