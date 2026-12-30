@@ -176,7 +176,7 @@ Running the agent's own machinery on a shared workstation.
   that runs the release at the first green reading, and have it recheck the netlist and DRC first. Don't wait for a
   quiet hour. (DroneChirp-TXR, 2026-12-01)
 - **A research note written by another session is a reading list until its source marks have been checked.** A
-  470-line note with every number marked "read in the data sheet", "web page" or "computed" was checked before any
+  1,200-line note with every number marked "read in the data sheet", "web page" or "computed" was checked before any
   design used it: 57 of its 103 "data sheet" marks stood on sources that had not been opened, 12 statements were wrong
   at the source (a switching time of "about 200 us" where the data sheet's table says 30 to 76 us; a clock drift five
   times too large; a table said to come from a results file that did not hold it), and 5 contradicted the note itself.
@@ -193,6 +193,14 @@ Running the agent's own machinery on a shared workstation.
   not depend on them went on; and when the owner later asked for the whole design, it was built on what the chosen
   parts and published standards already fix, with the stopped surveys still marked as not done. Write the rule into
   the repository's `AGENTS.md`, or a later session will meet the gap and fill it. (a private radio project, 2026-12-30)
+- **`git add -A` takes another session's files into your commit, under your message: commit by path, and read
+  `git show --stat` after each commit.** Two research notes that a second session had written in the same clone (2,200
+  lines) went into a commit whose message spoke only of an antenna check. They had had neither the repository's privacy
+  scan nor any review, and the owner had pushed the commit before it was noticed, 40 minutes later. The scan, run then,
+  was clean. `git commit -m "..." -- <paths>` commits only the paths named, whatever else is staged or untracked;
+  `git status --short` before and `git show --stat HEAD` after show a stranger's file at once. The safety net is a
+  repository check that scans every file git would take, not only the files you wrote. (a private radio project,
+  2026-12-30)
 
 ## Scratch trees and clones
 

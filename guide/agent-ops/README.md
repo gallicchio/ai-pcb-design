@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 36 | 23 KB (~6k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 37 | 24 KB (~6k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (12 rules, newest 2026-12-30)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (13 rules, newest 2026-12-30)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -65,6 +65,7 @@ the evidence and how to check it.
 - With several agents editing shared files, a parity gate is green for under a minute at a time
 - A research note written by another session is a reading list until its source marks have been checked
 - Claude Code: when the model's safety filter stops a sub-agent, pass its message to the owner and do not do that agent's task in the main session or hand it to another...
+- `git add -A` takes another session's files into your commit, under your message: commit by path, and read `git show --stat` after each commit
 
 **[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (8 rules, newest 2026-12-22)
 
