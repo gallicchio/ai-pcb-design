@@ -153,6 +153,12 @@ Running the agent's own machinery on a shared workstation.
   told to stop if it is resumed. Helpers report to the coordinator, not to an agent that may hand off. (DroneChirp, 2026-11-26)
 - **Cap the cores across all agents, and check the load before each build.** We used 12 of 32. Routing seeds, EM
   queues and FPGA seeds compete, and an FPGA build that misses timing on a loaded machine may only be starved. (DroneChirp, 2026-11-26)
+  - **A limit on threads per job is not that cap: give each sub-agent a number of cores in total.** Briefs to seven
+    sub-agents said "at most 4 threads for any library or tool". One started five field solves at once (20 threads), another
+    ran one more, and with a neighbour's four cores the machine stood at a load of 46 on 32 cores twenty minutes after the
+    briefs went out. Each agent was then given a total (8, 6, 4 and 4 cores) and told to read `uptime` before every start
+    and wait above 28. Write the total into the brief, and look at `ps -eo pcpu,args --sort=-pcpu | head` yourself ten
+    minutes after launching agents that can run solvers. (a private radio project, 2026-12-30)
 - **Pin every maths library's thread count, not just OpenMP's.** A batch of 2D solves ignored OMP_NUM_THREADS through
   NumPy's BLAS and pushed a 32-core machine to a load of 92. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and
   OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)

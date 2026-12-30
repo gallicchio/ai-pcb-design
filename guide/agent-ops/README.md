@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 37 | 24 KB (~6k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 37 | 25 KB (~6k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
