@@ -1,6 +1,6 @@
 # Verification
 
-Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail.
+Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail; `pin-audit-and-circuit-rules.md` holds pin audits, the rules on a circuit model and the rail resistance tool.
 
 ## Start with these
 
@@ -33,14 +33,16 @@ Rules a reader of this topic needs that are filed under another one.
 - Check the checker's text geometry: [schematic/drawing-and-netlist.md](../schematic/drawing-and-netlist.md#notes-labels-and-text-overlap)
 - Measure how far every passive stands from the pin it serves, on every build, and gate on it: [placement/placement.md](../placement/placement.md#passives-at-their-pins)
 - Play every state of the control lines on the netlist, from the processor's pin to what it switches: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
+- Compare the drawn circuit with the circuit that was simulated: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 59 | 28 KB (~7k tokens) | 2026-12-30 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 78 | 48 KB (~12k tokens) | 2026-12-30 |
+| [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
+| [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-25 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 58 | 38 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -103,7 +105,7 @@ the evidence and how to check it.
 
 - Prove that a redrawn schematic is the same circuit, and that the fab files draw the same board
 
-**[Gates added on DroneChirp](gates.md#gates-added-on-dronechirp)** (8 rules, newest 2026-11-26)
+**[Gates added on DroneChirp](gates.md#gates-added-on-dronechirp)** (8 rules, newest 2026-12-30)
 
 - Never loosen a firmware test's bound to make it pass
 - The placement gate on the planned copper, before any routing campaign
@@ -123,9 +125,43 @@ the evidence and how to check it.
 - A test that wires parts into the model must use references no real part will take, and every gate must be in the one release run
 - A test that passes when its subject is missing is no test
 
+### [Pin audits, electrical rules and the rail resistance tool](pin-audit-and-circuit-rules.md)
+
+**[Pin audit against the distributor](pin-audit-and-circuit-rules.md#pin-audit-against-the-distributor)** (7 rules, newest 2026-11-25)
+
+- Compare every symbol's pins with the distributor's drawing
+- Keep the polarised two-pin parts in the pin-name check
+- EasyEDA's `c_spicepin` is the SPICE order, not always the printed pin number
+- A second witness for a part's pins need not be a second transcription
+- JLCPCB's symbol server refuses automated requests
+- What the second witness found
+- Check every copper pad on the PCB for a net,
+
+**[Electrical rules on a circuit model](pin-audit-and-circuit-rules.md#electrical-rules-on-a-circuit-model)** (13 rules, newest 2026-12-25)
+
+- A pin held only by resistors is a level nobody drives, so somebody must compute it
+- A rule that fails correct circuits will be switched off, so make it right
+- Run every electrical rule on every pin in every power state, and name the states
+- Test the rules with faults wired in on purpose
+- A split-supply part's ranges are across two pins
+- A parts list checked against itself passes whatever it says
+- Outputs that share a line with their own selects are not two drivers
+- A supply-state check must model what the other board drives, and the milliseconds in which this board's own supply is still rising
+- Give the model a state for each moment of power-up: "3.3 V is up and the supplies it switches on are not yet",
+- Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one
+- A check that remembers what it has seen must remember all that it compares
+- A planted copy differs from the original in its fault alone, its file name too, and the test asks for that fault's own message
+- When a gate's limit is lowered for one region, another gate must ask there what the first no longer asks
+
+**[Rail resistance tool](pin-audit-and-circuit-rules.md#rail-resistance-tool)** (3 rules, newest 2026-12-23)
+
+- A copper graph's T-junction test: the copper's overlap, not the end point inside the other track
+- A rail resistance tool that makes one node of a net's whole pour on a layer shorts its islands together
+- DRC's `connection_width` says a neck is thin, not whether anything needs it
+
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (50 rules, newest 2026-12-30)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (53 rules, newest 2026-12-30)
 
 - When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean
@@ -177,6 +213,9 @@ the evidence and how to check it.
 - One command runs every gate, and fails on a check that nobody runs
 - A reader and its test made by one hand share that hand's misunderstanding: take the pattern from the source once, and count losses against what was asked for
 - Profile a slow gate before splitting it, and hold the fast one to the old one's text
+- Take each cure out once, and watch its test turn red
+- Give the test of a rule a way to break the rule
+- A sweep that never fails shows nothing: go on until it breaks
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-29)
 
@@ -185,36 +224,4 @@ the evidence and how to check it.
 - A position a gate prints is in its own frame, so convert it before looking at the board
 - A gate's schematic parity is against the sheets beside the board at that minute
 - A gate must read the board's own netlist
-
-**[Pin audit against the distributor](writing-checks.md#pin-audit-against-the-distributor)** (7 rules, newest 2026-11-25)
-
-- Compare every symbol's pins with the distributor's drawing
-- Keep the polarised two-pin parts in the pin-name check
-- EasyEDA's `c_spicepin` is the SPICE order, not always the printed pin number
-- A second witness for a part's pins need not be a second transcription
-- JLCPCB's symbol server refuses automated requests
-- What the second witness found
-- Check every copper pad on the PCB for a net,
-
-**[Electrical rules on a circuit model](writing-checks.md#electrical-rules-on-a-circuit-model)** (13 rules, newest 2026-12-25)
-
-- A pin held only by resistors is a level nobody drives, so somebody must compute it
-- A rule that fails correct circuits will be switched off, so make it right
-- Run every electrical rule on every pin in every power state, and name the states
-- Test the rules with faults wired in on purpose
-- A split-supply part's ranges are across two pins
-- A parts list checked against itself passes whatever it says
-- Outputs that share a line with their own selects are not two drivers
-- A supply-state check must model what the other board drives, and the milliseconds in which this board's own supply is still rising
-- Give the model a state for each moment of power-up: "3.3 V is up and the supplies it switches on are not yet",
-- Before a design gets its first 0 ohm link or not-fitted option, run the whole build on one
-- A check that remembers what it has seen must remember all that it compares
-- A planted copy differs from the original in its fault alone, its file name too, and the test asks for that fault's own message
-- When a gate's limit is lowered for one region, another gate must ask there what the first no longer asks
-
-**[Rail resistance tool](writing-checks.md#rail-resistance-tool)** (3 rules, newest 2026-12-23)
-
-- A copper graph's T-junction test: the copper's overlap, not the end point inside the other track
-- A rail resistance tool that makes one node of a net's whole pour on a layer shorts its islands together
-- DRC's `connection_width` says a neck is thin, not whether anything needs it
 <!-- index:end -->

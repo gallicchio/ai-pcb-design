@@ -22,18 +22,19 @@ Rules a reader of this topic needs that are filed under another one.
 - Every line that turns power on needs a resistor that holds it off with its driver blank: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - An ADC ID divider referenced to the ADC's own supply is ratiometric: [analog/accurate-analog.md](../analog/accurate-analog.md#comparators-level-shifting-and-dividers)
 - Never route flight-critical wiring through a payload board: [planning/before-the-schematic.md](../planning/before-the-schematic.md#payload-safety-and-radio-silence)
+- For every line between two boards, write what each code means in every state, and check all states: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 75 | 46 KB (~11k tokens) | 2026-12-30 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 78 | 47 KB (~12k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 45 | 31 KB (~8k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 16 | 8 KB (~2k tokens) | 2026-12-29 |
-| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 17 | 7 KB (~2k tokens) | 2026-12-30 |
-| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 22 | 13 KB (~3k tokens) | 2026-12-30 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 21 | 11 KB (~3k tokens) | 2026-12-30 |
+| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 19 | 9 KB (~2k tokens) | 2026-12-30 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 25 | 14 KB (~4k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -54,7 +55,7 @@ the evidence and how to check it.
 - Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so
 - Search the finished program for the paths of the computer that built it
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (52 rules, newest 2026-12-30)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (53 rules, newest 2026-12-30)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Start a block at every phase of every counter that runs on between its runs
@@ -108,8 +109,9 @@ the evidence and how to check it.
 - Keep one scenario that must fail for each thing the scenarios are to catch
 - Draw what the pins do in one real cycle of the simulated board, and look at it
 - End a simulated run later than the longest delay in it
+- Cut an event-driven simulation at every event that can reach the receiver, not only at the receiver's own
 
-**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (8 rules, newest 2026-12-24)
+**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (10 rules, newest 2026-12-30)
 
 - A bus adapter's write must wait as long as a busy instrument does
 - A host tool must set every option of a shared adapter it relies on
@@ -119,6 +121,8 @@ the evidence and how to check it.
 - A driver kept in another repository goes stale the day the command reference changes, and its tests do not show it
 - Where the firmware keeps its own files in the store the user writes to, the user's commands refuse those names, and a test tries them
 - Name an I2C multiplexer by its bus as well as its address, and refuse when two fit
+- Mark the end of a frame on USB or a serial line with a byte that can never occur inside it
+- Take a standard's published examples apart by a script, not by hand
 
 **[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (6 rules, newest 2026-12-24)
 
@@ -232,9 +236,17 @@ the evidence and how to check it.
 - Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
 - A setting that the shell confirms is not in use until its effect is seen
 
+**[Lines that two boards or two programs share](links-and-running-boards.md#lines-that-two-boards-or-two-programs-share)** (5 rules, newest 2026-12-30)
+
+- Ask of every "done" which wire tells it, and in every simulated run compare what was reported sent with what left the antenna
+- Simulate together all the units that share a line or a time slot: each one alone passes
+- Look, then act, must be one step
+- When two owners take turns on a set of lines, make one line say who has them, and let the other owner drive only while it says so
+- Read a fault line before enabling as well as after: low before means "not ready", low after means "fault", and only the second is counted
+
 ### [Radio chips and radio protocols](radio-chips-and-protocols.md)
 
-**[Reading a radio chip's data sheet](radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)** (8 rules, newest 2026-12-30)
+**[Reading a radio chip's data sheet](radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)** (9 rules, newest 2026-12-30)
 
 - Look up every command code in all the places where the data sheet prints it, and let the maker's published driver settle a difference
 - Check each free choice of the chip against its page before the protocol counts on it
@@ -244,8 +256,9 @@ the evidence and how to check it.
 - Look up the reset state of every pin that can start something
 - Find out what BUSY means for each way of starting
 - Load the maker's patch after every reset, not once
+- Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet
 
-**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (9 rules, newest 2026-12-30)
+**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (10 rules, newest 2026-12-30)
 
 - What a lost radio needs to follow a packet must not depend on what only that packet can tell it
 - Hopping inside a packet makes long packets weaker, unless the code can bridge a lost dwell
@@ -256,10 +269,11 @@ the evidence and how to check it.
 - Two radios that have no address yet share one nonce
 - A nonce made from the time means silence after a restart, until the time has passed the stored mark
 - Count propagation in the time budget
+- A rejection figure is for one strong signal: add up all of them
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 
-**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (22 rules, newest 2026-12-30)
+**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (25 rules, newest 2026-12-30)
 
 - An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
@@ -283,4 +297,7 @@ the evidence and how to check it.
 - Open-drain on an RP2350
 - An RP2350 with a reference clock other than 12 MHz cannot be loaded over USB while it is new: bring SWD out
 - `wait` is a word of the PIO assembler and cannot be a label
+- Before relying on a weak pull-down at an RP2350's pin, look up the chip's stepping: erratum E9
+- An RP2350's pin comes out of reset with its pull-down on: switch it off in the program wherever a resistor on the board is to hold the line high
+- Keep interrupts on while flash is written, with the whole program in RAM
 <!-- index:end -->

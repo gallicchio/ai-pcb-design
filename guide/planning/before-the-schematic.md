@@ -176,6 +176,12 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
 - **Ask of each function of a chip whether it still works on the backup supply.** A real-time clock's event input can be dead
   while the clock runs from its coin cell. To remember an event while the main supply is gone, put a flip-flop on the cell
   (0.9 uA). (a private radio project, 2026-12-30; from the data sheets, not built)
+  And whether the change-over itself is on: the RV-3032-C7 is delivered with it off (register 0xC0, BSM = 00), so what its memory should keep is gone
+  at the first power cut. Set the register at every start, and write the value on the board's page. (a private radio project, 2026-12-30; from its
+  manual)
+- **Read a circuit's topology from the drawing, never from the text that comes out of the PDF.** In the text a 24.9 ohm gate feed seemed to join at
+  the input; the drawing shows it at the gate. With the wrong joint the model missed the measured gain by 4 dB, with the right one by 1.6 dB, although
+  the transistor's own model fitted the maker's curves within 0.04 dB. (a private radio project, 2026-12-30; simulated against the maker's table)
 
 ## Parts the board plugs into
 
@@ -190,6 +196,11 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   it.** A radio module's published schematic led its USB-C socket to a USB-to-serial chip and the 5 V supply, and left the
   processor's own USB pins open. The network link that was planned over that socket had to become a second Ethernet port,
   which changed the architecture. (a private radio project, 2026-12-30)
+- **Open the schematic of a bought module up to its jack, and compare the most that each jack can give with the most that the other side bears.** Do
+  not compare nominal with nominal. A module's transceiver chip gives 8 dBm by its data sheet, but the module has an amplifier behind the chip: up to
+  about +21 dBm, into a board that takes +10. The other way round, its receiver bears 2.5 dBm and could be given about 20. A 15 dB pad cures the
+  first, a clamp or a limiter the second. (a private radio project, 2026-12-30; from schematics and data sheets, the amplifier's figure at second
+  hand)
 
 ## Budgets, estimates and prices
 

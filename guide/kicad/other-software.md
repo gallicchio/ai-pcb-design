@@ -23,9 +23,14 @@ Quirks of tools that are neither KiCad nor a simulator: fetching from the web, P
 - **Read a chart's curves from the PDF's vector paths**, not by eye: `pdftocairo -svg -f N -l N`
   and parse the `<path d=...>` points with their `transform`; the grid lines give the axes.
   Eyeballing a rendered chart put the same curve's ends 5 % apart on two tries. (PID motor board, 2026-10-24/26)
+  Cross the raw line pieces with rays; do not stitch loops together first. Read so, a load-pull chart's markers came back within 0.07 ohm. (a private
+  radio project, 2026-12-30)
 - **Inkscape 1.x** hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus. Run it with
   those unset and `DBUS_SESSION_BUS_ADDRESS=/dev/null`.
 - **Ghostscript's PDFs differ every run** (a document ID, dates, an XMP packet). Pass `-dOmitID -dOmitInfoDate -dOmitXMP` (Ghostscript 9.55 and later), or `fit_pdf.py`'s output churns in git. motor-pid's copy of it does. (motor-pid rev A, 2026-10-29)
+- **A PNG palette of 256 colours counts by area, so thin coloured lines turn grey.** Red and purple cables became grey and brown, and copper vanished.
+  Full colour with each channel rounded to steps of 3 to 6 (of 255) gives the same file size and keeps them. Switch Blender's dither off first
+  (`render.dither_intensity = 0`). (Pillow, Blender 5.0.1; a private radio project, 2026-12-30)
 
 ## FreeCAD
 

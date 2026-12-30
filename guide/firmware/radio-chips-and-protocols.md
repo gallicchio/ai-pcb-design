@@ -36,6 +36,10 @@ that runs the firmware's own source once for every radio.
   analyzer. (a private radio project, 2026-12-30; found with a model of the chip)
 - **Load the maker's patch after every reset, not once.** The LR2021's patch sits in RAM and is lost at a reset or a cold
   start (p. 233). Make it part of the one function that resets the chip. (a private radio project, 2026-12-30; read)
+- **Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet.** The LR2021's list of hop
+  frequencies survived a change from LoRa to FLRC and back in a model of the chip, and the driver's author had believed the opposite. The network's
+  time packet then hopped although nobody had told it to, and no radio could join. The sheet promises neither. A scenario that used both modes found
+  it; the driver now switches hopping off explicitly every time. (a private radio project, 2026-12-30; found with a model of the chip)
 
 ## Protocols for hopping radios
 
@@ -75,3 +79,8 @@ that runs the firmware's own source once for every radio.
 - **Count propagation in the time budget.** It is 3.3 us for each km: 25 km is 83 us, most of a budget of +-100 us. A
   radio that sets its clock by the packets it receives also answers late by twice the path. (a private radio project,
   2026-12-30; simulated)
+- **A rejection figure is for one strong signal: add up all of them.** 50 dB looks ample. With a fifth of all channels of 0.5 MHz occupied at -60 dBm,
+  and each weakened by 50 dB in every channel up to 8 MHz away, some six of them reach a clear channel: -102 dBm together, 12 dB above the receiver's
+  noise. That simple model may be 5 to 7 dB too pessimistic, since the chip's sheet gives 65 to 79 dB for another modulation and nothing for the one
+  in use. So measure the rejection at 1, 2, 5 and 10 MHz before a range is promised beside strong neighbours. (a private radio project, 2026-12-30;
+  computed and simulated)

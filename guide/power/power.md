@@ -418,6 +418,8 @@ standards and app notes, with the arithmetic checked.
   maker's bias-down order, and a slower enable (a blank FPGA, only the pull-down at work) turned out to give 12 mJ. The cure is three parts at each regulator's enable, a Schottky
   diode from the common enable, 1 uF and 22 k, which hold it on for 8 to 25 ms while the drain switch opens at once. **Make the maker's sequence the pass or fail of the
   simulation, not the heat in a square-law model.** (a private radar receiver board, Kimi K3.1 Pro's review, 2026-12-23)
+  Pulling the plug asks for the same, and small capacitors eat the margin: the gate's supply held for 28 ms against the drain's 21, but 24.8 against
+  23.7 with capacitors at their least and a slow discharge. (a private radio project, 2026-12-30; simulated)
 - **To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down.**
   The trip acts in a millisecond, the converter's loop in several: set together, a healthy load trips when its limit is
   lowered. A bench table run against the simulated board found it. (BenchPower, 2026-12-23)

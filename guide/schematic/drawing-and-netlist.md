@@ -357,6 +357,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   **Before weakening a divider at an input, look for a pull-up inside the pin.** An FT2232H's inputs may have 40 k to their supply. 4.7 k over 10 k from VBUS to RESET# holds it at 0.7 V with no cable; ten times the resistance would leave 1.8, and the
   chip would wake on the JTAG lines. (DroneSAR-D, 2026-12-29; computed from its table 5.3)
 - **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
+  For a transistor that is turned and mirrored, compute where its pins land with KiCad's own transform; do not try orientations by eye. (a private
+  radio project, 2026-12-30)
 - **Keep the symbols' IDs in a file (reference to UUID) before redrawing a sheet.** The board's footprints name them, so with new IDs an unchanged board fails its parity check. With the file, ten pages could be laid out anew after
   the board was ordered: same nets, same parts, same board file. (BenchPower `gen/symbol_ids.json`, 2026-12-29)
 - **Record a label's text where KiCad draws it, in every direction** (same day). The schematic generator's note

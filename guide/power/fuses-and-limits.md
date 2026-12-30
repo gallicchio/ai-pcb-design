@@ -40,6 +40,8 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
 - **Compute every threshold at the worst case of chip and resistors, at both of its ends, in one script.** Two of about 30 failed though
   their nominal values were fine: an undervoltage lockout that could reach 6.003 V on an input promised to work from 6.0 V, and an overvoltage
   cut that could fall to 5.42 V on a USB rail that may be 5.5 V. (a private radio project, 2026-12-30; computed)
+  Take the other board's tolerance into the same sum: an over-voltage trip at 53.75 V nominal, "7.5 % above 50", could act at 52.5 V with 1 %
+  resistors, inside a supply of +-6 %. (a private radio project, 2026-12-30; computed)
 - **Write a threshold's error budget as a list: every term, its largest value, its page.** With "reference 1 %, shunt 1 %" a power limit seemed
   good to 1.5 %. Written out it had eleven terms (offsets and drift among them) and was 2.1 % as the root of the squares, and its upper end lay
   above what the cable may carry, so the threshold had to go down. (a private radio project, 2026-12-30; computed)
@@ -49,8 +51,13 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
 - **A trip level has to part two cases: hold it against both, by the detector's whole spread.** A trip on reflected power must lie above what a
   poor antenna sends back (20 dBm) and below what an open jack does (27 dBm), with a detector that spreads by 2.8 dB. The first value, 26 dBm,
   met only one of them; 23 dBm meets both. (a private radio project, 2026-12-30; computed)
+  Where the spread is wider than the gap (a logarithmic detector's limits made +-10 dB), choose the threshold resistor on each board at its first
+  test, and say so on the drawing. (a private radio project, 2026-12-30; computed)
 - **An electronic fuse's RTN pin is not ground.** On the TPS26600 every setting resistor and the pad under the chip go to RTN. Join RTN to the
   board's ground, and the protection against a reversed supply is lost. (a private radio project, 2026-12-30; from the data sheet)
+- **Ask what a supply's "current limit" does: hold the current, or cut off.** The load behaves differently. With the first, one amplifier board would
+  stutter at about 200 Hz as its rail sags; with the second it loses a packet. The answer stood in the other board's notes. (a private radio project,
+  2026-12-30; read)
 
 ## Fail-safe enables and cut-offs
 
@@ -93,3 +100,5 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   not tried)
 - **A surge diode ahead of an input that is protected against reverse polarity must conduct both ways.** A one-way diode there is a short across
   the reversed battery, before the protection sees anything: take the bidirectional type (SMBJ28CA, not SMBJ28A). (a private radio project, 2026-12-30)
+- **A slow-start capacitor from drain to gate slows the switch-off as well.** With the gate's resistor alone, switching off took milliseconds; one
+  transistor and one diode made it 60 us. (a private radio project, 2026-12-30; simulated)

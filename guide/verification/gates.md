@@ -265,6 +265,8 @@ numbers: they follow under "Gates added on DroneChirp".
   simulator's bus model: it charged every I2C transaction 3 main-loop passes (about 0.5 ms on the real bus), which
   aged the limiter's readings. Fixing the simulator's timing restored the original bound, and a replay showed the
   limiter's decisions byte-identical. (DroneChirp, 2026-11-26)
+  Find out who lost what before moving a limit: three lost packets of twelve were blamed on an option, and a trace of the air showed three collisions
+  with another sender, the same with the option off. (a private radio project, 2026-12-30; simulated)
 - **The placement gate on the planned copper, before any routing campaign:** `pcb_check --placement` at 0 items, with
   the walled nets trial-routed alone. It found a pad join at full width beside a regulator pin, and parts lying across
   attenuator pins. (DroneChirp, 2026-11-26)

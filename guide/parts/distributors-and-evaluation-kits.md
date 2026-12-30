@@ -38,6 +38,8 @@
     search page showed a price, and one figure noted earlier belonged to another reel's suffix.
   - **Write the code as the maker does.** Murata writes 0.5 pF as `R50`, not `0R5`: a generated code in the wrong form finds
     nothing, or another part. (a private radio project, 2026-12-30)
+  - **"No results" can be a block, not an answer.** Before writing "not found", search in the same way for a part that is surely there. (a private
+    radio project, 2026-12-30)
 - **For a dear or unobtainable RF part, search the specification, not the part number.** "50 V, 30 to 1200 MHz, input
   matched, 5 x 6 mm" found two makers' counterparts of a transistor with a 28-week lead time, one with 731 in stock at
   a third of the price. Then read each data sheet before calling one a drop-in for another: of two with the same
@@ -45,9 +47,13 @@
 - **A data sheet on a distributor's server can be older than the maker's.** One was Rev. A, marked pre-production,
   while the maker listed a Rev. B four months younger that would not download. Write the revision beside every number
   taken, and list the newer one as a file to fetch by hand. (a private radio project, 2026-12-30)
+  An old copy can also carry a limit that the maker has since removed: 43 dBm below 400 MHz, for one switch. (a private radio project, 2026-12-30)
 - **Settle where parts may be bought before choosing them.** On one board the rule came after the choice: about 25 of 158
   part numbers had to change, one of them to a switch with the opposite control sense. (a private radio project,
   2026-12-30)
+- **Check stock before choosing values, plain resistors too, and let the build stop on a part that is not in the stock list.** On one day 1 k, 2.2 k,
+  15 k, 47 k and 100 k of one family (1 %, 0603), its 1 uF capacitors and all of one maker's 100 V hot-swap controllers stood at 0 at a large
+  distributor. (a private radio project, 2026-12-30; from product pages)
 - **When a logic part is sold out in every package, ask whether its special feature is needed.** A Schmitt inverter was
   gone; six plain inverters did the same work on that board. (a private radio project, 2026-12-30)
 - **Take a capacitor's can size from the maker's table for that value and voltage.** 100 uF at 100 V came in a can of

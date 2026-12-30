@@ -93,6 +93,9 @@
   flipped to the back by pcbnew mirrors along the pin rows only (the lesson of "pcbnew's Flip() onto the back mirrors y", `guide/kicad/`, again); the JLCPCB-built
   template (michael-betz/fmc_lpc_template) gave pin 1's side, and the generator refuses to lay copper until six
   pads sit on the standard's coordinates. (CostasLink-FMC, 2026-11-25)
+- **Group the connectors of all boards by the maker's part number, and compare the sizes that each file gives.** Two boards' files had one SMA jack
+  (132289) reach 12.7 and 11.9 mm beyond the edge. Read the maker's drawing once and correct one file. (a private radio project, 2026-12-30; found by
+  a check of fit)
 
 ## Dual-row and right-angle headers
 
@@ -235,6 +238,11 @@
       same design makes a rev A host standard for a bought module, and a standard host
       fit an AMOD rev A plug.
     - A crossed 12-wire jumper harness does the same, less tidily.
+- **Write x and y of pin 1 and pin 2 into the outline file, not a sentence, and let a script compare the two ends of every cable.** "Pin 1 at the left
+  end, in the row nearer the board's edge" described a mirror image of a standard 2 x 7 header: a plug that does not exist. Laid out so, a straight
+  ribbon would have swapped the two rows. Give the point where a plugged-in plug ends as well, not only the board's edge, and its height. For a power
+  plug the check reads the other board's code: which pin is ground, which the supply. (a private radio project, 2026-12-30; found by a check of fit,
+  before the layout)
 
 ## Field RF connectors
 
@@ -305,6 +313,18 @@
   3.12 mm from the centre that way. (CostasLink-FMC rev B, 2026-12-09) The next board broke this rule although it stood
   here: a 480 Mbit/s pair ran 1.8 mm from the centre screw's hole. A rule that only a reader applies is not applied:
   put the keep-out into the router's input and the check into the build when the holes are placed. (BenchPower, 2026-12-23)
+- **Between two edge jacks that face each other, leave twice the jack's reach, twice the plug's length and twice the cable's bend: about 60 mm between
+  the boards' edges for straight SMA plugs.** It looks generous and is not: 38.6 mm from mouth to mouth left 18.6 mm after two plugs of 10 mm
+  (assumed), a bend of 9.3 mm where the cable asks for 8. A jack that points at a wall with a jack in it needs as much: 33.1 mm to the wall left 3.1
+  mm of cable. Set wall connectors in line with the board's jacks, and check the depth as well as the side. (a private radio project, 2026-12-30;
+  computed)
+- **Where a send and a receive cable join two boards, see that the pair stands in the same order on both.** On one pair of boards it did not, and one
+  cable had to arch over the other in a short gap. Before the layout the change costs nothing. (a private radio project, 2026-12-30; found by a check
+  of fit)
+- **A board that lies on a metal plate needs pockets in it under through-hole pins and notches under end-launch jacks:** put them into the same file
+  as the outline. (a private radio project, 2026-12-30; drawn)
+- **Choose the edge that a plug sits at from the whole box, every copy of the board included.** The first plan would have needed a ribbon of 190 mm
+  where 150 are allowed. (a private radio project, 2026-12-30; drawn)
 
 ## Housings and collision checks
 

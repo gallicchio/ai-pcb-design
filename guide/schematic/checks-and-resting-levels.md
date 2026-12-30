@@ -101,6 +101,20 @@
   every RC at a chip's pin, assert in the netlist that the capacitor is on the pin's net and the
   resistor between the pin and the source (`tools/net_check.py` can walk it); a fresh-eyes review with
   the netlist as ground truth found it in an hour.
+- **Compare the drawn circuit with the circuit that was simulated: a check of the drawing against the model cannot see a fault that both share.**
+  Eight pairs of equal coils were computed side by side (half the inductance) and drawn one after the other (double). KiCad's electrical rules, the
+  netlist against the model pin by pin, the ratings and 18 planted faults were all clean, because one program had written both model and drawing, and
+  the simulation shared only the table of values with it. As drawn, three of four filters lost 7 to 98 dB in their own band. Found by reading the
+  simulation again while the layout was planned, by no check.
+  - **The cure is one short script:** take every R, L and C between two nets from the netlist that KiCad exports, compute the S-parameters with ideal
+    parts, and compare them with the simulation's own function. The difference is 0.0000 when right and was 1.5 when wrong.
+  - **Try it on the known-bad drawing first.** The script's first draft called all networks but one different, a correct filter among them: it had
+    missed the capacitor at the last node. On the good drawing alone that would have looked like more faults in the drawing.
+  (KiCad 10.0.7, own nodal solver; a private radio project, 2026-12-30; computed)
+- **A line's name is not its meaning: list every part that a control line reaches in the netlist, then read the interface's sentence again.** A line
+  called "receive select" also chose the source of the transmit amplifier, and the page between two boards spoke of receiving only. So the other
+  side's FPGA lowered it while it sent: the amplifier would have been on, its input joined to a silent radio, and nothing at the antenna. (a private
+  radio project, 2026-12-30; found in review, from netlist and Verilog)
 - **Read every page of a BGA's ball map.** An eMMC symbol stopped at ten VSS balls; the eleventh was on the next page. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6.** KiCad's centre-tapped transformer symbol
   numbers 1-5. Renumber the symbol's pins in the generated library (primary dot 6, primary 4, secondary dot 1,
@@ -148,3 +162,11 @@
   channels of an FT2232H start as serial ports. There ADBUS4 is DTR# and ADBUS2 RTS#, both outputs, and a PC that opens the port pulls DTR# low. One board had
   ADBUS4 through 1 k on its FPGA's PROGRAMN, pulled up by 4.7 k: about 0.6 V while anything holds that port open, so the FPGA would sit unconfigured. ADBUS7 (RI#) is an
   input as a serial port and GPIOL3 under JTAG. (ECP5-white-rabbit's drawing, 2026-12-26, before its order; from the data sheet's pin table, not tried)
+- **Let a dead board and a missing cable both read "not ready" on the fault line.**
+  - **Dead board:** two transistors on the far board, fed with the near side's 3.3 V through the cable, pull the line low unless the board says
+    "ready".
+  - **Missing cable:** 10 k to 3.3 V on the near board read "ready" with the ribbon out, so the radio would have sent into nothing and counted it as
+    sent. The far board had a pull-up of its own, so the near one could go to ground instead, at 100 k: 3.0 V with the ribbon in, 0 V with it out, and
+    no new part. The processor's own pull-up must then be off, and its input must let 100 k pull it down (not an RP2350 of stepping A2:
+    [firmware/rp2350.md](../firmware/rp2350.md#rp2350-and-pico-sdk)).
+  (a private radio project, 2026-12-30; found in review, drawn, not built)

@@ -20,7 +20,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A picture beside every place a bring-up step names: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#bring-up-plans-and-documents)
 - Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - pcbnew from a script: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
-- Run every electrical rule on every pin in every power state, and name the states: [verification/writing-checks.md](../verification/writing-checks.md#electrical-rules-on-a-circuit-model)
+- Run every electrical rule on every pin in every power state, and name the states: [verification/pin-audit-and-circuit-rules.md](../verification/pin-audit-and-circuit-rules.md#electrical-rules-on-a-circuit-model)
 - A repository is written for two readers, a student and an AI assistant: [working/with-the-owner.md](../working/with-the-owner.md#documents-for-a-student-and-an-assistant)
 
 <!-- index:begin -->

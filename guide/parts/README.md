@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 12 | 7 KB (~2k tokens) | 2026-12-30 |
+| [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 13 | 7 KB (~2k tokens) | 2026-12-30 |
 | [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 47 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -36,13 +36,14 @@ the evidence and how to check it.
 
 - Read the parts store's and the board assembler's terms on end use at the start of a project, not on the day of the order
 
-**[Finding price and stock](distributors-and-evaluation-kits.md#finding-price-and-stock)** (7 rules, newest 2026-12-30)
+**[Finding price and stock](distributors-and-evaluation-kits.md#finding-price-and-stock)** (8 rules, newest 2026-12-30)
 
 - Look for prices and stock where automated requests are answered
 - Search by the full order code before writing "not sold" or "no price found"
 - For a dear or unobtainable RF part, search the specification, not the part number
 - A data sheet on a distributor's server can be older than the maker's
 - Settle where parts may be bought before choosing them
+- Check stock before choosing values, plain resistors too, and let the build stop on a part that is not in the stock list
 - When a logic part is sold out in every package, ask whether its special feature is needed
 - Take a capacitor's can size from the maker's table for that value and voltage
 

@@ -51,6 +51,9 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   1.12 mm line begins 1.3 mm out: 7.45 mm by the formula returned 21 dB, 8.3 to 8.75 mm 31 to 33. Solve the T alone: three ports, 20 seconds a length. (DroneSAR, `antenna/sim/split.py`, 2026-12-25; solved)
 - **Sanity-check line-loss figures.** FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer
   stripline is about 0.12 dB/cm; a via is about 0.02 dB. A helper's 0.2 dB/cm doubled the estimate. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Run a wide 50 ohm line that carries power over the third layer of a four-layer board, the second cut away.** It loses a third to half as much (2.7
+  against 7.9 and 4.6 against 10.2 dB/m at 1300 MHz) and is nearly the same width on two makers' stacks, 2.46 and 2.23 mm. (a private radio project,
+  2026-12-30; finite differences)
 
 ## Ground, supplies and isolation
 

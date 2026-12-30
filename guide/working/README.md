@@ -6,10 +6,10 @@ Read at the start of any board for Jason Gallicchio: what he expects in the log,
 
 Rules a reader of this topic needs that are filed under another one.
 
-- Renders of parts with no 3D model: [kicad/kicad.md](../kicad/kicad.md#footprints-net-ties-and-3d-models)
+- Renders of parts with no 3D model: [kicad/footprints-and-3d-models.md](../kicad/footprints-and-3d-models.md#footprints-net-ties-and-3d-models)
 - Datasheets go in `datasheets/`, gitignored for copyright: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#data-sheets)
 - When a part's real price or lead time moves the board's cost by a large factor, stop and ask,: [planning/before-the-schematic.md](../planning/before-the-schematic.md#budgets-estimates-and-prices)
-- A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing: [kicad/kicad.md](../kicad/kicad.md#footprints-net-ties-and-3d-models)
+- A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing: [kicad/footprints-and-3d-models.md](../kicad/footprints-and-3d-models.md#footprints-net-ties-and-3d-models)
 
 <!-- index:begin -->
 ## Files in this topic

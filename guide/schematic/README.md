@@ -22,14 +22,15 @@ Rules a reader of this topic needs that are filed under another one.
 - Let the board choose the swappable pins: river routing with late assignment: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)
 - Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - A generated symbol can be incomplete, and every existing check passes: [verification/writing-checks.md](../verification/writing-checks.md#gate-inputs-and-frames)
+- For every line between two boards, write what each code means in every state, and check all states: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 17 | 14 KB (~3k tokens) | 2026-12-30 |
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 54 | 38 KB (~10k tokens) | 2026-12-29 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 20 | 16 KB (~4k tokens) | 2026-12-30 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 54 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -44,7 +45,7 @@ the evidence and how to check it.
 - ERC passes a sheet from which parts are missing
 - Check that every footprint named exists, at the time the sheet is drawn
 
-**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (10 rules, newest 2026-12-30)
+**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (12 rules, newest 2026-12-30)
 
 - Pins: Check every pin of every generated symbol against the datasheet's pin figure
 - Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock
@@ -52,17 +53,20 @@ the evidence and how to check it.
 - List every I2C address by bus with a script
 - Give each pin of a level shifter the direction that it is strapped to
 - A filter drawn by hand is checked by its nets, not its picture
+- Compare the drawn circuit with the circuit that was simulated: a check of the drawing against the model cannot see a fault that both share
+- A line's name is not its meaning: list every part that a control line reaches in the netlist, then read the interface's sentence again
 - Read every page of a BGA's ball map
 - Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6
 - Tie a strap to the supply its limit is written against
 - A mode pin can demand wiring as well as a level: check the two together
 
-**[Resting levels of control lines](checks-and-resting-levels.md#resting-levels-of-control-lines)** (4 rules, newest 2026-12-26)
+**[Resting levels of control lines](checks-and-resting-levels.md#resting-levels-of-control-lines)** (5 rules, newest 2026-12-30)
 
 - Every host line needs a level of its own when the host is not there
 - Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees
 - A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone
 - A USB bridge's spare JTAG-side pins are modem outputs until a program changes the mode: wire a reset only to one that is an input in both
+- Let a dead board and a missing cable both read "not ready" on the fault line
 
 ### [The schematic as a drawing and as a netlist](drawing-and-netlist.md)
 
@@ -103,7 +107,7 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (23 rules, newest 2026-12-29)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (23 rules, newest 2026-12-30)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f

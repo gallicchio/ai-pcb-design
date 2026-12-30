@@ -132,3 +132,5 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
 - **For an optocoupler, choose the pull-up with the guaranteed transfer ratio at the lamp current you really have,** not with the headline
   figure at 5 mA. The TLP293-4's sheet also guarantees 100 % at 0.5 mA: look for such a row before choosing the part. (a private radio project,
   2026-12-30; from the data sheet)
+- **A common-base PNP takes a logic level down to -5 V in 0.14 us, and fails to "off".** Check that the lowered level reaches the next chip's
+  threshold over tolerance. (a private radio project, 2026-12-30; computed)

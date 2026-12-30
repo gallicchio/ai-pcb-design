@@ -1,6 +1,6 @@
 # KiCad and other software
 
-Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator.
+Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `footprints-and-3d-models.md` is for footprints, 3D models and pictures made with Blender; `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator.
 
 ## Start with these
 
@@ -35,13 +35,43 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [kicad.md](kicad.md) | KiCad 10 | 83 | 48 KB (~12k tokens) | 2026-12-26 |
-| [other-software.md](other-software.md) | Other software | 9 | 4 KB (~1k tokens) | 2026-12-29 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 21 | 12 KB (~3k tokens) | 2026-12-30 |
+| [kicad.md](kicad.md) | KiCad 10 | 67 | 38 KB (~9k tokens) | 2026-12-30 |
+| [other-software.md](other-software.md) | Other software | 10 | 5 KB (~1k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
+
+### [KiCad's footprints and 3D models, and pictures made with Blender](footprints-and-3d-models.md)
+
+**[Footprints, net ties and 3D models](footprints-and-3d-models.md#footprints-net-ties-and-3d-models)** (16 rules, newest 2026-12-30)
+
+- Renders of parts with no 3D model
+- For a README's pictures let KiCad export the scene and Blender light it
+- For several boards in one picture, save each once as a `.blend` and append it
+- On a large board, give Blender the parts as solids and the copper as pictures
+- easyeda2kicad footprints are in the old format (run `kicad-cli fp upgrade`), and their courtyards exclude the pads
+- PCB coils as net-tie footprints
+- A stock 3D model's axes are the stock footprint's
+- A PCB coupler or other copper-only element is a net-tie part
+- The pour runs straight over copper drawn inside a net-tie footprint, and the DRC says nothing
+- Footprint items keep the library's uuids in every copy
+- KiCad's share ships no STEP file for some library footprints
+- A stand-in VRML body is drawn in mm and VRML's unit is 2.54 mm
+- Render one tile at a time while laying it out
+- Number an exposed pad as the footprint does
+- Render from a copy and `${KIPRJMOD}` points at the copy's folder
+- A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing
+
+**[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (5 rules, newest 2026-12-30)
+
+- In Blender a KiCad GLB lies x right and y up as on the board, in metres; do not trust its origin
+- Plan the picture in Python and let Blender only render it
+- Let the script refuse a picture
+- Make the solder mask half transparent for a view from a distance
+- A grey band at a picture's lower edge can be an orthographic camera that stands below the floor
 
 ### [KiCad 10](kicad.md)
 
@@ -54,7 +84,7 @@ the evidence and how to check it.
 - Let an explicit tool path win, and check the version of one found on PATH
 - The AppImage does not ship every 3D model its footprints name
 
-**[pcbnew from a script](kicad.md#pcbnew-from-a-script)** (14 rules, newest 2026-12-26)
+**[pcbnew from a script](kicad.md#pcbnew-from-a-script)** (14 rules, newest 2026-12-30)
 
 - pcbnew's Flip() onto the back mirrors y, whatever its enum says
 - The page: The board sits in the middle of its page with a margin (25 mm) and the title block clear below it; a board at the page's 0,0 overl
@@ -124,25 +154,6 @@ the evidence and how to check it.
 - KiCad snaps a field's anchor to the 1.27 mm grid
 - ERC's "power pin not driven" is a list of the nets made through something KiCad cannot see a source in
 
-**[Footprints, net ties and 3D models](kicad.md#footprints-net-ties-and-3d-models)** (16 rules, newest 2026-12-24)
-
-- Renders of parts with no 3D model
-- For a README's pictures let KiCad export the scene and Blender light it
-- For several boards in one picture, save each once as a `.blend` and append it
-- On a large board, give Blender the parts as solids and the copper as pictures
-- easyeda2kicad footprints are in the old format (run `kicad-cli fp upgrade`), and their courtyards exclude the pads
-- PCB coils as net-tie footprints
-- A stock 3D model's axes are the stock footprint's
-- A PCB coupler or other copper-only element is a net-tie part
-- The pour runs straight over copper drawn inside a net-tie footprint, and the DRC says nothing
-- Footprint items keep the library's uuids in every copy
-- KiCad's share ships no STEP file for some library footprints
-- A stand-in VRML body is drawn in mm and VRML's unit is 2.54 mm
-- Render one tile at a time while laying it out
-- Number an exposed pad as the footprint does
-- Render from a copy and `${KIPRJMOD}` points at the copy's folder
-- A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing
-
 **[Text, fonts and barcodes](kicad.md#text-fonts-and-barcodes)** (6 rules, newest 2026-12-23)
 
 - KiCad's stroke font is about as wide as it is tall
@@ -160,11 +171,12 @@ the evidence and how to check it.
 - Test a changed User-Agent against every host the tool talks to, before release day
 - TDK's site refuses scripted downloads
 
-**[PDF and image tools](other-software.md#pdf-and-image-tools)** (3 rules, newest 2026-10-29)
+**[PDF and image tools](other-software.md#pdf-and-image-tools)** (4 rules, newest 2026-12-30)
 
 - Read a chart's curves from the PDF's vector paths
 - Inkscape 1.x hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus
 - Ghostscript's PDFs differ every run
+- A PNG palette of 256 colours counts by area, so thin coloured lines turn grey
 
 **[FreeCAD](other-software.md#freecad)** (2 rules, newest 2026-12-29)
 

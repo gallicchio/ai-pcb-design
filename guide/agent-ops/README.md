@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 42 | 29 KB (~7k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 46 | 31 KB (~8k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (18 rules, newest 2026-12-30)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (22 rules, newest 2026-12-30)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -62,15 +62,19 @@ the evidence and how to check it.
 - Pin every maths library's thread count, not just OpenMP's
 - Keep every spec decision in one shared spec file
 - For every line between two boards, write what each code means in every state, and check all states
+- "The controller does it" needs a file name
+- To compare boards, read their netlists with a small reader of your own, and look twice at a file that somebody is changing
 - A hand-off to an agent that will start a board names every file from the home directory, and says which computer it was written on
 - With several agents editing shared files, a parity gate is green for under a minute at a time
 - Freeze a copy of a shared file that others are still editing, and compare the two by syntax tree at every build
+- A picture or a check of how boards fit reads the files that their owners edit, not a copy of the numbers
 - A research note written by another session is a reading list until its source marks have been checked
 - Claude Code: when the model's safety filter stops a sub-agent, pass its message to the owner and do not do that agent's task in the main session or hand it to another...
 - `git add -A` takes another session's files into your commit, under your message: commit by path, and read `git show --stat` after each commit
 - Before committing a sub-agent's hand-back, sort its files by size and ask of the largest whether they are the project's own work
 - A check whose output passes through a pipe no longer stops the commit behind `&&`
 - KiCad's lock file holds the host's and the user's name
+- Strip a generator that you copy into a private project of its credit lines, and search for names before the first commit
 
 **[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (8 rules, newest 2026-12-30)
 

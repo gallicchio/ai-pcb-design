@@ -40,6 +40,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A simulation fed a measurement by hand goes stale at the next route: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
 - Before choosing how far a radio hops, ask how many calibrations the chip stores and when it may calibrate: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)
 - Hopping inside a packet makes long packets weaker, and the other rules for protocols of hopping radios: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#protocols-for-hopping-radios)
+- Compare the drawn circuit with the circuit that was simulated: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -48,8 +49,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 20 | 16 KB (~4k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-29 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 59 | 35 KB (~9k tokens) | 2026-12-30 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 73 | 48 KB (~12k tokens) | 2026-12-30 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 70 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -116,7 +117,7 @@ the evidence and how to check it.
 
 ### [RF lines, launches, ground and layout](lines-launches-and-layout.md)
 
-**[Reference layouts and RF lines](lines-launches-and-layout.md#reference-layouts-and-rf-lines)** (12 rules, newest 2026-12-25)
+**[Reference layouts and RF lines](lines-launches-and-layout.md#reference-layouts-and-rf-lines)** (13 rules, newest 2026-12-30)
 
 - Copy the radio vendor's reference layout exactly
 - Lines: grounded coplanar waveguide (CPWG) on L1 over a solid L2, a fence of ground vias on both sides at no more than λ/10 in the dielect
@@ -130,6 +131,7 @@ the evidence and how to check it.
 - When a shared line formula is corrected, check every script that imports it
 - Draw the quarter wave that leaves a microstrip T longer than a quarter wave: electrically it begins outside the crossing line's middle
 - Sanity-check line-loss figures: FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer stripline is about 0.12 dB/cm; a via is about 0.02 dB
+- Run a wide 50 ohm line that carries power over the third layer of a four-layer board, the second cut away
 
 **[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (18 rules, newest 2026-12-29)
 
@@ -205,7 +207,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters and synthesizers](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (20 rules, newest 2026-12-29)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (21 rules, newest 2026-12-30)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -227,8 +229,9 @@ the evidence and how to check it.
 - Ask of every RF pin what it sees at DC, and check it with a script
 - Solve the copper as laid before ordering a radio board, even where every match was computed
 - Rate the next chip against an amplifier's table at your supply, plus saturation
+- Read a maker's whole product table before giving up a family
 
-**[Front ends: protection, detectors and gain](parts-filters-and-links.md#front-ends-protection-detectors-and-gain)** (7 rules, newest 2026-12-30)
+**[Front ends: protection, detectors and gain](parts-filters-and-links.md#front-ends-protection-detectors-and-gain)** (8 rules, newest 2026-12-30)
 
 - A single PIN limiter diode needs a way back to ground for its direct current
 - A small directional coupler loses 6 dB with each octave downwards
@@ -237,13 +240,26 @@ the evidence and how to check it.
 - No front-end filter removes the image of a receiver with a low intermediate frequency
 - Behind enough gain, an amplifier and a star of resistors can replace a transformer splitter
 - The gain slopes of cascaded amplifiers add up
+- Write a limit for the place where it is measured, and ask whether that value can occur there
 
-**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (15 rules, newest 2026-12-29)
+**[Amplifiers: output match, stability and heat](parts-filters-and-links.md#amplifiers-output-match-stability-and-heat)** (6 rules, newest 2026-12-30)
+
+- Design the output match and the filters behind it together, for the least heat at the power that is used,
+- A maker's load-pull figures may be simulated: compare them with its measured boards, and derate
+- Bound an optimiser to the load contours that were measured, and count the points outside
+- Judge stability at the transistor, with its networks attached, and from 10 MHz
+- A zener diode that guards a gate goes behind the RF resistor, not at the gate
+- Compute the heat path under a power transistor before choosing the stack-up
+
+**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (18 rules, newest 2026-12-30)
 
 - A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz
 - Make a multi-throw switch pair's geometry do the decoding
 - A filter switched between bands has to be refitted with the switch in it
 - A narrow stop band inside a wide pass band needs a tapped resonator
+- Real coils and capacitors stop filtering above their resonance: look at the fifth harmonic, not only the second
+- Parts within +-5 % act like a band shifted by +-5 %: leave that much at both edges
+- Choose coils that two makers build to one outline, and use two side by side where the network needs a value that only one makes
 - A ladder of resonators hanging off a row needs its sides tracked
 - Never leave an RF filter's shunt arms to the autorouter
 - Extract the layout and refit before ordering

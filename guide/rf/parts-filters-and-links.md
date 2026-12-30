@@ -101,6 +101,10 @@
   four amplifiers. Put a port at every pin and at every part whose value may change, so that values are tried afterwards in seconds.
   (RabbitEars, 2026-12-24; openEMS, not measured.)
 - **Rate the next chip against an amplifier's table at your supply, plus saturation:** +18 dBm noted, +20 true; a 3 dB pad did not protect. (CostasLink-FMC, 2026-12-24)
+  Again: a stage that saturates at 22 dBm before an input that bears 19 needed a pad, found by assuming a wrong level at the first input. (a private
+  radio project, 2026-12-30; computed)
+- **Read a maker's whole product table before giving up a family.** In one family of power switches the one-to-two settles in 9 us and the one-to-four
+  in 1.2 us, at the same power. A one-to-four used as a one-to-two solved the timing. (a private radio project, 2026-12-30; from the data sheets)
 
 ## Front ends: protection, detectors and gain
 
@@ -121,6 +125,30 @@
   amplifier its 12 dB would be a disaster. (a private radio project, 2026-12-30; computed)
 - **The gain slopes of cascaded amplifiers add up.** Two parts that each lose 6 to 7 dB from 350 to 1100 MHz leave far too much gain at the low end. A
   matched equalizer that takes 4 dB off there costs less overload margin than a flat pad. (a private radio project, 2026-12-30; computed)
+- **Write a limit for the place where it is measured, and ask whether that value can occur there.** "Bypass the amplifier above -5 dBm at the antenna"
+  came from the amplifier's data. The radio chip that has to notice sits behind 9 to 19 dB of gain and reports nothing above 0 dBm, so it could never
+  have seen it. The limit is now -3 dBm at the chip, -22 to -15 dBm at the jack, and the bypass comes somewhat early. (a private radio project,
+  2026-12-30; from the data sheets)
+
+## Amplifiers: output match, stability and heat
+
+- **Design the output match and the filters behind it together, for the least heat at the power that is used,** not for saturated power. (a private
+  radio project, 2026-12-30; simulated)
+- **A maker's load-pull figures may be simulated: compare them with its measured boards, and derate.** One transistor's were 0.6 to 1.6 dB too high in
+  power and up to 1.37 times in efficiency. (a private radio project, 2026-12-30; computed)
+- **Bound an optimiser to the load contours that were measured, and count the points outside.** It will use data beyond the measured range if it is
+  allowed to. (a private radio project, 2026-12-30; simulated)
+- **Judge stability at the transistor, with its networks attached, and from 10 MHz.** A low-noise amplifier could have oscillated below 200 MHz with a
+  bad antenna: a stability factor of 0.81, where it must be above 1. A resistor of 51 ohm at the end of its supply coil, which only low frequencies
+  see, brought it to 1.22. (a private radio project, 2026-12-30; simulated)
+- **A zener diode that guards a gate goes behind the RF resistor, not at the gate:** its capacitance would sit on the signal. (a private radio
+  project, 2026-12-30; simulated)
+- **Compute the heat path under a power transistor before choosing the stack-up.** From a pad of 3.4 x 4 mm to the plate under the board:
+  - 56 plated holes of 0.3 mm through 1.6 mm: 4.4 C/W; through 0.8 mm: 3.0. Filling the holes with paste changes little, since the plating carries the
+    heat.
+  - A copper slug in a plated slot: 0.94. The slot has round ends and must be longer than the hot pad: 1.4 to 1.8 C/W became 0.92. Cut the slug's stem
+    to the measured thickness of the boards that arrive, and ask the fab about plating a slot of that size (3.8 x 5.6 mm) first.
+  (a private radio project, 2026-12-30; conduction solves, not built)
 
 ## Lumped filter design and layout
 
@@ -140,6 +168,15 @@
 - **A narrow stop band inside a wide pass band needs a tapped resonator:** a coupling capacitor into an L-C tank to
   ground. A plain series L-C needs 0.4 pF, whose +-0.05 pF moves the zero 5-6 %; the tapped form keeps the
   capacitors at 1-3 pF and the zero within +-1.7 %. (DroneChirp-TXR, 2026-11-22)
+- **Real coils and capacitors stop filtering above their resonance: look at the fifth harmonic, not only the second.** Band filters of 5 mm air coils
+  and 0805 capacitors came back to 4 dB of rejection there. One low-pass common to all bands, merged with the amplifier's output match, cures it. (a
+  private radio project, 2026-12-30; simulated)
+- **Parts within +-5 % act like a band shifted by +-5 %: leave that much at both edges.** Then run a hundred random boards: on the worst one a second
+  harmonic was at -59 dBc against a goal of -62. (a private radio project, 2026-12-30; simulated)
+- **Choose coils that two makers build to one outline, and use two side by side where the network needs a value that only one makes.** One outline had
+  5, 8, 12.5 and 18.5 nH from both; 2.5 and 4 nH are two of 5 and two of 8 in parallel, which also share the current. Then check that they are drawn
+  in parallel: see [compare the drawn circuit with the circuit that was
+  simulated](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks). (a private radio project, 2026-12-30; outline drawings compared)
 - **A ladder of resonators hanging off a row needs its sides tracked.** Track where each side of the row is free
   again, stack a resonator's tank under its branch, and alternate sides junction by junction. A one-sided row of nine
   stacked resonators ran 35 mm; alternating sides brought it to about 25 mm. (DroneChirp-TXR, 2026-11-22)

@@ -165,6 +165,8 @@ Running the agent's own machinery on a shared workstation.
 - **Pin every maths library's thread count, not just OpenMP's.** A batch of 2D solves ignored OMP_NUM_THREADS through
   NumPy's BLAS and pushed a 32-core machine to a load of 92. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and
   OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)
+  Set them inside the script, before the import, so that nobody has to remember: one sparse solve took 58 s and 16 minutes of processor time on 32
+  threads, and 3 s on two. (a private radio project, 2026-12-30; measured with `time`)
 - **Keep every spec decision in one shared spec file** (`docs/SIMULATION_PLAN.md` §5), pushed to both boards' repos.
   Agents cite it; a decision made only in a message gets lost at the next hand-off. (DroneChirp, 2026-11-26)
 - **For every line between two boards, write what each code means in every state, and check all states.** Two boards
@@ -177,6 +179,18 @@ Running the agent's own machinery on a shared workstation.
   on the carrier over every state of grant and enable. Put a table "state x code -> what each board does" in the
   specification before the second board is drawn, and give somebody the job of reading both sides. (a private radio
   project, 2026-12-30)
+  Simulated, the wrong idle code left 23 % of the packets; it is now a scenario that must fail. Then an outside reviewer filled in the whole table, 13
+  states against every line of the two connectors, and held each cell against both boards' files. Of the 13 findings five meant "fails at its purpose,
+  or can break a part". The pin tables were already right. Most findings sat in cells that only one side had thought about: cable out,
+  burst forbidden, about to send. (a private radio project, 2026-12-30)
+- **"The controller does it" needs a file name.** Four pages said that the controller, or "the program", sets the transmit level for each channel.
+  That program did not exist, and it could not have followed a channel that changes every 5 ms. A table inside the radio's own firmware, a fifth
+  place, already held the working answer. For each register and line that a page hands to somebody, search for the program that writes it. (a private
+  radio project, 2026-12-30; found in review)
+- **To compare boards, read their netlists with a small reader of your own, and look twice at a file that somebody is changing.** The pages are then
+  checked against the netlists, not the other way round. One apparent fault was gone five minutes later, because its author had been in the middle of
+  a change. Write down the time of each file you read, and read the facts of a finding again before you report it. (a private radio project,
+  2026-12-30)
 - **A hand-off to an agent that will start a board names every file from the home directory, and says which
   computer it was written on.** Jason (2026-12-22): "Point to all of the relevant files on the file system, not with
   absolute paths, but with paths relative to $HOME." His home directory is kept in step between computers by a file
@@ -198,6 +212,10 @@ Running the agent's own machinery on a shared workstation.
   board's agent went on changing a Python file of part definitions that a second board used as well. The second board
   built from a frozen copy, and each build compared the two files as syntax trees (Python's `ast`), so that comments and
   layout did not count. Three changes came in, and the check said that none touched a pin. (a private radio project,
+  2026-12-30)
+- **A picture or a check of how boards fit reads the files that their owners edit, not a copy of the numbers.** A build that must repeat takes the
+  frozen copy of the rule above; a check of fit wants today's state. Within two hours three places on one board and the whole plan of the box had
+  changed. A script with copied numbers would have drawn the old ones and reported faults that were already cured. (a private radio project,
   2026-12-30)
 - **A research note written by another session is a reading list until its source marks have been checked.** A
   1,200-line note with every number marked "read in the data sheet", "web page" or "computed" was checked before any
@@ -238,6 +256,8 @@ Running the agent's own machinery on a shared workstation.
 - **KiCad's lock file holds the host's and the user's name.** While a sub-agent has a board open, `~name.kicad_pro.lck`
   lies untracked beside it, and a privacy scan that reads every file git would take reports it. Ignore `*.lck` from the
   first commit. (KiCad 10.0.7, 2026-12-30)
+- **Strip a generator that you copy into a private project of its credit lines, and search for names before the first commit.** The copied file
+  brought its own along, and `grep` found them. (a private radio project, 2026-12-30)
 
 ## Scratch trees and clones
 

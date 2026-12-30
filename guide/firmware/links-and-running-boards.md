@@ -54,3 +54,31 @@ What gateware and its programs showed on real boards and in links between two of
   end of a range that moves by itself; ours now starts over from the middle after a second at the stop. Raise the gain after lock. (the same, `gateware/g5/loop_model.py` gives the measured -288 ppm, 2026-12-25)
 - **A setting that the shell confirms is not in use until its effect is seen.** "Setting calibration parameter t24p to 7100" was printed, and the stamps went on with the built-in 2389 ps: CERN's firmware reads the
   stored value only at its start. The round trip was 3.3 ns short, and that number, 8000 - (7100 - 2389), gave it away. Read back the value that the working code uses, or measure a known shift. (the same, 2026-12-25)
+
+## Lines that two boards or two programs share
+
+- **Ask of every "done" which wire tells it, and in every simulated run compare what was reported sent with what left the antenna.** A radio chip
+  reports "done" when it has finished, whatever the amplifier, the switch, the permission and the cable behind it did. The gates of one carrier board
+  could refuse or cut a burst and told no radio: with the permission taken away every counter would have gone on as if all were well. An outside
+  reviewer found it in the netlist and the source. The cure reads the amplifier board's fault line before a packet counts as sent; one line in the
+  simulator, packets counted against packets radiated, proves it. Without the cure 4 of 4 packets were counted that had never left whole. (a private
+  radio project, 2026-12-30; read and simulated)
+- **Simulate together all the units that share a line or a time slot: each one alone passes.**
+  - A transmit-enable that rose early, up to 236 ms before its packet, was harmless with one radio. With three receivers behind one "somebody sends"
+    line it closed the neighbours' receivers, and the weakest link fell from 93 to 62 % of its packets. The first run with three showed it. The enable
+    now rises 220 us before the first bit, and every scenario fails above 1 ms.
+  - Two radios, programmed by two agents, both meant to send in the same two slots. Both simulations were green and neither had the other
+    radio in it. Tracing one time in the existing simulator, the rise of the enable, took minutes and turned an argument into a number: 5443 of 6621
+    packets (82 %) came after the other radio had claimed the slot.
+  (a private radio project, 2026-12-30; simulated)
+- **Look, then act, must be one step.** A program read the shared "somebody sends" line while it prepared a packet, up to a millisecond before it
+  raised its own enable, and did not look again. Search for every read of a shared line, and work out how old the reading is when it is used. In a
+  scenario made to clash, a second look directly before the enable let 650 packets give way; without it two transmitters were on at once 650 times. (a
+  private radio project, 2026-12-30; found in review, simulated)
+- **When two owners take turns on a set of lines, make one line say who has them, and let the other owner drive only while it says so.** A command
+  alone can be lost. The owner that lends makes its own pins inputs first, before anything else is computed. A planted fault, an owner that keeps
+  driving, was found 2152 times in one simulated minute; on a bench nobody would have found it until something got warm. (a private radio project,
+  2026-12-30; simulated)
+- **Read a fault line before enabling as well as after: low before means "not ready", low after means "fault", and only the second is counted.** An
+  unpowered neighbour and a broken one pull it low alike. One amplifier board did so for 6 ms after power-on, for 5 ms after a cleared fault, and as
+  long as it had no supply. (a private radio project, 2026-12-30; simulated)

@@ -428,6 +428,8 @@ Choose the part that does the least, at a sensible price.
   copper adds capacitance.
   Let a script over the netlist ask it of every resistor, the small ones too: a 1 k pull-up from gate to source, 0402, stood across 11.3 V while on, 0.13 W on a part for
   0.063 W. Two in series also halved the gate's voltage. (a private radio project, 2026-12-30)
+  Signal heats a resistor too: two in the gate network of a power amplifier took 0.28 and 0.45 W, where an 0603 stands 0.1. (a private radio project,
+  2026-12-30; simulated)
 - **Inductors:** for a DC-DC converter, the type its datasheet asks for, with a
   saturation current above the peak current (not the average), shielded where
   neighbours are sensitive. For RF matching and filters, simulate with the maker's model

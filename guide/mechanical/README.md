@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 52 | 44 KB (~11k tokens) | 2026-12-30 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 58 | 47 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -40,7 +40,7 @@ the evidence and how to check it.
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
-**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (15 rules, newest 2026-12-30)
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (16 rules, newest 2026-12-30)
 
 - Check footprints at 1:1
 - A square pin needs a hole for its diagonal
@@ -57,11 +57,13 @@ the evidence and how to check it.
 - A plated hole whose inner pads are removed has planes at the via clearance from its wall
 - Read the drawing for the board it assumes, too
 - Take a mezzanine connector's orientation on the back from a board a fab has built
+- Group the connectors of all boards by the maker's part number, and compare the sizes that each file gives
 
-**[Dual-row and right-angle headers](mechanical.md#dual-row-and-right-angle-headers)** (2 rules, newest 2026-12-25)
+**[Dual-row and right-angle headers](mechanical.md#dual-row-and-right-angle-headers)** (3 rules, newest 2026-12-30)
 
 - Gender and orientation of anything that plugs in
 - Dual-row headers, and right-angle ones above all, are worked out from geometry, never from pad numbers
+- Write x and y of pin 1 and pin 2 into the outline file, not a sentence, and let a script compare the two ends of every cable
 
 **[Field RF connectors](mechanical.md#field-rf-connectors)** (4 rules, newest 2026-12-26)
 
@@ -70,7 +72,7 @@ the evidence and how to check it.
 - An edge jack is tightened with two wrenches, and the board's papers say so
 - A jack used in service is an SMA even when it is not an antenna
 
-**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (7 rules, newest 2026-12-26)
+**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (11 rules, newest 2026-12-30)
 
 - Between upright connectors, draw what plugs in, not the connectors
 - Cables: Leave room for fat plugs beside each other: USB next to HDMI next to RJ45 (ECP5 P14)
@@ -79,6 +81,10 @@ the evidence and how to check it.
 - 3D models: Every part has one; missing ones were noticed every time (Lorenz P2, ECP5 P2, Icepi P39)
 - A board that grows past its host is fine
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces
+- Between two edge jacks that face each other, leave twice the jack's reach, twice the plug's length and twice the cable's bend: about 60 mm between the boards' edges fo...
+- Where a send and a receive cable join two boards, see that the pair stands in the same order on both
+- A board that lies on a metal plate needs pockets in it under through-hole pins and notches under end-launch jacks
+- Choose the edge that a plug sits at from the whole box, every copy of the board included
 
 **[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (13 rules, newest 2026-12-29)
 

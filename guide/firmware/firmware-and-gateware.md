@@ -314,6 +314,10 @@
   (a private radio project, 2026-12-30, simulated)
 - **End a simulated run later than the longest delay in it.** A run that stopped 20 s after the last message counted messages as lost that were still being
   repeated, up to 50 s later. It looked like a fault of the protocol. (a private radio project, 2026-12-30)
+- **Cut an event-driven simulation at every event that can reach the receiver, not only at the receiver's own.** A model cut each packet into
+  stretches at its own unit's switch and looked at the middle of each. A neighbour's switch closed the receiver 322 us before the slot's end, and the
+  model saw nothing; a reviewer had traced the edge by hand. Cut at every such event, the old timing gave 1072 complaints in one scenario. (a private
+  radio project, 2026-12-30, simulated)
 
 ## Protocols and host tools
 
@@ -364,6 +368,11 @@
 
 - **Name an I2C multiplexer by its bus as well as its address, and refuse when two fit.** A ZCU102 has two at 0x75: channel 0 of one is the FMC slot, of the
   other its supply monitors. (UG1182; CostasLink-FMC, 2026-12-24)
+- **Mark the end of a frame on USB or a serial line with a byte that can never occur inside it.** COBS coding keeps the zero free for that: a reader
+  that starts in the middle is right again at the next frame. 220,000 checks with damaged frames and garbage, none misread. (a private radio project,
+  2026-12-30, on the PC)
+- **Take a standard's published examples apart by a script, not by hand.** 32 values and 15 broken messages came out of the text of RFC 9529, with
+  their printed lengths as the check, and there were no typing errors to hunt. (a private radio project, 2026-12-30)
 
 ## Board identity, sense pins and supply watches
 

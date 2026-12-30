@@ -184,6 +184,8 @@
 - **A board with switching regulators draws less current as its input rises.** Once the bucks regulate, they draw
   about constant power (board A: 0.388 A at 4.0 V, 0.369 A at 5.0 V). A staircase check must test the power (V x I)
   for "rising with the voltage", not the current. (ECP5-2ADC-2DAC board A, 2026-11-16)
+  So set the bench supply's limit for the lowest input at which the converters start. Ones that start at 4.4 V draw 0.2 A at 5 V and 0.04 A at 48:
+  with the limit at 0.15 A the board never starts and looks broken. (a private radio project, 2026-12-30; computed)
 - **The first USB plug-in tells a silent device from a broken one.** A device whose pull-up is up but whose lines are
   swapped still makes the host log an attach and then enumeration errors. Nothing at all in the kernel log, on any
   port, means no pull-up: no PHY supply, no clock, held in reset, or a cable with no data wires. Read the kernel log
