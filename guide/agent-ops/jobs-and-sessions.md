@@ -175,6 +175,24 @@ Running the agent's own machinery on a shared workstation.
 - **With several agents editing shared files, a parity gate is green for under a minute at a time.** Arm a watcher
   that runs the release at the first green reading, and have it recheck the netlist and DRC first. Don't wait for a
   quiet hour. (DroneChirp-TXR, 2026-12-01)
+- **A research note written by another session is a reading list until its source marks have been checked.** A
+  470-line note with every number marked "read in the data sheet", "web page" or "computed" was checked before any
+  design used it: 57 of its 103 "data sheet" marks stood on sources that had not been opened, 12 statements were wrong
+  at the source (a switching time of "about 200 us" where the data sheet's table says 30 to 76 us; a clock drift five
+  times too large; a table said to come from a results file that did not hold it), and 5 contradicted the note itself.
+  The tables copied from data sheets it had really opened were all right. The check took three data sheets, one
+  fetched source file and the repository's own scripts, under half an hour. Before a design leans on another session's
+  note: list the numbers the design will use, open the cited table for each, recompute what is marked computed, and
+  write the result beside the note (`<NOTE>_REVIEW.md`, with a verdict in its first line and a pointer to it at the top
+  of the note). (a private radio project, 2026-12-30)
+- **Claude Code: when the model's safety filter stops a sub-agent, pass its message to the owner and do not do that
+  agent's task in the main session or hand it to another agent.** The stop arrives as a task notification that says so
+  in as many words ("Don't do the agent's work yourself: safeguards cover this conversation too"). Two research
+  sub-agents were stopped the same morning. What worked: the message went to the owner unchanged; the plan
+  got a section saying which questions were left unanswered and that their absence is not an answer; the work that did
+  not depend on them went on; and when the owner later asked for the whole design, it was built on what the chosen
+  parts and published standards already fix, with the stopped surveys still marked as not done. Write the rule into
+  the repository's `AGENTS.md`, or a later session will meet the gap and fill it. (a private radio project, 2026-12-30)
 
 ## Scratch trees and clones
 
@@ -234,3 +252,9 @@ Running the agent's own machinery on a shared workstation.
   log `$x`. A table should still check its inputs (no traceback, output newer than the run) and not trust the log.
 - **Never `source` a Python file in bash.**  Its first line, `import atexit, glob, os`, runs ImageMagick's `import`,
   which waits for a mouse click to grab the screen: the shell hangs until it is killed. (AMOD and RF-MOD, 2026-10-28)
+- **A script named like a standard-library module replaces that module for every script run from its folder.**
+  Python puts the folder of the script it is running first on its search path. An `array.py` beside the antenna solvers
+  was imported in place of Python's own `array` by something inside the solver's imports, and its report printed in
+  the middle of every solve's log; with a less forgiving name the import would have failed, or worse, half worked. The
+  file had been there for over an hour, written by another agent. Check it in the gate: no `*.py` in the repository may have a stem in
+  `sys.stdlib_module_names` (Python 3.10 and later). (a private radio project, 2026-12-30)

@@ -111,3 +111,22 @@
   plus and minus 20 degrees no such antenna can promise more than about 1.7 dBi, whatever it is made of, so the
   shortest one was the right one. The first design had been tuned for gain before anyone asked for the lean.
   (a private radar receiver board, 2026-12-24; simulated, nothing built)
+- **A wire-outline model gets a flat plate antenna's match right and misses how its gain varies round the plate:
+  quote least, mean and most over azimuth, never one number.** A 300 x 90 mm elliptical dipole was modelled as wires round
+  its outline (NEC2) and then as solid copper on 0.8 mm FR-4 in a field solve on three meshes (2.5, 1.5 and 1.0 mm,
+  curves on one line). The match agreed: VSWR at most 2.4 against 100 ohm from 400 to 1300 MHz in both. The gain toward
+  the horizon did not: the wire model's one figure of 0.6 dBi at 1300 MHz was -1.3 dBi edge-on to the plate and +2.1 dBi
+  face-on, and at 1000 MHz the solve gave 2.5 to 4.2 dBi. A plate 0.3 wavelength wide is no longer a wire. The link
+  budget takes the least. (a private antenna study, openEMS 0.37, 2026-12-30; simulated, not measured)
+- **For an antenna worn on the body, solve it beside a block of tissue, and move the antenna as well as the block.** A
+  book figure for body loss says nothing about where to wear the radio. A 140 x 40 mm blade on a 60 x 30 x 140 mm metal
+  case, 20 mm in front of a 300 x 200 x 500 mm block (relative permittivity 42, 0.9 S/m), from 400 to 900 MHz:
+  - alone: about +2 dBi mean round the horizon;
+  - blade beside the block: -5.4 to -1.9 dBi mean, -21 to -25 dBi in the worst direction (through the block), 4 to 8 dB
+    of the power lost in the block;
+  - blade above the block's top edge: -3.2 to +0.8 dBi mean, -12 to -18 dBi worst.
+
+  So wearing it high is worth 2 to 5 dB in the mean and about 8 dB in the worst direction. Cells of 3.5 mm in the
+  tissue (a tenth of the wavelength inside it at 1300 MHz) and of 2.5 mm agreed within 0.04 dB. A block is kinder than
+  a person, with no arm, hand or head: keep the literature's loss for the budget and use the solve for the difference
+  between positions. (a private antenna study, openEMS 0.37, 2026-12-30; simulated, not measured)

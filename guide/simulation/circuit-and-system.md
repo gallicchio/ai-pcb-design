@@ -293,6 +293,10 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   drift in the flip-flop's eye was 7.4 to 9.3 ps against a 7.0 ps limit, not the 4.8 ps the gate had passed. Two audits found it from
   different ends. The scan moved to codes 16 to 79, and the model takes the worst code of the range that the firmware's own file gives.
   (DroneChirp-ECP5, audit of 2026-12-28; computed)
+- **An option that can only help must never score worse than its absence: plot both, to the ends of the range.** A
+  receiver model's rule for discarding corrupted blocks compared each block's noise with the quiet level, so at a strong
+  signal it discarded good blocks: with the rule on, the model stood 24 dB less interference (20 dB against 44 dB).
+  Compared with the tracked signal level, both read 44 dB. (a private link study, 2026-12-30; simulated)
 
 ## The whole board, run by its real gateware and firmware
 

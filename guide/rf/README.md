@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 18 | 14 KB (~3k tokens) | 2026-12-29 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 20 | 16 KB (~4k tokens) | 2026-12-30 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-29 |
 | [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 80 | 47 KB (~12k tokens) | 2026-12-29 |
 
@@ -55,7 +55,7 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (18 rules, newest 2026-12-29)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (20 rules, newest 2026-12-30)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it
@@ -75,6 +75,8 @@ the evidence and how to check it.
 - Give a patch antenna's feed a path to ground at DC, and print on the board that it is there
 - Choose an array's size from the feed as well as from the beam
 - Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean
+- A wire-outline model gets a flat plate antenna's match right and misses how its gain varies round the plate: quote least, mean and most over azimuth, never one number
+- For an antenna worn on the body, solve it beside a block of tissue, and move the antenna as well as the block
 
 ### [RF lines, launches, ground and layout](lines-launches-and-layout.md)
 

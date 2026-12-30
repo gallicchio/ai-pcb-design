@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 42 | 23 KB (~6k tokens) | 2026-12-29 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 42 | 23 KB (~6k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -25,7 +25,7 @@ the evidence and how to check it.
 
 ### [Working with the owner](with-the-owner.md)
 
-**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (10 rules, newest 2026-12-23)
+**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (10 rules, newest 2026-12-30)
 
 - Log everything: Each prompt goes verbatim, with minor typos fixed, into the project's `CLAUDE_CODE_CHAT.md`, followed by your response
 - Questions: Ask in the chat and in a temporary `QUESTIONS.md`; he answers in `ANSWERS.md`

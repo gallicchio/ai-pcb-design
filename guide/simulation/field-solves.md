@@ -249,6 +249,13 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   (DroneSAR, `antenna/sim/solve_panel.py`, 2026-12-25; solved, nothing built)
 - **Print every copper edge that has no mesh line of its own.** A mesher that merges close lines drops an edge without a word: a 1.12 mm line was solved 0.9 mm wide until a dry run listed the
   edges. (DroneSAR, 2026-12-25)
+- **An efficiency from the far field is noise wherever the port accepts under a few percent of the power: print the
+  accepted fraction beside it.** Efficiency is radiated power over accepted power, and far from resonance both are small.
+  A lossless strip dipole in air (150 mm; it resonated at 926 MHz with 72 ohm and 2.1 dBi, as theory says) read 0.50 at
+  300 MHz and 1.50 at 400 MHz, where it accepted 0.5 % of the incident power; 0.92 at 500 MHz (2.9 %); and 0.96 to 1.03
+  from 600 MHz up (7.7 % and more). That was at an end criterion of -50 dB; -40 dB was worse. Keep such a lossless anchor
+  in the same script as the real antenna (its efficiency must read 1), run to -50 dB, and do not quote an efficiency
+  where the anchor's is off. (a private antenna study, openEMS 0.37, 2026-12-30; simulated)
 
 ## Whole-chain S-parameter cascade
 

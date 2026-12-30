@@ -56,6 +56,11 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   `private/denylist.txt` whenever a prompt names a project you have not seen in a public place. The log got "[a private project]" in the path's place, the response called it "the private board
   you pointed to", and the real path went into the agent's own private notes for the next session. Nothing had
   been pushed, so the owner could still choose otherwise. (DroneSAR, 2026-12-23)
+  - **The same holds in a private repository whose rule is "no names": a prompt that gives a git remote's address
+    carries the account name.** One was logged verbatim and committed before the rule was remembered. The address
+    was replaced by a note in brackets, the unpushed commit amended, and `git log --all -S<name>` showed that no
+    reachable commit held it. Run that search on a private repository before each hand-off, for every word its
+    notice forbids. (a private radio project, 2026-12-30)
 
 ## Figures that outlive the conversation
 

@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 107 | 46 KB (~12k tokens) | 2026-12-30 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 75 | 39 KB (~10k tokens) | 2026-12-29 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 108 | 47 KB (~12k tokens) | 2026-12-30 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 76 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -82,7 +82,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (25 rules, newest 2026-12-29)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (26 rules, newest 2026-12-30)
 
 - Put the bench in the setting the firmware uses, and tune no constant on another
 - A bench that reads a clocked model at the very clock edge races it
@@ -109,6 +109,7 @@ the evidence and how to check it.
 - A simulated clock rounded to whole time units is a tuning quantiser: carry the remainder
 - A signal-to-noise ratio has a bandwidth: write it beside the number, and use that bandwidth wherever the number is used
 - A model's operating point is read from the firmware's constants, never copied beside them
+- An option that can only help must never score worse than its absence: plot both, to the ends of the range
 
 **[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (20 rules, newest 2026-12-30)
 
@@ -215,7 +216,7 @@ the evidence and how to check it.
 - A lumped port has a reflection of its own: solve it alone, and read the waves on the line
 - Solve every corner before writing a tolerance or a correction rule down
 
-**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (12 rules, newest 2026-12-25)
+**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (13 rules, newest 2026-12-30)
 
 - Model a coupled pair by its coupled impedance, not as two single lines
 - A constant-conductivity dielectric has the right loss at one frequency only
@@ -229,6 +230,7 @@ the evidence and how to check it.
 - Move the structure a fraction of a cell before tuning to a percent: the mesh may be what moves the answer
 - Print the largest step between neighbouring cells, and look where a line's edge is
 - Print every copper edge that has no mesh line of its own
+- An efficiency from the far field is noise wherever the port accepts under a few percent of the power: print the accepted fraction beside it
 
 **[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (13 rules, newest 2026-12-29)
 

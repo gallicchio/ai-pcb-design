@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 33 | 21 KB (~5k tokens) | 2026-12-24 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 36 | 23 KB (~6k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (10 rules, newest 2026-12-24)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (12 rules, newest 2026-12-30)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -63,6 +63,8 @@ the evidence and how to check it.
 - Keep every spec decision in one shared spec file
 - A hand-off to an agent that will start a board names every file from the home directory, and says which computer it was written on
 - With several agents editing shared files, a parity gate is green for under a minute at a time
+- A research note written by another session is a reading list until its source marks have been checked
+- Claude Code: when the model's safety filter stops a sub-agent, pass its message to the owner and do not do that agent's task in the main session or hand it to another...
 
 **[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (8 rules, newest 2026-12-22)
 
@@ -75,10 +77,11 @@ the evidence and how to check it.
 - Apply a patch to a scratch tree only where the tree is its own git root
 - Before you edit a file in someone's working copy, check whether it already has changes that are not committed
 
-**[Shell traps](jobs-and-sessions.md#shell-traps)** (4 rules, newest 2026-12-10)
+**[Shell traps](jobs-and-sessions.md#shell-traps)** (5 rules, newest 2026-12-30)
 
 - Don't pipe a launcher that starts a background job
 - Never rewrite a shell script in place while a job runs it
 - Log a command's exit status before any other expansion in the same line
 - Never `source` a Python file in bash
+- A script named like a standard-library module replaces that module for every script run from its folder
 <!-- index:end -->
