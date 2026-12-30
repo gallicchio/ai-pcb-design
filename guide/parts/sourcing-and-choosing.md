@@ -144,6 +144,8 @@
     release and the evening it was to be paid (BenchRF, 2026-12-27). Six other boards of Jason's name it. So make the release again within the hour of the upload, however fresh the files are.
   - **A finished board that waits needs every line asked again, not only the thin ones.** Within two days a bead with 11,605 free was 1,456 oversold and a clock buffer fell from 660 to 49
     (DroneSAR, 2026-12-28); the list by hand of "few left" parts named neither. If the order waits weeks for sourced parts, buy the scarce shelf parts into the own library first.
+  - **Read `isBuyComponent` and `noBuyReason` too: the free count can stay high on a part JLCPCB has stopped selling.** The same crystal went overnight from 7,488 free to `isBuyComponent` "0", "This product is no longer manufactured.", with `canPresaleNumber` still 7,396;
+    only its `stockCount` of 0 gave it away. The label is JLCPCB's: Digi-Key still listed the part as active by a web search. Ask the maker or a distributor before calling a part discontinued. (EGGdyCurrents, 2026-12-30)
   - The bead's automotive grade was free (Murata BLM31KN121SH1L for SN1L). Compare the two data sheets, not the listings: JLCPCB says 20 mohm for the one and 9 for the other, Murata 9 for both.
   - Swap for the same value and package; for an IC the same die on another reel (OPA847IDBVT for IDBVR).
     Or on a tray: FT2232HL-REEL had 52 listed and 117 fewer than none free, FT2232HL-TRAY 11 free. That board's release said "stock 55, ok": it read the listed number.
