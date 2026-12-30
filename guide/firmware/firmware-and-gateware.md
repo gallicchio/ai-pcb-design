@@ -144,6 +144,11 @@
   600 bytes of FF, and a wait of up to 0.6 s until the card is not busy. One start of five failed without it, none of 20
   with it. Try the driver again every minute as well, and keep what it could not write: one failed write had ended the log for
   good. (a private radar receiver board, 128 GB card on an ECP5-2ADC-2DAC, 2026-12-25)
+  - **In native mode (four data lines), start such a card again from CMD12, more than once.** After its host was reloaded in the middle of a multi-block write, a 128 GB card took CMD6
+    with a clean answer and never sent the 64 bytes of data, in 18 of 75 trials. Left alone, it stayed so for minutes; one CMD12 freed it, with no power cycle. A bring-up that began with CMD12
+    and was simply run again when it failed got the card back in 75 of 75, never needing more than a second run. (DroneChirp's recorder on the bench, 2026-12-30; one card)
+  - **A recorder that nobody watches never stops trying.** Its first firmware tried the card once at power-up and gave up: that card would have meant a flight without a recording. Try
+    again without end, say on every channel that nothing is being recorded, and test it with a card that stays silent for a while. (DroneChirp, 2026-12-30; that part simulated)
 - **Run the finished gateware and firmware on another board before yours exists.** Most FPGA boards in a family share
   the FPGA, the memory, the USB and the Ethernet chip. Replace only the converters' pins, by a script that edits the real
   sources and stops when a line it expects has changed, put a signal generator and a judge inside the FPGA, and leave the rest
