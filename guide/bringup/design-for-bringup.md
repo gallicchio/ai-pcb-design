@@ -275,6 +275,9 @@
     the jack open, with a 50 ohm source at 0 V, and with a high-impedance source.
   - **Print each input's resistance beside its jack.** A generator set "into 50 ohm" puts twice its setting on a jack
     that is not terminated.
+- **Before ordering, record silence on a board that already has the chip you doubt.** Does an Ethernet chip's own converter, which follows no clock of the design, stand among a radar's echoes? A finished board with the same chip and converters,
+  its outputs playing nothing, answered in two minutes: 7,350 records of 1 ms, spectra averaged, floor -110.5 dB of full scale in 1 kHz, a line visible from -119. Compare each line with the noise the new front end will bring, not with the
+  floor. Then ask whose a line is by switching off one suspect: held in reset, that chip was cleared of one line of two. (DroneSAR on ECP5-2ADC-2DAC, 2026-12-29; another layout, so it bounds the risk and does not end it)
 - **Put the bench's own test signal through the filters on paper first.** An FMCW radar's first test is a cable as its target. Its receivers have a high-pass filter at 90 kHz to silence near
   things, and 20 m of coax beat at 21 kHz: 26 dB down, which looks like a dead receiver. The plan now sweeps five times faster for that test, and a simulation of the synthesizer's loop
   shows that it can. In the same way a 50 ohm analyzer on a jack made for a high impedance reads 6.6 dB low; write the expected reading, not the expected level. (DroneSAR-C, `docs/BRINGUP.md`, 2026-12-24)

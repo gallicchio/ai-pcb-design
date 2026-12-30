@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 41 | 23 KB (~6k tokens) | 2026-12-26 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 43 | 39 KB (~10k tokens) | 2026-12-29 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 44 | 40 KB (~10k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
 
@@ -129,11 +129,12 @@ the evidence and how to check it.
 - Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist
 - A path that is too fast for the bench can time itself
 
-**[The table of tests](design-for-bringup.md#the-table-of-tests)** (7 rules, newest 2026-12-25)
+**[The table of tests](design-for-bringup.md#the-table-of-tests)** (8 rules, newest 2026-12-29)
 
 - One table of tests, read by everything
 - Give every jack its limits as data, beside the table of tests
 - Working each block's expected numbers out of its netlist is a design review; do it before the order
+- Before ordering, record silence on a board that already has the chip you doubt
 - Put the bench's own test signal through the filters on paper first
 - Every connector gets a test before the order, not a line saying "later gateware"
 - A test runs where its part is in specification, and the plan names the supply it runs from

@@ -353,6 +353,9 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   Then give the changed sentences alone to a fresh reader: of 120, twelve were still wrong, and two had been true before they were "corrected". (CostasLink-FMC rev C, 2026-12-29)
   **Work out every time and current a note gives from the parts beside it, then look up what the chip asks for.** "RST: ~10 ms after power" stood beside 4.7 k and 1 uF, which reach a high level after 4.4 ms, and the
   RTL8211F asks for a reset of at least 10. Five reviews and a working gigabit link had passed it. 4.7 uF gives 20 ms, and 12 at the capacitor's worst. (ECP5-2ADC-2DAC, 2026-12-29; from the data sheet, no fault seen)
+  The same day a second board had it, copied with the circuit; and there the FPGA's pin emptied the capacitor with nothing between. 330 ohm at that pin, and the logic's own hold and wait made longer by the new time constant. (DroneSAR-D)
+  **Before weakening a divider at an input, look for a pull-up inside the pin.** An FT2232H's inputs may have 40 k to their supply. 4.7 k over 10 k from VBUS to RESET# holds it at 0.7 V with no cable; ten times the resistance would leave 1.8, and the
+  chip would wake on the JTAG lines. (DroneSAR-D, 2026-12-29; computed from its table 5.3)
 - **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
 - **Keep the symbols' IDs in a file (reference to UUID) before redrawing a sheet.** The board's footprints name them, so with new IDs an unchanged board fails its parity check. With the file, ten pages could be laid out anew after
   the board was ordered: same nets, same parts, same board file. (BenchPower `gen/symbol_ids.json`, 2026-12-29)
