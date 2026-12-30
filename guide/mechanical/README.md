@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 52 | 44 KB (~11k tokens) | 2026-12-29 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 52 | 44 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -40,7 +40,7 @@ the evidence and how to check it.
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
-**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (15 rules, newest 2026-12-29)
+**[Connector drawings and footprints](mechanical.md#connector-drawings-and-footprints)** (15 rules, newest 2026-12-30)
 
 - Check footprints at 1:1
 - A square pin needs a hole for its diagonal

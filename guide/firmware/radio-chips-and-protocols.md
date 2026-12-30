@@ -1,0 +1,77 @@
+# Radio chips and radio protocols
+
+What to look up in a radio chip's data sheet before its driver and its packet timing are written, and what a simulation
+of many frequency-hopping radios showed about their protocol. None of it has run on hardware yet: the chip rules were
+read in the LR2021 data sheet (Rev. 2.2) or found with a model of the chip, and the protocol rules come from a simulator
+that runs the firmware's own source once for every radio.
+
+## Reading a radio chip's data sheet
+
+- **Look up every command code in all the places where the data sheet prints it, and let the maker's published driver
+  settle a difference.** The LR2021's sheet gives `ResetRxStats` as 0x020A on pages 88 and 139 and as 0x022A on page 112.
+  The driver has 0x020A. (a private radio project, 2026-12-30; read, not tried on a chip)
+- **Check each free choice of the chip against its page before the protocol counts on it.** A protocol was to change the
+  LoRa sync byte together with its key; the LR2021 accepts only 0x12 and 0x34 (p. 160). List what the protocol varies
+  (sync word, header, hop list, packet length), each with its page and its allowed values. (a private radio project,
+  2026-12-30; read)
+- **Count a packet bit by bit, header and coding included, before promising air times.** Two pages of the LR2021's sheet
+  disagree on whether the header of a variable-length FLRC packet passes through the convolutional code (p. 212: yes;
+  p. 213 counts it uncoded). That is 5 to 6 bits, or 8 us in every time stamp taken at the packet's end. It showed when
+  two independent programs for the air time were compared. The maker's driver counts the header as coded; only a
+  measurement settles it. (a private radio project, 2026-12-30)
+- **Before choosing how far a radio hops, ask how many calibrations the chip stores and when it may calibrate.** The
+  LR2021 stores three front-end calibrations, calls a new image calibration necessary after a change of more than 10 MHz,
+  and cannot calibrate while it receives or transmits (p. 113 to 115). A radio that hops over hundreds of MHz runs
+  uncalibrated nearly always. Put the loss into the budget (there: image rejection of 35 dB in place of 45, assumed), or
+  stay in one narrow band for a while. (a private radio project, 2026-12-30; read)
+- **Calibrate before loading a packet.** The LR2021's `CalibFE` uses the 1024-byte packet buffer as its working memory. A
+  bench command loaded the packet, then calibrated, and sent rubbish. Ask of every command what it does to the buffer.
+  (a private radio project, 2026-12-30; found with a model of the chip)
+- **Look up the reset state of every pin that can start something.** The LR2021's DIO5 and DIO6 have pull-ups after a cold
+  start (p. 123). Used as trigger inputs they see a rising edge at power-up. Put triggers on pins that wake without a
+  pull. (a private radio project, 2026-12-30; read)
+- **Find out what BUSY means for each way of starting.** The LR2021 raises BUSY for a command, and not when a DIO pin
+  triggers the change (p. 84), so "from the trigger until BUSY falls" measures nothing. Send a status command right after
+  the trigger: BUSY then falls when the change of mode is over. Compare that once with the radio signal itself on an
+  analyzer. (a private radio project, 2026-12-30; found with a model of the chip)
+- **Load the maker's patch after every reset, not once.** The LR2021's patch sits in RAM and is lost at a reset or a cold
+  start (p. 233). Make it part of the one function that resets the chip. (a private radio project, 2026-12-30; read)
+
+## Protocols for hopping radios
+
+- **What a lost radio needs to follow a packet must not depend on what only that packet can tell it.** A network's time
+  packet changed frequency while it was sent, and the rule for its later frequencies used the slot number, which only the
+  packet itself carries. A radio that knew the time could follow it; a lost one could not. In simulation no lost radio
+  found the network in 300 s (5 seeds). With a rule made from the date alone the same radio had it in 24 s. A review on
+  paper had passed the first rule. Start every protocol's test with a radio that knows only what was loaded into it by
+  cable. (a private radio project, 2026-12-30; simulated)
+- **Hopping inside a packet makes long packets weaker, unless the code can bridge a lost dwell.** LoRa's code rate 4/5
+  cannot. With eight dwells in a packet and 20 % of the channels blocked, 0.8^7 to 0.8^8, or 21 to 17 %, of the
+  full-length packets arrive. Use a stronger code interleaved over more than one dwell, shorter packets, or a repeat on
+  other channels. (a private radio project, 2026-12-30; simulated; the cures not tried)
+- **A signal wider than the channel grid touches several channels: count them before working out the loss.** 0.74 MHz on a
+  grid of 0.5 MHz touches three. With 20 % of the channels blocked, 1 - 0.8^3 = 49 % of the packets are lost, not 20 %.
+  (a private radio project, 2026-12-30; computed, and simulated to within 1 %)
+- **If the two ends send with different power, choose mode and path by what the other end hears.** A base station sent
+  14 dB more than the small radios. A radio that chose by the strength it received followed a base station that it could
+  not reach itself, and 0.1 to 0.4 of its messages arrived. With the 14 dB taken off first, all did. (a private radio
+  project, 2026-12-30; simulated)
+- **A radio that has a guaranteed slot must not use the free slots as well.** Ten radios with granted slots also sent in
+  the slots that anyone may use, hit each other's packets, and delivered 0.43 to 0.53 of their messages; 1.0 once a grant
+  excluded the free slots. (a private radio project, 2026-12-30; simulated)
+- **Radios that are switched on together collide on the first try, always.** Exponential back-off starts only after the
+  first collision, which is too late. Skip a random number of chances before the first try as well (there: 0 to 15).
+  (a private radio project, 2026-12-30; simulated)
+- **Two radios that have no address yet share one nonce.** Where a cipher's nonce is made from the sender's number and the
+  time, every newcomer is sender 0: the same key with the same nonce, which a counter-mode cipher (CCM, GCM) must never
+  see twice. Give the packet that asks for an address a key of its own, derived from fresh random bytes that are sent in
+  clear ahead of it. Found while writing the simulator's nonce audit, which looks at every encryption of every run and
+  fails on a repeat: write that audit early. (a private radio project, 2026-12-30)
+- **A nonce made from the time means silence after a restart, until the time has passed the stored mark.** A radio that
+  lost its supply does not know which nonces it has used, so it stores a mark that lies ahead of the time and stays quiet
+  until then. "One write in 10 minutes" would mean up to 10 minutes of silence. With the mark 10 s ahead, a small write
+  every 5 s, spread over 64 kB of flash, lasts about 4 years of sending without a break. (a private radio project,
+  2026-12-30; computed)
+- **Count propagation in the time budget.** It is 3.3 us for each km: 25 km is 83 us, most of a budget of +-100 us. A
+  radio that sets its clock by the packets it receives also answers late by twice the path. (a private radio project,
+  2026-12-30; simulated)

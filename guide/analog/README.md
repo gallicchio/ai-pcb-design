@@ -14,7 +14,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 - An integrator's capacitor is a filter part: film or C0G, never X5R: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#capacitor-types-and-their-limits)
 - Model an LM358-class output 2 V from each rail: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
-- For a decision on a multi-level signal, a comparator's dispersion matters more than its delay: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#latency-links-and-decision-thresholds)
+- For a decision on a multi-level signal, a comparator's dispersion matters more than its delay: [rf/latency-links.md](../rf/latency-links.md#latency-links-and-decision-thresholds)
 - A DAC's internal reference at a gain of two needs a supply of twice the reference: [power/power.md](../power/power.md#rail-current-budgets)
 - Read every fast net on the routed board for what hangs on it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#edge-rates-lines-and-impedance)
 - A post-route supply pour reaches the layer next to it, over the accurate analog lines there: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pours-and-plane-nets)
@@ -24,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [accurate-analog.md](accurate-analog.md) | Accurate analog | 26 | 14 KB (~4k tokens) | 2026-12-29 |
+| [accurate-analog.md](accurate-analog.md) | Accurate analog | 27 | 15 KB (~4k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -55,7 +55,7 @@ the evidence and how to check it.
 - Look for instability at more than one DC level
 - Two channels on one charge-pump rail share its noise, and averaging one against the other does not remove it
 
-**[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (10 rules, newest 2026-12-26)
+**[Comparators, level shifting and dividers](accurate-analog.md#comparators-level-shifting-and-dividers)** (11 rules, newest 2026-12-30)
 
 - A comparator has a floor; put it in the budget
 - An output that drives one way only is held up by its own monitor capacitor
@@ -67,4 +67,5 @@ the evidence and how to check it.
 - A comparator with a few mV of hysteresis counts a slow sine twice
 - A hysteresis resistor is a load on the threshold at DC
 - A calibration resistor from an FPGA pin to an input keeps loading it
+- For an optocoupler, choose the pull-up with the guaranteed transfer ratio at the lamp current you really have,
 <!-- index:end -->

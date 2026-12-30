@@ -174,6 +174,7 @@
   part look for a pin-for-pin twin while designing, and write it beside the part. (RabbitEars, 2026-12-24)
 - **Two filters of one series can have different land patterns.** TDK's DEA165538BT-2263 and -2236 share a body and a name but for four digits, and not their pads. Open each variant's own
   drawing. (RabbitEars, 2026-12-24, found by an outside review.)
+  Mini-Circuits' LFCN and LFCG low-passes share a name pattern and not a case (FV1206 and GE0805C-2). (a private radio project, 2026-12-30)
 - **A parts list copied from the last board is a list of candidates: query every code again
   before the new plan names it.** Eleven weeks after a board's order, three of its parts
   had no stock at JLCPCB and were oversold (DRV8874PWPR, TMAG5273A2, with the MAX30102 the
@@ -240,6 +241,7 @@
 - **Ratings.** Read voltage, current and power off the code's own description:
   - a 50 mA chip inductor was drawn where a 600 mA power inductor was required (ECP5 4b);
   - check resistor power at the worst-case input (ECP5 R2).
+  - choose a choke by its current first: one chosen for its impedance bore 240 mA, and the amplifier behind it takes 350. (a private radio project, 2026-12-30)
 - **The part is its attributes, not its value field** (GPSDO, 2026-10-10). Rev A and
   rev B carried F2002 as "1.1A PPTC", and its code C70076 is the nSMD050-24V: 0.5 A
   hold, 1 A trip, under the 643 mA heater it fuses. Read every protection and power
@@ -271,6 +273,10 @@
   - The BGA524N6's PON may not exceed VCC + 0.3 V, even with VCC off. So a 3.3 V S-line cannot drive a 2.8 V LNA's
     enable. Switch the LDO's EN and tie PON to the supply.
   - Two facing PE42540s pair RF1-RF2 and RF3-RF4. Invert V1 only, not both control bits as with the ADRF5040.
+  - An RF switch "for 1.8 V logic" often forbids 3.3 V, whatever its supply may be: a SKY13416's control pins stand 3.0 V, a SKY13330's
+    2.7 V beside a supply of up to 4.8. Every line from 3.3 V logic then needs a divider. (a private radio project, 2026-12-30)
+  - **A "pin-compatible" second source can have the opposite control sense.** The PE42421 replaces the PE4259 pad for pad, and with CTRL high
+    it joins RFC to RF2 where the PE4259 joins RF1. Compare the truth tables, not the pin tables. (the same project; both sheets, table 5)
 - **A current figure times the supply can already be the absolute maximum.** 175 mA at 8 V is 1.4 W, which was that
   amplifier's absolute-maximum dissipation. Multiply before the layout: such a part needs copper, vias and a
   temperature sensor planned around it. (CostasLink-FMC, 2026-11-25)
@@ -304,6 +310,8 @@
   - **After a scripted download, check that each file is what its name says.** Nine requests to Mini-Circuits with `%2B`
     for the plus sign in a part's name returned 118-byte "403 Forbidden" pages saved as `.pdf`; the same address with a
     literal `+` worked. `file -b *.pdf` finds them in a second. (a private radio project, 2026-12-30)
+    Other makers' sites send a web page with status 200. **Then look for the part number in the text of each file:** three of about 75 held another part (a seller's link gave the BAV19WS for the BAT15-04W,
+    holders for a 20 mm cell for the 12 mm one, the B340A in SMC for the SMA form). Drawings without text need an eye. (the same project)
   - **Read the small parts' sheets as well, before the layout.** On BenchPower the last 21, put off as "common parts",
     moved the inrush (the MOSFET's operating area), the 5 V rail (LEDs' 5.3 V limit), and the holes of the 20 A
     connector. (2026-12-23)
@@ -319,6 +327,7 @@
   (ECP5-white-rabbit, 2026-12-24.)
 - **Read which package and grade a noise table is for.** The Si549's sheet has one phase-noise table, for the 3.2 x 5 mm part in the
   50 ppm grade; the design had picked the 5 x 7 mm part and quoted the table as its own. (ECP5-white-rabbit, 2026-12-24.)
+  And which version: the TLV3011's reference is good to 1 %, the TLV3011B's, on a later page of the same sheet, to 1.5 %. (a private radio project, 2026-12-30)
 
 ## Connectors and parts worth knowing
 
@@ -417,6 +426,8 @@ Choose the part that does the least, at a sensible price.
   tempco and power to spare where self-heating would distort. Pulse-rated (anti-surge)
   parts take inrush and surges. A hot resistor needs copper to spread its heat, and big
   copper adds capacitance.
+  Let a script over the netlist ask it of every resistor, the small ones too: a 1 k pull-up from gate to source, 0402, stood across 11.3 V while on, 0.13 W on a part for
+  0.063 W. Two in series also halved the gate's voltage. (a private radio project, 2026-12-30)
 - **Inductors:** for a DC-DC converter, the type its datasheet asks for, with a
   saturation current above the peak current (not the average), shielded where
   neighbours are sensitive. For RF matching and filters, simulate with the maker's model

@@ -62,6 +62,8 @@
   (output, name, colour, fitted or not) through the netlist now does. Plant the fault "a part left out" in that check. (HappyBFieldDay, 2026-12-26, `tools/net_check.py`)
 - **Check that every footprint named exists, at the time the sheet is drawn.** One eFuse's package has no footprint
   in KiCad: better to know on the first day. (CostasLink-FMC, 2026-11-25)
+  Number a chip's exposed pad as that footprint does, too, or the netlist and the land disagree and nothing says so.
+  (a private radio project, 2026-12-30)
 
 ## Pin checks and netlist walks
 
@@ -79,8 +81,20 @@
     the datasheet's circuit and JLCPCB's drawing ("+" at pins 1-3) both say 1-3, and the
     pumpkins would never have lit (OWLternating Current). Check every diode's anode
     against the datasheet **and** JLCPCB's drawing of the LCSC part.
+  **Type each pin table a second time from the data sheet, without looking at the first.** The second typing showed that an AD8314's filter
+  capacitor goes from FLTR to the output V_UP, not to ground. KiCad's own symbols are a weaker witness: some lack a pin's name (the INA180's, KiCad 10.0.7),
+  and the comparison must then report "nothing to compare", not "equal". (a private radio project, 2026-12-30)
 - **Trace every path** with a netlist walk (`trace_paths.py`): signal paths end to end,
   power from the input to every pin, every configuration and strap pin, every clock.
+- **Play every state of the control lines on the netlist, from the processor's pin to what it switches.** A script followed all 512 states of one
+  board's lines through gates and switches to the antenna in a second, and found an RF switch with the opposite control sense. On a second board 320
+  cases of an interlock (each requester first, each other one later, each permission taken away and given back) took less than a second.
+  - **Follow latches through time, and plant faults the same day.** The first run found 15 of 18. The three misses each named a missing check: a latch
+    cleared by the wrong line, two supply pins exchanged where both rails lay inside both limits, and two threshold pins exchanged.
+  (a private radio project, 2026-12-30)
+- **List every I2C address by bus with a script.** Two parts of different makers may share one default: 0x48 is a common one. (a private radio project, 2026-12-30)
+- **Give each pin of a level shifter the direction that it is strapped to.** Typed "bidirectional", it makes KiCad's electrical rules report errors that are none and
+  miss a line with two real drivers. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **A filter drawn by hand is checked by its nets, not its picture** (CostasLink, Prompt 31).  Both
   ADS1115 "10 k / 100 nF" input filters had the capacitor hanging from the SOURCE end of the line, so
   100 nF sat on the fast arms' outputs; the blue box said 160 Hz and five reviewers read the box.  For

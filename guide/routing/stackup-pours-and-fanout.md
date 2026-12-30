@@ -71,6 +71,9 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   (`stencilLayer`, `stencilPly`, `cuprumThickness`, `insideCuprumThickness`). Six layers at 1.0 mm come with 0.21 mm of glass
   under the top (JLC06101H-7628A) or 0.10 mm (JLC06101H-3313): a 50 ohm line of 0.32 mm or a much thinner one, so choose
   before placing the 5 GHz parts. (RabbitEars, 2026-12-23.)
+- **One line width can serve two board makers, so that the maker is chosen after the layout.** 0.35 mm with 0.30 mm to the ground beside it gave
+  50.5 and 48.4 ohm on two makers' standard four-layer stacks, whose dielectric constants are 3.6 and 4.4. Solve the line on each stack, and hold
+  the design rules to the stricter of the two. (a private radio project, 2026-12-30; computed)
 
 ## Pours and plane nets
 

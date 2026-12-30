@@ -35,9 +35,9 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
-| [converters.md](converters.md) | Converters, regulators and current sensing | 22 | 13 KB (~3k tokens) | 2026-12-29 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 11 | 9 KB (~2k tokens) | 2026-12-26 |
-| [power.md](power.md) | Power, current and heat | 75 | 47 KB (~12k tokens) | 2026-12-29 |
+| [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 17 | 11 KB (~3k tokens) | 2026-12-30 |
+| [power.md](power.md) | Power, current and heat | 75 | 47 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -76,7 +76,7 @@ the evidence and how to check it.
 
 ### [Converters, regulators and current sensing](converters.md)
 
-**[Converters, bridges and current sensing](converters.md#converters-bridges-and-current-sensing)** (16 rules, newest 2026-12-29)
+**[Converters, bridges and current sensing](converters.md#converters-bridges-and-current-sensing)** (16 rules, newest 2026-12-30)
 
 - Inductive loads (coils, motors, solenoids, relays) keep their current when switched off
 - Switching converters: the datasheet's layout is the layout
@@ -95,6 +95,14 @@ the evidence and how to check it.
 - An INA3221 stands 26 V on its inputs, so a raw supply jack reaches it through a divider
 - Gate every regulator fed from 5 V with the FPGA's own 3.3 V
 
+**[Power over Ethernet and bought converter modules](converters.md#power-over-ethernet-and-bought-converter-modules)** (5 rules, newest 2026-12-30)
+
+- Budget a powered device from its own jack, with every loss, before promising anything downstream
+- A power-device controller may need a bias supply that a bought converter does not provide
+- A converter's largest load capacitance decides whether energy can be stored on its output
+- The tolerances of a trimmed converter eat most of a window of +-4 %
+- Two brands' converter modules can be the same part, and one sheet can hold what the other lacks
+
 **[Regulators near a receiver](converters.md#regulators-near-a-receiver)** (6 rules, newest 2026-12-25)
 
 - Where the signal's band is the switching converters' own band, lock them to the sampling clock and to the measurement's period
@@ -106,7 +114,7 @@ the evidence and how to check it.
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (6 rules, newest 2026-12-26)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (11 rules, newest 2026-12-30)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
 - A current monitor that switches an outlet off must read for longer than a board's start lasts
@@ -114,14 +122,20 @@ the evidence and how to check it.
 - A limit in firmware beside a limit in a chip: compare the firmware's number with the chip's least, not its typical
 - A series resistor "that burns instead of the track" is a heater: work out its watts at the full supply
 - An over-voltage comparator lets go lower than it trips: hold the release against the highest NORMAL voltage, also after a trip while the switch was off
+- Compute every threshold at the worst case of chip and resistors, at both of its ends, in one script
+- Write a threshold's error budget as a list: every term, its largest value, its page
+- An electronic fuse's power limit is too coarse to guard a cable's budget
+- A trip level has to part two cases: hold it against both, by the detector's whole spread
+- An electronic fuse's RTN pin is not ground
 
-**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (5 rules, newest 2026-12-24)
+**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (6 rules, newest 2026-12-30)
 
 - Every line that turns power on needs a resistor that holds it off with its driver blank
 - List what a heater's over-temperature cut-off actually stops, failure by failure
 - Trace every path from a switched rail back to its own enable
 - Pull-ups that hang on a power-good load it: work out its level with every branch pulled low
 - A TVS diode's stand-off voltage is not what it lets through
+- A surge diode ahead of an input that is protected against reverse polarity must conduct both ways
 
 ### [Power, current and heat](power.md)
 
@@ -141,7 +155,7 @@ the evidence and how to check it.
 - Check the short nets between two parts, not only the rails
 - Solve the supply drops on the planned board, before the router
 
-**[Rail current budgets](power.md#rail-current-budgets)** (11 rules, newest 2026-12-24)
+**[Rail current budgets](power.md#rail-current-budgets)** (11 rules, newest 2026-12-30)
 
 - Budget a rail in the board's worst state, not its working one
 - A part's maximum supply against the rail's tolerance, not its nominal

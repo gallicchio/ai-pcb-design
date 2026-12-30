@@ -167,6 +167,15 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   The same review found an amplifier's current against power, also "not given", in its plot of efficiency against power. For
   each "not in the data sheet", say what was searched and how: the text, the tables, or the curves by eye.
   (DroneSAR-C, review of 2026-12-24)
+  **And do not take the answer to another question for the missing one.** A clock chip's sheet says down to which voltage its
+  memory is kept, not at which voltage it is lost. A circuit that has to clear that memory by cutting the supply needs a
+  measurement, not that figure. (a private radio project, 2026-12-30)
+- **Check every page number you cite against the page.** Of about forty in one project's notes three were wrong, two of them
+  written from memory. Turn the data sheet into text, one file a page (`pdftotext -f N -l N`), and search it for the figure:
+  a minute for all of them. (a private radio project, 2026-12-30)
+- **Ask of each function of a chip whether it still works on the backup supply.** A real-time clock's event input can be dead
+  while the clock runs from its coin cell. To remember an event while the main supply is gone, put a flip-flop on the cell
+  (0.9 uA). (a private radio project, 2026-12-30; from the data sheets, not built)
 
 ## Parts the board plugs into
 
@@ -177,6 +186,10 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   (A positive moves the lever toward terminal 1), so the handbook can say "1, 2, 3 to POT 1,
   2, 3" instead of "swap the wires if it runs away".  Ask for the exact part number of
   anything the board plugs into. (PID motor board, 2026-10-24/26)
+- **A bought board's "USB-C" may be power and a serial console only: read its schematic before planning a data link over
+  it.** A radio module's published schematic led its USB-C socket to a USB-to-serial chip and the 5 V supply, and left the
+  processor's own USB pins open. The network link that was planned over that socket had to become a second Ethernet port,
+  which changed the architecture. (a private radio project, 2026-12-30)
 
 ## Budgets, estimates and prices
 
@@ -191,6 +204,8 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   17.5 ps, the largest term of all), the antenna's carrier wind-up as the drone yaws (1.76 ps a degree) and the ionosphere. An auditor told to
   ask "what is not in this list" found all three, and the total became 22.5 ps. Mark each term as published, computed, bounded or assumed, and
   print what share of the squared sum the assumed ones carry (85 % here). (DroneChirp-ECP5, audit of 2026-12-28; a model)
+- **State a shortfall in the unit that the user feels.** "12 W short" says little; "0 to 2.8 dB less transmit power, by
+  channel" can be decided on. (a private radio project, 2026-12-30)
 
 **A price marked "unverified" is a decision waiting to happen** (DroneChirp-TXR, 2026-11-24)
 

@@ -129,3 +129,6 @@ Name these nets in the design notes, so the rules and gate 33 know which they ar
   difference: the first is the threshold, the second the hysteresis. (ECP5-white-rabbit, 2026-12-26, found in review)
 - **A calibration resistor from an FPGA pin to an input keeps loading it.** The pin drives low when it is not in use, so "50 ohm off" was 560 ohm at the jack. Letting the pin go instead puts its clamp on the jack, and its
   capacitance behind the resistor: say in the guide what the jack is, or put a switch there. (ECP5-white-rabbit, 2026-12-26)
+- **For an optocoupler, choose the pull-up with the guaranteed transfer ratio at the lamp current you really have,** not with the headline
+  figure at 5 mA. The TLP293-4's sheet also guarantees 100 % at 0.5 mA: look for such a row before choosing the part. (a private radio project,
+  2026-12-30; from the data sheet)

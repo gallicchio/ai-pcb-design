@@ -47,6 +47,8 @@
   drift, since both come from one oscillator. (DroneSAR, 2026-12-25; measured)
   - **Time a break on a serial line by the baud rate, not by the PC's clock.** 2 ms asked of pyserial's `break_condition` lasted 8.6 ms by the PC's clock. A zero byte holds the line low for nine bits: 7.5 ms at 1200 baud,
     15 ms at 600. So a break just short of the limit can be tried as well as one just over it.
+- **Search the finished program for the paths of the computer that built it.** One `assert` is enough to put a source file's full path, user name and all, into the
+  image. The build's check runs `strings program.bin | grep -F "$HOME"` and fails on a hit. (a private radio project, 2026-12-30)
 
 ## Host tests of firmware and gateware
 
@@ -121,6 +123,8 @@
   reads the same from both ends, so a register that does not is read as well. The first run against these models
   found an edge of the chopper on the wrong switch throw and a frequency jump with the ramp enabled, both of which the
   author's own bench had passed. (DroneSAR, 2026-12-24)
+  A radio chip's model and its driver, written by two agents from one data sheet, disagreed on real points too: a calibration
+  that overwrites the packet buffer, a time-out, the chip's state after a packet. (a private radio project, 2026-12-30)
 - **Put the reset first in a clocked block that a behavioural model listens to.** With the reset written last, as
   "the last assignment wins", a register set earlier in the same clock is assigned twice, and Icarus shows the first
   as an edge of no width: a model's `@(posedge trigger)` took a trigger that the reset had cancelled, and answered it.
@@ -233,6 +237,8 @@
   round field measured 1.35 to 1. Take the mean from the charge that has flowed. (EGGdy Currents, 2026-12-24)
 - **Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on.** With 27 trials a change from 95 to 98 % cannot be seen, and
   the best of twelve variants is partly luck. Two of twelve held up on 480 fresh starts. (EGGdy Currents, 2026-12-24)
+  Judge a change of a protocol in the same way: one seed gave 0.82 or 1.0 for the same setting, and 30 seeds showed what the change did. (a private radio project,
+  2026-12-30, simulated)
 - **A sensor that measures freely will one day be read while it writes its results.** Start each measurement with the reading of the last (the TMAG5273's trigger bit in the
   register's address), and let the emulated part report a reading that falls on the end of a conversion. (EGGdy Currents, 2026-12-24, emulated)
 - **Cut every wire of the netlist, one at a time, and ask whether anything notices.** 1576 cuts took six minutes on 8 processes. Each one
@@ -287,6 +293,22 @@
   and the longest bench run 43 minutes; the first run over a night found it. Now the count turns over at the last whole code below 2^40, the program counts on past
   it, and four of the simulator's links begin 30 to 150 ms before it (the old counter fails the three that were tried with it, one with the bench's own message). A double that holds hours in seconds
   has no picoseconds left either: subtract whole periods as integers first. (RabbitEars, measured, simulated and mended 2026-12-25)
+- **Compile the host tests with `-fsanitize=address,undefined`.** It found a left shift of a negative number in a clock filter that had passed 110,000
+  checks. C leaves the result of such a shift undefined, so the chip's compiler may give another one. (GCC 15.2; a private radio project, 2026-12-30)
+- **Test a scheduler with as many units as it is made for: two hide what ten show.** `for (i...) next = (next + i) % n`, with `next` changed inside the loop,
+  skipped entries, so that some radios were never told of their slots. A run with two radios passed, one with ten did not. Copy the starting point of a rotation
+  before the loop that turns it. (a private radio project, 2026-12-30, simulated)
+- **Never wait for a time that the clock cannot show.** A wait for a tick that was no multiple of the timer's step went round for ever. Round up, in the one
+  function that waits. (a private radio project, 2026-12-30, simulated)
+- **Let the simulated hardware be waited for by events, not by polling.** A driver that read a chip's BUSY line every 2 us of simulated time made a run of 180 s
+  take 5.9 s; with a function "wait until ready" in the hardware layer it took 1.0 s. (a private radio project, 2026-12-30)
+- **Keep one scenario that must fail for each thing the scenarios are to catch.** Two of a radio simulator's have a processor that is too slow (2.5 ms a call) and
+  a synthesizer that is too slow (1 ms to lock). The check runs both and stops if one of them passes. (a private radio project, 2026-12-30)
+- **Draw what the pins do in one real cycle of the simulated board, and look at it.** The picture showed a power amplifier's bias on for 4.3 ms before a packet
+  of 1 ms. The rule for the order of the pins was kept, so no test had complained. Now it is on for 0.65 ms at most without a signal, and every scenario fails above 1.2 ms.
+  (a private radio project, 2026-12-30, simulated)
+- **End a simulated run later than the longest delay in it.** A run that stopped 20 s after the last message counted messages as lost that were still being
+  repeated, up to 50 s later. It looked like a fault of the protocol. (a private radio project, 2026-12-30)
 
 ## Protocols and host tools
 

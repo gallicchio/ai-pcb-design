@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 43 | 28 KB (~7k tokens) | 2026-12-29 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 47 | 29 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -56,7 +56,7 @@ the evidence and how to check it.
 - When a design follows a published one, mark every number and part class that came from it, and ask of each what the requirement alone would have chosen
 - Write the firmware against a simulated board before the schematic is drawn: it reviews the circuit
 
-**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (6 rules, newest 2026-12-24)
+**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (8 rules, newest 2026-12-30)
 
 - Read the data sheet of every chosen part before designing its block, and expect it to change the choice
 - A part remembered is a part not read
@@ -64,15 +64,19 @@ the evidence and how to check it.
 - Look for a data sheet in the sibling boards' folders before the web, and search their logs for the part
 - Before the schematic, put the driver's output table beside the receiver's input table for every pair of parts, in a script
 - A data sheet whose pages are pictures answers no text search: look at its pages before writing "not given"
+- Check every page number you cite against the page
+- Ask of each function of a chip whether it still works on the backup supply
 
-**[Parts the board plugs into](before-the-schematic.md#parts-the-board-plugs-into)** (1 rule, newest 2026-10-24)
+**[Parts the board plugs into](before-the-schematic.md#parts-the-board-plugs-into)** (2 rules, newest 2026-12-30)
 
 - Decode the off-board part's order code before trusting "a 10k linear track"
+- A bought board's "USB-C" may be power and a serial console only: read its schematic before planning a data link over it
 
-**[Budgets, estimates and prices](before-the-schematic.md#budgets-estimates-and-prices)** (10 rules, newest 2026-12-28)
+**[Budgets, estimates and prices](before-the-schematic.md#budgets-estimates-and-prices)** (11 rules, newest 2026-12-30)
 
 - Count the microcontroller's free pins before promising a feature; put telemetry on I2C
 - An error budget lists the terms that are not electronics
+- State a shortfall in the unit that the user feels
 - Check the price before building on the part
 - When a part's real price or lead time moves the board's cost by a large factor, stop and ask,
 - Simulate the cheaper neighbours too

@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 80 | 45 KB (~11k tokens) | 2026-12-26 |
+| [placement.md](placement.md) | Placement | 83 | 46 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -31,7 +31,7 @@ the evidence and how to check it.
 
 ### [Placement](placement.md)
 
-**[Floorplan and orientation](placement.md#floorplan-and-orientation)** (15 rules, newest 2026-11-26)
+**[Floorplan and orientation](placement.md#floorplan-and-orientation)** (18 rules, newest 2026-12-30)
 
 - Floorplan first: Decide where the connectors and blocks go
 - Orientation: Placement follows the schematic: a horizontal series resistor is horizontal on the board, along the trace; a vertical shunt is ver
@@ -48,6 +48,9 @@ the evidence and how to check it.
 - Then move parts to the pins they belong to
 - When two rows of pins meet in opposite order, every line changes layer once: find the side where they meet in the same order before choosing the floorplan
 - The tallest part that cannot go on the back sets the height: list what cannot go where before drawing
+- Add up the parts' courtyards zone by zone before the outline is fixed
+- A floorplan check must know what goes on outside the blocks
+- Measure a promised distance, do not only draw it
 
 **[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-25)
 

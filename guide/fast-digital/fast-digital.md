@@ -305,6 +305,11 @@ Compact models (series L, then shunt C on the far side):
   it is enabled, so the gateware sends two short ones first. (ECP5-white-rabbit, found by an outside review, 2026-12-24; by the sheet, not measured)
 - **A strap resistor's limit is in the configuration guide, not in the pin's logic levels.** An ECP5's CFG pins want less than 500 ohm to ground
   (TN-02039, 4.6.1); 1 k had passed every check of levels. Put each strap's limit in a table the build reads. (ECP5-white-rabbit, 2026-12-24)
+- **A line that two boards pull low must never pass a push-pull level shifter.** Its output drives the line high while the other board
+  pulls it low, and the two fight with some 30 mA. A transistor with a low threshold, its gate on the lower supply, passes a low level both ways. Found by reading the
+  other board's notes: neither schematic shows it alone. (a private radio project, 2026-12-30; computed)
+- **Let the cable choose the voltage of a level shifter.** With the shifter's far supply on a pin of the connector, one board served a module with 1.8 V logic and one with 3.3 V,
+  each through its own cable, and there was no jumper to forget. (a private radio project, 2026-12-30; drawn, not built)
 
 ## SD and eMMC storage
 

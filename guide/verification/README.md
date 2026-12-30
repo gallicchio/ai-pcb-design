@@ -32,14 +32,15 @@ Rules a reader of this topic needs that are filed under another one.
 - A pad and a via of the same net are invisible to DRC, and solder still drains into the via: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#fine-pitch-fan-out)
 - Check the checker's text geometry: [schematic/drawing-and-netlist.md](../schematic/drawing-and-netlist.md#notes-labels-and-text-overlap)
 - Measure how far every passive stands from the pin it serves, on every build, and gate on it: [placement/placement.md](../placement/placement.md#passives-at-their-pins)
+- Play every state of the control lines on the netlist, from the processor's pin to what it switches: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 59 | 28 KB (~7k tokens) | 2026-12-29 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 78 | 48 KB (~12k tokens) | 2026-12-29 |
+| [gates.md](gates.md) | The gates every build runs | 59 | 28 KB (~7k tokens) | 2026-12-30 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 78 | 48 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -59,7 +60,7 @@ the evidence and how to check it.
 - Tool: `tools/pin_audit/pin_audit.py` does this
 - DRC: At least as strict as JLCPCB's rules for the chosen stackup, at every severity, 0 errors, with schematic parity
 
-**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (36 rules, newest 2026-12-29)
+**[The numbered gates, 1 to 33](gates.md#the-numbered-gates-1-to-33)** (36 rules, newest 2026-12-30)
 
 - ERC clean (the warnings understood), with the netlist exported
 - Every symbol pin checked against the datasheet figure, and these two checks run as scripts that fail the build ("Checks no board s
@@ -124,7 +125,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (50 rules, newest 2026-12-29)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (50 rules, newest 2026-12-30)
 
 - When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean

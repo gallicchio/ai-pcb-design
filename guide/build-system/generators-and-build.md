@@ -496,6 +496,7 @@ pattern tools still had a superseded filter row. Its enclosure was still the fir
   never scrolls back to the board.  Save as JPEG: a render compresses badly as PNG. (AMOD and RF-MOD, 2026-10-28)
 - **Generate the README's tables and the handbooks from one source.**  A per-tile record (what it does, the chip and
   its maker's page, specs, limits, experiments, how to cable it, what to buy) feeds both, so they cannot disagree. (AMOD and RF-MOD, 2026-10-28)
+  Make it a step of the build: a threshold, its budget and the text changed together an hour before the end. (a private radio project, 2026-12-30)
 - **An assembly drawing is plotted from Fab, silkscreen and outline, without the drawing sheet.** (AMOD and RF-MOD boards' pre-order checks, 2026-10-29)
   - `--include-border-title` puts the board 1:1 in the corner of an A4 frame. F.Cu plotted black buries the silk under the
     pours.

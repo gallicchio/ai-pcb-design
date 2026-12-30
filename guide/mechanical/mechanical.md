@@ -40,6 +40,7 @@
   assembly. The body stands 9.5 mm past the edge (count it in the panel or enclosure); its ground pads are on both
   faces, so both faces get paste and the part is checked in JLCPCB's placement preview (`guide/manufacturing/`). The pin and pads lie
   where the maker's recommended layout puts them; the launch under them is the board's (`guide/rf/`).
+  Each board thickness has its own part number with the same look: Cinch's 142-0701-881 is for 0.79 mm. (a private radio project, 2026-12-30)
 - **Read the maker's drawing of every connector, whatever library its land pattern came from.** Rev B's vertical
   USB-C (HRO TYPE-C-31-D-06) was drawn from JLCPCB's land pattern with four surface pads for its shell legs. HRO's
   drawing shows through-hole legs, 0.95 mm long, in plated slots: the connector would have stood on its legs with its

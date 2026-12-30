@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 42 | 24 KB (~6k tokens) | 2026-12-30 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 43 | 26 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -64,7 +64,7 @@ the evidence and how to check it.
 - Give a family of boards one letter each, and name a tile by its letter and a number, in lower case
 - A rename must never move a name onto something else
 
-**[README as a showcase](with-the-owner.md#readme-as-a-showcase)** (10 rules, newest 2026-12-29)
+**[README as a showcase](with-the-owner.md#readme-as-a-showcase)** (10 rules, newest 2026-12-30)
 
 - Content: (Jason, DroneChirp, 2026-11-26) - 3D renders of the board (top and bottom) and of its enclosure, if it has one; - a short motivati
 - Credit and contact: "Designed by Jason Gallicchio and Claude", linking CLAUDE_CODE_CHAT.md, and his contact line at the very bottom
@@ -76,6 +76,10 @@ the evidence and how to check it.
 - The schematic in a README: a page a picture, small enough for git
 - Check each README number against its source, not against your own notes
 - A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell
+
+**[Documents for a student and an assistant](with-the-owner.md#documents-for-a-student-and-an-assistant)** (1 rule, newest 2026-12-30)
+
+- A repository is written for two readers: a student, and an AI assistant that the student points at it to ask questions at every level,
 
 **[Tasks left to a person](with-the-owner.md#tasks-left-to-a-person)** (5 rules, newest 2026-11-25)
 

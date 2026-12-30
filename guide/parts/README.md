@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 9 | 6 KB (~1k tokens) | 2026-12-30 |
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 46 KB (~11k tokens) | 2026-12-30 |
+| [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 12 | 7 KB (~2k tokens) | 2026-12-30 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 47 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -36,12 +36,15 @@ the evidence and how to check it.
 
 - Read the parts store's and the board assembler's terms on end use at the start of a project, not on the day of the order
 
-**[Finding price and stock](distributors-and-evaluation-kits.md#finding-price-and-stock)** (4 rules, newest 2026-12-30)
+**[Finding price and stock](distributors-and-evaluation-kits.md#finding-price-and-stock)** (7 rules, newest 2026-12-30)
 
 - Look for prices and stock where automated requests are answered
 - Search by the full order code before writing "not sold" or "no price found"
 - For a dear or unobtainable RF part, search the specification, not the part number
 - A data sheet on a distributor's server can be older than the maker's
+- Settle where parts may be bought before choosing them
+- When a logic part is sold out in every package, ask whether its special feature is needed
+- Take a capacitor's can size from the maker's table for that value and voltage
 
 **[Evaluation boards, modules and bench accessories](distributors-and-evaluation-kits.md#evaluation-boards-modules-and-bench-accessories)** (4 rules, newest 2026-12-30)
 
@@ -84,7 +87,7 @@ the evidence and how to check it.
 - JLCPCB stocks hinged-lid microSD sockets
 - A JLCPCB listing's minimum order
 
-**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (18 rules, newest 2026-12-26)
+**[Codes, ratings, packages and footprints](sourcing-and-choosing.md#codes-ratings-packages-and-footprints)** (18 rules, newest 2026-12-30)
 
 - Every code is checked against its description
 - The part must fit the copper, and that is asked of every part
@@ -132,7 +135,7 @@ the evidence and how to check it.
 - Tantalum (MnO2) is mostly replaced by polymer
 - Film: stable, accurate, low loss, high voltage; polypropylene has the lowest loss
 
-**[Resistors, inductors and semiconductors](sourcing-and-choosing.md#resistors-inductors-and-semiconductors)** (6 rules, newest 2026-12-23)
+**[Resistors, inductors and semiconductors](sourcing-and-choosing.md#resistors-inductors-and-semiconductors)** (6 rules, newest 2026-12-30)
 
 - Resistors: check dissipation at the worst case and the voltage rating (typically 50-75 V for 0603, 150 V for 0805)
 - Inductors: for a DC-DC converter, the type its datasheet asks for, with a saturation current above the peak current (not the average), shield

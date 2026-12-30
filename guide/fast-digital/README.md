@@ -19,14 +19,14 @@ Rules a reader of this topic needs that are filed under another one.
 - A router that cannot see the plane splits will run a fast lane under a supply pour: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pours-and-plane-nets)
 - Power integrity: keep the supply's impedance below Z_target = ΔV allowed / ΔI step from DC up to the edge rate: the regulator at low frequency, bul: [power/power.md](../power/power.md#decoupling-and-rail-impedance)
 - Model a coupled pair by its coupled impedance, not as two single lines: [simulation/field-solves.md](../simulation/field-solves.md#what-the-solver-gets-wrong)
-- A transceiver (SERDES) buys throughput and timing resolution, not latency: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#latency-links-and-decision-thresholds)
+- A transceiver (SERDES) buys throughput and timing resolution, not latency: [rf/latency-links.md](../rf/latency-links.md#latency-links-and-decision-thresholds)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 56 | 28 KB (~7k tokens) | 2026-12-29 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 58 | 28 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -101,7 +101,7 @@ the evidence and how to check it.
 - On an ECP5 the clamps to the bank's supply are always there on the left and right banks, and off by default on the top and bottom ones and bank 8
 - A line simulation that marks lines without failing the build is read once
 
-**[Straps and safe idle states](fast-digital.md#straps-and-safe-idle-states)** (6 rules, newest 2026-12-29)
+**[Straps and safe idle states](fast-digital.md#straps-and-safe-idle-states)** (8 rules, newest 2026-12-30)
 
 - Straps against an FPGA that is still configuring
 - A control whose idle must be safe rests where an absent host leaves it
@@ -109,6 +109,8 @@ the evidence and how to check it.
 - A line that must rest off needs its pull-down on both sides of a translator
 - A logic chain between an unconfigured FPGA and a jack needs its own off state
 - A strap resistor's limit is in the configuration guide, not in the pin's logic levels
+- A line that two boards pull low must never pass a push-pull level shifter
+- Let the cable choose the voltage of a level shifter
 
 **[SD and eMMC storage](fast-digital.md#sd-and-emmc-storage)** (2 rules, newest 2026-11-25)
 

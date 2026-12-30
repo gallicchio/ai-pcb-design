@@ -159,6 +159,9 @@ Running the agent's own machinery on a shared workstation.
     briefs went out. Each agent was then given a total (8, 6, 4 and 4 cores) and told to read `uptime` before every start
     and wait above 28. Write the total into the brief, and look at `ps -eo pcpu,args --sort=-pcpu | head` yourself ten
     minutes after launching agents that can run solvers. (a private radio project, 2026-12-30)
+  - **Printing the load is not heeding it.** An agent started a heavy build at a load of 52, in a command that had just
+    printed that number. A wrapper that refuses to start above the limit took the place of the good intention.
+    (a private radio project, 2026-12-30)
 - **Pin every maths library's thread count, not just OpenMP's.** A batch of 2D solves ignored OMP_NUM_THREADS through
   NumPy's BLAS and pushed a 32-core machine to a load of 92. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and
   OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)
@@ -181,6 +184,11 @@ Running the agent's own machinery on a shared workstation.
 - **With several agents editing shared files, a parity gate is green for under a minute at a time.** Arm a watcher
   that runs the release at the first green reading, and have it recheck the netlist and DRC first. Don't wait for a
   quiet hour. (DroneChirp-TXR, 2026-12-01)
+- **Freeze a copy of a shared file that others are still editing, and compare the two by syntax tree at every build.** One
+  board's agent went on changing a Python file of part definitions that a second board used as well. The second board
+  built from a frozen copy, and each build compared the two files as syntax trees (Python's `ast`), so that comments and
+  layout did not count. Three changes came in, and the check said that none touched a pin. (a private radio project,
+  2026-12-30)
 - **A research note written by another session is a reading list until its source marks have been checked.** A
   1,200-line note with every number marked "read in the data sheet", "web page" or "computed" was checked before any
   design used it: 57 of its 103 "data sheet" marks stood on sources that had not been opened, 12 statements were wrong
@@ -228,6 +236,8 @@ Running the agent's own machinery on a shared workstation.
   writing one.
 - **Scratch space.** An agent's scratchpad directory can vanish between sessions. Keep
   build scratch inside the project's gitignored `build/`.
+  Give every agent a folder of its own in it: two agents with one folder wrote over each other's build script.
+  (a private radio project, 2026-12-30)
 - **Absolute paths in every shell command** (CostasLink, 2026-10-09).  The tool shell's working
   directory can be reset between commands; one batch wrote four datasheet PDFs at the repository root.
   Use absolute paths, and check `git status` at the repository root before calling a response done.
@@ -272,3 +282,6 @@ Running the agent's own machinery on a shared workstation.
   the middle of every solve's log; with a less forgiving name the import would have failed, or worse, half worked. The
   file had been there for over an hour, written by another agent. Check it in the gate: no `*.py` in the repository may have a stem in
   `sys.stdlib_module_names` (Python 3.10 and later). (a private radio project, 2026-12-30)
+  **A project's own folders can clash in the same way:** a tool that had the file name of a shared
+  module in another folder hid that module from every script beside it, and a check for the standard library's names does
+  not see that. Never give a tool the name of a module that it needs. (a private radio project, 2026-12-30)

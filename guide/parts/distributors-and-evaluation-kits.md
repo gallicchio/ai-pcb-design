@@ -34,6 +34,10 @@
   distributor's page under `MAPC-A1001-AD000` (factory order, 8 pieces at least, 28 weeks). The first would have led
   to hand-supplied parts. Look a part up again at the store just before the schematic is drawn, even if a note of the
   same week says it is not there. (a private radio project, 2026-12-30)
+  - **The stock figure, too, comes from the product's own page for the exact code.** Of 96 parts nine had none although a
+    search page showed a price, and one figure noted earlier belonged to another reel's suffix.
+  - **Write the code as the maker does.** Murata writes 0.5 pF as `R50`, not `0R5`: a generated code in the wrong form finds
+    nothing, or another part. (a private radio project, 2026-12-30)
 - **For a dear or unobtainable RF part, search the specification, not the part number.** "50 V, 30 to 1200 MHz, input
   matched, 5 x 6 mm" found two makers' counterparts of a transistor with a 28-week lead time, one with 731 in stock at
   a third of the price. Then read each data sheet before calling one a drop-in for another: of two with the same
@@ -41,6 +45,13 @@
 - **A data sheet on a distributor's server can be older than the maker's.** One was Rev. A, marked pre-production,
   while the maker listed a Rev. B four months younger that would not download. Write the revision beside every number
   taken, and list the newer one as a file to fetch by hand. (a private radio project, 2026-12-30)
+- **Settle where parts may be bought before choosing them.** On one board the rule came after the choice: about 25 of 158
+  part numbers had to change, one of them to a switch with the opposite control sense. (a private radio project,
+  2026-12-30)
+- **When a logic part is sold out in every package, ask whether its special feature is needed.** A Schmitt inverter was
+  gone; six plain inverters did the same work on that board. (a private radio project, 2026-12-30)
+- **Take a capacitor's can size from the maker's table for that value and voltage.** 100 uF at 100 V came in a can of
+  16 mm, not of 12.5 as assumed: the land would have been wrong. (a private radio project, 2026-12-30)
 
 ## Evaluation boards, modules and bench accessories
 

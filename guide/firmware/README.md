@@ -28,11 +28,12 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 67 | 42 KB (~11k tokens) | 2026-12-30 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 75 | 45 KB (~11k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 45 | 31 KB (~8k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 16 | 8 KB (~2k tokens) | 2026-12-29 |
-| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 20 | 12 KB (~3k tokens) | 2026-12-26 |
+| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 17 | 7 KB (~2k tokens) | 2026-12-30 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 22 | 13 KB (~3k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -41,7 +42,7 @@ the evidence and how to check it.
 
 ### [Firmware and gateware](firmware-and-gateware.md)
 
-**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (8 rules, newest 2026-12-25)
+**[Firmware before ordering](firmware-and-gateware.md#firmware-before-ordering)** (9 rules, newest 2026-12-30)
 
 - A program that somebody else wrote, for another board or another chip, is run at this board's pins before the order: "unchanged, and its pins agree" is not a test
 - A check that the data sheet leaves in doubt must not stop the rest of a self-test
@@ -51,8 +52,9 @@ the evidence and how to check it.
 - Write the experiment's gateware before ordering too, and read its reset state against the board
 - Logic clocked by the board it controls needs a second clock that watches the first
 - Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so
+- Search the finished program for the paths of the computer that built it
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (45 rules, newest 2026-12-30)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (52 rules, newest 2026-12-30)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Start a block at every phase of every counter that runs on between its runs
@@ -99,6 +101,13 @@ the evidence and how to check it.
 - Test a LiteX part through a real register bank, by the registers' names, not by writing its signals
 - Generate the design at its real size in the same sitting as the scaled-down test
 - Work out when each counter overflows, make it turn over where everything timed by it comes out even, and start a test just before that moment
+- Compile the host tests with `-fsanitize=address,undefined`
+- Test a scheduler with as many units as it is made for: two hide what ten show
+- Never wait for a time that the clock cannot show
+- Let the simulated hardware be waited for by events, not by polling
+- Keep one scenario that must fail for each thing the scenarios are to catch
+- Draw what the pins do in one real cycle of the simulated board, and look at it
+- End a simulated run later than the longest delay in it
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (8 rules, newest 2026-12-24)
 
@@ -223,9 +232,34 @@ the evidence and how to check it.
 - Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
 - A setting that the shell confirms is not in use until its effect is seen
 
+### [Radio chips and radio protocols](radio-chips-and-protocols.md)
+
+**[Reading a radio chip's data sheet](radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)** (8 rules, newest 2026-12-30)
+
+- Look up every command code in all the places where the data sheet prints it, and let the maker's published driver settle a difference
+- Check each free choice of the chip against its page before the protocol counts on it
+- Count a packet bit by bit, header and coding included, before promising air times
+- Before choosing how far a radio hops, ask how many calibrations the chip stores and when it may calibrate
+- Calibrate before loading a packet
+- Look up the reset state of every pin that can start something
+- Find out what BUSY means for each way of starting
+- Load the maker's patch after every reset, not once
+
+**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (9 rules, newest 2026-12-30)
+
+- What a lost radio needs to follow a packet must not depend on what only that packet can tell it
+- Hopping inside a packet makes long packets weaker, unless the code can bridge a lost dwell
+- A signal wider than the channel grid touches several channels: count them before working out the loss
+- If the two ends send with different power, choose mode and path by what the other end hears
+- A radio that has a guaranteed slot must not use the free slots as well
+- Radios that are switched on together collide on the first try, always
+- Two radios that have no address yet share one nonce
+- A nonce made from the time means silence after a restart, until the time has passed the stored mark
+- Count propagation in the time budget
+
 ### [The RP2350 and the Pico SDK](rp2350.md)
 
-**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (20 rules, newest 2026-12-26)
+**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (22 rules, newest 2026-12-30)
 
 - An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
@@ -247,4 +281,6 @@ the evidence and how to check it.
 - Give an SPI converter's wires the controller's weakest drive that still meets its timing
 - Test every way in that the documents name, on the board as it runs
 - Open-drain on an RP2350
+- An RP2350 with a reference clock other than 12 MHz cannot be loaded over USB while it is new: bring SWD out
+- `wait` is a word of the PIO assembler and cannot be a label
 <!-- index:end -->

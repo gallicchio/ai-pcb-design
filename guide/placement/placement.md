@@ -54,6 +54,13 @@
 - **The tallest part that cannot go on the back sets the height: list what cannot go where before drawing.** Two
   SOIC-20W packages (not over the connector's pins, not behind it, not where its screws pass) fixed the board's
   height at the first sketch. Everything else was fitted round them. (GPiBridge rev B, 2026-11-21)
+- **Add up the parts' courtyards zone by zone before the outline is fixed.** Over a whole board the sum looked easy (49 %), but the power zone alone
+  stood at 55 %, and with parts on one side only the board would have been 137 mm long instead of 120. (a private radio project, 2026-12-30)
+- **A floorplan check must know what goes on outside the blocks.** Overlap and fill were "ok" while the box left 10 mm for an Ethernet plug and 9 mm
+  between two SMA jacks that face each other. Give each plug the free space it asks for, bend included, as a block of its own. Found by looking at
+  the picture. (a private radio project, 2026-12-30)
+- **Measure a promised distance, do not only draw it.** The text gave an isolation gap as 5 mm; on two sides it was 2. One line of
+  script measures it to every block. (a private radio project, 2026-12-30)
 
 ## Passives at their pins
 

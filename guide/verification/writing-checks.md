@@ -5,7 +5,7 @@
 - **When a check leaves out "the part's own nets", ask those separately.** BenchPower's check for copper under the USB-C sockets' steel shells exempted the sockets' own nets, and said "ok" through seven reviews
   over 2.1 mm2 of each port's power, up to 20 V, under mask alone. The one kind of copper that always runs there is the socket's own. (BenchPower, 2026-12-26; BenchRF asked)
 - **A planted fault counts as found only if the unplanted run is clean.** A new check gave eight false alarms, and one of them had the very words that the planted run looked for. The fault itself had been
-  planted upside down, outside the board's copper: "20 planted, 20 found" was wrong until the false alarms were gone. Run both, the clean one first. (BenchPower, `tools/plotted.py`, 2026-12-26)
+  planted upside down, outside the board's copper: "20 planted, 20 found" was wrong until the false alarms were gone. Run both, the clean one first. (BenchPower, `tools/plotted.py`, 2026-12-26; again on a private radio project, 2026-12-30)
 - **Exempt by size or by role, never by reference letter** (ECP5-white-rabbit, 2026-12-24). The check that every pad
   carrying amperes hangs on its pour skipped references that start with R or C, to leave out feedback dividers. The
   5 V converter's 3.2 A shunt is an R: its pad stood outside the pour (the pour's own part list had left resistors out

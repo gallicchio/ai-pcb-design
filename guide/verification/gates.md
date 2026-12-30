@@ -76,7 +76,9 @@ Before calling a schematic, PCB or release done. Gates 1 to 21 and 23 are for ev
 apply when the board has RF lines, and 33 when it has accurate analog nets. Gates added since then have no
 numbers: they follow under "Gates added on DroneChirp".
 
-1. ERC clean (the warnings understood), with the netlist exported.
+1. ERC clean (the warnings understood), with the netlist exported. A build step may accept a known warning only by name
+   and number: "one for each of the 23 parts whose footprint is not drawn yet", so that a 24th stops the build. (a private
+   radio project, 2026-12-30)
 2. Every symbol pin checked against the datasheet figure, and **these two checks run as scripts that fail the build**
    ("Checks no board ships without", at the top of this page; ECP5-2ADC-2DAC rev A failed both and lost its USB port):
    - **2a. Power pins, by voltage.** Each IC gets a table transcribed from its data sheet's pin table: pin, name,

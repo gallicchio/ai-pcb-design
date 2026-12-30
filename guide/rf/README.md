@@ -38,6 +38,8 @@ Rules a reader of this topic needs that are filed under another one.
 - JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)
 - The as-laid chain's shortfall, localised by sections: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
 - A simulation fed a measurement by hand goes stale at the next route: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
+- Before choosing how far a radio hops, ask how many calibrations the chip stores and when it may calibrate: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)
+- Hopping inside a packet makes long packets weaker, and the other rules for protocols of hopping radios: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#protocols-for-hopping-radios)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -45,8 +47,9 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 20 | 16 KB (~4k tokens) | 2026-12-30 |
+| [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-29 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and low-latency links | 80 | 47 KB (~12k tokens) | 2026-12-29 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 59 | 35 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -77,6 +80,39 @@ the evidence and how to check it.
 - Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean
 - A wire-outline model gets a flat plate antenna's match right and misses how its gain varies round the plate: quote least, mean and most over azimuth, never one number
 - For an antenna worn on the body, solve it beside a block of tissue, and move the antenna as well as the block
+
+### [Low-latency links, detectors and time transfer](latency-links.md)
+
+**[Latency links and decision thresholds](latency-links.md#latency-links-and-decision-thresholds)** (28 rules, newest 2026-12-29)
+
+- Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's sampling included
+- The decision SNR of a zero-IF arm is P / (kTF B), B its baseband noise bandwidth
+- A link that idles counts false events per hour, not errors per decision
+- For latency, a decision boundary should pass through the idle point, not the origin
+- No receiver decides sooner than t ≥ z²·N0 / P
+- In a latency link, selectivity costs delay at both ends: about order/(2π·f_c) each
+- Budget the whole chain before buying radio nanoseconds
+- A coherent receiver's "RSSI" from an averaging ADC works only when locked
+- A transceiver (SERDES) buys throughput and timing resolution, not latency
+- In free-space optics, pointing is a latency knob, and the terminal's length is latency
+- A link's rise time is the transmitter's and the receiver's together
+- A decision that is not referenced to the signal's own mean turns amplitude into time, in software as well as in hardware
+- A cable's dielectric is a latency choice
+- A symbol with several levels cannot be decided on its first threshold crossing
+- The idle must sit on one of the levels of each axis
+- Drive a multi-level transmitter with equal-weight lines
+- The direction with many levels needs the bandwidth; a direction with two or three messages does not
+- Change a link's band at the antenna, not in the radio
+- For a decision on a multi-level signal, a comparator's dispersion matters more than its delay
+- A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector
+- The bought board's own traces belong in the latency sum, as a number and not as a guess
+- A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies
+- Two-way time transfer cancels only what is reciprocal
+- A path shared by the transmitter and the local oscillator does not cancel in two-way time transfer
+- Slots taken in turn and simply subtracted are wrong by v x spacing / 2c
+- A limiting receiver needs a separate signal that says "there is a pulse"
+- Let a pulse detector's threshold follow the pulse's own peak
+- A log detector's output may fall only as fast as its load pulls it
 
 ### [RF lines, launches, ground and layout](lines-launches-and-layout.md)
 
@@ -167,7 +203,7 @@ the evidence and how to check it.
 - Supply networks are RF circuits too
 - CostasLink's RF gates on boards of internally matched blocks
 
-### [RF parts, filters and low-latency links](parts-filters-and-links.md)
+### [RF parts, filters and synthesizers](parts-filters-and-links.md)
 
 **[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (20 rules, newest 2026-12-29)
 
@@ -191,6 +227,16 @@ the evidence and how to check it.
 - Ask of every RF pin what it sees at DC, and check it with a script
 - Solve the copper as laid before ordering a radio board, even where every match was computed
 - Rate the next chip against an amplifier's table at your supply, plus saturation
+
+**[Front ends: protection, detectors and gain](parts-filters-and-links.md#front-ends-protection-detectors-and-gain)** (7 rules, newest 2026-12-30)
+
+- A single PIN limiter diode needs a way back to ground for its direct current
+- A small directional coupler loses 6 dB with each octave downwards
+- A log detector's enable pin may not stand above its supply, and enabling it gives a false peak
+- Judge a band's low-pass filter at twice the band's lower edge,
+- No front-end filter removes the image of a receiver with a low intermediate frequency
+- Behind enough gain, an amplifier and a star of resistors can replace a transformer splitter
+- The gain slopes of cascaded amplifiers add up
 
 **[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (15 rules, newest 2026-12-29)
 
@@ -229,35 +275,4 @@ the evidence and how to check it.
 - Put the maker's worked example through your own loop calculation once, and keep it as a test
 - Ask of every clock in which phase it returns after a new lock
 - Compute an analog loop's phase margin from the netlist, not from its description
-
-**[Latency links and decision thresholds](parts-filters-and-links.md#latency-links-and-decision-thresholds)** (28 rules, newest 2026-12-29)
-
-- Before choosing a faster host, add up every term of the latency chain for each host, the FPGA's sampling included
-- The decision SNR of a zero-IF arm is P / (kTF B), B its baseband noise bandwidth
-- A link that idles counts false events per hour, not errors per decision
-- For latency, a decision boundary should pass through the idle point, not the origin
-- No receiver decides sooner than t ≥ z²·N0 / P
-- In a latency link, selectivity costs delay at both ends: about order/(2π·f_c) each
-- Budget the whole chain before buying radio nanoseconds
-- A coherent receiver's "RSSI" from an averaging ADC works only when locked
-- A transceiver (SERDES) buys throughput and timing resolution, not latency
-- In free-space optics, pointing is a latency knob, and the terminal's length is latency
-- A link's rise time is the transmitter's and the receiver's together
-- A decision that is not referenced to the signal's own mean turns amplitude into time, in software as well as in hardware
-- A cable's dielectric is a latency choice
-- A symbol with several levels cannot be decided on its first threshold crossing
-- The idle must sit on one of the levels of each axis
-- Drive a multi-level transmitter with equal-weight lines
-- The direction with many levels needs the bandwidth; a direction with two or three messages does not
-- Change a link's band at the antenna, not in the radio
-- For a decision on a multi-level signal, a comparator's dispersion matters more than its delay
-- A latency board's copper has a floor: twice the distance from the antenna jacks to the FPGA's connector
-- The bought board's own traces belong in the latency sum, as a number and not as a guess
-- A sine reference squared by a fast comparator adds jitter that the synthesizer multiplies
-- Two-way time transfer cancels only what is reciprocal
-- A path shared by the transmitter and the local oscillator does not cancel in two-way time transfer
-- Slots taken in turn and simply subtracted are wrong by v x spacing / 2c
-- A limiting receiver needs a separate signal that says "there is a pulse"
-- Let a pulse detector's threshold follow the pulse's own peak
-- A log detector's output may fall only as fast as its load pulls it
 <!-- index:end -->

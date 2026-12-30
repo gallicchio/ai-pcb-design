@@ -37,6 +37,20 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
 - **An over-voltage comparator lets go lower than it trips: hold the release against the highest NORMAL voltage, also after a trip while the switch was off.** The TPS25947x trips at 1.20 V and
   releases at 1.09 V, 9 % lower. DroneSAR-D's switch would not have closed again at its normal 6.12 V; a BenchPower port could stay at 0 V on 5.1 to 5.25 V once its supply had stood at 9 V. Whether
   the comparator remembers through EN low its data sheet does not say: that became a bring-up step, with both answers in the simulator. (DroneSAR-D and BenchPower, 2026-12-26, from the data sheet; not measured)
+- **Compute every threshold at the worst case of chip and resistors, at both of its ends, in one script.** Two of about 30 failed though
+  their nominal values were fine: an undervoltage lockout that could reach 6.003 V on an input promised to work from 6.0 V, and an overvoltage
+  cut that could fall to 5.42 V on a USB rail that may be 5.5 V. (a private radio project, 2026-12-30; computed)
+- **Write a threshold's error budget as a list: every term, its largest value, its page.** With "reference 1 %, shunt 1 %" a power limit seemed
+  good to 1.5 %. Written out it had eleven terms (offsets and drift among them) and was 2.1 % as the root of the squares, and its upper end lay
+  above what the cable may carry, so the threshold had to go down. (a private radio project, 2026-12-30; computed)
+- **An electronic fuse's power limit is too coarse to guard a cable's budget.** Typical parts are good to 6 to 8 %; the margin was 3 %. A shunt of
+  20 mohm, an amplifier with 0.15 % of gain error (INA293) and a comparator reach the 2.1 % above. Keep the fuse behind it for shorts. (a private
+  radio project, 2026-12-30; computed)
+- **A trip level has to part two cases: hold it against both, by the detector's whole spread.** A trip on reflected power must lie above what a
+  poor antenna sends back (20 dBm) and below what an open jack does (27 dBm), with a detector that spreads by 2.8 dB. The first value, 26 dBm,
+  met only one of them; 23 dBm meets both. (a private radio project, 2026-12-30; computed)
+- **An electronic fuse's RTN pin is not ground.** On the TPS26600 every setting resistor and the pad under the chip go to RTN. Join RTN to the
+  board's ground, and the protection against a reversed supply is lost. (a private radio project, 2026-12-30; from the data sheet)
 
 ## Fail-safe enables and cut-offs
 
@@ -77,3 +91,5 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   diode's own data sheet on file, write the sum where the claim stands, and mark what the sheet does not give (no
   temperature coefficient: 6 % was taken for 85 C, 34.0 V). (DroneSAR, Kimi K3.1 Pro's review, 2026-12-24; computed,
   not tried)
+- **A surge diode ahead of an input that is protected against reverse polarity must conduct both ways.** A one-way diode there is a short across
+  the reversed battery, before the protection sees anything: take the bidirectional type (SMBJ28CA, not SMBJ28A). (a private radio project, 2026-12-30)

@@ -16,6 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 - Check the heatsink on the board as built, in the build: [power/power.md](../power/power.md#linear-drivers-loops-and-heaters)
 - Model the cover's heat transfer per case, not as one number: [power/power.md](../power/power.md#heated-zones-and-board-temperature)
+- Keep one scenario that must fail for each thing the scenarios are to catch, and end a run later than the longest delay in it: [firmware/firmware-and-gateware.md](../firmware/firmware-and-gateware.md#host-tests-of-firmware-and-gateware)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -23,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 108 | 47 KB (~12k tokens) | 2026-12-30 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 76 | 39 KB (~10k tokens) | 2026-12-30 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 76 | 40 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 

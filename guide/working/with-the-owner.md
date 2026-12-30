@@ -222,9 +222,35 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     board" was right although 15 are written, for 3 need a hand-held meter. (BenchPower, 2026-12-29)
   - **Ask of each headline load whether the firmware allows it.** "110 C with three supplies at 60 W and 5 V at 8 A" was 248 W by a budget that stops
     at 228: a sound bound, but the page has to call it one. (BenchPower, 2026-12-29)
+  - **When a text is finished, look up each of its claims again, not only its numbers.** Of about 25 in one board's document
+    six were wrong or too strong: a delay "of microseconds" that the filter's own resistor and capacitor make 1 ms, a
+    reference's accuracy taken from another version's table, "no stock anywhere" (seen for one part at one shop), an
+    intercept point, an isolation figure, and an efficiency without a source. (a private radio project, 2026-12-30)
 - **A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell.** A Molex USB-A body reached 1.2 mm
   further back than the Connfly part and hid the print "5V 2A" in every picture, though on the board it stands clear. Hold print against the maker's
   drawing, and cut the stand-in to it. (BenchPower, `tools/render3d/scene.py`, 2026-12-29)
+
+## Documents for a student and an assistant
+
+- **A repository is written for two readers: a student, and an AI assistant that the student points at it to ask questions at every level,**
+  from first principles to price, manufacture and use. The owner's request, for a project that is written up as a
+  tutorial and a complete worked example (a private radio project, 2026-12-30). The assistant may read the text and not
+  the pictures, may open one page and not its neighbours, and repeats a sentence in the tone in which it finds it. So:
+  - **Every document opens with three things:** its status (which of its figures are measured, simulated, computed or
+    assumed), who it is for, and a short list "Questions this page answers".
+  - **An index page maps questions to pages,** and a glossary explains each term in one place.
+  - **A figure never carries a fact alone.** One or two sentences under it say what it shows and give the numbers to take
+    from it.
+  - **A schematic page has its blocks described in words, and the circuit also exists as text:** the netlist, or the
+    model it is drawn from.
+  - **Facts stand in tables, with units and a named source,** and each number has one home that the other pages link to.
+  - **Each board's page has sections for** its cost (1, 10 and 100 pieces, with the date of the prices), how it is made and
+    tested, how it is used, and what is not known.
+  - **Say plainly what does not exist yet.** "The board switches in 2 us", of a board that nobody has built, comes back to
+    a student as a fact.
+  - How to check it (proposed, not yet tried): a script asks each page for its status and its list of questions, and each
+    figure for the sentences under it; then a fresh assistant answers a list of a student's questions from the
+    repository alone, naming the page for each answer. What it cannot answer, or answers too boldly, is the work left.
 
 ## Tasks left to a person
 

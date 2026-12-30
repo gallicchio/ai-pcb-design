@@ -42,7 +42,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 37 | 24 KB (~6k tokens) | 2026-12-26 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 60 | 32 KB (~8k tokens) | 2026-12-29 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 44 KB (~11k tokens) | 2026-12-25 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 68 | 45 KB (~11k tokens) | 2026-12-26 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 45 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -255,7 +255,7 @@ the evidence and how to check it.
 
 ### [Stack-up, pours, fan-out and tracks](stackup-pours-and-fanout.md)
 
-**[Stack-up, ground and layout basics](stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)** (11 rules, newest 2026-12-23)
+**[Stack-up, ground and layout basics](stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)** (12 rules, newest 2026-12-30)
 
 - Ground: Keep an unbroken ground reference under every fast signal, and ground, never a supply plane, under every RF and accurate analog si
 - Stack-up and layer assignment
@@ -268,6 +268,7 @@ the evidence and how to check it.
 - No vias in holes
 - JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable
 - JLCPCB's stack-ups for any layer count and thickness can be read from the public query behind its impedance page
+- One line width can serve two board makers, so that the maker is chosen after the layout
 
 **[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (21 rules, newest 2026-12-26)
 

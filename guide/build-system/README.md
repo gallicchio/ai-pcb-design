@@ -21,13 +21,14 @@ Rules a reader of this topic needs that are filed under another one.
 - Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - pcbnew from a script: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
 - Run every electrical rule on every pin in every power state, and name the states: [verification/writing-checks.md](../verification/writing-checks.md#electrical-rules-on-a-circuit-model)
+- A repository is written for two readers, a student and an AI assistant: [working/with-the-owner.md](../working/with-the-owner.md#documents-for-a-student-and-an-assistant)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 48 KB (~12k tokens) | 2026-12-29 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 48 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -130,7 +131,7 @@ the evidence and how to check it.
 - Rename the file with its references
 - After a scripted edit of a generator, list its definitions
 
-**[Generated documents](generators-and-build.md#generated-documents)** (11 rules, newest 2026-12-25)
+**[Generated documents](generators-and-build.md#generated-documents)** (11 rules, newest 2026-12-30)
 
 - Generated documents: From the source of truth, generate: - the pinout (ASCII art), a bring-up handbook and the end-user guide (GPSDO P29); - PDFs and P
 - Look at the output

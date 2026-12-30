@@ -46,6 +46,7 @@
   CMake cache remembers the folder it was made in. Tools installed for a bring-up go under
   `~/.local` with names that shadow nothing: `openocd-xpack` (an OpenOCD that knows the RP2350)
   beside the system's `openocd`, which another project's scripts call.
+  Met again with an FPGA suite's old cmake and GCC ahead of the system's: the project's check script now sets `PATH=/usr/bin:$PATH` in its first lines. (a private radio project, 2026-12-30)
 - **Vivado drops the tristates inside an IP Integrator module reference** (CostasLink rev A,
   2026-10-29).
   - **What happened:** the block design's cells were synthesized out of context, and every

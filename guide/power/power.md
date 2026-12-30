@@ -108,6 +108,8 @@ standards and app notes, with the arithmetic checked.
   - The fix was to run it from the 2.5 V rail. Its control input then may not exceed VDD + 0.3 V, so a 74LVC on the
     same rail buffers the pMCU's 3.3 V.
   - Read the maximum before choosing the rail, and check the control inputs' limit against the new rail.
+  - For a switch that draws microamps a small divider that takes 0.1 V off does it too: a 3.3 V regulator of 1.5 to 2 % reaches 3.37 V.
+    Found by a check of every supply pin at its rail's worst case. (a private radio project, 2026-12-30)
 - **"V1/V2 only after VDD" is a sequencing rule.** Meet it by putting the switch's VDD and whatever drives its controls
   on one rail (the ADRF5040 here, on +3V3 with the pMCU), not with firmware timing. (DroneChirp-TXR, 2026-11-22)
 - **Let the model compute the power tree, and expect the first total to be news.** With every rail made by a named

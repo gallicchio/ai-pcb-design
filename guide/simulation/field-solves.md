@@ -249,6 +249,9 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   (DroneSAR, `antenna/sim/solve_panel.py`, 2026-12-25; solved, nothing built)
 - **Print every copper edge that has no mesh line of its own.** A mesher that merges close lines drops an edge without a word: a 1.12 mm line was solved 0.9 mm wide until a dry run listed the
   edges. (DroneSAR, 2026-12-25)
+  **In a finite-difference solver written for a line's cross-section, put a grid line on every edge of a conductor.** With an even grid the same 50 ohm line came out at 47 ohm. This holds for a solver
+  whose metal ends on a grid line; for openEMS this page asks for lines a little to each side of an edge ("On a shared computer", "Move the structure"). Hold a solver
+  of your own against a formula first: a bare microstrip came within 0.5 % of Hammerstad and Jensen. (a private radio project, 2026-12-30)
 - **An efficiency from the far field is noise wherever the port accepts under a few percent of the power: print the
   accepted fraction beside it.** Efficiency is radiated power over accepted power, and far from resonance both are small.
   A lossless strip dipole in air (150 mm; it resonated at 926 MHz with 72 ohm and 2.1 dBi, as theory says) read 0.50 at

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 14 | 12 KB (~3k tokens) | 2026-12-26 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 17 | 14 KB (~3k tokens) | 2026-12-30 |
 | [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 54 | 38 KB (~10k tokens) | 2026-12-29 |
 
 ## Every rule, by file and heading
@@ -38,16 +38,19 @@ the evidence and how to check it.
 
 ### [Checks on the schematic: pins, netlist walks, resting levels](checks-and-resting-levels.md)
 
-**[Checks every schematic gets](checks-and-resting-levels.md#checks-every-schematic-gets)** (3 rules, newest 2026-12-26)
+**[Checks every schematic gets](checks-and-resting-levels.md#checks-every-schematic-gets)** (3 rules, newest 2026-12-30)
 
 - The checks every schematic gets
 - ERC passes a sheet from which parts are missing
 - Check that every footprint named exists, at the time the sheet is drawn
 
-**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (7 rules, newest 2026-12-25)
+**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (10 rules, newest 2026-12-30)
 
 - Pins: Check every pin of every generated symbol against the datasheet's pin figure
 - Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock
+- Play every state of the control lines on the netlist, from the processor's pin to what it switches
+- List every I2C address by bus with a script
+- Give each pin of a level shifter the direction that it is strapped to
 - A filter drawn by hand is checked by its nets, not its picture
 - Read every page of a BGA's ball map
 - Mini-Circuits' AT224-1A case numbers its pins 1, 2, 3, 4, 6

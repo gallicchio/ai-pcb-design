@@ -9,7 +9,9 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
   a low-side-switched coil). Expect regeneration: a decelerating motor or a collapsing
   coil returns energy through the bridge into the supply, and if the bulk capacitance
   (with a TVS or clamp) cannot absorb it, the rail rises and kills what hangs on it
-  ("supply pumping").
+  ("supply pumping"). An RF choke behind a switched supply is such a load too: the 350 mA in an amplifier's bias coil have
+  nowhere to go when the load switch opens. A Schottky diode from ground to the switch's output carries them.
+  (a private radio project, 2026-12-30; drawn, not built)
 - **Switching converters:** the datasheet's layout is the layout. Keep the hot loop
   (input capacitor, high-side and low-side switches) as small as possible, the switch
   node small (`guide/routing/`), the feedback trace away from the inductor and the switch node, and
@@ -58,6 +60,7 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
   The other way round, a chip with a regulator inside asks for its own at the pin: the RTL8211F wants 4.7 uF and 100 nF within 5 mm of pin 29 and says that without them the chip "will" be
   damaged; its 10 uF stood 21 mm away. (ECP5-white-rabbit, 2026-12-26, found in review)
   What stands behind a ferrite bead counts too: 31 uF in all on another LP5907, two of the values copied with a circuit from a board that had them. (a private radar receiver board, 2026-12-26, found in review)
+  So "one more capacitor cannot hurt" is wrong at such a part. (met again on a private radio project, 2026-12-30)
 - **A constant-on-time buck holds the valley of its feedback ripple, so its output lies above what the divider says.** An LM5013 wants ripple at its feedback pin and gets it from an RC on purpose; the average is then higher by half of it, times
   the divider's ratio. A 6 V rail set by 453k and 113k came to 6.41 V with every tolerance, over amplifiers that stand 6.27. Put the ripple, least and most, into the script that adds up the tolerances. (a private radar receiver board, 2026-12-26,
   from the data sheet)
@@ -81,6 +84,27 @@ Switching converters, bridges, shunts, and the regulators beside a receiver. Spl
   behind the converter instead. (ECP5-white-rabbit, 2026-12-24)
 - **Gate every regulator fed from 5 V with the FPGA's own 3.3 V.** One that starts first drives an unpowered FPGA's
   pins through its loads. (ECP5-white-rabbit, 2026-12-24)
+  A compute module's rule "no voltage on any pin while the module is off" asks for the same: switch the rail of everything
+  that touches the module from the module's own 3.3 V. (a private radio project, 2026-12-30)
+
+## Power over Ethernet and bought converter modules
+
+- **Budget a powered device from its own jack, with every loss, before promising anything downstream.** Class 8 of IEEE
+  802.3bt gives 71.3 W at the device, not the 90 W at the switch. After the bridges, a converter of 91 % and the board's own
+  15 to 21 W, 37 to 49 W were left for a load that wants 46 to 55. A script that takes each converter's efficiency from its
+  data sheet at its real load found it. (a private radio project, 2026-12-30; computed)
+- **A power-device controller may need a bias supply that a bought converter does not provide.** The TPS2373 expects it from
+  a winding of the converter's own transformer. Without it the chip's start-up source runs out after 50 ms and starts over,
+  and its status pins never say which class was granted (its sheet, 7.3.6 and 7.3.7). A 12 V zener diode fed from the input
+  gives it. (a private radio project, 2026-12-30; read, not built)
+- **A converter's largest load capacitance decides whether energy can be stored on its output.** The brick that was
+  chosen may start into 1000 uF; to carry the load through a burst of a quarter of a second would have taken 114,000. So the
+  converter has to be rated for the burst itself. (a private radio project, 2026-12-30; computed)
+- **The tolerances of a trimmed converter eat most of a window of +-4 %.** Set point, trim, line, load and temperature came
+  to 3.1 %. Ask the load for +-6 % before both sides are drawn. (a private radio project, 2026-12-30; from the data sheet)
+- **Two brands' converter modules can be the same part, and one sheet can hold what the other lacks.** The same body and
+  pins came under two names, and only one of the sheets gave the formula for the trim resistor. Such a twin is also the
+  second source. (a private radio project, 2026-12-30)
 
 ## Regulators near a receiver
 
