@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 41 | 28 KB (~7k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 42 | 29 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +51,7 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (17 rules, newest 2026-12-30)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (18 rules, newest 2026-12-30)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -61,6 +61,7 @@ the evidence and how to check it.
 - Cap the cores across all agents, and check the load before each build
 - Pin every maths library's thread count, not just OpenMP's
 - Keep every spec decision in one shared spec file
+- For every line between two boards, write what each code means in every state, and check all states
 - A hand-off to an agent that will start a board names every file from the home directory, and says which computer it was written on
 - With several agents editing shared files, a parity gate is green for under a minute at a time
 - Freeze a copy of a shared file that others are still editing, and compare the two by syntax tree at every build

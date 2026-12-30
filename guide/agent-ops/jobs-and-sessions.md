@@ -167,6 +167,16 @@ Running the agent's own machinery on a shared workstation.
   OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)
 - **Keep every spec decision in one shared spec file** (`docs/SIMULATION_PLAN.md` §5), pushed to both boards' repos.
   Agents cite it; a decision made only in a message gets lost at the next hand-off. (DroneChirp, 2026-11-26)
+- **For every line between two boards, write what each code means in every state, and check all states.** Two boards
+  by two agents shared three band-select lines. The carrier board idled them at code 7 while nothing sent; the
+  amplifier board passed nothing at codes 4 to 7, in either direction, because its transmit filters also stand in the
+  receive path: the hub would have been deaf. Both boards' checks passed, each against its own page. A third agent,
+  writing firmware from both boards' files, found it; an hour later a fourth found that the same three lines also chose
+  the driver's own receive filter, so no single code could serve both readers. Cure: three gates on the carrier
+  (code = line OR NOT transmit-enable, and so on), written into the shared specification with the reason, and a check
+  on the carrier over every state of grant and enable. Put a table "state x code -> what each board does" in the
+  specification before the second board is drawn, and give somebody the job of reading both sides. (a private radio
+  project, 2026-12-30)
 - **A hand-off to an agent that will start a board names every file from the home directory, and says which
   computer it was written on.** Jason (2026-12-22): "Point to all of the relevant files on the file system, not with
   absolute paths, but with paths relative to $HOME." His home directory is kept in step between computers by a file

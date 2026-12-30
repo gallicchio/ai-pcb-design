@@ -254,8 +254,18 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     first run. Writing the missing sentence under one picture showed that the picture was two revisions old: a block
     diagram with two amplifiers where the schematic had one. The script's own first planted fault was missed (a caption
     removed: the next paragraph counted as the caption). (a private radio project, 2026-12-30)
-  - Still proposed, first run under way: a fresh assistant answers a list of a student's questions from the repository
-    alone, naming the page for each answer. What it cannot answer, or answers too boldly, is the work left.
+  - **Then let a fresh assistant be the reader.** One sub-agent with no context answered 35 of a student's questions
+    from the repository alone, naming the page for each answer, and listed where pages disagree. In seven minutes: 31
+    answered, 37 disagreements, 8 sentences bolder than the work allowed, two pointers to pages nobody had written,
+    24 words used without explanation. Most disagreements were an older value of the shared specification living on in
+    a page that had quoted it. The worst was between two true pages: one computed 54 km of range from the power, another
+    limited a cell to 30 km by timing, and an assistant reading only the first would have told a student 54 km. Cures
+    that held: the generator of the range figure applies every limit and writes the one table; the page checker got a
+    list of outdated wordings of shared values (allowed where the paragraph says "the first plan" or "was") and tests
+    pages and paths named in code marks, which a link check does not see. (a private radio project, 2026-12-30)
+  - **Define what a column means, not only its name.** A parts list had a column "not fitted" holding the names of
+    further, empty places for the same part; the cost tool of another author read any entry there as "this line is not
+    fitted" and dropped four lines and ten pieces. The reader test found it by counting. (the same project)
 - **Let one tool write the cost tables from the boards' own files.** Fix in the shared specification which files every
   board's folder holds (a parts list with fixed columns, a cost file, an outline file with connectors and heights), and
   one roll-up reads them all: parts of each board at 1, 10 and 100, its five dearest lines, each unit, a system. Its first
