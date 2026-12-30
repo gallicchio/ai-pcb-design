@@ -21,6 +21,11 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   can decide; record the decision and why.
 - **Be opinionated.** Recommend, with the trade-off stated; do not survey options you
   will not pursue (GPSDO P14).
+  - **Every question put to the owner carries a recommendation, the yes-or-no ones too.** A report ended with two
+    numbered decisions: one with "my recommendation is ...", one a bare "should I ...?". The answer was "Yes, I'll take
+    your recommendations", which settles the first and leaves the second to be read either way. The agent took the
+    narrow reading, said so in its reply, and gave the missing recommendation then: a round trip that one more
+    sentence would have saved. (a private radio project, 2026-12-30)
 - **Every request is a lesson.** When Jason asks for something on one board it goes into
   this guide at once, as a rule with its reason, so he never asks for it again on the
   next board (ECP5 P26: "Put this requirement and lessons on how to do it in
