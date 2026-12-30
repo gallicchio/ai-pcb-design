@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 44 KB (~11k tokens) | 2026-12-30 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 45 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -31,7 +31,7 @@ the evidence and how to check it.
 
 ### [Parts: sourcing from JLCPCB/LCSC and choosing real components](sourcing-and-choosing.md)
 
-**[Shelf stock and consignment](sourcing-and-choosing.md#shelf-stock-and-consignment)** (7 rules, newest 2026-12-26)
+**[Shelf stock and consignment](sourcing-and-choosing.md#shelf-stock-and-consignment)** (7 rules, newest 2026-12-30)
 
 - JLCPCB does not mix sources for one part number
 - Not on JLCPCB's shelf: ask for its Global Sourcing price before you consign
