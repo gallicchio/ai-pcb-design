@@ -148,6 +148,9 @@
     only its `stockCount` of 0 gave it away. The label is JLCPCB's: Digi-Key still listed the part as active by a web search. Ask the maker or a distributor before calling a part discontinued. (EGGdyCurrents, 2026-12-30)
   - The bead's automotive grade was free (Murata BLM31KN121SH1L for SN1L). Compare the two data sheets, not the listings: JLCPCB says 20 mohm for the one and 9 for the other, Murata 9 for both.
   - Swap for the same value and package; for an IC the same die on another reel (OPA847IDBVT for IDBVR).
+  - **For a line with under 100 free, have the second part read and compared before the order day.** An ESD diode, ESD103-B1-02EL, went 74, 33, 3 free in two days, under the feeder's minimum of 5, while the user stood at the
+    cart. Infineon's TSLP-2-20, SOD-882 and TI's X1SON (DPY) are one outline by the makers' drawings (1.0 x 0.6 mm, terminals 0.25 x 0.50 at 0.65), so the Littelfuse SP3522-01ETG took its lands and no copper moved. On an RF line
+    solve it again with the new capacitance: 0.15 pF for 0.13 cost 0.01 dB at 5.8 GHz, computed. (DroneSAR, 2026-12-30)
     Or on a tray: FT2232HL-REEL had 52 listed and 117 fewer than none free, FT2232HL-TRAY 11 free. That board's release said "stock 55, ok": it read the listed number.
     Its check now fails on the free one, and was seen to fail before the code was swapped (ECP5-white-rabbit, 2026-12-24).
   - **Then fit the swapped code's rotation afresh.** JLCPCB draws each code separately: the IDBVT's drawing is a quarter
