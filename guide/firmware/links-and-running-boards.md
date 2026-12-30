@@ -1,0 +1,56 @@
+# Links, clocks and boards that run
+
+## Links, clocks and boards that run
+
+What gateware and its programs showed on real boards and in links between two of them.
+
+- **Close a tracking loop on the board, never over a network.** One lost packet silences ssh for 200 ms, the shortest time after which Linux sends it again. RabbitEars' PC steered its receivers that way:
+  two free crystal oscillators ran apart by 11 ns rms in 200 ms, a third of the code's chip, and a night lost 18 links, each after a pause of 226 to 261 ms. To find such a
+  cause, log how long each loop was left alone and hold the losses against it; then make the pause on purpose and count. The loop now runs in the small program on the
+  board, every 4 ms, and the simulator has a case in which the PC says nothing for 0.3 s. (RabbitEars, measured and mended 2026-12-26)
+- **A measurement of a transceiver's state can move that state.** Switching a GTH or GTP receiver to its own loopback and back lets the clock recovery stop at another place within a
+  bit: the flight time over a cable moved by up to 4 ps from start to start. Ask once after each reset and remember the answer. (RabbitEars, measured 2026-12-26)
+- **Test a receiver over a cable at the weakest swing that the real source may give, not only at the sender's default.** Two Zynq-7000 boards passed every link test for four days at 743 mV peak to peak; turned down to 377, which the module they wait for may give,
+  one lane did not join once in 12 tries. The sender's swing is a register, so a plain cable can stand in for a weak source. (RabbitEars, 2026-12-29)
+  - **Count ones.** Play ten ones and ten zeros and count what arrives at each swing: a threshold off the middle shows as 70 to 95 % ones long before anything else explains it. The transceiver's own loopback shows nothing of it.
+  - **A 7-series GTP sets its threshold during the receiver's reset, and what arrives meanwhile puts it off,** by up to some 200 mV, anew each time. Reset it while it listens to its own sender in the near-end PMA loopback (ten ones, ten zeros, the equaliser
+    not held): 32 of 32 were then good down to 377 mV, against 6 of 32 listening to a cable. Four lanes of two boards; the GTH of an UltraScale+ did not do it.
+- **A script that claims shared equipment must stop when the claim is refused.** A loop printed the refusal and went on; the program behind it read a register of a board on which another session was measuring. Claim everything first, look at the result, give back what was taken
+  if one is refused. (RabbitEars, 2026-12-29; nothing was harmed)
+- **"It runs" is no proof that the last command was taken.** A tool loaded a new date into a running code generator, read the status bit "running", and said
+  done; the bit was the old load's. Ask for the state that only success gives (running and nothing waiting), and let "off" clear the state. The test's stand-in had
+  ignored the earlier load, so it could not show it. (ECP5-white-rabbit `wrfull.py irig out`, 2026-12-24)
+- **"Nothing there" needs the counter that would have moved.** A decoder that never locked was reported as "no pulses at all" with a 1 pps on the jack. Read the input's own
+  edge count before and after, and say the number and what it looks like. (the same)
+- **Sweep an asynchronous command over every cycle around the event that it may meet.** A load that crossed clocks in the very cycle in which an earlier one was carried out
+  put the new time on the old one's second: one cycle in 125 million, found by reading, then shown by a loop of 24 runs that fails on the old code. Take new values in only
+  where no event is in hand. (ECP5-white-rabbit `gateware/g6/test_irig.py`, simulated, 2026-12-24)
+- **A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point.** The White Rabbit core's calibration strobes come 96 and
+  88 ns after the frame's start delimiter, through its synchronisers; the notes had said "when the frame leaves". (ECP5-white-rabbit, 2026-12-24)
+
+- **A test partner must speak the protocol's start-up, not only its idle.** A first bitstream gave its White Rabbit port a partner on the same board that sent gigabit
+  idles, and the plan said "the link comes up". The port's firmware negotiates first (IEEE 802.3 clause 37) and never says "up" to a partner that only idles: a
+  perfect board would have failed its first transceiver test. Answering takes ten lines. Run the partner against the real port's logic in simulation before the plan
+  relies on it. (ECP5-white-rabbit `gateware/g5/test_idle.py`, found in review, simulated, 2026-12-24)
+- **"Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still.** A timing core said "time valid" and gave no 1 pps,
+  because its generator closes the output while the fibre link is down unless a register bit is set (CERN's `PPS_UNMASK`; only one of their boards sets it). The
+  gateware behind it ran on by itself, and a check "no second slipped" compared 0 with 0 and passed. Now a register counts what arrives, and the tools say NOT CHECKED.
+  (the same, 2026-12-24)
+- **A pin that must go to its safe level needs a way there that uses no clock that can stop.** The disable pin of a radio module rose in good order after a watchdog, an
+  unplugged module or the PC's switch, every step on the lane's own clock; with that clock stopped in a slot the module would have sent for ever. A second
+  path on another oscillator's clock now raises it when the first clock stands still for 1 us or has not obeyed for 16 us. Test it by stopping the clock. (the same, 2026-12-24)
+- **Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs.** A tool looked at an I2C expander to see whether a board was
+  "just switched on"; after a new bitstream through JTAG the expander was still set, so the delay lines stayed at zero with nothing said. Leave a mark in a register that a
+  loaded bitstream clears (LiteX has `ctrl_scratch`), and look at both. (the same, 2026-12-24)
+- **A new watch over a running system can be the fault: give its sensor time for a first whole reading.** Firmware that switched a radio off when its receive clock read wrong looked at a counter with a
+  reading every 84 ms, so for up to 126 ms after the start it judged a partial count. It also kept a bad reading from before the radio was last switched off. Wait longer than the sensor's worst first
+  reading, clear the count of bad readings whenever the thing watched is off, and run every start, stop and restart again after adding the watch: one scenario of twenty showed it, the last to finish.
+  (a private radar receiver board, 2026-12-26, found in simulation)
+- **Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time.** A transceiver's receiver never came up on a Brain-1:
+  the reset sequence gave up after 4 ms and began again, for ever. An Artix-class GTP at 1.25 Gb/s needs 2.5 ms for the first step alone (RXPMARESETDONE) and 4.4 ms in all; Xilinx's own model does that step in
+  microseconds, so every simulation passed. The limit is 40 ms now, and the test's stand-in takes the measured time. (ECP5-white-rabbit `gateware/peer/test_peer.py`, measured, 2026-12-25)
+- **Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range.** To quicken a clock loop its word was given +-183 ppm in place of +-14. It never
+  locked: before lock the firmware multiplies its gain by 20, the first swing went past the point where its detector reads a slow clock as a fast one, and it stayed at the end stop. The same trap can wait at the far
+  end of a range that moves by itself; ours now starts over from the middle after a second at the stop. Raise the gain after lock. (the same, `gateware/g5/loop_model.py` gives the measured -288 ppm, 2026-12-25)
+- **A setting that the shell confirms is not in use until its effect is seen.** "Setting calibration parameter t24p to 7100" was printed, and the stamps went on with the built-in 2389 ps: CERN's firmware reads the
+  stored value only at its start. The round trip was 3.3 ns short, and that number, 8000 - (7100 - 2389), gave it away. Read back the value that the working code uses, or measure a known shift. (the same, 2026-12-25)

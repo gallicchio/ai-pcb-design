@@ -28,9 +28,10 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 80 | 48 KB (~12k tokens) | 2026-12-26 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 66 | 41 KB (~10k tokens) | 2026-12-25 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 37 | 26 KB (~7k tokens) | 2026-12-26 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 16 | 8 KB (~2k tokens) | 2026-12-29 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 20 | 12 KB (~3k tokens) | 2026-12-26 |
 
 ## Every rule, by file and heading
@@ -51,7 +52,7 @@ the evidence and how to check it.
 - Logic clocked by the board it controls needs a second clock that watches the first
 - Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so
 
-**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (58 rules, newest 2026-12-26)
+**[Host tests of firmware and gateware](firmware-and-gateware.md#host-tests-of-firmware-and-gateware)** (44 rules, newest 2026-12-25)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -97,20 +98,6 @@ the evidence and how to check it.
 - Test a LiteX part through a real register bank, by the registers' names, not by writing its signals
 - Generate the design at its real size in the same sitting as the scaled-down test
 - Work out when each counter overflows, make it turn over where everything timed by it comes out even, and start a test just before that moment
-- Close a tracking loop on the board, never over a network
-- A measurement of a transceiver's state can move that state
-- "It runs" is no proof that the last command was taken
-- "Nothing there" needs the counter that would have moved
-- Sweep an asynchronous command over every cycle around the event that it may meet
-- A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point
-- A test partner must speak the protocol's start-up, not only its idle
-- "Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still
-- A pin that must go to its safe level needs a way there that uses no clock that can stop
-- Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
-- A new watch over a running system can be the fault: give its sensor time for a first whole reading
-- Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time
-- Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
-- A setting that the shell confirms is not in use until its effect is seen
 
 **[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (8 rules, newest 2026-12-24)
 
@@ -205,6 +192,27 @@ the evidence and how to check it.
 - Test the write order in a host model
 - An FT2232H's ACBUS0 and BCBUS0 are TXDEN while that channel is a serial port
 - Look for your board's chips on boards you already have, and run your driver on them before you order
+
+### [Links, clocks and boards that run](links-and-running-boards.md)
+
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (16 rules, newest 2026-12-29)
+
+- Close a tracking loop on the board, never over a network
+- A measurement of a transceiver's state can move that state
+- Test a receiver over a cable at the weakest swing that the real source may give, not only at the sender's default
+- A script that claims shared equipment must stop when the claim is refused
+- "It runs" is no proof that the last command was taken
+- "Nothing there" needs the counter that would have moved
+- Sweep an asynchronous command over every cycle around the event that it may meet
+- A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point
+- A test partner must speak the protocol's start-up, not only its idle
+- "Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still
+- A pin that must go to its safe level needs a way there that uses no clock that can stop
+- Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
+- A new watch over a running system can be the fault: give its sensor time for a first whole reading
+- Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time
+- Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
+- A setting that the shell confirms is not in use until its effect is seen
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 
