@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 26 | 38 KB (~9k tokens) | 2026-12-29 |
 | [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 31 | 30 KB (~7k tokens) | 2026-12-31 |
-| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 16 | 25 KB (~6k tokens) | 2026-12-31 |
+| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 17 | 26 KB (~6k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -131,7 +131,7 @@ the evidence and how to check it.
 
 ### [The order form, the release folder and the fab's review](order-form-and-release.md)
 
-**[Order-form options](order-form-and-release.md#order-form-options)** (9 rules, newest 2026-12-31)
+**[Order-form options](order-form-and-release.md#order-form-options)** (10 rules, newest 2026-12-31)
 
 - A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is three weeks of calendar, not four days
 - `FABRICATION_NOTES.txt` follows JLCPCB's order form line by line, and a release that does not is refused
@@ -140,6 +140,7 @@ the evidence and how to check it.
 - Order number: (Superseded: since May 2026 JLCPCB prints none by default and asks for no `JLCJLCJLCJLC`; choose "Remove Mark", see "No order numb
 - No order number: Since May 2026 JLCPCB adds none by default and asks that "JLCJLCJLCJLC" not be put on the silkscreen: choose "Remove Mark"
 - JLCPCB's order page: "Specify Stackup: No" is the JLC04161H-7628 construction
+- Say in the PCB remark that every plated hole is a via, when it is so
 - A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged
 - A part that overhangs the outline needs a panel request in the order
 

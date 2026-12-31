@@ -155,6 +155,8 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
     without a word. Count the vias that break the rule, write what is needed and why ("every via stays covered as drawn; if you can only plug, tell us
     first"), add a picture, and ask before the order. (a private radio project, 2026-12-31; counted in the plotted files; the form as this guide
     recorded it, not looked up again)
+- **Say in the PCB remark that every plated hole is a via, when it is so.** JLCPCB asked a week after payment whether 187 holes of 0.2 mm, open in the mask on both sides, "could be processed as vias
+  without compensation and filled with epoxy". The form already said Epoxy Filled & Capped. The answer is yes, with "and capped" said again; a hole taken for a component's would likely get a larger drill and stay open. (RabbitEars, 2026-12-31)
 - **A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged** (DroneChirp-TXR RC2.1, 2026-12-01: 12 via
   holes cut ordinary pads and 146 sat in exposed pads; the release first said Plugged).
   - JLCPCB's Plugged is solder mask in the hole, and its own rule keeps a plugged via 0.35 mm from any mask opening, so
