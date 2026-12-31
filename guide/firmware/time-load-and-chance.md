@@ -47,7 +47,12 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   2026-12-30, simulated)
   **Look at whether your seeds change anything.** Six runs "with other chance numbers" gave the same 99.9 %: the number reached the simulated radios
   and not the simulated losses. With both changed the share was 94 to 99.9 %, and the run that was about to be published was the best of twelve.
-  Publish the one in the middle, and give the range. (a private radio project, 2026-12-31; simulated)
+  Publish the one in the middle, and the range of a hundred runs, not of six (the next rule). (a private radio project, 2026-12-31; simulated)
+- **A few random runs show the middle and not the tail: do not print the span of five as the range.** A page said "back in the network in 35 to 44 s
+  (5 runs)". 300 runs gave half within 35 s, 95 % within 126 s, and 277 s for the slowest. Another headline, "half within 12 s, all within 75 s" from
+  40 runs, became 17.5 s and 244 s with 200, so forty had not even shown the middle. The test's own time limit came from the same five runs, and it
+  failed in 6 of 100. When a random test fails after a change, run the old and the new program with 100 seeds each before you touch the program or the
+  limit. (a private radio project, 2026-12-31; simulated)
 - **A test draws its random numbers from one seed, prints it, and can be given one.** A test took its keys from the operating system. In one run of
   sixteen a key held a zero byte, the link's framing wrote it differently, and a search missed it. The run that had failed in a gate could not be
   repeated, passed twice afterwards, and read like a fault of the busy machine. Give the daily check a fixed seed, and run a hundred others after a
@@ -55,6 +60,9 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   with it (0.93 one day, 0.97 the next). (a private radio project, 2026-12-31; shown in an independent review)
   The first round of all tests after that had one failure. Its printed number repeated it at will, and it was a real fault: a message "all is well",
   under way when an alarm came, ended the alarm. (a private radio project, 2026-12-31; simulated)
+  **A fixed seed makes a test repeatable, not right.** One that the daily check always ran with seed 1 failed with 9 of 28 others. In two of its three
+  weak places the test was wrong and not the program: it compared with permissions that had ended meanwhile, and it looked after a fixed 4 s for an
+  event that came 0.1 s later. (a private radio project, 2026-12-31; simulated, by a third reader)
 - **When a check fails now and then, work out how often before you blame the load.** One failure in some fifteen runs fits a zero in a random key of
   16 bytes: 1 - (255/256)^16 = 6.1 %. With the key chosen to have a zero the test failed 6 times of 6, without one 0 of 6, and twelve copies at once
   on one core changed nothing. Both experiments together took ten minutes; a longer time limit would have cured nothing. (a private radio project,

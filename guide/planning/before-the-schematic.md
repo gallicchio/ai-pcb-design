@@ -15,6 +15,10 @@ Requirements, architecture and budgets settled before any part is placed.
   6. Can the number of unique parts drop, especially resistor and capacitor values?
      Fewer BOM lines mean fewer Extended fees, fewer feeders and fewer chances to fit
      "10" where "10k" was meant.
+  Ask the first question again of the finished bring-up plan: where does the remedy go if this step fails? One step asks whether a receiver starts
+  although a line may sit low. The plan's remedy was to leave out a chip, which also takes the time pulse from every radio of the board. An unfitted
+  place for one resistor costs nothing, and a cut track on the first board costs a day. (a private radio project, 2026-12-31; found by a second
+  reader)
 
 ## Writing a plan
 

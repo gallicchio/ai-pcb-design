@@ -78,6 +78,10 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   (TPS1663). The idle board takes 0.20 A of the limit itself, so the connector carries 1.27 to 1.33 A at the trip, inside the fuse's range. If the
   fuse is first, it holds the current for some 160 ms, switches off and stays off, and a good board fails the step. Test at a setting where the ranges
   cannot meet, or share the load between two connectors. (a private radio project, 2026-12-31; from the data sheet and a sum, found in review)
+  **A limit in watts is tested in watts.** The step was cured by loading two connectors, so that each fuse carries at most 0.7 A; a second reader's
+  sum agrees. The step that was added for the fuse itself asked that it opens "between 1.22 and 1.38 A". That holds at 50 V. An earlier step allows
+  48.4 to 51.6 V, which makes 1.18 to 1.43 A, and a good board could fail again. Judge volts times amperes, 61 to 69 W. After taking a mistake out of
+  one step, look for the same mistake in the step that you add. (a private radio project, 2026-12-31; computed, found by that reader)
 - **A monitor's full scale must lie beyond the limit that it watches.** A divider put full scale at 55.0 V on a converter's output, and the trip point
   was 55.0 V: the fault could not be seen. A planted fault that was not reported showed it. (a private radio project, 2026-12-30; simulated)
   The two had shared one divider; give the converter one of its own. (a private radio project, 2026-12-30)
@@ -143,6 +147,12 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   acted through single logic gates, and with any one of three lines stuck high a transmitter could be switched on although the switch was open. The
   second path costs little there, since the switch can also hold down the enables of the amplifiers' supply. Until it exists the instructions
   should say: pull the supply cable first. (a private radio project, 2026-12-31; a reviewer's simulation from the netlist)
+  The second path has since been drawn into that board's files. A second reader wrote a model of the logic from the netlist and held 98 lines at 0 and
+  at 1, and each chip's outputs at one level: the first path alone fails with 8 lines, the second with 4, and none defeats both. (a private radio
+  project, 2026-12-31; computed, nothing built)
+  **But a second path that nobody watches is one path after a few years.** Compare the two while they work. If the switch is open and a supply is
+  still good for more than a second, report a fault and refuse to send. The program there only wrote a note, and the two poles share one cable. (a
+  private radio project, 2026-12-31; read by the same reader)
 - **Compute a protection in the very fault that it is there for, not in normal use.** A thermometer's alarm was given a second way to stop an
   amplifier whose supply switch had shorted. In normal use the amplifier's pad stands 32 K above the thermometer. In that fault more heat flows and it
   is 44 K, so at the alarm's 80 °C the pad has 124 °C and the transistor's junction 187, 8 K over its limit: the alarm prevents a fire and does not
@@ -176,6 +186,9 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   diode's own data sheet on file, write the sum where the claim stands, and mark what the sheet does not give (no
   temperature coefficient: 6 % was taken for 85 C, 34.0 V). (DroneSAR, Kimi K3.1 Pro's review, 2026-12-24; computed,
   not tried)
+  **Give the voltage for the pulse that will come.** An SMLJ58A holds 93.6 V at 32 A in a slow pulse (10/1000 us) and 121.7 V at 160 A in a fast one
+  (8/20 us). The page had the first figure alone, and what stands behind the diode bears 100 V, which it passes at some 90 to 100 A of the fast pulse,
+  by a straight line between the sheet's figures. (a private radio project, 2026-12-31; read, the crossing estimated; found by a second reader)
 - **A surge diode ahead of an input that is protected against reverse polarity must conduct both ways.** A one-way diode there is a short across
   the reversed battery, before the protection sees anything: take the bidirectional type (SMBJ28CA, not SMBJ28A). (a private radio project, 2026-12-30)
 - **A slow-start capacitor from drain to gate slows the switch-off as well.** With the gate's resistor alone, switching off took milliseconds; one

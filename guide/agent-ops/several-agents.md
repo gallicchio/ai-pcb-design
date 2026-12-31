@@ -166,6 +166,9 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   **`git commit -- <paths>` takes the files from the working tree, not from the index.** That is right while only you write those files. Where an export of
   the index was tested and other authors go on writing, it commits text that no test saw: read `git diff --cached --name-only`, see that every name is
   yours, and commit the index with a plain `git commit`. (git's own page on `--only`, which naming paths implies; a private radio project, 2026-12-30)
+  **Authors who copy their work into the shared tree themselves write only where nobody else has changed the file, and leave a list of plain paths.**
+  With four authors' files side by side, adding a folder would have taken a half-finished page. Staging by the lists, and comparing what stays
+  unstaged with what is expected, kept them apart. (a private radio project, 2026-12-31)
 - **A page generated in a working tree that several authors share is written from what git holds, not from what lies there.** A tool that gathers
   every board's files also reads the unfinished ones, and the committed page then cites files and figures that the repository does not have.
   - A flag that took only files known to git was not enough and was gone within the hour: a filter on names does not see a tracked file that its
@@ -222,6 +225,14 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   Whoever changes a table runs its readers first. Two levels 0.1 dB apart were both right, and made another program refuse good boards, because it
   adds each board's own corrections and wants the result to rise. State the least step and the largest correction in the file, so that both sides can
   compare. (a private radio project, 2026-12-31; tests of three programs in a copy)
+  **The same before a shared reader returns something else.** A decoder raised an error for a number that it did not know. The cure gave such a number
+  a name, and all tests of the decoder's own project passed. The program that had asked for the cure catches that error on purpose and counts it: six
+  of its criteria failed. Catching the error one level higher helped the other users and changed nothing for that one. It was found by running that
+  program's whole check, some 20 minutes, before the hand-over. (Python 3.14; a private radio project, 2026-12-31)
+- **Pieces that are tested together are committed together.** Three hand-backs came within an hour: a board with a new table, a library with a
+  function that reads it, and a program that calls the function. Each author's check passed on a copy of its own. The first alone would have put a
+  state into the main branch in which the third one's check fails. Stage everything that has arrived, run the whole check on the index, and let its
+  failures say which pieces belong to one commit. (a private radio project, 2026-12-31)
 - **A check whose output passes through a pipe no longer stops the commit behind `&&`.**
   `check.py | tail -1 && git commit ...` committed while the check reported one problem, because `&&` saw `tail`'s exit
   status. Run the check on a line of its own and test its status, or set `pipefail`. (a private radio project,

@@ -46,6 +46,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Ask how the maker defines his efficiency, and where he measured it: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 - A limit on heat is one sum over one sliding window, built on the longest packet that the format allows: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 - When a figure stands above an absolute maximum, decide: [reviews/design-reviews.md](../reviews/design-reviews.md#acting-on-review-findings)
+- Beside a limit, say what it limits and what enforces it: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 
 <!-- index:begin -->
 ## Files in this topic

@@ -139,6 +139,12 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   Blender, and new names on an old render take a second instead of ten minutes. (a private radio project, 2026-12-30)
   Find the places for new names in the same way: a stand-in that draws only the outlines of things and cables, and then runs the real writer of names
   with its checks, answered for all pictures in 4 s. One render at the end is enough. (a private radio project, 2026-12-31)
+  In KiCad's own render the places of the board's four corners do the same for a flat view: every part's position becomes a pixel, and a name stays
+  right when its part moves. (KiCad 10.0.7; a private radio project, 2026-12-31)
+- **KiCad's shadows can be taken out of a finished render.** `kicad-cli pcb render --quality high` with a transparent background draws the shadow as
+  black with an alpha below 255, and in a flat view it looks like a second plate. The board stands at 255. Set every pixel that is both dark and not
+  solid to nothing; no picture has to be rendered again. Where a script takes the opaque area for the board, see that the shadow does not count.
+  (KiCad 10.0.7; a private radio project, 2026-12-31)
 - **Let the script refuse a picture:** a name on a name, on a thing or on a cable, a line through a name, a name outside the picture, a target that is
   hidden (one ray from the camera). A hidden target is easy to miss by eye, because the line still ends on something. (a private radio project,
   2026-12-30)

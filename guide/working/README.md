@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 57 | 40 KB (~10k tokens) | 2026-12-31 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 59 | 44 KB (~11k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -39,7 +39,7 @@ the evidence and how to check it.
 - One conversation that plans several boards is kept whole in a `shared/` directory that is byte for byte the same in each board's repository
 - In a repository that will be public, a prompt that names a private project is logged with the name replaced, and the owner is told
 
-**[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (11 rules, newest 2026-12-31)
+**[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (13 rules, newest 2026-12-31)
 
 - Every image and infographic shown to the user goes in the repo
 - Name what is compared, not when
@@ -49,8 +49,10 @@ the evidence and how to check it.
 - Check the rendered PNG for clipped titles and notes
 - Write the page the collaborators need while you wait on them
 - In a figure, mark the choice that the text states
+- A limit line is in the units of the curve that it crosses: compute it in the script from the goal
 - Say what the thing is, then its letter, wherever it is named: "the 16 W amplifier board (board B)"
 - A figure must be readable with its caption covered: ask of your own whether you could name every trace
+- A picture that explains takes its numbers from the file that publishes them, and a check says without drawing whether it still shows today's
 - Design a picture for the width at which it is shown, and look at a copy of that size before you accept it
 
 **[Revisions, git and licences](with-the-owner.md#revisions-git-and-licences)** (8 rules, newest 2026-12-30)

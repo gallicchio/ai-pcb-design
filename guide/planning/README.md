@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 54 | 34 KB (~8k tokens) | 2026-12-30 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 54 | 34 KB (~9k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -36,7 +36,7 @@ the evidence and how to check it.
 
 ### [Before the schematic](before-the-schematic.md)
 
-**[Questions before each block](before-the-schematic.md#questions-before-each-block)** (1 rule)
+**[Questions before each block](before-the-schematic.md#questions-before-each-block)** (1 rule, newest 2026-12-31)
 
 - Think five steps ahead
 

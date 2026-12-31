@@ -19,6 +19,8 @@ Rules a reader of this topic needs that are filed under another one.
 - Keep one scenario that must fail for each thing the scenarios are to catch, and end a run later than the longest delay in it: [firmware/time-load-and-chance.md](../firmware/time-load-and-chance.md#tests-in-simulated-time)
 - Simulate a supply that arrives in a microsecond from a charged capacitor, not only a current-limited one: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - End a search with the question "is this the best that this structure can do?": [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#lumped-filter-design-and-layout)
+- A few random runs show the middle and not the tail: [firmware/time-load-and-chance.md](../firmware/time-load-and-chance.md#tests-in-simulated-time)
+- A simulator must not be kinder than the board: [firmware/host-tests.md](../firmware/host-tests.md#host-tests-of-firmware-and-gateware)
 
 <!-- index:begin -->
 ## Files in this topic

@@ -110,11 +110,18 @@ What stands between a plug and the first rail: fuses, reverse polarity, surges, 
   so only margin was lost; but the page promised 5 mm, and no check knew the strap. Count every piece of metal that passes the board's edge, its
   screws and the wall, and the copper that ends near that edge, and give the check their places. (a private radio project, 2026-12-31; measured on the
   files in review)
+  In the cured layout the cable side's copper ends 2.1 mm inside the edge on all four layers, which makes 5.1 mm to the strap. (a private radio
+  project, 2026-12-31; measured on the board file by a second reader)
 - **A shielded cable can join two earths that the board keeps apart: decide what happens to its shield, and write that beside the plug.** The jack of
   an isolated input had its shield on the board's ground, which is the box. Outdoor cable is often shielded and earthed at its far end: the isolation
   would have been bypassed, and the current between the two earths would have run through the shield and the jack. Prescribe an unshielded cable, or
   one whose shield is open at one end, or join the shield to ground through a high-voltage capacitor and a resistor. (a private radio project,
   2026-12-31; the net read in the netlist, the rest inferred, in review)
+  **A warning and an instruction about the same thing stand side by side once.** The cure gave that shield a net of its own, 5.0 mm from the rest and
+  joined to ground by a capacitor and a resistor. One section of the page then explained why a cable's shield must not join the two earths. Another
+  section, the text for the box's label and a drawing told the reader to earth the shield at the box, and none of them said "leave it open at the far
+  end". Copper was left under the shield's tabs as well: [the rule on metal shells](../mechanical/mechanical.md#connector-drawings-and-footprints).
+  (a private radio project, 2026-12-31; found by a second reader)
 - **"Surge protected" needs a place: a diode chosen from a data sheet's indoor example is not enough for a cable that hangs outdoors.** A board fed by
   Power over Ethernet had one SMAJ58A, as in its controller's sheet. The same sheet calls that diode fit for "general indoor applications" and asks
   for additional protection against outdoor transients (TPS2373, page 33). It also stood 10.6 and 13.0 mm from the bridges, which lie ahead of it.

@@ -187,6 +187,12 @@ What the fab can make, paste, panels, hand-soldered parts, the BOM and its cost.
   The rules check was clean. One small bridge of solder there puts 50 V on a logic line and destroys what hangs on it. Give the 50 V nets a distance
   class of their own before the router starts: 0.5 mm, and 1 mm round the hand-soldered pins, were the reviewer's proposal. (a private radio project,
   2026-12-31; measured on the board file in review)
+  In the cured layout those pins have their 1.0 mm, and the pairs closer than 0.5 mm on the bottom fell from 42 to 7. (a private radio project,
+  2026-12-31; measured on the board file by a second reader) What was left is worth two rules:
+  - **An exception in a distance rule needs a layer.** The rule let copper come closer within the outlines of seven small chips, on both faces of the
+    board. On the far face there is no chip, and a 50 V via stands 0.19 mm from a 3.3 V track there.
+  - **After a cure for distance, measure the places that it was not meant to change.** Beside a chip's low-voltage pin the 50 V pours came from 0.25
+    to 0.15 mm, because the new rule allows it.
 
 ## BOM and cost
 

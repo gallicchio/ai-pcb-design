@@ -27,6 +27,9 @@
   KiCad's Gerber files count from the page's corner, and the drill files from a place that a switch decides. Set both zeros yourself, read both back,
   and compare one known hole with the plan first. A test for copper in a bare strip had passed because it looked beside the board, and a planted piece
   was "found" only because it was planted in the test's own coordinates. (KiCad 10.0.7; a private radio project, 2026-12-30)
+  **Draw the point that you print.** A pair of coordinates was printed with its two numbers exchanged, and the check passed, because it made the same
+  exchange and the place lay near the diagonal (85 and 82 mm). A line drawn to that point in the map showed it at once. (numpy arrays indexed x first;
+  a private radio project, 2026-12-31)
 - **A test does not take its limit from the constant that it checks, nor its input from the register that it tests.** One closed "all but the least
   allowed" channels, counted from the program's own constant, and passed with a wrong constant too; the number now stands written out, with its
   reason. A bench placed its bursts by the receiver's own window register, whose reset value had been copied from a simulation (100 to 500 us) and not
@@ -96,6 +99,8 @@
   with no chip pin found a loop filter's capacitor 7 mm from its resistor; I set its limit at 8 mm with a reason, and
   an hour later that capacitor's node was the one net no rip-up could join. When a new check's first finding is
   inconvenient, fix the finding. (CostasLink-FMC, 2026-11-27)
+  **A comparison needs its limit before its result.** "The three grids agree" had no number to be held against. Take the limit from what the design
+  feels, there the shift that the parts' tolerance causes, and say on the page when it was set. (a private radio project, 2026-12-31; computed)
 - **When a check is loosened for one kind of object, loosen it for that kind only.** A limit on how much of a pad must be open in the mask went from
   50 to 40 % for all 1,250 pads, because 13 heat lands needed it. Split, the limit for the others could go up to 90 %. (a private radio project,
   2026-12-31; found by a second reader)
@@ -151,6 +156,9 @@
   that, near 1500, and so it returned its first point three times. A caption then gave the edge as 1625 MHz. Test that the point before the
   crossing lies on the other side of the mark, and distrust an agreement that is too good. No script found it; a reader did, who held the number
   against the curve with the caption covered. (a private radio project, 2026-12-31; found in a reader test)
+  The library had hidden it: `numpy.interp` gives the first value for whatever lies before its range. The three edges are 1508, 1495 and 1510 MHz. One
+  number, the same to the last digit from three different computations, was the sign. Start the search from the side where the answer cannot be yet,
+  and plant a wrong window as a fault. (a private radio project, 2026-12-31; computed)
 - **A count the notes promise must be counted again on the routed board, by the release gate.** The notes said
   the PA's paddle got nine vias on 12-08. A later route ran a 0.5 mm supply track on In4 through the paddle, and
   the via tool, which only adds vias where every layer is clear, kept two. Nothing failed. Check the routed board
@@ -227,6 +235,11 @@
   Start the whole core as well, and let it wait: every bench had loaded the time first, so none saw that a sequencer followed slots, numbered from
   zero, before any time had been loaded. The bench that lets the core wait for the frame line showed it at once. (Verilator 5.053; a private radio
   project, 2026-12-30; simulated)
+  **Let its supplies rise, and let a neighbour's line come late, or never.** A simulated board that showed good readings from the first moment hid
+  whether a program waits. Now its supplies rise, and every scenario asks at its end whether a permission ever came before the neighbour's line said
+  "ready". "Late" and "never" are two tests: a bench had held that line low for up to 0.9 ms at random moments, and nobody had asked what 130 ms after
+  power-on do, or a line that never rises. Both came out right, but until then that was read and not tested. (a private radio project, 2026-12-31;
+  simulated)
 
 - **Judge each land of a pad number by itself.** A socket's four shell legs, an edge jack's legs on two faces and an exposed pad cut into windows are one number each. A mask test that took the
   sum of the lands' openings passed a leg that was covered, because its brothers were open. Take the worst land, ask both faces, and plant one covered leg of several. (BenchRF, 2026-12-26; true of BenchPower's

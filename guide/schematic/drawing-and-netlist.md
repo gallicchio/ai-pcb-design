@@ -361,6 +361,10 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   **When a number changes, read every text box of the drawing again.** After one day of changes, seven sentences on four of ten pages were out of
   date: a delay of 2 us that had become 5, a voltage from a diode since replaced. No check reads prose; looking at each page's picture took minutes.
   (a private radio project, 2026-12-30)
+  **A copied block brings its comments along, and a name that exists on the new board passes the script.** A note on a radio's sheet said that "J101"
+  is not in the path. On the board that it was drawn for that is a test jack; on the board that took the block over it is the network jack. Two more
+  sheets spoke of a connector, of audio lines and of a page that the second board does not have. (a private radio project, 2026-12-31; found by a
+  second reader)
 - **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
   For a transistor that is turned and mirrored, compute where its pins land with KiCad's own transform; do not try orientations by eye. (a private
   radio project, 2026-12-30)

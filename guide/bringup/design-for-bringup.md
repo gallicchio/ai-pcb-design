@@ -210,6 +210,7 @@
   uF to 50 V in 30 ms: a good board would have pulsed, or looked dead. A later step asked for 1.5 A at 50 V, some 1.7 A at 48 V, while the supply
   still stood at the 0.6 A of two steps before. Work out the most that each step takes, its start included, from the data sheets. (a private radio
   project, 2026-12-31; from data sheets and sums, the board's behaviour inferred; found in review)
+  The step now says 0.8 A, and a second reader's sums agree. (a private radio project, 2026-12-31; computed)
 - **Calibrate a protection before the first step that relies on it.** A bring-up plan sent an amplifier's first 16 W in step 9 and calibrated the
   reflected-power trip in step 10. Until then the trip could stand anywhere within ±10 dB, on some boards above anything the amplifier can send, where
   a loose connector never trips it. Calibrate at low power, into a load and then into an open jack, and send full power after that. For each step ask
@@ -225,6 +226,9 @@
   the same lamp 10 ms later. The eye cannot tell; an oscilloscope on both lines can. The same step could also fail on a good board, because it crossed
   the thermostat's two limits ([their order](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)). (a private radio project,
   2026-12-31; found by a second reader)
+  **Ask of every test which faults it cannot see.** A first step shows with an ohmmeter that a jack's shield touches nothing. Two of the four lands
+  that reach under that shield go to ground only through a capacitor, so a touch there reads "open" as well. Name the pins to measure against, one by
+  one. (a private radio project, 2026-12-31; found by a second reader)
 - **Say exactly what to buy and what plugs where** (GPiBridge `BRINGUP.md`). Name the
   probe and its cables, give each stage's connections and what the agent does then, and
   start with a partner both ends of which are scriptable: a Prologix in device mode for a

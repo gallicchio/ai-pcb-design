@@ -93,10 +93,19 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   - **The brief for a cure asks for three things:** a table of the findings with what became of each, every value that moved in a file which another
     program reads, old and new, and the order of commits that follows. One moved value, an amplifier's pad 31.6 K above its thermometer and no longer
     28.1, was compiled into a program's heat limit. (a private radio project, 2026-12-31)
+  - **Ask for a second fresh reader after the cures, for pictures and pages too.** Of 71 points on one board's pictures 64 were cured in one round.
+    The next reader found 16 more, half of them in the new titles, and one caption that no longer fitted its redrawn picture. The heaviest, a limit
+    line 2 dB off, had been there all the time. (a private radio project, 2026-12-31)
 - **Say what a cure does not cure: run it over the whole range, not only where the fault was found.** A correction to a program that chooses the speed
   of a radio link was announced as the end of its going to and fro. Run over thirteen distances, it lowers the losses at five of them and ends the
   changes only at the one border where the power of the two modes differs most. One distance had looked like a proof. (a private radio project,
   2026-12-31; simulated)
+  **A cure closes the case that was shown: ask which other line can bring the same state about.** Of five heavy findings in one program three were
+  cured at the root. A number given out twice had been cured for a power cut, while another line set the same counter back on purpose [at each change
+  of the key](../firmware/stored-state-and-limits.md#power-cuts-and-stored-state). (a private radio project, 2026-12-31; simulated by a third reader)
+- **After curing a fault, make again everything that was made with it, from a search and not from memory.** The list of what had been published on one
+  fault said "no figure", and one figure showed it for a day more. To tell a wrong picture from an old one, the logic of that day was taken out of the
+  repository and run again: it gave the old picture to the pixel. (a private radio project, 2026-12-31; simulated)
 - **After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote of the ratings.** Ask of each whether the board does it, with the pin's net and
   the part's value in hand. The blocks had been drawn from the same sheets and reviewed three times; this pass still found a converter whose coil gave less ripple than its control needs, a supply that rose in 46 ms where the chip behind it allows 20, 100 nF
   where 1 uF is "required", a negative rail that nothing held at ground at switch-off, and a power switch whose sheet asks for a diode wherever its output sees a coil. (CostasLink-FMC, 2026-12-29)

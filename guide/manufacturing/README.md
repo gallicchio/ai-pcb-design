@@ -36,7 +36,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 26 | 38 KB (~9k tokens) | 2026-12-29 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 31 | 29 KB (~7k tokens) | 2026-12-31 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 31 | 30 KB (~7k tokens) | 2026-12-31 |
 | [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 16 | 25 KB (~6k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading

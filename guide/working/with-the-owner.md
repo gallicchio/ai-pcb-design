@@ -29,6 +29,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
 - **A figure from an agent's hand-back goes to the owner as "by its author's account" until a second pair of eyes has read it.** A coordinating
   session told the owner that a new limit "sits exactly on the longest packet", from the hand-back alone, and had to take it back twenty minutes
   later. Name the check that is still open in the same sentence. (a private radio project, 2026-12-31)
+  **A reader's report is read before it is passed on.** Check a sample of it against the files before one of its sentences goes into a page or into
+  the next author's brief. Of four faults that one reader of a project's pages named all held, but one of them, 300 against 350 us, was two true
+  statements, and the page now gives the sharper one. (a private radio project, 2026-12-31)
 - **Every request is a lesson.** When Jason asks for something on one board it goes into
   this guide at once, as a rule with its reason, so he never asks for it again on the
   next board (ECP5 P26: "Put this requirement and lessons on how to do it in
@@ -106,6 +109,10 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   **Draw first, look, then write: a caption written before its picture is a debt.** A front page described a redrawn diagram before it was redrawn;
   committed at that moment, the two would have disagreed. And read a rule at its source before you name a threshold in a label: a survey took a line
   at 10 % for a program's limit, which was 16 of 64. (a private radio project, 2026-12-31)
+- **A limit line is in the units of the curve that it crosses: compute it in the script from the goal.** "49 dB down is enough" was the wanted
+  distance between a harmonic and the signal, drawn over curves that show what a filter lets through. The signal loses 2 dB on the same way, so the
+  line belonged at 51, and one filter that seemed to touch it missed the goal. The table beside the figure had been right all along: let the script
+  check that both name the same offenders. (a private radio project, 2026-12-31; computed, found by a second fresh reader)
 - **Say what the thing is, then its letter, wherever it is named: "the 16 W amplifier board (board B)".** In every paragraph, table row, title and
   label, and not once at the top, because a reader comes in by a search, a link or a picture. The owner skimmed the front page of a project and could
   not tell what its tables were about; each name was right, and every check had passed. (a private radio project, 2026-12-31)
@@ -119,6 +126,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   figure" and their authors' looks, and the owner could not read them. (a private radio project, 2026-12-31)
   - **The title says what to take from the plot,** and names the board in words. The solver's details go to a foot line; a title that names the axes
     repeats the axes.
+  - **A result in a title is a promise: name its subject, and hold it to its row.** "0.5 dB to spare" was true of a transistor and not of its board,
+    which has 0.1; "26 W of heat" was one part's, and the board's is 42. Three of 18 titles. (a private radio project, 2026-12-31; computed)
   - **Bars and legend stand in the order of the quantity that the figure is about, and the script asserts it.** One plot listed its curves as the
     program defines them, while the bars lay by length. Where curves cross, say at which x the order is read.
   - **Label each trace at its end, in every panel, with an arrow to a marked point where the place could be mistaken.** One plot wrote each name over
@@ -126,6 +135,16 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - **Curves that lie on each other get one label that says so.** Two labels, or a legend of four colours, make a reader look for a line that is not
     there.
   - **A curve is named by what it is** ("filter for 300 to 415 MHz") and not by its code, an axis by its quantity and not only its unit.
+  - **Then lay the caption beside the picture and compare.** A reader who did both had a finding on 21 of 30 pictures: a wrong number, a curve that
+    ended 1 ms before the time in its caption, four names for one amplifier, an empty place that everybody would have taken for another one. (a
+    private radio project, 2026-12-31)
+- **A picture that explains takes its numbers from the file that publishes them, and a check says without drawing whether it still shows today's.** An
+  overview had six numbers typed in. Rewritten to read them by key, it needed a row for "19 dB or more weaker to the rear", and the row said something
+  else: 18.6 to 26.7 dB, and only straight back; the strongest direction of the rear half is 2.4 to 6.9 dB down. The label had come from the memory of
+  a rounded sentence, and 18.6 is not "19 or more". (a private radio project, 2026-12-31; computed)
+  Then look at it more than once. Five such drawings for a tutorial had passed "no text leaves the figure", and in four of them labels lay on each
+  other, on a curve or on an axis. Where two labels must share a region, give each a row of its own and a white ground. (a private radio project,
+  2026-12-31)
 - **Design a picture for the width at which it is shown, and look at a copy of that size before you accept it.** A sheet 2400 pixels wide on a page
   900 wide is scaled by 3/8: a name needs 50 pixels to be read there at 19, small print 30 for 11. (a private radio project, 2026-12-31)
 
@@ -255,6 +274,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     A quantum physicist's reading found the first one in the first minute: the page said "whoever answers fast enough must be there", which two accomplices with
     ordinary messages disprove, and never said that this is what the photon is for. It had passed every reader of the tutorials, because they had read the
     tutorials. (CostasLink-FMC, 2026-12-29)
+  - **The first picture stands in the first section.** The owner asked for more pictures near the top of a tutorial whose first one came after 119
+    lines and two sections of formulas. A law that a paragraph explains gets its drawing beside that paragraph. (a private radio project, 2026-12-31)
 - **A field solve of the board's own copper makes the best film of what a signal is, once it is drawn as a voltage.** For people who had never met a wave on a
   circuit board: 24 mm of a 5.8 GHz receiver from above, the wave running through filter, amplifier and balun into the mixer, one part after another, with one sentence
   each. The solver's field jumps wherever the ground under a pad is opened, and a newcomer reads that as a fault of the board. Multiply it by the distance to the
@@ -282,6 +303,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - **Take a result from the published number, not from a hand-off's prose.** A decision table said "now 3 to 6 s" for a case in two of three
     timetables; the number published for all three was 3 to 22 s, and the first stood in a shared page for some minutes. Name the number's key beside
     the sentence. (a private radio project, 2026-12-30)
+  - **The summary on the first screen is the part that no generator wrote.** When a parts list changed, the price in a front page's tables followed,
+    and the four typed lines above them kept the old one. A script now refuses a number on the first screen that no row of the page's tables holds. It
+    found a second one at once: 0.3 where the row has 0.32. (a private radio project, 2026-12-31)
 - **A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell.** A Molex USB-A body reached 1.2 mm
   further back than the Connfly part and hid the print "5V 2A" in every picture, though on the board it stands clear. Hold print against the maker's
   drawing, and cut the stand-in to it. (BenchPower, `tools/render3d/scene.py`, 2026-12-29)
@@ -319,6 +343,10 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     that held: the generator of the range figure applies every limit and writes the one table; the page checker got a
     list of outdated wordings of shared values (allowed where the paragraph says "the first plan" or "was") and tests
     pages and paths named in code marks, which a link check does not see. (a private radio project, 2026-12-30)
+  - **Ask the questions again after the cures.** A later reader without context got 44 of them, answered all, six only in part, and listed 28 places
+    where two pages disagree: a page of numbers older than its newest source, six sentences that still called a program "not built" days after it was.
+    Each page had been true on its own date, so no check had seen any. Its answers are kept as a page, and a check holds every number in them to the
+    row that they cite. (a private radio project, 2026-12-31)
   - **And let one read the front page as a person who skims:** once from top to bottom, then each picture with its caption covered, writing down every
     name, code and reference that it cannot resolve where it stands. One such reader (an AI agent, not a person) had 79 findings, each with a line
     number and a proposed wording: names used 50 lines before they are explained, captions that leave out one curve or the picture's bad news, and one
@@ -349,6 +377,11 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - the word "assumed" on the receiver's sensitivity at the antenna jack, which the status column forced, and which led to the finding that no data
     sheet gives the bare radio chip's noise figure.
   (a private radio project, 2026-12-30)
+  **A published row is read alone.** "From the ratio above" was right in the script and wrong on the page that shows one row. The tool now refuses
+  such words, other rows' names, and a board's letter without what the board is; the rows of the day before would have failed at 43 places. (a private
+  radio project, 2026-12-31)
+  **A page that others cite by key shows the key.** Pages sent their reader to a row by its key, and the page of rows did not print the keys, which
+  stood only in the file behind it. One more column cured it. (a private radio project, 2026-12-31)
 - **A page of reasons says more than its sources on the first draft: give every row the place where it is shown, and open that place for every row
   before the commit.** A page on why each choice was made had a dozen statements or more corrected in this way. One compared the design with two chips
   whose data sheets nobody had read. One explained a board's size by a guess, when the documented reason was the largest board that makers offer. One

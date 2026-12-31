@@ -32,7 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 51 | 36 KB (~9k tokens) | 2026-12-31 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 53 | 39 KB (~10k tokens) | 2026-12-31 |
 | [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 34 | 21 KB (~5k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -42,10 +42,11 @@ the evidence and how to check it.
 
 ### [Generators, sources of truth and the build](generators-and-build.md)
 
-**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (16 rules, newest 2026-12-31)
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (17 rules, newest 2026-12-31)
 
 - Every generator is a step of the one build command: `grep` the build script for each script in `gen/`
 - One command makes everything
+- Give every generated file that goes into the repository a largest size, in the program that writes it
 - Reproducible from a fresh clone
 - All paths are relative
 - A stage refuses an input whose own check failed
@@ -61,13 +62,14 @@ the evidence and how to check it.
 - After a change in a generator, compare the output with the last commit, form by form, without the identities
 - A file the generators read is made by the build, not by a tool somebody ran once
 
-**[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (10 rules, newest 2026-12-30)
+**[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (11 rules, newest 2026-12-31)
 
 - One source of truth per fact
 - One place for every parameter and every computed passive
 - Number the probe points by name, never by the order they were drawn
 - One budget file has many readers
 - A result that rests on another board's number, its page and its tests read that board's file; none of them keeps a copy
+- A table's key is a name and not the value it stands for: a field of its own says what each entry gives
 - Keep the old board's block beside the new one
 - Loads declared outside the PCB follow the budget too
 - A simulation run "just to check" can overwrite the output the documents cite

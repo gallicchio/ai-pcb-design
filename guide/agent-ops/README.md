@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns, scratch trees and shell traps | 31 | 24 KB (~6k tokens) | 2026-12-31 |
-| [several-agents.md](several-agents.md) | Several agents at once | 33 | 26 KB (~7k tokens) | 2026-12-31 |
+| [several-agents.md](several-agents.md) | Several agents at once | 34 | 28 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -82,7 +82,7 @@ the evidence and how to check it.
 
 ### [Several agents at once](several-agents.md)
 
-**[Several agents at once](several-agents.md#several-agents-at-once)** (33 rules, newest 2026-12-31)
+**[Several agents at once](several-agents.md#several-agents-at-once)** (34 rules, newest 2026-12-31)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -114,6 +114,7 @@ the evidence and how to check it.
 - Never move, rename or hide another author's file to try something: try it in a copy
 - Before committing a sub-agent's hand-back, sort its files by size and ask of the largest whether they are the project's own work
 - Before committing a hand-back, ask which programs read the changed files, and let each reader's author run its checks against them
+- Pieces that are tested together are committed together
 - A check whose output passes through a pipe no longer stops the commit behind `&&`
 - KiCad's lock file holds the host's and the user's name
 - Strip a generator that you copy into a private project of its credit lines, and search for names before the first commit

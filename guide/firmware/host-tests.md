@@ -236,6 +236,9 @@ Rules on simulated time, a busy computer, random numbers and what a scenario mus
   **A sanitizer does not see an error inside one structure.** Reading from one array on into the next one of the same structure is legal to it: 650
   runs with 1.45 million damaged inputs reported nothing of a message that was sent from the memory behind its end. Check offsets by hand where a
   message is cut into parts. (GCC 15.2; a private radio project, 2026-12-31; shown in an independent review)
+  **The guards can also hide a fault: run the same test without them as well.** A structure that nobody had set read as zeros under the address
+  sanitizer. At -O2 without it, it held what the function before had left, and only that build failed. (GCC 15; a private radio project, 2026-12-31;
+  confirmed by a third reader)
 - **Draw what the pins do in one real cycle of the simulated board, and look at it.** The picture showed a power amplifier's bias on for 4.3 ms before a packet
   of 1 ms. The rule for the order of the pins was kept, so no test had complained. Now it is on for 0.65 ms at most without a signal, and every scenario fails above 1.2 ms.
   (a private radio project, 2026-12-30, simulated)
@@ -246,9 +249,21 @@ Rules on simulated time, a busy computer, random numbers and what a scenario mus
   written by the program's author from the same belief, passed 7,500 power cuts. The model that replaced it, 140 lines from the manual, has the chip's
   reload, its midnight, its coin cell and its flags; with it the old program lost its stored secret 200 times of 200. (a private radio project,
   2026-12-30; simulated)
+  **A dead part is dead in more than one way: each line high, each line low, all answers zero, all answers one.** A simulated radio chip was always
+  dead with its busy line high, and every scenario met the limit. One without supply is likelier to hold the line low and answer zeros, and with that
+  model [the program went on sending](stored-state-and-limits.md#limits-and-budgets-in-a-program). (a private radio project, 2026-12-31; simulated by
+  a third reader)
 - **Put the real thing in the place of a stand-in before believing the timing.** The stand-in's message was 4 bytes shorter than the real one. With
   the real one a frame was full to 38.5 of its 40 ms, the next one was planned too late, and a radio behind a relay joined its network after 17 to 23
   s, not after 9. The first run showed it. (a private radio project, 2026-12-30; simulated)
+- **A simulator must not be kinder than the board: look for everything that it gives away for nothing.** A memory that [stores in no
+  time](stored-state-and-limits.md#power-cuts-and-stored-state) is one such gift. Two more from one project:
+  - The simulated radio chip was reset in the middle of a packet, and the packet was booked as whole. The amplifier's time without a signal, counted
+    from the planned end, read 1.0 ms, and the truth was 33.
+  - An interrupt that looks at the chip every half millisecond woke the main program in the simulator and not on the board, so every time measured
+    there was too good. With that taken away the transmit path stayed up without a signal for 33.4 ms in 10 of 10 runs, where the limit is 1. Hold the
+    simulator's list of what wakes the program against the board's own interrupt code.
+  (a private radio project, 2026-12-31; simulated, the second found by a third reader)
 - **Run the files that touch the hardware on the PC as well, with the few SDK functions they use replaced.** A file of 190 lines that keeps settings
   in flash had been "compiled only" for a whole phase. Six empty headers and forty lines of modelled flash showed in the first second that nothing it
   stored could ever be read back; it held three faults. (a private radio project, 2026-12-30; Pico SDK 2.1.1)

@@ -31,7 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 23 KB (~6k tokens) | 2026-12-31 |
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 39 KB (~10k tokens) | 2026-12-30 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 40 KB (~10k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -113,7 +113,7 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (23 rules, newest 2026-12-30)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (23 rules, newest 2026-12-31)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f

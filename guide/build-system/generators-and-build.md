@@ -11,11 +11,20 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   minutes. (BenchRF, 2026-12-24)
   The same for a figure: draw it again whenever the form of the log that it reads changes. One could no longer be drawn, and nobody noticed, because
   no check drew it. (a private radio project, 2026-12-31)
+  **Let the check draw every figure into a folder of its own, fail if one cannot be drawn, and name those that differ from the published ones.** That
+  figure had looked right on its page all the time, and it also showed a state that had been cured the day before. The other eleven, drawn from the
+  same data, were equal to the last pixel, so "differs" is worth a look. (matplotlib 3.10.7; a private radio project, 2026-12-31)
 - **One command makes everything:** schematic, PCB, checks, manufacturing files,
   renders, documents and cost estimate. `--clean` removes exactly what it generates, so
   it is obvious what lives in git (Lorenz P1, P2).
   **Run that command from the beginning once before handing over.** Single steps, each run when its input had changed, hid that one part's 3D body had
   never been written: the step that writes bodies had last run before the part was added. (a private radio project, 2026-12-31; a build of 35 steps)
+- **Give every generated file that goes into the repository a largest size, in the program that writes it.** A simulation of 25 hours wrote its trace
+  as all others do, four points a second: 12 MB in three lines, sixty times the usual file. All tests passed, and only a look at the list of files
+  showed it. Runs of more than an hour now write one point a minute, and the runner fails above 600 kB. (a private radio project, 2026-12-31)
+  - **A search over files of unknown size starts from a cheap literal.** The privacy check took five minutes for that one file, because its pattern
+    for an e-mail address tried every start in each long line of digits. Let it look for the "@" and then a bounded distance around it. Time each
+    check on the largest file that it will ever read, and take a check that is suddenly slow for a finding. (a private radio project, 2026-12-31)
 - **Reproducible from a fresh clone** on another machine (Lorenz P2, P7):
   - Vendor every symbol, footprint and 3D model the board uses into the project's own library. A fresh KiCad AppImage has an empty
     `~/.local/share/kicad/10.0/symbols`. A folder with only the footprints in use also loads ten times faster than the whole library (a private radio
@@ -67,9 +76,16 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   minutes; with a digest for each file the same command names the one that changed. Narrow the record to what the step uses, the land patterns on this
   board and the shared scripts that are imported, or every change elsewhere counts. If it covers files of another board that are not committed yet,
   the commit message names them. (a private radio project, 2026-12-30)
+  **Leave the comments out of a checksum over source files.** Otherwise a better word in a comment asks for a new synthesis, and the comment stays
+  wrong. Before the change, show that the old rule still gives the stored sum on the old files, and that the new one gives a single sum for both
+  versions. (a private radio project, 2026-12-31)
 - **A stage that reads another stage's output must make it if it is missing**: the sim ran
   before the schematic and read `out/*.net`, which is not committed, so a fresh clone fell
   back to the committed results with a misleading message. (PID motor board)
+  **If it is there, hold it against a tracked source.** A drawing tool was run alone and read the parts' places from the ignored build folder. The
+  file was nine hours old, from before a round of cures, and the tool drew a wrong picture without a word: 35 parts under a shield where the board has
+  38 of them. It now compares every place with the board file and stops at a difference. Run a tool alone only through the build's own list of steps,
+  with the steps that feed it. (a private radio project, 2026-12-31)
 - **"Laid by the same generator code" does not mean "the same copper" as a board that went through reworks.**
   - On the pod's RC3, today's generator matched the released board's last code tree in every planned-copper function.
   - Yet its planned board lacked 184 items of the released board's copper in the EM-verified boxes. They were fan-out
@@ -209,6 +225,16 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   - An amplifier's law, copied from another board's early budget, stayed wrong by up to 0.7 dB after its owner had corrected it there, until a third
     reader compared the tables. And a coupling of "22 dB, an estimate" stood in two scripts, two tables and several sentences: when it was solved, 29
     dB, each place had to be found by search. A number taken from a neighbour is a function call. (a private radio project, 2026-12-30)
+  - "42.2 dBm, its worst channel" was typed into a script, with the place in the other board's page beside it. The owner then replaced one limit by a
+    limit for each of 125 frequencies, and the typed figure stayed: 2 dB too strong at the very frequency at which all ranges are computed. No check
+    could see it, because the script agreed with itself. A test now holds every step against the owner's table, and the typed figure is one of its
+    planted faults. (a private radio project, 2026-12-31; computed)
+- **A table's key is a name and not the value it stands for: a field of its own says what each entry gives.** A table of drive levels had entries
+  named "30" to "42". For months the entry "42" gave 42 dBm, and four functions of one program used its name as a number. Then a cure lowered the top
+  level at 39 of 125 frequencies and put the values of a lower step under the old name, which now gives 40.2 to 41.9 there. The program's own tests
+  passed against the old table. The check of everything together failed in three lines that looked like rounding, while on nine frequencies a signal's
+  peaks would have been driven up to 1.8 dB too hard. When a table's meaning changes, add the field, let every reader take the value from it and
+  refuse a table without it, and commit the table together with its readers. (a private radio project, 2026-12-31; computed)
 - **Keep the old board's block beside the new one** (`power` and `power_rc21`) and make each reader choose its board
   explicitly. Otherwise rerunning the budget silently changes the old board's gates: here a waived rail on the old
   board became a pass because the new board's DNP part drew nothing. (DroneChirp-TXR, 2026-12-09)

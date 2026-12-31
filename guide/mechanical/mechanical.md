@@ -78,6 +78,10 @@
     go through the board, so where the back is free the line can leave there and come up by a via beside the block: 19 vias, no part moved (ECP5-white-rabbit, 2026-12-26).
   - **An SFP cage's side walls and rear corners too.** TE's drawing of the cage (C-2007198, sheet 3) hatches the strips where only the chassis's ground may be. The connector's supplies crossed them on the front
     of two cages, 3.3 V under the wall of a grounded box; a check of the cage's mouth alone passed. Ground pour on the strips, the supplies below on an inner layer. (ECP5-white-rabbit, 2026-12-26, found in review)
+  - **"Not on the ground net" is not "not touching ground".** A network jack's shield had been taken off the ground net, to keep two earths apart. Its
+    flat rear tabs still lay over 1.6 mm² of ground copper with only lacquer between, and over the edges of four pins' lands, which have none. Lay the
+    areas that the maker's drawing keeps clear over the finished copper and measure what is left, lands included. (a private radio project,
+    2026-12-31; measured on the board file by a second reader; that a tab touches is inferred)
 - **Metal under a connector can be live, so look at photographs of its underside.** An upright DC jack (XKB DC-012-5A-2.0) stands on the rivet of its centre pin and on that pin's flat
   foot, a strip 3.5 mm wide and 0.4 mm proud of the plastic, at the 12 V input. The layout had ground pour, a ground via and a signal under it, with mask alone between them and every
   plug pushed in pressing on it. The maker's drawing shows the foot only as an unlabelled step in the side view; the distributors' photographs of the back show it at a glance. Every gate

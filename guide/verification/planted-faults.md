@@ -30,6 +30,10 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   - **After each change of a test, plant the faults that it must see again.** A fault had been seen; then the scenario got one more step ahead of the
     check, and the same fault passed, because the state that the check asked for holds by itself for a moment after a restart. Wait longer than that
     state lasts by itself, then ask. (a private radio project, 2026-12-31; found by the whole check)
+  - **When a limit is widened, put the fault in again and see how far it lies from the new limit.** A share of messages that must arrive went from 90
+    to 60 %. The planted fault still failed in 12 of 12 runs, but with single flows at 58 and 65 %, while a good program loses 1.1 %: a fault that
+    costs a third would pass. Keep the wide limit for one run, and add one for the mean of several. (a private radio project, 2026-12-31; simulated by
+    a third reader)
 - **Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows.**
   A reviewer planted six faults blind in the model of a generated board: a diode turned, a shunt halved, a monitor's inputs exchanged, two
   enables exchanged, a dual diode's pins exchanged, and 1 uF for 0.1 uF on an isolator's regulator pin. The first five stopped the build,
@@ -75,6 +79,8 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   that drifts, the difference is 900 clocks after three frames. (a private radio project, 2026-12-30; simulated)
   Plant the old rule as well as the new one: a program's band edges were said to be wrong at two frequencies, and the comparison found a third. (125 steps; a
   private radio project, 2026-12-30)
+  A third reader did it 31 times to one program, in minutes each: 25 cures made their test fail. Of the other six, two were the halves of a double
+  guard, two were seen by another test or another build than the one named, and two by none. (a private radio project, 2026-12-31; simulated)
 - **A planted fault that survives is a finding: learn why before you change the fault or the check.**
   - **The check may be blind.** A line left out of a stamped block was not reported. Planted on another net the test passed, and that hid that 46 of
     the block's 56 connection points were checked by nothing. A reviewer found it by reading the result file against the script's date.
@@ -96,6 +102,9 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
 - **Give the test of a rule a way to break the rule.** A limit on transmit time, 500 ms in any second, was never reached by normal traffic (47 % of
   it), so its test would have passed without the rule. It got a second user. With the rule taken out it now fails at 684 ms. (a private radio project,
   2026-12-30; simulated)
+  **A rule that the present data cannot break is untested, too.** "The mean never above the top level" could not fail with that day's table, because
+  the peaks bind first. Tables made up for the test, lowered in their owner's way but further, try it. (a private radio project, 2026-12-31;
+  simulated)
 - **Make each forbidden value the only thing wrong with its test case.** The case "mode 9 does not exist" was also too long for its symbols, so a
   receiver that believed mode 9 refused it all the same and passed. Planting that fault showed it, and showed as well that nobody had ever sent a
   wrong checksum. (a private radio project, 2026-12-30; simulated)

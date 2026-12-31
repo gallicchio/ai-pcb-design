@@ -25,6 +25,8 @@ What gateware and its programs showed on real boards and in links between two of
   by every millisecond and asked again, and the other core's feeding loaded the same 10 ms. The maker's own `watchdog.c`, run on a PC with a played
   counter, showed no restart in 50 s. Ask once, set a flag, and let nobody feed after that: 11 ms in the same model. (a private radio project,
   2026-12-31; shown in an independent review)
+  One function now asks, once, and ends the feeding, and a script lets no second place call the library's. With the old way put back the test fails in
+  3 of 3 runs. (RP2350, Pico SDK 2.1.1; a private radio project, 2026-12-31; simulated, by a third reader)
 - **A watchdog that one core feeds says nothing about the other: feed it only while every part that matters has given a sign of life.** On a chip with
   two cores the one that ran the radio fed the watchdog. The other stored counters, looked at the erase button and read the thermometer beside an
   amplifier. If that one stopped, the first would have gone on sending by its last figure, for ever. Now each core counts its turns, and the watchdog
@@ -40,6 +42,10 @@ What gateware and its programs showed on real boards and in links between two of
 - **Sweep an asynchronous command over every cycle around the event that it may meet.** A load that crossed clocks in the very cycle in which an earlier one was carried out
   put the new time on the old one's second: one cycle in 125 million, found by reading, then shown by a loop of 24 runs that fails on the old code. Take new values in only
   where no event is in hand. (ECP5-white-rabbit `gateware/g6/test_irig.py`, simulated, 2026-12-24)
+- **"Stop at once" lets the packet that is armed go out whole.** A stop command fell between arming a transmitter and its start in 122 of 480 moments
+  tried, 0.125 ms apart: the amplifier on and no signal. Whatever is armed goes out, and nothing new begins. Some 150 random moments had missed it,
+  and [every moment in small steps](time-load-and-chance.md#tests-in-simulated-time) showed it in seconds. (a private radio project, 2026-12-31;
+  simulated)
 - **A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point.** The White Rabbit core's calibration strobes come 96 and
   88 ns after the frame's start delimiter, through its synchronisers; the notes had said "when the frame leaves". (ECP5-white-rabbit, 2026-12-24)
 
@@ -73,6 +79,10 @@ What gateware and its programs showed on real boards and in links between two of
   simulated runs of five, and the radio was deaf until somebody switched it off. The amplifier's line stood on without a signal for up to 22 ms, where
   every planned scenario had shown less than 1. The jobs without an answer had been counted all the time; **a counter that nobody reads is no error
   handling.** (a private radio project, 2026-12-31; shown in an independent review)
+  **A count of missing answers is blind where silence is normal.** A radio that searches for its network hears nothing for minutes. When its chip lost
+  the settings in that time without a word, nobody noticed: in 8 of 8 runs it was never a member again, where a good one joins after 30 to 97 s. Ask
+  such a part for its state now and then; at the end of each search, in a trial, that found it after 9.3 s. (a private radio project, 2026-12-31;
+  simulated by a third reader)
 - **A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row.** The flag "erase button
   pressed" was set and never cleared. After an erase every new key was erased again in the next turn, together with the reply, until the power had
   been off; the erase by command had no such fault, and it was the one that was tested. (a private radio project, 2026-12-31; shown in an independent
@@ -141,5 +151,8 @@ What gateware and its programs showed on real boards and in links between two of
   it takes 78 to 132 ms to raise its output, over all limits of its sheet (TPS1663), and the board is ready 70 to 121 ms after that begins. The first
   correction said "73 ms", which was near the least again. Give a file of times one zero, too: in one, some figures counted from the plug and others
   from the start of the simulation. (a private radio project, 2026-12-31; computed, found by a third reader)
+  **Write "wait for the line", not the time that another board needs.** Three files gave a neighbour's 6 and 5 ms in words; a cure there made them 121
+  and 1.5. The logic had never counted them, and it stayed right. Such a time stands on its own board's page, and whoever must name it elsewhere names
+  that page beside it. (a private radio project, 2026-12-31)
 - **A shared open-drain line cannot be read while you pull it, nor for some microseconds after,** because it rises through a resistor. Give the reader
   a dead time (4 us there), and the two units a rule for who goes first. (a private radio project, 2026-12-30; simulated)

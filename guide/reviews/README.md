@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 25 | 17 KB (~4k tokens) | 2026-12-31 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 26 | 19 KB (~5k tokens) | 2026-12-31 |
 | [outside-review-rounds.md](outside-review-rounds.md) | Outside review rounds | 6 | 34 KB (~8k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
@@ -43,7 +43,7 @@ the evidence and how to check it.
 - Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the sheets and not your conclusions
 - Give a fresh agent the commit, the standard's text and leave to break the code: it finds what the author's tests cannot see
 
-**[Acting on review findings](design-reviews.md#acting-on-review-findings)** (10 rules, newest 2026-12-31)
+**[Acting on review findings](design-reviews.md#acting-on-review-findings)** (11 rules, newest 2026-12-31)
 
 - A review package says what it leaves out
 - A reason why a limit may be passed is itself a sum: do it
@@ -52,6 +52,7 @@ the evidence and how to check it.
 - A finding may hold two faults: answer each sentence
 - A cure is a change made late, fast and by the author alone: compare the whole board with the one before it, and have the changes read by somebody who made none of them
 - Say what a cure does not cure: run it over the whole range, not only where the fault was found
+- After curing a fault, make again everything that was made with it, from a search and not from memory
 - After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote...
 - A review finding about an RF part's placement is a change, not a bench item
 - Redo a reviewer's sum before using its number: the doubt can be right where the number is wrong
