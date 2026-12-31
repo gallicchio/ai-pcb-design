@@ -146,7 +146,7 @@ the evidence and how to check it.
 - A test runs where its part is in specification, and the plan names the supply it runs from
 - Step one channel at a time, with the other at rest, as well as both together
 
-**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (9 rules, newest 2026-12-29)
+**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (9 rules, newest 2026-12-30)
 
 - Bring the board up on a PC before it has power
 - The first bugs a board finds are in the code no simulator runs

@@ -4,13 +4,6 @@
 
 - **When a check leaves out "the part's own nets", ask those separately.** BenchPower's check for copper under the USB-C sockets' steel shells exempted the sockets' own nets, and said "ok" through seven reviews
   over 2.1 mm2 of each port's power, up to 20 V, under mask alone. The one kind of copper that always runs there is the socket's own. (BenchPower, 2026-12-26; BenchRF asked)
-- **A planted fault counts as found only if the unplanted run is clean.** A new check gave eight false alarms, and one of them had the very words that the planted run looked for. The fault itself had been
-  planted upside down, outside the board's copper: "20 planted, 20 found" was wrong until the false alarms were gone. Run both, the clean one first. (BenchPower, `tools/plotted.py`, 2026-12-26; again on a private radio project, 2026-12-30)
-  Where the board still has findings, compare the planted run's list with the unplanted one's, or an old finding makes every plant look found. (a
-  private radio project, 2026-12-30)
-- **Let a planted fault name every check that may rightly see it, and say why in a comment.** One was seen by "frames reach their unit" until another
-  author's unfinished work changed what address 0 means; then "the other unit gets none of them" saw it, and the runner reported the fault as not seen.
-  (a private radio project, 2026-12-30)
 - **Exempt by size or by role, never by reference letter** (ECP5-white-rabbit, 2026-12-24). The check that every pad
   carrying amperes hangs on its pour skipped references that start with R or C, to leave out feedback dividers. The
   5 V converter's 3.2 A shunt is an R: its pad stood outside the pour (the pour's own part list had left resistors out
@@ -26,46 +19,20 @@
   to another part. For a part whose place is its purpose, check the distance to what it serves. (CostasLink-FMC `tools/pin_distance.py`, 2026-12-29)
   A build step accepts known warnings only by name and number: exactly one for each footprint not yet drawn, so that a 24th warning fails the build.
   (a private radio project, 2026-12-30)
-- **Prove every release gate can fail, and tie the proof to the checker's own md5** (DroneChirp-TXR RC2.1, 2026-12-01).
-  - For each gate, copy the repository to scratch and run the gate twice: unbroken, where it must pass, and with one
-    fault of its kind planted, where it must fail with a line that names that fault. Examples: a track segment deleted,
-    a jack's silk line removed, a supply pin moved onto a higher rail, a document's number edited, a pad flashed into an
-    SMA's antipad in the plotted Gerber.
-  - Record the proof with the checker's md5, and have the release refuse a gate whose proof is missing or older than
-    its checker. Shared checkers change under a release: tools/launch_check.py changed three times in one hour that
-    evening, and each change was re-proved before the release ran (DroneChirp's mfg/gate_proofs.py).
-- **Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows.**
-  A reviewer planted six faults blind in the model of a generated board: a diode turned, a shunt halved, a monitor's inputs exchanged, two
-  enables exchanged, a dual diode's pins exchanged, and 1 uF for 0.1 uF on an isolator's regulator pin. The first five stopped the build,
-  because the drawing is written apart from the model and KiCad's netlist of it must equal the model. The capacitor passed every stage: the
-  ADuM3165 asks for 0.1 uF there and says that more "can disrupt" its regulator, and the netlist rule for that pin allowed up to 1 uF. Where a
-  sheet requires a value or forbids a range, the rule states the sheet's own window and gets a planted fault just outside it.
-  (BenchPower `firmware/emu/rules.py` and `test/test_rules.py`, second review, 2026-12-24)
-  One check that read KiCad's netlist and nothing else, with 18 planted faults, found a capacitor rated 50 V on a 50 V rail. The electrical rules, the
-  model's own rules and several looks at the drawing had passed it. (a private radio project, 2026-12-30)
+- **Compare two descriptions of one thing in both directions.** Every hole of a board's outline file was on the board, and the board had one hole
+  more: a box made from that file would have lacked the ninth screw. Plant one hole missing on either side. (a private radio project, 2026-12-30)
 - **A check must not take its frame from where the generator took its own.** Strips under a cage's walls were laid from the middle of one row of the connector's contacts; the check used the same row, and called
   them clear. The connector's two rows stand 0.4 mm apart, so both were 0.2 mm off, and a via and three pours were still in the true strips. Measure from something the generator did not use (here the cage's own
   holes) and print the two side by side once. (ECP5-white-rabbit, 2026-12-26)
-- **A planted via can lose its net before the check sees it: read the plant back after loading.** KiCad gives a via or a track the net of
-  the pad or pour that it touches when it opens a board. A proof that put a foreign via under a jack's body got the net of the
-  leg's pad the first time and of a test track the second, and the check rightly found nothing. Plant a track on the bare spot, or add
-  the item after loading. An exemption needs the same care: "this net near this jack is fine" also excused the one via that lay under
-  it, so say how it may be there ("beside, never under"). (DroneChirp-TXR, 2026-12-24)
-- **Plant faults in the circuit model itself and count what its own check sees: what the model takes on trust, it cannot find wrong.** Where one
-  generator writes the model, the drawing and the board, no second description exists to compare with, and the model's check is the only gate on a
-  wrong wire. Eleven faults were planted in memory in DroneSAR-C's circuit; of the ten it had to find, the check found two. Unseen: both supply
-  suppressors reversed, both regulators' enables on ground, a 9 V divider set for 12 V, the clock's LVDS legs exchanged at the header, a switch's
-  two control lines exchanged, an amplifier's enable tied to its supply. In each the model had been told the answer: a rail's voltage was declared
-  and not derived from the regulator's pins and resistors, "rests low" was asked of a net's name and not of the pin, a diode's two pins had no
-  sense, a header's pin was whatever net was put on it. A rule now derives each from the netlist and the data sheets' tables, and the planting is a
-  script run with the other proofs. The circuit itself had no such fault: three reviewers had read it pin by pin.
-  (DroneSAR-C `tools/prove_circuit.py`, `circuit.settings()`, 2026-12-24)
-  - **Then let a loop choose the faults, because the author's own list flatters the check.** The next board's first clean pass (431 parts, no
-    errors) missed 17 of 45 planted faults: a USB pair, a clock and an Ethernet line on the wrong pin are all electrically legal. A second
-    description of the wiring, by pin number from the data sheets, found all 45, which proves nothing, since it was written knowing them.
-    Exchanging every two neighbouring pins of every chip and leaving out every resistor, coil and bead (725 cases, 14 s) was the fair test:
-    390 of 521 and 157 of 204 at first, 512 and all 204 after. It also found a hole in the model both boards share: a ground pin on a signal, and
-    a supply pin on ground, passed in silence. (DroneSAR-D `tools/prove_digitizer.py sweep`, `digitizer/gen/wires.py`, 2026-12-24)
+  KiCad's Gerber files count from the page's corner, and the drill files from a place that a switch decides. Set both zeros yourself, read both back,
+  and compare one known hole with the plan first. A test for copper in a bare strip had passed because it looked beside the board, and a planted piece
+  was "found" only because it was planted in the test's own coordinates. (KiCad 10.0.7; a private radio project, 2026-12-30)
+- **A test does not take its limit from the constant that it checks, nor its input from the register that it tests.** One closed "all but the least
+  allowed" channels, counted from the program's own constant, and passed with a wrong constant too; the number now stands written out, with its
+  reason. A bench placed its bursts by the receiver's own window register, whose reset value had been copied from a simulation (100 to 500 us) and not
+  from the page of the specification (50 to 450 us). Every test passed, and the fault was found while writing the sentence that explains the value:
+  write down for each limit which page it comes from. A drawing whose parts are placed by numbers from a file agrees with that file for ever: place
+  them by a few of the numbers, measure between the drawn things, and compare with the others. (a private radio project, 2026-12-30)
 - **Measure the width and the gap of every controlled-impedance line on the finished board against the stack-up's own table; design rules only know a minimum.** A reviewer narrowed all 50 ohm lines of a 5.8 GHz board from
   0.32 to 0.20 mm (62 ohm) and the generator, KiCad's rule check and the release all passed. The generator now reads the tracks back from the board file, looks their width up in the field solver's
   table, and fails when a net has more than 1.6 mm off 50 ohm; short necks at the parts' pads are printed. Proved on the narrowed copy (3 faults) and on the real one (none).
@@ -79,6 +46,11 @@
   and 0 of 12 recordings decoded. Install every tool a check wants on the bench PC before bench
   day, make "skipped" a loud line in the build's summary, and write files that do not depend on
   one version's naming (no `$scope` in a VCD meant for sigrok).
+- **Where an input has two states, run both before the second one arrives.** A tool drew one board's parts itself while that board had no 3D model,
+  and left them to the model otherwise; names elsewhere in the pictures asked for those parts. Every run had been without a model. On the day that one
+  came the tool stopped with `StopIteration` and named nothing. Now a part that a name or a check asks for exists in both states, drawn or not; a
+  missing one stops the tool with its name and the list of those that there are; and the self-test turns each input's state round and plans every
+  picture again, which the old tool fails. (a private radio project, 2026-12-30)
 - **A check that passes because of what ran before it proves nothing** (GPiBridge `bare`): "a setting
   survives a reboot" passed only because the capture before it had started core 1. Put each check
   where it depends on nothing earlier in the step, or run it first.
@@ -183,16 +155,6 @@
   comparison between the two silently matched nothing: a crosstalk check returned an empty result, and an EM model
   left its main line unconnected. Normalise net names in one helper, and make every lookup fail loudly on zero
   matches. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
-- **Mutation-test the checkers.** Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a
-  path, route a path through a DNP part. A walker that misses them passes boards that are wrong. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
-  - **Plant wrong pull-ups, straps and setting resistors too.** A pin audit that reads supply pins and signal pairs passed 10 of 12: an
-    output-enable pull-up moved to ground, a detector's TADJ on its supply, two converters at one address. A table of "this pin,
-    through a resistor, to this net" caught all ten in a second. (BenchRF design review, `tools/straps_check.py`, 2026-12-23)
-  - **Read the planted copy back, and run an untouched copy as the control.** Twice the planting was wrong and the result looked
-    right: a moved settings file made every case "caught", and a careless edit dropped pins instead of moving them. (the same review)
-  - **Plant exchanged bus lines, turned diodes and MOSFETs, and wrong feedback resistors.** Supply-pin and pair checks passed eight such faults of twelve: two DAC
-    bits, a memory line, TDI with TDO, a 5 V regulator set to 6.8 V, the catch diode, the input MOSFET. One table of "this pin, on this net" from the data sheets'
-    pin tables, and one line of arithmetic a regulator, caught all but a chip on the wrong rail inside its own range. (a private radar receiver board, 2026-12-23, `tools/check_values.py`)
 - **"Every jack can reach every jack" does not check a switch matrix: compare every throw with the firmware's table.** Two trunk lines swapped at one
   switch left all 32 routes possible, each through the other's throw, and the path walk passed it. Walking the board file and holding each of
   the 208 throws and 104 control lines against the table the firmware is built with caught it. Plant such a swap in a copy of the board before
@@ -253,6 +215,9 @@
 - **Ask of every gate what it skipped, before what it found.** One evening on one pair of boards: a check that "nothing but ground lies near a screw hole" had asked tracks, vias and outer pours, and the 3.3 V plane inside stood 0.21 mm
   from the wall of all four; "0.20 mm from every via" was measured on the inner layers, and outside 13 stood at 0.175; a heat model failed its own limit and nobody knew, because no build ran it. Write into the check's last line how
   many things of each kind it asked, and let the build run every script that can fail. (DroneSAR, 2026-12-26)
+  Where a zero is quoted, say what was accepted to reach it. A summary said "0 faults"; the report held 54 entries of severity "error", all of one
+  kind that the build accepts by name and place. Read the tool's own report before repeating a count from a summary, and carry the accepted kind and
+  number along with the zero. (a private radio project, 2026-12-30)
 - **The distance to an empty shape is NaN, and NaN compares false both ways.** `distance(hole, copper - pads) >= 0.2` failed a good board as soon as a tile of the pour lay wholly inside a pad; written the other way round it would have passed
   a bad one. Say what an empty rest means before asking its distance. (DroneSAR-D, `tools/plotted.py`, 2026-12-26)
 - **Judge the file that is sent with a reader that shares nothing with its writer.** The head's placement file was checked by the functions that had written it. The second board's judge, which lays the assembler's drawings on the plotted pads,
@@ -260,6 +225,7 @@
   Prove that reader with planted faults, and look into its first red result too. One for gerbers honoured "clear" polarity for filled regions and not
   for flashes, so mask openings cut out of the silkscreen were read as ink: 4 false findings. It now finds twelve planted faults (a cut line, a
   bridge, a 0.2 mm neck, a missing via) and nothing on the board itself. (KiCad 10.0.7, `--subtract-soldermask`; a private radio project, 2026-12-30)
+  A reader that goes by a pattern has to skip the header: `%FSLAX46Y46*%` looks like a point at 46, 46. (a private radio project, 2026-12-30)
 - **Walk the gates again when the design is thought finished, and on the plotted files.** Eight reviews had come and been answered, and the last ones said to order BenchRF. The walk through `gates.md` found
   no fiducial (one review had named it and was answered with the fab's rails), loose pour under the title block, 5 V bare under the USB shell, 3.3 V 0.2 mm from the wall of all seven screw holes, and shell legs that nobody was asked to solder; a sister
   board's session found the lights' moisture level. None was a fault of the circuit, and none is what a reader of schematics looks for. (BenchRF, 2026-12-26)
@@ -283,44 +249,27 @@
   all its holes: 35 s each, the same output to the letter, planted faults included. Splitting it over two processes, tried first, had
   only halved it. Gates that only read the finished board can also run side by side, if the runner hashes the board before and after.
   (CostasLink-FMC, 2026-12-28; shapely 2)
-- **Take each cure out once, and watch its test turn red.** Of seven cures after a review six did. The seventh guards a moment that no scenario
-  produces; it is now written down as untested. (a private radio project, 2026-12-30; simulated)
-  And it must turn red for the reason that you give. A bring-up test "without the frame line" could not fail in its first version; with a frame line
-  that drifts, the difference is 900 clocks after three frames. (a private radio project, 2026-12-30; simulated)
-  Plant the old rule as well as the new one: a program's band edges were said to be wrong at two frequencies, and the comparison found a third. (125 steps; a
-  private radio project, 2026-12-30)
-- **A planted fault that survives is a finding: learn why before you change the fault or the check.**
-  - **The check may be blind.** A line left out of a stamped block was not reported. Planted on another net the test passed, and that hid that 46 of
-    the block's 56 connection points were checked by nothing. A reviewer found it by reading the result file against the script's date.
-  - **The fault may sit where it does nothing.** A changed default of a parameter had no effect, because the parent overrides it. (Verilator 5.053)
-  - **The change may break no rule.** A guard counter one clock shorter passed its proof, because the design waits one clock more than the rule asks;
-    two clocks shorter was noticed. (SBY 0.70)
-  - **It may be too weak.** Three of eight vias missing left 0.03 A in each, and a cut in a pour was bridged by a capacitor's land. Work out by hand that
-    the planted fault breaks the rule.
-  - **It may miss its moment.** One came 1.5 ms into a slot whose burst was over after 0.7 ms, so "three faults in a row" were none. Comparing the counters
-    showed it.
-  - **Two guards for one rule hide each other.** Taking either out changed nothing, so neither was tested. Keep the one that asks the part itself.
-  (a private radio project, 2026-12-30)
-- **Give the test of a rule a way to break the rule.** A limit on transmit time, 500 ms in any second, was never reached by normal traffic (47 % of
-  it), so its test would have passed without the rule. It got a second user. With the rule taken out it now fails at 684 ms. (a private radio project,
-  2026-12-30; simulated)
-- **A sweep that never fails shows nothing: go on until it breaks.** A radio's reach was swept to 50 km and everything arrived; the limit showed only
-  at 67.5 km. (a private radio project, 2026-12-30; simulated)
 - **A result file names what it was made from, and a build refuses one that is not of today's inputs.** Hashes of the layout and the scripts stand in
   its first line, PASS or FAIL in its last. A build that stops at a failed step leaves the later steps' old result files standing, and they look
   current. (See also [a report kept in git](gates.md#gates-added-on-dronechirp).) (a private radio project, 2026-12-30)
+  So delete the report before the run that writes it. And a planted run must not write the result file of the good design: one page's table had been
+  written from the last planted circuit. (a private radio project, 2026-12-30)
 - **A sentence about a check is copied from its output at that moment, and each sentence "the bench does X" is looked up in the bench.** Not from
   memory of an earlier run, and not in expectation of the next. One hand-off said that a bench resets the core and finds the old table gone; every
   bench loaded the table once, after power-up, and a core that kept its table through a reset would have passed them all. Reading the bench for this
   one sentence showed it, and the test and a planted fault were added. (a private radio project, 2026-12-30)
+  The line that a check prints about itself is made from what ran, not typed. One ended with "37 scenarios of five runs each" for two commits while
+  the runner's default was one; the line above it, printed by the runner, said it rightly. The program that did the work hands its counts on. (a
+  private radio project, 2026-12-30)
 - **A check prints the limits that it used and the worst value that it measured, beside "nothing found".** When a reviewer asked for it, two limits
   that had been made wide turned out to be needed at five places only, and went back to their old value everywhere else. (a private radio project,
   2026-12-30)
+  "The least value found" must be a value that was found. A search that looked no farther than its limit printed its starting value, 9.000 mm, as the
+  least gap. Search a little beyond the limit, and look at the number, not only at the "ok". (a private radio project, 2026-12-30)
 - **A check that looks for a sentence falls silent when the sentence is rewritten.** As soon as the numbers exist (there, the places of a connector's
   pins), check the numbers, and let the check say "so it is" when it finds them right. (a private radio project, 2026-12-30)
-- **A new test's first differences are usually the test's own.** Of the first 13 errors that one reported, all 13 were wrong offsets and wrong expectations
-  in the test. Look there first, and do not touch the program under test until the cause has a name. (a private radio project, 2026-12-30)
-
+  Look for what survives rewriting: an order list and a design file that both hold a cable's length are compared by its part number. (a private radio
+  project, 2026-12-30)
 ## Gate inputs and frames
 
 - **Pad checks.** Check pad positions against KiCad's own pcbnew

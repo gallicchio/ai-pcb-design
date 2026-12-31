@@ -96,6 +96,10 @@
   Join before removing anything, and recompute after every round that joined: removing a dangling
   via first stranded the tracks that nearly reached it, and later rounds removed those too, which
   broke two nets in CostasLink's first run. `gen/tidy.py` is the pass.
+  A router of our own said "0 open ends" for ten runs, and KiCad then counted 44: after each piece that it joined it had added all vias of the net to
+  the piece in hand, those of other pieces too, and from then on two separate pieces looked like one. Join the nets again from the answer alone, by a
+  separate walk (30 lines, a second), after every run; and routing is done only when `kicad-cli pcb drc --refill-zones` says 0 unconnected on the
+  finished board. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **Merging duplicates by a key of their position removes BOTH of two items at one point** (DroneChirp-TXR,
   2026-12-02).  A tidy pass merged a net's vias closer than the hole-to-hole rule by putting the dropped one's
   (net, x, y) in a set and deleting every via whose key was in it.  Two vias at exactly the same point (a planned
@@ -113,6 +117,9 @@
     diagonal against a no-connect pad, and joined a signal's end diagonally against another net's via.
   - Once copper is planned and checked, every later pass (tidy, spread, prune) leaves it alone, or re-runs the checks
     that passed it.
+  - **Straighten routed tracks once, and store the result.** Straightened again after later copper had been laid beside it, an earlier stage moved two
+    nets into that copper: 167 violations. A flag "done" beside each stage, which only the last may lack, ended that. (KiCad 10.0.7; a private radio
+    project, 2026-12-30)
 - **Check every copy of a repeated block after routing, not one of each kind.** The blocks are alike; the tracks the
   router laid across them are not. The drop in one 12 V output of eight was solved as the example; another's 3 A went through
   one via, 167 % of its rating, and DRC was clean. (BenchPower, 2026-12-23)
@@ -199,6 +206,8 @@
   only vias' (twelve ground vias within 0.1 mm of an SMA's 1.6 mm posts). **The router must know the fiducials' clear
   ring** (a 2V5 track and via ran through one), and **tent the vias** (an open via beside a pad is a mask bridge). All
   four were DRC classes on the first complete board, and none is a routing problem. (CostasLink-FMC, 2026-11-26)
+- **Give a router of your own 4 um more than the rule.** A land's round corner is a polygon in the script and an arc in KiCad: 0.1488 mm where 0.15
+  was asked, at one place in 1,073 vias. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **When the track clearance goes under the hole clearance's reach, the via's keep-out is set by its drill.** Pad
   0.45, drill 0.25, hole clearance 0.2: other copper stays 0.325 mm from the centre. At 0.13 mm of track clearance
   the pad's own 0.355 covered it; at 0.095 it is 0.320, and the board had 93 errors of 5 um. (CostasLink-FMC, 2026-11-27)

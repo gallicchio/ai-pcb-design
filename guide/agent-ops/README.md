@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 58 | 40 KB (~10k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 59 | 43 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -99,12 +99,13 @@ the evidence and how to check it.
 - Apply a patch to a scratch tree only where the tree is its own git root
 - Before you edit a file in someone's working copy, check whether it already has changes that are not committed
 
-**[Shell traps](jobs-and-sessions.md#shell-traps)** (6 rules, newest 2026-12-30)
+**[Shell traps](jobs-and-sessions.md#shell-traps)** (7 rules, newest 2026-12-30)
 
 - Don't pipe a launcher that starts a background job
 - Never rewrite a shell script in place while a job runs it
 - Log a command's exit status before any other expansion in the same line
 - Never `source` a Python file in bash
 - A script named like a standard-library module replaces that module for every script run from its folder
+- A virtual environment's Python has the same real path as the system's
 - Two scopes that `systemd-run` starts in one moment can get one name, and the second job does not start
 <!-- index:end -->

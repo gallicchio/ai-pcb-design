@@ -42,6 +42,8 @@ reviewers to redo them from the data sheets (ECP5-2ADC-2DAC, 2026-11-16):
    cannot see it, for the numbers, centres and nets were all right, and its earlier reviews had not. Name, pitch and pin count can agree as well: a library LQFN-12 of 2 x 2 mm has
    4, 2, 4 and 2 pins on its sides and the part had 3 on each. Lay the feet of the maker's package drawing over the lands and ask for overlap, pin by pin (a private radio project, 2026-12-30). Run it on the footprint when it is drawn or copied, and on the board in every release.
    (ECP5-white-rabbit and CostasLink-FMC, 2026-12-26; found by a reader, before an order)
+  Look in KiCad's library under the package code first; then measure the file against the maker's drawing by script, the direction of the numbering
+  included. Of 51 errors planted in 13 land patterns such a script found all. (a private radio project, 2026-12-30)
 
 **Parts that are not fitted are checked both ways.** Jason (2026-11-16): "The checker script should not completely
 ignore do-not-fit parts, but instead should check the situation in cases where they are and are not fitted."

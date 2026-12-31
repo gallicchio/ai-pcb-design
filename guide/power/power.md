@@ -87,6 +87,8 @@ standards and app notes, with the arithmetic checked.
 - **Solve the supply drops on the planned board, before the router.** A net check calls a supply joined when the router has patched it with a 0.25 mm track. Solved before routing, two supplies
   were seen in pieces: the 3.2 A path from the switch-over to its shunt, cut by the 5 V pour, and a cage's supply, cut by the fibre's pair. Another 1.5 A supply went
   through one via, because its field of vias stood where the output capacitors had been two revisions before. (ECP5-white-rabbit, 2026-12-24, computed)
+  Again: a net of 1.9 A was on no list of wide nets and about to be routed 0.15 mm wide, and a 2 A plane lost 178 mV in a neck of 2.2 mm. (a private
+  radio project, 2026-12-30; computed)
 
 ## Rail current budgets
 

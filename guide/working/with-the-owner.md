@@ -96,6 +96,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   and the questions whose answers decide the order. Writing it found three stale lines in the plan. (CostasLink-FMC, 2026-12-10)
 - **In a figure, mark the choice that the text states.** A grey band stood at the largest usable level, and the text named the middle of the range. A fresh
   reader saw it at once; two authors' looks had not. (a private radio project, 2026-12-30)
+  Never copy a caption from the text of a plan. One said "levels in dBm, out and in" under a chart of gain in dB of the receive path alone. Read each
+  caption beside its picture once, at the end, axis by axis. (a private radio project, 2026-12-30)
 
 ## Revisions, git and licences
 
@@ -232,6 +234,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     six were wrong or too strong: a delay "of microseconds" that the filter's own resistor and capacitor make 1 ms, a
     reference's accuracy taken from another version's table, "no stock anywhere" (seen for one part at one shop), an
     intercept point, an isolation figure, and an efficiency without a source. (a private radio project, 2026-12-30)
+  - **Take a result from the published number, not from a hand-off's prose.** A decision table said "now 3 to 6 s" for a case in two of three
+    timetables; the number published for all three was 3 to 22 s, and the first stood in a shared page for some minutes. Name the number's key beside
+    the sentence. (a private radio project, 2026-12-30)
 - **A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell.** A Molex USB-A body reached 1.2 mm
   further back than the Connfly part and hid the print "5V 2A" in every picture, though on the board it stands clear. Hold print against the maker's
   drawing, and cut the stand-in to it. (BenchPower, `tools/render3d/scene.py`, 2026-12-29)
@@ -282,6 +287,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   Ask for each field in a form that the tool can add up. Six boards published the price of their bare board: three as a pair of numbers, three as null with
   the price in a sentence, because the specification had asked for a range from two makers and only one price could be read. Say what to write then: the same
   number twice, and a note. (a private radio project, 2026-12-30)
+  A board's list can hold a part for each of two candidates, and a sum must take one. A system's cost counted the bought module at the dearer
+  candidate's price and also the attenuator that only the cheaper one needs, US$ 25 too many. Leave the other's parts out by part number, with the
+  reason beside them. (a private radio project, 2026-12-30)
 - **Give each piece of work one file of numbers, and let one tool write the page of numbers from all of them.** Each author keeps a JSON file: key,
   value or low and high, unit, conditions, a status from a fixed list (measured, simulated, computed, data sheet, decided, assumed, price), the source
   file, the page. The tool refuses a row whose source or page does not exist, and its self-test plants 15 kinds of fault and must see each. The first
@@ -297,6 +305,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   wrote "30 km across" for "30 km from the hub". (a private radio project, 2026-12-30)
   Test the reasons, not only the design. One row was to say "wide, therefore wide-band"; a second solve at a quarter of the width showed that width helped
   only at the band's edges. One extra coarse run a reason is cheap. (a private radio project, 2026-12-30; simulated)
+  A changed input tests a reason for nothing. A level was explained by "22 dB between the antennas"; the isolation became 27 dB, and the level did not
+  move by 0.1 dB, because the amplifier in between is at its limit in both cases. The sentence had been wrong all along. (a private radio project,
+  2026-12-30; computed)
 - **In a page on use, mark every step designed, simulated or not built, and look each claim up again before the
   commit.** Seven claims of about 40 in a first draft did not match the boards' pages: where a key is stored, a fuse's
   cut-off, the power classes, two row numbers, a section number, a boot note. (a private radio project, 2026-12-30)
@@ -304,6 +315,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   the address and three exact questions returned a regulation's table rows, a standard's sentences and a patent's
   wording; the pages then cite paragraph and date where they had said "remembered". One remembered reason was not in
   the standard as stated, and the page now quotes what the standard does say. (a private radio project, 2026-12-30)
+  A program's constants too, also when you wrote it an hour ago. Of five in the first draft of one page three were wrong: 5 for 6 ppm, 2 s for 20 ms,
+  ten minutes for an hour. (a private radio project, 2026-12-30)
 
 ## Tasks left to a person
 

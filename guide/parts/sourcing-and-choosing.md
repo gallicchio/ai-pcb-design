@@ -256,6 +256,7 @@
   Read a fetched footprint's layers before vendoring it. Choose vertical or edge-mount
   on purpose. CostasLink's first MMCX candidate, BWMMCX-KEF (C5250057), was edge-mount;
   the taps wanted the vertical BWMMCX-KE (C5137198).
+  KiCad's own plugs may have marks beyond the edge: derive a copy without them, do not ignore the warning. (a private radio project, 2026-12-30)
 - **Look at a gate package's pinout against the routing before choosing it.** The
   74LVC2G14's VCC pin sits between its two outputs, so on a 2-layer board whose bottom was
   all bus columns its supply had no way out. Two R + LED lamps from 3.3 V into the lines

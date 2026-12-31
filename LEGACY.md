@@ -129,6 +129,8 @@ Sibling boards and revisions, scripted edits and renames, and generated document
 Power integrity and DC drop models, and thermal models, moved on 2026-12-30 from `guide/simulation/circuit-and-system.md` to `guide/simulation/power-and-thermal-models.md`, for the same reason.
 The whole-chain S-parameter cascade, and part files and extraction traps, moved on 2026-12-30 from `guide/simulation/field-solves.md` to `guide/simulation/cascades-and-part-files.md`, for the same reason.
 Footprints, net ties and 3D models moved on 2026-12-30 from `guide/kicad/kicad.md` to `guide/kicad/footprints-and-3d-models.md`, for the same reason.
+Trials, reworks and diagnosis moved on 2026-12-30 from `guide/routing/router-and-closure.md` to `guide/routing/trials-and-diagnosis.md`, for the same reason.
+The rules on planted faults moved on 2026-12-30 from `guide/verification/writing-checks.md` ("Checks that can fail") to `guide/verification/planted-faults.md`, for the same reason.
 
 - Power integrity after layout (DroneChirp, 2026-11-26) → `guide/power/power.md` (12), `guide/placement/placement.md` (1), `guide/simulation/circuit-and-system.md` (1)
 

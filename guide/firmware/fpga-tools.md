@@ -13,6 +13,8 @@
 - **Read the gateware with every tool that will build it, each time it changes.** Verilator, Icarus and Yosys all took `wire a, b = x;`; Vivado refuses it, and for a night two of three hosts could not have been
   built. `xvlog` alone reads the whole core in a second (RabbitEars, 2026-12-30).
   Verilator 5.053 also took a register that was used before its declaration, which Icarus Verilog 14 refused. (a private radio project, 2026-12-30)
+  It refuses SystemVerilog's reserved words as names in a plain Verilog file (`soft`, `before`, `inside`, `within`, `final`), which Icarus with
+  `-g2005` accepts. (a private radio project, 2026-12-30)
 - **The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference.** Two buffers of one frequency are two clocks, and logic that serves both lanes from the first
   has no timed path to the second. Timing was met and nothing warned. Point every lane's user clocks at the first lane's buffer after generating the core, and let the build script fail when more
   than one buffer drives the transceivers' user-clock pins. (gtwizard 3.6, Vivado 2024.1; RabbitEars, 2026-12-24)
@@ -20,10 +22,15 @@
   made it a second's work. (xsim 2024.1; RabbitEars, 2026-12-24)
 - **Vivado builds a processor with an empty memory when it cannot open the `$readmemh` file, and only a critical warning says so.** Timing was met and a bitstream came out. Give the hex files' full path or lay them beside
   the sources Vivado reads, stop the build on any critical warning, and count in the routed checkpoint how many of the memory's blocks have a non-zero `INIT_00`. (Vivado 2024.1; ECP5-white-rabbit, 2026-12-25)
+  A test bench has the same hole. `reg [1023:0]` for a file's name holds 128 characters; in a longer folder every `$readmemh` failed with a warning,
+  and one bench reported success over nothing. The name now has 1024 characters, and a bench that cannot open a file stops, which has a test of its
+  own. (a private radio project, 2026-12-30)
 - **Read Vivado's utilisation report after each change to a memory: it may take the block RAM's output register into a multiplier and build the memory
   from LUTs.** The only sign is the warning `Synth 8-6849 Infeasible attribute ram_style`: 384 LUTs in place of half a block RAM. A register for the
   memory and another for the multiplier were not enough; only a separate module with the true dual-port template was accepted. (Vivado 2022.1; a
   private radio project, 2026-12-30)
+  The shape of a deep memory counts too: one array of 12,288 words took 18 block memories, three arrays of 4,096 take 12. (Vivado 2022.1; a private
+  radio project, 2026-12-30)
 - **Simulating a 7-series transceiver from LiteX in xsim: four traps** (Vivado 2024.1; ECP5-white-rabbit, 2026-12-25; `gateware/peer/test_phy.py` there gets round all of them):
   - LiteX writes combinational blocks that pass through their reset values with blocking assignments; xsim takes that for edges, and two blocks can wake each other for ever at one instant of simulated time. Write each signal as
     its own `always_comb` for the simulation.
@@ -111,6 +118,9 @@
 - **A Verilog concatenation is unsigned, and makes the whole expression so.** `{i[7], i, 2'b0} - offset` extended a negative
   offset with zeros and moved the answer by up to 190 MHz. Write `$signed({...})`. A simulation with a nonzero, negative offset found it; one with
   zero offsets would not have. (a private radar receiver board, simulated, 2026-12-23)
+  The same in a conditional: `c ? signed_a : {concatenation}` makes the whole expression unsigned, and the sign of `a` is lost before it is widened.
+  Compute both sides in signed wires first. Verilator 5.053 does not warn; a comparison of products with the model found it. (a private radio project,
+  2026-12-30; simulated)
 - **Simulate a converter's DDR bus from its timing figure, not from "even bits on one edge".** The ADC gave a sample's even
   bits at the falling edge and its odd bits at the next rising edge; the FPGA's 1:4 input cell starts its word with a rising
   edge. The receiver compiled, met timing, and paired the bits of neighbouring samples. A page of test bench with a counter
@@ -127,6 +137,11 @@
   its slowest path names the logic: three 32-bit compares feeding the calendar's carries in one cycle. Deciding in one cycle and acting in
   the next took the block from 160 to about 205 MHz. Expect the full design to be slower than the block alone, by a quarter here.
   (ECP5-white-rabbit, 2026-12-24, `gateware/g6/irig_fmax.py`)
+- **A register that steers hundreds of places wants copies of its own.** The slowest path of one core was a single gate and 13.7 ns of wire, behind a
+  bit that steers 850 places. `max_fanout` on that register gave 1.9 ns back. (Vivado 2022.1; a private radio project, 2026-12-30)
+- **An estimate of logic by counting operators needs each block's deadline beside its row.** One was good for tables and memory (13 % too low, 4 % too
+  high) and poor for multipliers, 41 where 64 were needed, because the time in which a block must answer had not been counted. (Vivado 2022.1; a
+  private radio project, 2026-12-30)
 - **Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed.** A dummy design with one
   of each (both transceivers, their reference inputs, every clock input with its PLL or edge clock, every DDR input and output, every pull) placed at the
   planned balls takes minutes to place. It refused a plan that every table had allowed: one edge clock had to reach pins on both sides of an ECP5, which works only through

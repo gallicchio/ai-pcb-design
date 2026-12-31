@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 22 | 14 KB (~4k tokens) | 2026-12-30 |
-| [power.md](power.md) | Power, current and heat | 75 | 47 KB (~12k tokens) | 2026-12-30 |
+| [power.md](power.md) | Power, current and heat | 75 | 48 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -146,7 +146,7 @@ the evidence and how to check it.
 
 ### [Power, current and heat](power.md)
 
-**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (13 rules, newest 2026-12-24)
+**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (13 rules, newest 2026-12-30)
 
 - Power: Distribute it in pours or wide traces
 - Hold every net of the width table against the finished board, switch nodes and eFuse inputs too

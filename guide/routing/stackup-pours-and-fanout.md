@@ -85,6 +85,8 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   bounding box; an L-shaped pour (the +3V3_ANA pour wrapped round the PLL's) has a notch inside that
   box, two vias landed in the notch, the router called them joined, and DRC called them dangling.
   Test the polygon, with a margin from its edges (`routing.inside_margin`), and the two vias went away.
+  Its holes as well: one supply's area surrounded others, and without its holes every line inside looked shut in to the router. (a private radio
+  project, 2026-12-30)
 - **Never route ground, or a rail with a plane or pour, "whole" as a net** (CostasLink,
   2026-10-10, Response 15). It cost 875 mm of top-layer copper nobody needed.
   - What happened: the planned-copper stage gave a fan-out line to every pin of a
@@ -204,6 +206,9 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   A row does the same: 0.6 mm vias with 0.2 mm of clearance, 1.0 mm apart, are one slot, and slots of 15 to 19 mm lay under one block's ports. No 50 ohm line
   and no USB pair may cross one. Space vias by the opening plus the least web (1.15 mm there), and list the openings' lengths by script. (a private
   radio project, 2026-12-30)
+  Let the router pay for it: a via is dearer near other signal vias, and none may stand within a hole's width of a 50 ohm or USB line. One supply via
+  does harm as well. Its opening in the plane reaches 0.5 mm from its middle, more than the clearance outside, so keep vias of other nets 0.8 mm from
+  the middle of radio lines and pairs. DRC does not ask. (a private radio project, 2026-12-30)
 - **After routing, join every piece of the ground pour that no via or plated pad reaches,** by a search for a free place in
   each piece of the filled board, then fill again (`join_islands` in BenchPower's `gen/board.py`, 2026-12-23).
 - **After routing, count the pieces of each supply pour, and keep the router off the supply layers.** On a six-layer
@@ -314,6 +319,8 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   vias (under JLCPCB's 0.10 mm mask web). Measure every pad against every via hole whatever the net
   (GPiBridge: `tools/via_in_pad.py`, 0.15 mm), and give a capacitor that shares a via with its chip a short track to
   it rather than a pad on its ring. (GPiBridge rev B, 2026-11-21)
+  A via under the land of a screw or of a through-hole pin is an open via too, whatever "all vias tented" says. Keep a ground grid's vias 0.45 mm from
+  every earthed land with a hole. (a private radio project, 2026-12-30)
 - **A fan-out pattern's own checks must be exact, and its spots must be reserved before anything else is placed.**
   A staggered two-row pattern at 0.5 mm pitch has 0.2 mm of clearance where the rule asks 0.15; a grid router that
   rounds up by a cell calls it blocked, and fanned half the pins. Passives the legalizer slid into the pattern's
@@ -345,6 +352,10 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   a hand-laid pair under it carried a wide guard and blocked every grid position. Four regulators had none, because
   TI's footprint draws paste and via-spot pads over the paddle and the router kept vias out of "any other pad". The
   report line "N vias in exposed pads" hid both. Print the paddles that got fewer than their grid. (CostasLink-FMC rev B, 2026-12-01)
+  Two rules that each leave a case to the other can both leave it: one script served chips with more than four pins, another all pads but large ones,
+  and an amplifier in SOT-89 (0.49 W through its tab) had no via at all. Count at each tab against a list written from the data sheets, not from
+  memory: of eight entries two were remembered, and one sheet asks for 4 x 4 where the list said 10 and the board had 8. (a private radio project,
+  2026-12-30)
 - **Check the small paddles against the maker's layout drawing too** (CostasLink-FMC rev B, 2026-12-08). The
   router's paddle-via grid took exposed pads of 1.5 mm or more. The 1.2 W PA's paddle is 1.45 mm, so it fell to a
   smaller-tab pass that offered four spots, found all four taken, and placed none. Mini-Circuits' own layout

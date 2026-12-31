@@ -1,7 +1,8 @@
 # Pin audits, electrical rules and the rail resistance tool
 
 Checks of three kinds that several boards share: a part's pins against a second witness, rules on the circuit model, and
-resistance along the copper. How to write a check that can fail is in `writing-checks.md`.
+resistance along the copper. How to write a check that can fail is in `writing-checks.md`, how to show that it does in
+`planted-faults.md`.
 
 ## Pin audit against the distributor
 

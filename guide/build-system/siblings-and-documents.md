@@ -96,6 +96,9 @@ pattern tools still had a superseded filter row. Its enclosure was still the fir
 - **Rename the file with its references.**  An appendix's text was changed to new board names and its images kept the
   old file names: three broken pictures, found a day later.  After any rename, loop over every referenced file and
   check it exists. (AMOD-C, AMOD-M and AMOD-B, 2026-10-28)
+  A change of design has references too. Mounting two boards upright and no longer crossed changed fifteen pages, four tools, the order list and every
+  picture. Count the words to search for before the first edit ("crossed", "slant", "45 degrees", the old names) and again after the last: nothing
+  else shows that it is finished. (a private radio project, 2026-12-30)
 - **After a scripted edit of a generator, list its definitions.** A cut "from marker A to marker B" took five
   functions that lay between; another script checked everything and wrote at the end, so one failed assertion lost
   all of it. Small edits, each written when made; then `grep -n "^def "`. (GPiBridge rev B, 2026-11-21)
@@ -194,6 +197,12 @@ pattern tools still had a superseded filter row. Its enclosure was still the fir
   **When a number improves, look for the pages that still quote the old one; when advice changes, look for the ink.** Three shared pages still quoted a first
   estimate (VSWR 9.4), and a silkscreen still carried advice that a later solve had disproved. No rule check finds either. (a private radio project, 2026-12-30; found on a
   render)
+  **A sentence about another author's number is made from the same row as the number.** Notes in three tools and six pages said "3 dB because the
+  antennas stand slanted", typed. When the antennas were changed the number followed by itself and the words did not; the tool that reads the row now
+  writes the phrase too. A number that its owner is about to compute again is not quoted at all: give its size in words, and let a test hold the words
+  to the value. (a private radio project, 2026-12-30)
+  **A table computed from another work's file is written by a script the first time.** One typed with a calculator was right, and nothing would have
+  said so after the first change of its source. The script cost a quarter of an hour. (a private radio project, 2026-12-30)
 - **Check each connector's sentence in the documents against the model.** The notes, the README and the label said
   the 1 pps input was 50 ohm; the model had the termination unfitted (rightly: a 3.3 V source of 50 ohm would be
   1.65 V into 50 ohm, under the threshold). (CostasLink-FMC, 2026-11-26)

@@ -24,21 +24,21 @@ Rules a reader of this topic needs that are filed under another one.
 - Never route flight-critical wiring through a payload board: [planning/before-the-schematic.md](../planning/before-the-schematic.md#payload-safety-and-radio-silence)
 - For every line between two boards, write what each code means in every state, and check all states: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
 - An input without a resistor of its own rests where the processor's reset pull puts it, not where the program's pull-up would: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#resting-levels-of-control-lines)
-- Take each cure out once, and watch its test turn red: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
+- Take each cure out once, and watch its test turn red: [verification/planted-faults.md](../verification/planted-faults.md#faults-planted-on-purpose)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 29 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 47 | 32 KB (~8k tokens) | 2026-12-30 |
-| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 71 | 43 KB (~11k tokens) | 2026-12-30 |
+| [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 31 | 16 KB (~4k tokens) | 2026-12-30 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
+| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 72 | 45 KB (~11k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 23 | 14 KB (~4k tokens) | 2026-12-30 |
-| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 22 | 10 KB (~3k tokens) | 2026-12-30 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 23 | 15 KB (~4k tokens) | 2026-12-30 |
+| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 24 | 12 KB (~3k tokens) | 2026-12-30 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 24 | 10 KB (~2k tokens) | 2026-12-30 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 31 | 14 KB (~3k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -63,7 +63,7 @@ the evidence and how to check it.
 - Search the finished program for the paths of the computer that built it
 - Let somebody write a program against the register map before calling the map finished
 
-**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (10 rules, newest 2026-12-30)
+**[Protocols and host tools](firmware-and-gateware.md#protocols-and-host-tools)** (11 rules, newest 2026-12-30)
 
 - A bus adapter's write must wait as long as a busy instrument does
 - A host tool must set every option of a shared adapter it relies on
@@ -75,8 +75,9 @@ the evidence and how to check it.
 - Name an I2C multiplexer by its bus as well as its address, and refuse when two fit
 - Mark the end of a frame on USB or a serial line with a byte that can never occur inside it
 - Take a standard's published examples apart by a script, not by hand
+- Let the small controller inside speak the protocol of the big one outside
 
-**[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (6 rules, newest 2026-12-24)
+**[Board identity, sense pins and supply watches](firmware-and-gateware.md#board-identity-sense-pins-and-supply-watches)** (7 rules, newest 2026-12-30)
 
 - Tell an open pin from a divider with the pad's pulls
 - A board that can see a switched supply checks it before driving the chips it feeds
@@ -84,10 +85,11 @@ the evidence and how to check it.
 - A safety check that runs only between transfers is not one
 - A rail-good gate must use readings taken after the rail came back
 - A rail's alarm limit is the supply's lowest legal voltage less all that stands before the point of measurement
+- Measure a battery at the same moment of the cycle each time, when the load is smallest
 
 ### [FPGA tools and bring-up gateware](fpga-tools.md)
 
-**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (28 rules, newest 2026-12-30)
+**[FPGA tools and constraints](fpga-tools.md#fpga-tools-and-constraints)** (30 rules, newest 2026-12-30)
 
 - Before planning a build on a large AMD part, check that a licence is issued for the computer that will run it
 - A 7-series GTP that samples something other than ordinary data needs `RXLPMOSINTNTRLEN` high
@@ -113,6 +115,8 @@ the evidence and how to check it.
 - Demand that every placement seed meets the clock, not one
 - Give the placement and routing step a time limit, and let its message say "try another seed"
 - Place and route a new block alone, on the real part, before it goes into the big build
+- A register that steers hundreds of places wants copies of its own
+- An estimate of logic by counting operators needs each block's deadline beside its row
 - Prove the FPGA's pin plan with every primitive the board will ever ask of it, before the layout is routed
 - A transceiver's P and N may be exchanged on the board where that saves a crossing, if the exchange is written once and read by all
 - Make the build fail on nextpnr's hold warnings: it calls a clock "met" while its hold times are broken
@@ -142,7 +146,7 @@ the evidence and how to check it.
 
 ### [Testing firmware and gateware on a PC](host-tests.md)
 
-**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (68 rules, newest 2026-12-30)
+**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (69 rules, newest 2026-12-30)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Start a block at every phase of every counter that runs on between its runs
@@ -209,6 +213,7 @@ the evidence and how to check it.
 - Cap the log of a bench
 - A part's memory works line by line: test it with the same line twice
 - Test the participant that does nothing
+- Start one test from the state in which a device leaves the factory
 - Test a reader with its author's own writer, not with bytes made by yourself
 - A model of a register bank that accepts everything tests nothing: give it the logic's own rules
 - Before running a simulation's tests side by side, find the file they all write
@@ -294,9 +299,10 @@ the evidence and how to check it.
 - Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet
 - A radio chip's own noise figure may stand in no data sheet: work out its range, and carry the range
 
-**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (12 rules, newest 2026-12-30)
+**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (14 rules, newest 2026-12-30)
 
 - What a lost radio needs to follow a packet must not depend on what only that packet can tell it
+- A search weighs what it could have heard, not that it has listened, and begins at the likeliest place
 - Hopping inside a packet makes long packets weaker, unless the code can bridge a lost dwell
 - A signal wider than the channel grid touches several channels: count them before working out the loss
 - If the two ends send with different power, choose mode and path by what the other end hears
@@ -307,6 +313,7 @@ the evidence and how to check it.
 - Count propagation in the time budget
 - A rejection figure is for one strong signal: add up all of them
 - A limit on sending must first count what the network cannot do without
+- A message that must arrive once, over a way that confirms nothing, is sent several times under one number
 - Give the pins that select a hop profile a Gray code
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
@@ -342,13 +349,15 @@ the evidence and how to check it.
 
 ### [Stored state, power cuts, locks and limits in a program](stored-state-and-limits.md)
 
-**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (6 rules, newest 2026-12-30)
+**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (8 rules, newest 2026-12-30)
 
 - Test a power cut by cutting the power, not by stopping the program
 - Cut the power inside every write, and between the two halves of every change that takes two steps
 - List everything that survives a restart and everything that begins again at 0, and look for whatever joins the two
 - Ask what a device forgets without power before you load anything into it
+- A setting written to a chip's working registers and not to its stored configuration is gone at the chip's next reload: look up when that is
 - "Not there" can mean "not yet"
+- When a device learns to start by itself, look again at every state in which you leave it
 - Do not store what a control loop changes
 
 **[Locks, keys and steps that cannot be undone](stored-state-and-limits.md#locks-keys-and-steps-that-cannot-be-undone)** (5 rules, newest 2026-12-30)
@@ -369,7 +378,7 @@ the evidence and how to check it.
 - Repeat a command that got no answer once, then give up loudly
 - A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (6 rules, newest 2026-12-30)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (11 rules, newest 2026-12-30)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
@@ -377,4 +386,9 @@ the evidence and how to check it.
 - Know which side of an error is the dangerous one, and send every unknown to the other
 - "Not measured" needs a value of its own, and the reader must keep it
 - Test a limit with a load that would exceed it, and show in the same test that without the limit it does
+- A rule that lets go "after a while without an error" counts the uses in that while, not the time
+- Let a probe that fails make the next one rarer
+- When one setting serves several uses at once, take the safest of them, and test it with a table that is not flat
+- Two thresholds, on and off, differ by what the switch itself changes, and by the noise
+- Give each choice that takes turns a counter of its own, and pass the turn on when it was used, not when it was offered
 <!-- index:end -->

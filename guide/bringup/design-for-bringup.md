@@ -356,6 +356,10 @@
     that failed on a ringing step (correlate the waveforms instead of timing one crossing), and a planted fault that
     could not show (swapping two channels that carry the same signal).
   - It cannot show that the models are right. Say so in the plan.
+  - **Ask once for every sentence that a result can lead to.** A bench program for radio boards ran on an invented board with known faults, with only
+    its lowest layer replaced. It found events at the edge of a recording that were never counted. A stand-in for the driver that stops when the
+    serial port is not its own showed that one radio could not have been set while the other was running. (NumPy 2.3; a private radio project,
+    2026-12-30; simulated)
 - **Run the bench procedures against the RTL, live.** The driver that will talk to the board talks to the simulator
   through two named pipes (`guide/bringup/`), and the procedures run on top of it, branching on what they read. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
   - **The transport owns time:** its `sleep()` shortens every wait by one factor and its `time()` runs that much

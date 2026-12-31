@@ -1,6 +1,6 @@
 # Verification
 
-Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail; `pin-audit-and-circuit-rules.md` holds pin audits, the rules on a circuit model and the rail resistance tool.
+Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail; `planted-faults.md` is how to show that it does; `pin-audit-and-circuit-rules.md` holds pin audits, the rules on a circuit model and the rail resistance tool.
 
 ## Start with these
 
@@ -44,7 +44,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
 | [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 66 | 44 KB (~11k tokens) | 2026-12-30 |
+| [planted-faults.md](planted-faults.md) | Planted faults | 13 | 11 KB (~3k tokens) | 2026-12-30 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 57 | 38 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -161,23 +162,38 @@ the evidence and how to check it.
 - A rail resistance tool that makes one node of a net's whole pour on a layer shorts its islands together
 - DRC's `connection_width` says a neck is thin, not whether anything needs it
 
-### [Writing checks that can fail](writing-checks.md)
+### [Planted faults](planted-faults.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (61 rules, newest 2026-12-30)
+**[Faults planted on purpose](planted-faults.md#faults-planted-on-purpose)** (13 rules, newest 2026-12-30)
 
-- When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean
 - Let a planted fault name every check that may rightly see it, and say why in a comment
+- Prove every release gate can fail, and tie the proof to the checker's own md5
+- Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
+- A planted via can lose its net before the check sees it: read the plant back after loading
+- Plant faults in the circuit model itself and count what its own check sees: what the model takes on trust, it cannot find wrong
+- Mutation-test the checkers: Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a path, route a path through a DNP part
+- Take each cure out once, and watch its test turn red
+- A planted fault that survives is a finding: learn why before you change the fault or the check
+- Give the test of a rule a way to break the rule
+- Make each forbidden value the only thing wrong with its test case
+- A sweep that never fails shows nothing: go on until it breaks
+- A new test's first differences are usually the test's own
+
+### [Writing checks that can fail](writing-checks.md)
+
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (52 rules, newest 2026-12-30)
+
+- When a check leaves out "the part's own nets", ask those separately
 - Exempt by size or by role, never by reference letter
 - A check that picks its objects by a size prints how many it took: the ones that matter may lie just outside
 - Read the list of exceptions as a list of suspects, and fail on an entry that nothing needs
-- Prove every release gate can fail, and tie the proof to the checker's own md5
-- Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
+- Compare two descriptions of one thing in both directions
 - A check must not take its frame from where the generator took its own
-- A planted via can lose its net before the check sees it: read the plant back after loading
-- Plant faults in the circuit model itself and count what its own check sees: what the model takes on trust, it cannot find wrong
+- A test does not take its limit from the constant that it checks, nor its input from the register that it tests
 - Measure the width and the gap of every controlled-impedance line on the finished board against the stack-up's own table; design rules only know a minimum
 - A check that skips itself when its tool is missing has never run on that machine
+- Where an input has two states, run both before the second one arrives
 - A check that passes because of what ran before it proves nothing
 - When a check skips a fault class because a later step mends it, prove that on the finished board
 - A check that passes over an item must name it and fail, or carry one written reason for it
@@ -194,7 +210,6 @@ the evidence and how to check it.
 - A current path the model does not carry is a path no gate checks
 - A check that measures nothing must fail, not pass
 - Net names come in two forms,
-- Mutation-test the checkers: Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a path, route a path through a DNP part
 - "Every jack can reach every jack" does not check a switch matrix: compare every throw with the firmware's table
 - A step that only prints its numbers is not a check
 - An input that floats only in some states passes every netlist check
@@ -217,15 +232,10 @@ the evidence and how to check it.
 - One command runs every gate, and fails on a check that nobody runs
 - A reader and its test made by one hand share that hand's misunderstanding: take the pattern from the source once, and count losses against what was asked for
 - Profile a slow gate before splitting it, and hold the fast one to the old one's text
-- Take each cure out once, and watch its test turn red
-- A planted fault that survives is a finding: learn why before you change the fault or the check
-- Give the test of a rule a way to break the rule
-- A sweep that never fails shows nothing: go on until it breaks
 - A result file names what it was made from, and a build refuses one that is not of today's inputs
 - A sentence about a check is copied from its output at that moment, and each sentence "the bench does X" is looked up in the bench
 - A check prints the limits that it used and the worst value that it measured, beside "nothing found"
 - A check that looks for a sentence falls silent when the sentence is rewritten
-- A new test's first differences are usually the test's own
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-29)
 

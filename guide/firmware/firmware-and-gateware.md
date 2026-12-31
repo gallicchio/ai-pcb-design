@@ -51,6 +51,9 @@
   again for half a millisecond. Compare the two clocks through a divided square wave, not edge by edge: 50 and 25 MHz a
   few parts in a million apart show a sampler the same level for seconds. Ask of every clock a design is given: what
   do my outputs do when it stops? (DroneSAR, 2026-12-24; simulated with the supply cut in mid-sweep, no board)
+  Ask also who gives the clock to the logic that holds the port of the chip that gives the clock. Logic that takes over a chip's serial port lets the
+  port through while its own clock stands still, or nobody can set that chip up. It was found by writing the start-up steps for the bench; the test
+  bench had begun with a clock. (Verilator 5.053; a private radio project, 2026-12-30; simulated)
 - **Try a board's controller in a real FPGA before that board exists: a second bench design makes the missing clock itself and takes it away when the PC says so.** Any FPGA board with a clock
   output and a clock input does, joined by one cable. A PLL makes the clock, an output register gates it in whole pulses, and the PC stops it by holding the serial line low for more than 10 ms. One
   script asks the same questions of the simulation and of the board. DroneSAR's passed in under two minutes on ECP5-2ADC-2DAC: a lost clock noticed 20 times out of 20. It cannot show two clocks that
@@ -118,6 +121,9 @@
   2026-12-30, on the PC)
 - **Take a standard's published examples apart by a script, not by hand.** 32 values and 15 broken messages came out of the text of RFC 9529, with
   their printed lengths as the check, and there were no typing errors to hunt. (a private radio project, 2026-12-30)
+- **Let the small controller inside speak the protocol of the big one outside.** A device that must work with and without a computer needs no second
+  main program: a few hundred lines on the second processor core send the same commands into the same buffer. What was tested over the cable holds
+  without it, and a computer that is plugged in later finds nothing unusual. (a private radio project, 2026-12-30; simulated)
 
 ## Board identity, sense pins and supply watches
 
@@ -137,3 +143,5 @@
   simulation. Timestamp every reading and accept only those taken a soft start or more after the supply returned. (DroneChirp-TXR, 2026-11-22)
 - **A rail's alarm limit is the supply's lowest legal voltage less all that stands before the point of measurement.** The limit was the connector's own 3.135 V;
   a bead and a shunt behind it take 0.1 V at full load, so a carrier within its rights raised an alarm. (DroneChirp-TXR, 2026-12-24)
+- **Measure a battery at the same moment of the cycle each time, when the load is smallest.** A transmitter pulls the voltage down for milliseconds; a
+  reading while the radio only listens says more than an average over everything. (a private radio project, 2026-12-30; not measured)

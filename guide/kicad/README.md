@@ -19,7 +19,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 - A fetched footprint can carry the board edge: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#codes-ratings-packages-and-footprints)
 - Redrawing a generated schematic with wires, the circuit unchanged: [schematic/drawing-and-netlist.md](../schematic/drawing-and-netlist.md#flow-sheets-and-wires)
-- When a custom router plateaus, get a second opinion before changing the stack: [routing/router-and-closure.md](../routing/router-and-closure.md#trials-reworks-and-diagnosis)
+- When a custom router plateaus, get a second opinion before changing the stack: [routing/trials-and-diagnosis.md](../routing/trials-and-diagnosis.md#trials-reworks-and-diagnosis)
 - 3D models: Every part has one; missing ones were noticed every time (Lorenz P2, ECP5 P2, Icepi P39): [mechanical/mechanical.md](../mechanical/mechanical.md#board-outline-holes-and-cable-room)
 - A planned row is joined only at an anchor KiCad recognises: [routing/planned-copper.md](../routing/planned-copper.md#joins-that-kicad-recognises)
 - KiCad gives new items random UUIDs, so a script that picks among items by UUID (e.g. the first DRC marker's item) is not repeatable: a rerun of the same step on the sa...: [build-system/generators-and-build.md](../build-system/generators-and-build.md#determinism)
@@ -35,8 +35,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 23 | 15 KB (~4k tokens) | 2026-12-30 |
-| [kicad.md](kicad.md) | KiCad 10 | 71 | 41 KB (~10k tokens) | 2026-12-30 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 25 | 16 KB (~4k tokens) | 2026-12-30 |
+| [kicad.md](kicad.md) | KiCad 10 | 74 | 44 KB (~11k tokens) | 2026-12-30 |
 | [other-software.md](other-software.md) | Other software | 11 | 5 KB (~1k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -46,7 +46,7 @@ the evidence and how to check it.
 
 ### [KiCad's footprints and 3D models, and pictures made with Blender](footprints-and-3d-models.md)
 
-**[Footprints, net ties and 3D models](footprints-and-3d-models.md#footprints-net-ties-and-3d-models)** (17 rules, newest 2026-12-30)
+**[Footprints, net ties and 3D models](footprints-and-3d-models.md#footprints-net-ties-and-3d-models)** (18 rules, newest 2026-12-30)
 
 - Renders of parts with no 3D model
 - For a README's pictures let KiCad export the scene and Blender light it
@@ -54,6 +54,7 @@ the evidence and how to check it.
 - On a large board, give Blender the parts as solids and the copper as pictures
 - easyeda2kicad footprints are in the old format (run `kicad-cli fp upgrade`), and their courtyards exclude the pads
 - PCB coils as net-tie footprints
+- Across an isolation barrier, measure what a part's land leaves
 - A stock 3D model's axes are the stock footprint's
 - A PCB coupler or other copper-only element is a net-tie part
 - The pour runs straight over copper drawn inside a net-tie footprint, and the DRC says nothing
@@ -66,12 +67,13 @@ the evidence and how to check it.
 - A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing
 - A thin stray line in a render: render again at another size before looking for copper
 
-**[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (6 rules, newest 2026-12-30)
+**[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (7 rules, newest 2026-12-30)
 
 - In Blender a KiCad GLB lies x right and y up as on the board, in metres; do not trust its origin
 - Plan the picture in Python and let Blender only render it
 - Let the script refuse a picture
 - Make the solder mask half transparent for a view from a distance
+- Look at an upright flat board well from the side, not along its plane
 - A grey band at a picture's lower edge can be an orthographic camera that stands below the floor
 - After an import in headless Blender call `view_layer.update()` before reading a place
 
@@ -109,16 +111,18 @@ the evidence and how to check it.
 - Prove the move token by token, not with a line diff
 - Don't move a loaded board in memory and then refill it
 
-**[Zone fills and rule areas](kicad.md#zone-fills-and-rule-areas)** (6 rules, newest 2026-12-24)
+**[Zone fills and rule areas](kicad.md#zone-fills-and-rule-areas)** (8 rules, newest 2026-12-30)
 
 - The filler joins a via to a fill only if the via's centre lies outside every no-fill rule area
 - Antipads can be added as no-fill rule areas at refill time,
+- When a fill is slow, look at the thermal spokes, not at the arcs
 - With remove-unused-layer pads on, a signal via's knockout in an inner fill is its drill radius plus the clearance,
 - A no-fill rule area empties every zone under it, the protected net's own included
 - Same-net vias whose pads touch keep their pads on every layer
+- A block copied from another board fills with the host board's spoke width
 - KiCad removes a pour's islands only on a fill made after the connectivity knows the zone's fill
 
-**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (24 rules, newest 2026-12-30)
+**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (25 rules, newest 2026-12-30)
 
 - KiCad renames copper that touches another net's, and then its DRC finds no short
 - A ground-piece search must not walk through a zone object
@@ -135,6 +139,7 @@ the evidence and how to check it.
 - Write DRC exclusions from the generator, with their reasons, and list them apart
 - KiCad's `edge_clearance (min 0mm)` still reports a pad that ends on the edge
 - KiCad's solder-mask bridge check finds only openings that overlap
+- A distance of zero to a keep-out area passes KiCad's check
 - DRC slows with the square of the pieces on Edge.Cuts
 - DRC cannot see copper that shorts a net-tie coil to itself
 - Run KiCad's own rule check on the parts alone, before any track

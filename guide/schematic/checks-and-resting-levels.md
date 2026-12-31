@@ -98,6 +98,8 @@
   - **Follow latches through time, and plant faults the same day.** The first run found 15 of 18. The three misses each named a missing check: a latch
     cleared by the wrong line, two supply pins exchanged where both rails lay inside both limits, and two threshold pins exchanged.
   (a private radio project, 2026-12-30)
+  - **Play the whole logic at the resting levels as well.** Then "what does the board at the other end of the cable do with this code?" has an answer
+    for reset, not loaded, absent and unpowered. (a private radio project, 2026-12-30; computed)
 - **List every I2C address by bus with a script.** Two parts of different makers may share one default: 0x48 is a common one. (a private radio project, 2026-12-30)
 - **Give each pin of a level shifter the direction that it is strapped to.** Typed "bidirectional", it makes KiCad's electrical rules report errors that are none and
   miss a line with two real drivers. (KiCad 10.0.7; a private radio project, 2026-12-30)
@@ -154,6 +156,9 @@
   divider of 3.3 + 5.6 k to ground for a switch that takes 2.7 V at most: they rested at 0.27 V. The check had counted "one pull-up, so 1" and passed
   for a whole phase. It now solves the network of all fitted resistors and wants at most 0.4 V or at least 2.4 V. (a private radio project,
   2026-12-30; found while answering a reviewer's question, and by the repaired check in the old circuit first; computed)
+  On another board 5 of 99 such lines, read at 158 inputs, had less than 0.05 V left or were on the wrong side. One "had a pull-up" and rested at 1.69
+  V, where 2.0 V is the least that reads as high: that line erased the keys. Put all errors against it at once: supplies 3 %, resistors 1 %, every
+  input's leakage, and the pulls of the next rule. (a private radio project, 2026-12-30; computed)
 - **Work out a line's resting voltage with the pulls that no drawing shows: a processor in reset, a pin released, a neighbour plugged in and not
   configured.**
   - An RP2350's pads pull down with 36 to 113 k in reset (data sheet, table 1683): a line with 100 k to 3.3 V stands at 0.70 to 2.11 V, neither 0 nor
@@ -168,6 +173,9 @@
     purpose, so that a missing cable reads as a fault. A 7-series pad's pull-down takes 68 to 330 uA at 3.3 V (DS187 v1.21, page 4), like 10 to 48 k, so the
     line could stand at 0 to 2.6 V, "fault" for ever. 2.2 k holds 2.35 V or more. Each author had checked one end; the logic's author found it by putting
     the two numbers side by side. The old value is now a planted fault. (a private radio project, 2026-12-30; computed)
+  - **More of them, from the sheets.** A Compute Module 5 pin has 35 to 98 k down or 37 to 86 k up until a program sets it; the shutdown pin of a
+    TPS1663 pushes out 10 uA, the enable pin of a TPS62933F 1.4 uA. They add up: on a line that three processors share, 36 k is 12. (a private radio
+    project, 2026-12-30; read)
 - **Before a pull resistor is made stronger, look at everything the line drives and at whoever drives it.** 2.2 k on a line behind 330 ohm costs 0.5 V
   of its high level: no matter for a logic gate that wants 2.0 V, too much for a 2N7002 whose threshold may be 2.5 V. For 1 k to ground the
   processor's pins were set to more than their 4 mA drive, and a level shifter there has to be of the push-pull kind: one that finds its direction by

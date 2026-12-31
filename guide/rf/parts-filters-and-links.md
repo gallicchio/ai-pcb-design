@@ -212,6 +212,9 @@
 - **Extract the layout and refit before ordering.** Even with every arm tied, the pads (0.11 pF an 0402, 0.22 pF an 0603),
   inductor lands (0.1-0.3 nH) and per-part ground vias moved that GNSS notch 185 MHz. The lumped design had none of them.
   Fit the filter values through a model of the copper as laid, not the schematic. (DroneChirp-TXR, 2026-11-22)
+- **Before believing a filter bank, leave all its parts out and solve what still gets across.** That floor of copper and air bounds every filter that
+  will ever stand there: -57 dB up to 2.6 GHz, -50 dB up to 3.9 GHz and -22 dB above 4 GHz for four filters of 40 mm side by side, 10 mm from row to
+  row. (openEMS; a private radio project, 2026-12-30; simulated)
 - **A row's arms set the rows' spacing.** A PS arm (L then C collinear) or a PCT fork reaches about 4.6 mm from its
   row's centre with its via; facing rows at the same node pitch need 9.2 mm plus clearance. Budget it in the floorplan
   table (gen/bank.py), not afterwards. (DroneChirp-TXR, 2026-11-22)

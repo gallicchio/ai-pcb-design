@@ -81,6 +81,9 @@
     (there: the drop) as the first to measure. (DroneSAR, 2026-12-25; `mech/x6.py`, `mech/prove.py`)
   - **Beside an antenna, ask what metal stands before its face and behind its feed, at each position the hinge allows.** Nothing touched, and the clash check passed, while a bracket's M3 screws stood 11 to 15 mm
     in front of two patch panels just outside their edge. Moving the bracket 15 mm cleared them. (DroneSAR, 2026-12-25)
+  - **Test every cable against every solid.** Of two arms on one mast, one above the other, the upper one's cable has to pass the lower arm and its
+    clamp, and a straight line down beside the mast goes through them. A rendering hardly shows it: the cable goes in at the top and comes out below.
+    (a private radio project, 2026-12-30; found by such a test)
 - **A sheet-metal cage has round inner corners.** A box with sharp long edges, sized to the cage's width and height, touches there first. Chamfer the long edges
   (SFP: up to R0.65, so 0.6 x 45 degrees). (RabbitEars, 2026-12-24.)
 

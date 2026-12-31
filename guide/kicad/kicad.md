@@ -92,7 +92,7 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
     `board.Save()` also writes the `.kicad_pro` again with all of KiCad's defaults: put your own back. A check that fills a copy and compares areas finds all this.
     (ECP5-white-rabbit, 2026-12-24)
     `kicad-cli pcb drc --refill-zones --save-board` fills by the rules in `.kicad_dru`; a pour made by script had ignored the gap set there beside 50 ohm lines.
-    (KiCad 10.0.7; a private radio project, 2026-12-30)
+    On a board of 1,061 parts it takes 4 to 5 minutes. (KiCad 10.0.7; a private radio project, 2026-12-30)
   - **The board's one "hole clearance" serves vias and bare holes alike, and the bare ones want more:** JLCPCB asks 0.2 mm from a hole without plating to
     copper. With vias at 0.17 the pours came to 0.170 mm of ten such holes, DRC clean. Cure: a rule with
     `(constraint hole_clearance (min 0.2mm))` and `(condition "A.Pad_Type == 'NPTH, mechanical'")`. (ECP5-white-rabbit, 2026-12-24)
@@ -158,6 +158,8 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
   box.Inflate(d)`). The heavy-current widener used the chained form, so its neighbour list was always empty and every
   track it touched was widened blind. That made shorts between supply rails on the power layer, which were at first
   put down to the router. A tool that checks for room should be tested once on a case that must find no room.
+  `x.GetBoundingBox().GetOrigin()` is the same trap: freed memory, without a word, and a filter by position had matched nothing. `GetLeft()` is safe.
+  (KiCad 10.0.7; a private radio project, 2026-12-30)
 
 ## Moving a routed board
 
@@ -188,6 +190,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   - Check joins by sampling the filled copper.
 - **Antipads can be added as no-fill rule areas at refill time,** one per via per layer and named for the net
   ("ANTIPAD:<net>"). No re-route is needed. (KiCad 10, DroneChirp, 2026-11-26)
+- **When a fill is slow, look at the thermal spokes, not at the arcs.** It took 61 s with spokes on every pad and 10 s with solid joins. A coarser arc
+  error (0.02 mm) makes gaps 0.0001 mm too small instead, and the rules check then reports hundreds of them. (KiCad 10.0.7; a private radio project,
+  2026-12-30)
 - **With remove-unused-layer pads on, a signal via's knockout in an inner fill is its drill radius plus the
   clearance,** not its pad radius plus the clearance. Size via bans from that (`guide/routing/`). (KiCad 10, DroneChirp, 2026-11-26)
 - **A no-fill rule area empties every zone under it, the protected net's own included** (CostasLink-FMC,
@@ -212,6 +217,8 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
     the In3 ground reference under an In2 50-ohm line (launch_check --in2 failed).
   - Keep a second via's pad at least the two radii plus 0.05 mm from the first. `PCB_VIA.FlashLayer(layer)` and
     `GetZoneLayerOverride` show what KiCad decided.
+- **A block copied from another board fills with the host board's spoke width.** It had passed alone, and showed narrow necks of ground once it was
+  stamped into the larger board. With the block's own spoke and gap widths they went away. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **KiCad removes a pour's islands only on a fill made after the connectivity knows the zone's fill** (same day). A
   pass that adds zones and fills them once keeps pieces that hold none of the net's vias, pads or track ends; the
   next refill (DRC's, any tool that loads the board and refills) takes them. Bands cut across rail pours left such
@@ -229,6 +236,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   (BenchPower `gen/board.py` `renamed`, `planted_short`, 2026-12-23)
   The same comparison on the finished file, every track and via against the net that it was laid for, must count 0 renamed; on another board it
   covered 1,694 tracks. (KiCad 10.0.7; a private radio project, 2026-12-30)
+  Vias set "by formula" are laid blind too. A script put two ground vias 1.0 mm beside each change of layer, and at two bends that place was on the
+  line itself. After loading, the via belonged to the line; no short was left to report, only "via is not connected" among sixty expected messages of
+  that kind on the unrouted board. Ask the script's own clearance question before every via. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **A ground-piece search must not walk through a zone object** (DroneChirp-TXR RC3, 2026-12-09). KiCad's
   `GetConnectedItems(pad)` returns the pad's whole cluster, with each fill island counted separately. But
   `GetConnectedItems(zone)` returns every item touching any of that zone's islands. A flood fill that expanded from the
@@ -264,6 +274,10 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   lobes whose cores were separate.
   Counting the openings of the fill after two erosions, 0.074 and 0.076 mm for a rule of 0.15, finds a neck that the rule check reports only sometimes: the
   count changes. (shapely; a private radio project, 2026-12-30)
+  Two quicker ways to the place. Sample the fill's outline every 0.03 mm and ask a k-d tree for points nearer than the rule but farther apart along
+  the outline: two hits in 60,000 mm2 took ten seconds, where opening the shape by half the width did not end in two minutes. Or, on a copy of the
+  board, delete the pour outside a window and halve the window. A short track of the same net over the place cures it. (KiCad 10.0.7; a private radio
+  project, 2026-12-30)
 - **DRC findings that a script's own checks miss:**
   - `connection_width`: a track that ends exactly on a pad's corner (end the track at
     least half its width inside the pad); and two same-net vias whose pads touch on a
@@ -275,6 +289,11 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
     on a layer whose unused pads are removed: end tracks at the via's centre.
   - A track that crosses a pad off its middle joins nothing for KiCad, though the copper touches: it must end in the pad. A script that joins straight
     pieces into one keeps the points at pads and vias; 7 open links after one routing were partly this. (a private radio project, 2026-12-30)
+  - Two tracks whose ends lie 0.05 mm apart, inside each other's width, conduct, and KiCad still reports an open link: 7 after one pass that joined
+    and straightened tracks. Let one step put a joint wherever copper of one net overlaps without one. (KiCad 10.0.7; a private radio project,
+    2026-12-30)
+  - `connection_width` again: a new via beside a track of its own net leaves a neck if it is nearer than its ring plus the least width. (KiCad 10.0.7;
+    a private radio project, 2026-12-30)
 - **DRC rule trap.** A custom `silk_clearance` rule on text makes KiCad 10 report every
   designator against Fab text and courtyards as `silk_overlap`.
 - **KiCad netclass patterns match the whole net name, as a wildcard, or as a regex only when written `^...$`.** The
@@ -312,6 +331,9 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   the dams yourself: for each pair of pads of different nets on a face, the copper shapes' distance less both mask
   expansions (a binary search on SHAPE.Collide's clearance); fail under 0.10 mm (green) or 0.13 (other colours).
   CostasLink-FMC's narrowest was 0.150 mm, on 0.5 mm-pitch QFNs. (CostasLink-FMC rev B, 2026-12-09)
+- **A distance of zero to a keep-out area passes KiCad's check.** Where metal lies on the solder mask, compute the clearance yourself and give it a
+  margin (there 0.15 mm on both faces), with the true shape: a round screw land taken for a square gave a false alarm in one corner. (KiCad 10.0.7; a
+  private radio project, 2026-12-30)
 - **DRC slows with the square of the pieces on Edge.Cuts.** A panel of curved outlines drawn as 6,000 short lines
   took it minutes; the same outlines thinned to a few hundredths of a millimetre of error take 13 s. (KiCad 10.0.7, Hertz to
   Heart, 2026-12-23)
@@ -340,6 +362,7 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   its copper unseen, and "dangling" has to be ignored at a port. 46 of one block's 56 connection points were checked by nothing. Walk from the port's
   published point over the net's own copper to its pads, and take the points from the interface file, not from the layout's own list. (KiCad 10.0.7; a
   private radio project, 2026-12-30)
+  Plant a missing, a short and a shifted track to prove the walk. (a private radio project, 2026-12-30)
 - **Two boards that slot together need the short-circuit check across the gap as well.** Each was clean by itself while a strip of one passed through
   the ground copper of the other. It was found because each board carries, as real pads, the lands on which the other board's strips are soldered: the
   check then sees the other board. (KiCad 10.0.7; a private radio project, 2026-12-30)
@@ -439,4 +462,6 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   capitals. A containment check on KiCad's boxes needs that much tolerance, or a heading
   standing on its own box's edge reads as "in" the box.
   Measure the letters where words stand close: pin names 1.25 mm apart seemed to collide by their boxes, and a script threw them out. (KiCad 10.0.7; a
+  private radio project, 2026-12-30)
+  Take the polygon of the strokes (`TransformTextToPolySet`), and keep one for each text, or a search for free places takes minutes. (KiCad 10.0.7; a
   private radio project, 2026-12-30)

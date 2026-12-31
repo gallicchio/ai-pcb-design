@@ -179,8 +179,9 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   while the clock runs from its coin cell. To remember an event while the main supply is gone, put a flip-flop on the cell
   (0.9 uA). (a private radio project, 2026-12-30; from the data sheets, not built)
   And whether the change-over itself is on: the RV-3032-C7 is delivered with it off (register 0xC0, BSM = 00), so what its memory should keep is gone
-  at the first power cut. Set the register at every start, and write the value on the board's page. (a private radio project, 2026-12-30; from its
-  manual)
+  at the first power cut. Set it at every start, but only after the chip has loaded its stored settings, and keep the chip from loading them again
+  ([when a chip reloads itself](../firmware/stored-state-and-limits.md#power-cuts-and-stored-state)); write the value on the board's page. (a private radio
+  project, 2026-12-30; from its manual; corrected the same day: "at every start" alone was overwritten 66 ms after power-on)
 - **A diode "or" from a coin cell leaks through the diode that does not conduct: add its reverse current to the backup budget, hot.** With the board
   off, 3 V stand across it. A BAT54C leaks 0.4 uA at 25 C and 27 uA at 85 C (typical), beside a clock chip that takes 0.16 uA: a 40 mAh cell is empty
   in two months in a hot car. A BAS70-05 leaks 0.4 uA at 75 C and 10 V and drops 0.1 V more. (a private radio project, 2026-12-30; from the data
@@ -232,6 +233,8 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   channel" can be decided on. (a private radio project, 2026-12-30)
   Heat likewise: "101 K above the air without a pause" sounds like a failure; "59 % of the time in air of 25 C, 34 % at 50 C, always on a metal plate"
   tells the user what to do. (a private radio project, 2026-12-30; computed on the layout's copper)
+  Turn a table round into the number that the user can set: "64 C at 50 %" is a finding, "33 % of the time holds 60 C" is a rule for the program. (a
+  private radio project, 2026-12-30; computed)
 
 **A price marked "unverified" is a decision waiting to happen** (DroneChirp-TXR, 2026-11-24)
 

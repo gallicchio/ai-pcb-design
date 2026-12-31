@@ -19,16 +19,27 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   of every run, and the fault showed the first time that a test cut the power of a radio that was already a member and had something to report. The
   cure is a start number that only grows, as a part of the nonce. (More on nonces: [radio chips and
   protocols](radio-chips-and-protocols.md#protocols-for-hopping-radios).) (a private radio project, 2026-12-30; simulated)
+  Counters that begin again look like old messages to a receiver that drops repetitions by number: after a restart from 0, 83 % of a radio's messages
+  were dropped. Begin at a stored place, and let a number count as known only for as long as a repetition can still come. (a private radio project,
+  2026-12-30; simulated)
 - **Ask what a device forgets without power before you load anything into it.** A table that was loaded at set-up was gone after the first power cut.
   Write down for each thing that is loaded whether the device keeps it, and who loads it again if not. (a private radio project, 2026-12-30; read in
   the other program's source)
   **Before a program is given a duty of safety, ask what is left of that duty after the power switch.** A command that limits the sending time existed, its
   range fitted and its tests passed; its limit would have been gone at the first power-off, unnoticed, because "not stored" stood in one cell of a table.
   Now a test switches the unit off and on and compares. (a private radio project, 2026-12-30; simulated)
+- **A setting written to a chip's working registers and not to its stored configuration is gone at the chip's next reload: look up when that is.** The
+  RV-3032-C7 clock copies its stored settings over its registers 66 ms after power-on, and again one second before every midnight unless a bit forbids
+  it. A program wrote "change over to the coin cell" within the first 66 ms and read it back correctly; at the next power cut the clock and the 16
+  secret bytes beside it would have been gone, on every unit. A bench test of a minute passes or fails by how long the program took to start. Search
+  the sheet for "refresh", "recall" and "EEPROM". Wait until the chip says that it has loaded, then forbid the reload or store the setting. (a private
+  radio project, 2026-12-30; read in the manual, then simulated)
 - **"Not there" can mean "not yet".** Wait for a part that has just started before you offer to set it up for good. (a private radio project,
   2026-12-30; read in the other program's source)
   A tool that had only been tried on units that had been on for a while met this as soon as it was used right after switching on: it did not know the unit.
   A new way of using an old tool needs a test of its own. (a private radio project, 2026-12-30; simulated)
+- **When a device learns to start by itself, look again at every state in which you leave it.** A radio made ready without an antenna was harmless as
+  long as somebody had to start it. (a private radio project, 2026-12-30; found by reading)
 - **Do not store what a control loop changes.** Levels that arrive while a unit is being set up are kept in flash; levels that arrive while it runs
   are only in force. A loop that lowers the level with the temperature would otherwise write the flash every few seconds, and wait for it. (a private
   radio project, 2026-12-30)
@@ -92,3 +103,22 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   passed for a measured one. (a private radio project, 2026-12-30; found while writing a test)
 - **Test a limit with a load that would exceed it, and show in the same test that without the limit it does.** The first load in one test made a unit send
   for 28 ms of a second, and a limit of 100 ms looked kept. (a private radio project, 2026-12-30; simulated)
+- **A rule that lets go "after a while without an error" counts the uses in that while, not the time.** A radio lowered its power on frequencies where
+  its antenna sent too much back, and raised it again after a minute without a trip. One that sends twice in 5 s comes to each of its 83 frequency
+  pieces every 3.5 minutes: nothing had tripped for a minute because nothing had been sent, every level was up again before its next use, and 67 % of
+  the packets were lost for good, against 75 % without any rule. Eight good uses and a minute brought it to 3 %. It was found by running the rule at
+  three rates of use before it went into the program. (a private radio project, 2026-12-30; simulated)
+- **Let a probe that fails make the next one rarer.** To notice that a fault has gone one must try, and each try costs something; at a fixed interval
+  the cost never ends. Doubling the interval after each failed try, up to a limit, took it from 1.1 to 0.06 % of the packets, and a change is still
+  noticed within minutes at first and 16 minutes at the latest. (a private radio project, 2026-12-30; simulated)
+- **When one setting serves several uses at once, take the safest of them, and test it with a table that is not flat.** A packet that changes
+  frequency while it is sent has one power for all of it. The program took the level of its first frequency, and every test had used a table with the
+  same value everywhere. (a private radio project, 2026-12-30; simulated)
+- **Two thresholds, on and off, differ by what the switch itself changes, and by the noise.** An amplifier was bypassed above a level, and the bypass
+  lowered that level by 17 to 22 dB, depending on frequency. With one number for all frequencies it switched every 7 s. With the right number for each
+  it still did at one distance, because the level varies by 2 dB; 3 dB more, and it was quiet. (a private radio project, 2026-12-30; simulated)
+- **Give each choice that takes turns a counter of its own, and pass the turn on when it was used, not when it was offered.** Two choices were made
+  from one count, "every fourth" and "13 of 16, then 3", and one of the three always fell on the poor setting; one printed line for each step showed
+  it. And one bit that changed with every packet chose between two additions: every second packet had no room for the first, always the same second
+  one, and a distant receiver never got it. One timetable of three showed that, the other two worked by luck. Try such rules with every period that
+  occurs. (a private radio project, 2026-12-30; simulated)

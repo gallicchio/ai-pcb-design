@@ -57,6 +57,12 @@ that runs the firmware's own source once for every radio.
   found the network in 300 s (5 seeds). With a rule made from the date alone the same radio had it in 24 s. A review on
   paper had passed the first rule. Start every protocol's test with a radio that knows only what was loaded into it by
   cable. (a private radio project, 2026-12-30; simulated)
+- **A search weighs what it could have heard, not that it has listened, and begins at the likeliest place.** A radio that did not know the date
+  lowered the likelihood of each day on which it had heard nothing. A third of its listening was in a mode in which there is four times less to hear;
+  it counted as much as the rest, against the right day too, and 5 of 40 runs did not end in 40 minutes. Weighed by the chance to hear, all 40 ended,
+  and in one case the time for half of the runs fell from 633 to 123 s. With starting weights that fall faster with the days since the last contact,
+  1/(1 + 2 d) and not 1/(4 + d), the slowest of 220 runs ended after 390 s and not after 2,732, because most devices are switched on again soon. (a
+  private radio project, 2026-12-30; simulated)
 - **Hopping inside a packet makes long packets weaker, unless the code can bridge a lost dwell.** LoRa's code rate 4/5
   cannot. With eight dwells in a packet and 20 % of the channels blocked, 0.8^7 to 0.8^8, or 21 to 17 %, of the
   full-length packets arrive. Use a stronger code interleaved over more than one dwell, shorter packets, or a repeat on
@@ -96,5 +102,11 @@ that runs the firmware's own source once for every radio.
   and the answer to a newcomer (36 ms each). The time packet still went out and no new radio got in within 120 s, while every test with radios that
   were already members passed. Fix the order (time packet, answer, the rest), let the rest leave room for the first two, and test the lowest value
   that is accepted with a newcomer. The limit now never goes below 100 ms. (a private radio project, 2026-12-30; simulated)
+  When two kinds of traffic share a channel, find out whether both fit before arguing about their order. A cleverer order only moved the loss from the
+  one to the other: the first alone filled 98 % of the packets. One number, the share of the packets that the first load needs, says so before any
+  simulation. (a private radio project, 2026-12-30; simulated)
+- **A message that must arrive once, over a way that confirms nothing, is sent several times under one number.** "Send it once" and "it must arrive"
+  contradict each other there. Three copies with the same count satisfy both, because the receiver shows one. (a private radio project, 2026-12-30;
+  simulated)
 - **Give the pins that select a hop profile a Gray code.** Three pins that change together pass through wrong profiles for some nanoseconds; in a Gray
   order only one pin moves. (a private radio project, 2026-12-30)

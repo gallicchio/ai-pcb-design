@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 58 | 29 KB (~7k tokens) | 2026-12-30 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 58 | 30 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -36,7 +36,7 @@ the evidence and how to check it.
 
 ### [Fast digital](fast-digital.md)
 
-**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (13 rules, newest 2026-12-25)
+**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (13 rules, newest 2026-12-30)
 
 - Check every net's edge rate against the fast-net list
 - Edges, not clocks, set the bandwidth
@@ -79,7 +79,7 @@ the evidence and how to check it.
 - A through via that leaves on an inner layer leaves a stub below it
 - Every fast signal via needs a ground via within about 1 mm,
 
-**[Differential pair skew and twist](fast-digital.md#differential-pair-skew-and-twist)** (4 rules, newest 2026-11-26)
+**[Differential pair skew and twist](fast-digital.md#differential-pair-skew-and-twist)** (4 rules, newest 2026-12-30)
 
 - A coupled pair can't untwist without a crossover
 - Walk each pair's pads, station by station, and record which side P is on

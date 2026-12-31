@@ -100,6 +100,8 @@
 - **Group the connectors of all boards by the maker's part number, and compare the sizes that each file gives.** Two boards' files had one SMA jack
   (132289) reach 12.7 and 11.9 mm beyond the edge. Read the maker's drawing once and correct one file. (a private radio project, 2026-12-30; found by
   a check of fit)
+  "The same jack" as a neighbour's was another one, 9.52 against 12.7 mm beyond the edge: read the part number before using a neighbour's dimension.
+  (a private radio project, 2026-12-30)
 
 ## Dual-row and right-angle headers
 
@@ -322,6 +324,8 @@
   (assumed), a bend of 9.3 mm where the cable asks for 8. A jack that points at a wall with a jack in it needs as much: 33.1 mm to the wall left 3.1
   mm of cable. Set wall connectors in line with the board's jacks, and check the depth as well as the side. (a private radio project, 2026-12-30;
   computed)
+  Compute a stiff jumper's length with its bends, as the shortest path with a least radius, and with its length tolerance. The straight distance is
+  too short by both bends, and a stiff cable does not give. (a private radio project, 2026-12-30; computed)
 - **Where a send and a receive cable join two boards, see that the pair stands in the same order on both.** On one pair of boards it did not, and one
   cable had to arch over the other in a short gap. Before the layout the change costs nothing. (a private radio project, 2026-12-30; found by a check
   of fit)
@@ -337,5 +341,8 @@
   The joint now takes a 1 mm wire, and the wire's diameter is a design number that the check uses. (a private radio project, 2026-12-30; computed)
 - **A distance carries its two end points in its name.** "From mast: 246 mm" was read as mast to board; it meant mast to the nearest element, 66 mm
   farther. `mast_to_rear_edge_mm` cannot be misread. (a private radio project, 2026-12-30)
+  A side carries the place from which one looks. "Left of the middle" from one file and "on the boards' side" from another met in one formula with two
+  signs. Hold the difference of two drawn lengths against the difference of the two computed ones: a constant error cancels, a wrong sign does not. (a
+  private radio project, 2026-12-30)
 - **Count the box's height into the cables before ordering them.** Connectors in a box's lower wall, good against rain, make every cable to something
   above the box longer by the box's height. (a private radio project, 2026-12-30)

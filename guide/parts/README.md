@@ -23,7 +23,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 14 | 8 KB (~2k tokens) | 2026-12-30 |
-| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 47 KB (~12k tokens) | 2026-12-30 |
+| [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 48 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 

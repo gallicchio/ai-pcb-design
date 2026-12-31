@@ -25,8 +25,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cascades-and-part-files.md](cascades-and-part-files.md) | S-parameter cascades, part files and extraction | 20 | 11 KB (~3k tokens) | 2026-12-30 |
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 43 KB (~11k tokens) | 2026-12-30 |
-| [field-solves.md](field-solves.md) | 3D field solves | 65 | 36 KB (~9k tokens) | 2026-12-30 |
-| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 9 | 6 KB (~2k tokens) | 2026-12-30 |
+| [field-solves.md](field-solves.md) | 3D field solves | 65 | 39 KB (~10k tokens) | 2026-12-30 |
+| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 14 | 9 KB (~2k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -261,12 +261,14 @@ the evidence and how to check it.
 
 ### [Power integrity, DC drop and thermal models](power-and-thermal-models.md)
 
-**[Power integrity and DC drop models](power-and-thermal-models.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)
+**[Power integrity and DC drop models](power-and-thermal-models.md#power-integrity-and-dc-drop-models)** (4 rules, newest 2026-12-30)
 
 - A PDN model that finds each pad's ground via by distance hides island ground pads
 - Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net
+- Judge current density over the length in which copper spreads its heat, not at one point
+- In a grid solver, join a via to all squares under its wall
 
-**[Thermal models](power-and-thermal-models.md#thermal-models)** (7 rules, newest 2026-12-30)
+**[Thermal models](power-and-thermal-models.md#thermal-models)** (10 rules, newest 2026-12-30)
 
 - Take a thermal model's copper from the routed board, not from fixed tables
 - Take every part that crosses a thermal model's insulated boundary from the placement, not from memory
@@ -275,4 +277,7 @@ the evidence and how to check it.
 - Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies
 - A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip
 - One heat solution with the source at the thermometer answers for every hot part
+- Solve a box's wall as a sheet, not the box as one lump
+- Compute a sun shade; "without sun" is not "with a shade"
+- Fins need the gap that their height asks for
 <!-- index:end -->

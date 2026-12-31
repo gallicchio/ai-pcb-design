@@ -51,6 +51,8 @@
 - **When two rows of pins meet in opposite order, every line changes layer once: find the side where they meet in the
   same order before choosing the floorplan.** The chip's bus pins and the connector's contacts ran in opposite orders
   from the side the first floorplan chose; from the connector's far side they run in the same order. (GPiBridge rev B, 2026-11-21)
+  Two switches of one kind that face each other cross all their lines. Inverting one address line and exchanging contacts in pairs took the crossings
+  out; look at the unused codes afterwards. (a private radio project, 2026-12-30)
 - **The tallest part that cannot go on the back sets the height: list what cannot go where before drawing.** Two
   SOIC-20W packages (not over the connector's pins, not behind it, not where its screws pass) fixed the board's
   height at the first sketch. Everything else was fitted round them. (GPiBridge rev B, 2026-11-21)
@@ -376,6 +378,7 @@ and the planned copper, not the router:
   - **Do not solve a good tile again to add a part.** Three late parts gave a new arrangement each time, 5 % better by
     its own cost and worse for the copper planned over it: twice it cut a 5 A lane. List the free spots by distance
     to the pins the part serves, and put it in one (a 40-line script).
+  - **Include the fixed parts just outside each region,** or the parts pull towards nothing. (a private radio project, 2026-12-30)
 - **Report every anchored part the placer moved off its anchor.** An anchor that does not fit (5.9 mm of pads in a
   6.4 mm gap between two jacks) is not an error to a legalizer: the chip went 3.8 mm into a row of drivers, a latency
   line ran under its body, and two nets failed on every route for days. The same report found three of four status

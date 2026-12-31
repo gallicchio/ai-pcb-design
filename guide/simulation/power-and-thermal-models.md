@@ -16,6 +16,14 @@ Models of the supplies' copper and of the heat, and what to hold them against be
   - tees at an end shared by two stubs;
   - a pad touched by a passing track, tested against its inscribed circle rather than its polygon;
   - a track's end cap lying over a second pad.
+- **Judge current density over the length in which copper spreads its heat, not at one point.** Over a ground plane 0.2 mm below, 35 um of copper
+  evens out over about 3 mm: the root of 385 W/mK x 35 um x 0.2 mm / 0.3 W/mK. A limit on the heat in any 3 x 3 mm (3.4 mW/mm2 there) passes the
+  harmless neck at a chip's pin and finds the long one; the peak at a pin shows only how fine the grid is. In a thinner foil the same heat allows only
+  the root of the thickness ratio in amperes per millimetre of width: 0.66 for 15 um against 35, not 0.43. (a private radio project, 2026-12-30;
+  computed)
+- **In a grid solver, join a via to all squares under its wall.** Joined to one square, each via adds some 0.4 milliohm on 15 um foil that is not
+  there (estimated from the spreading resistance of one square), and the answer changes with the grid. Then solve on two grids, as the [rule on copper
+  paths](../power/power.md#decoupling-and-rail-impedance) asks. (a private radio project, 2026-12-30; computed at 0.10 and 0.07 mm)
 
 ## Thermal models
 
@@ -55,9 +63,21 @@ Models of the supplies' copper and of the heat, and what to hold them against be
   square root lower down; at 6 dB less, the supply power had been put 5 to 8 % too low. Let the script refuse a law that beats an ideal class B stage
   there. And take each part's heat from the same circuit solution that gave its loss, or two pages contradict each other. (a private radio project, 2026-12-30; from the
   maker's measured curve)
+  A converter's curve has its own end: drawn down to 0 % at no load, it means 15 W of loss for any small load. Below a tenth of the load use the
+  sheet's no-load current. (a private radio project, 2026-12-30; computed)
 - **A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip.** A thermometer
   beside a 25 W transistor read 12 to 15 K less than the part's pad and 139 K less than its channel: a trip at 95 C would have let the channel reach 236 C
   of 225. On another board the sensor warmed by three quarters of what the amplifier's pad does. Make the check from the trip's upper tolerance and that
   solution, and plant the old resistor in it. (a private radio project, 2026-12-30; conduction solve, 0.5 mm cells)
 - **One heat solution with the source at the thermometer answers for every hot part.** The rise at a thermometer from watts at a place equals the rise at
   that place from the same watts at the thermometer. (a private radio project, 2026-12-30; computed)
+- **Solve a box's wall as a sheet, not the box as one lump.** As a lump one box stood at 60 C; the skin on a grid gave 65 to 70 C behind the
+  amplifier. Nor does the sun add to one wall what it adds to the mean, for it shines on the lid: in the shade the mean fell by 9 C and the wall
+  behind the amplifiers by 7, and the first number had been given to others as the second. (a private radio project, 2026-12-30; computed)
+- **Compute a sun shade; "without sun" is not "with a shade".** A box of 5 W per degree held its wall at 60 C with 33 % sending in the sun and 62 %
+  without sun, and a page promised the second for a shade. Computed as a sheet, warm in the sun, with air rising behind it, the shade also takes away
+  a quarter of what the wall gives off: 50 %. The gap matters up to 15 mm and not beyond, and a bare inner face helps the sunny wall and hurts the
+  others. Search the sun's worst direction as well (78 there): 15 degrees up and 30 to the side was worse for that box than straight on its lid, 30 %
+  and not 33. (a private radio project, 2026-12-30; computed)
+- **Fins need the gap that their height asks for.** At 445 mm tall and 20 C warmer than the air the best gap is about 12 mm; with 8 mm the finned wall
+  came out worse than the plain sheet. (Bar-Cohen and Rohsenow's equation, radiation left out; a private radio project, 2026-12-30; computed)

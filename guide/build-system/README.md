@@ -32,8 +32,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 50 | 31 KB (~8k tokens) | 2026-12-30 |
-| [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 33 | 19 KB (~5k tokens) | 2026-12-30 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 51 | 34 KB (~8k tokens) | 2026-12-30 |
+| [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 33 | 20 KB (~5k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -42,13 +42,14 @@ the evidence and how to check it.
 
 ### [Generators, sources of truth and the build](generators-and-build.md)
 
-**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (15 rules, newest 2026-12-30)
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (16 rules, newest 2026-12-30)
 
 - Every generator is a step of the one build command: `grep` the build script for each script in `gen/`
 - One command makes everything
 - Reproducible from a fresh clone
 - All paths are relative
 - A stage refuses an input whose own check failed
+- Let the build keep a digest of every file that each step read and wrote, and give it a command that only compares
 - A stage that reads another stage's output must make it if it is missing
 - "Laid by the same generator code" does not mean "the same copper" as a board that went through reworks
 - With git worktrees, what git ignores goes stale in the main checkout
@@ -73,7 +74,7 @@ the evidence and how to check it.
 - A table the board's Python and the schematic's Python share must import nothing
 - A `try: ... except Exception` does not catch SystemExit
 
-**[The circuit as a model, the schematic as a view](generators-and-build.md#the-circuit-as-a-model-the-schematic-as-a-view)** (2 rules, newest 2026-11-25)
+**[The circuit as a model, the schematic as a view](generators-and-build.md#the-circuit-as-a-model-the-schematic-as-a-view)** (2 rules, newest 2026-12-30)
 
 - Make the circuit a typed model before anything is drawn
 - Declare every loose end, with who will take it
@@ -85,7 +86,7 @@ the evidence and how to check it.
 - When two tables of one data sheet disagree, record both with their lines
 - Reading agents: give them the schema, a checker and one worked example, and nothing to decide
 
-**[Generator structure and hygiene](generators-and-build.md#generator-structure-and-hygiene)** (13 rules, newest 2026-12-28)
+**[Generator structure and hygiene](generators-and-build.md#generator-structure-and-hygiene)** (13 rules, newest 2026-12-30)
 
 - Choose the sheet and the board's place on it before the first route, and write page, origin and title block from one generator constant
 - Every tool must ask the file where its board is
@@ -101,7 +102,7 @@ the evidence and how to check it.
 - A pass vendored from another board: check each of its functions is called
 - A consumer's fallback hides a producer's missing key
 
-**[Determinism](generators-and-build.md#determinism)** (6 rules, newest 2026-12-24)
+**[Determinism](generators-and-build.md#determinism)** (6 rules, newest 2026-12-30)
 
 - Gerber and drill files carry the time they were plotted
 - Hash every UUID the generator writes
@@ -132,7 +133,7 @@ the evidence and how to check it.
 - Where code must differ only in numbers,
 - Make every shared step say which board it tested
 
-**[Scripted edits and renames](siblings-and-documents.md#scripted-edits-and-renames)** (5 rules, newest 2026-11-21)
+**[Scripted edits and renames](siblings-and-documents.md#scripted-edits-and-renames)** (5 rules, newest 2026-12-30)
 
 - Never replace a string you have not proved non-empty
 - Rename with a tokenizer, not a regular expression

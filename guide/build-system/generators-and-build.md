@@ -13,8 +13,9 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   renders, documents and cost estimate. `--clean` removes exactly what it generates, so
   it is obvious what lives in git (Lorenz P1, P2).
 - **Reproducible from a fresh clone** on another machine (Lorenz P2, P7):
-  - Vendor every symbol, footprint and 3D model the board uses into the project's own
-    library. A fresh KiCad AppImage has an empty `~/.local/share/kicad/10.0/symbols`.
+  - Vendor every symbol, footprint and 3D model the board uses into the project's own library. A fresh KiCad AppImage has an empty
+    `~/.local/share/kicad/10.0/symbols`. A folder with only the footprints in use also loads ten times faster than the whole library (a private radio
+    project, 2026-12-30).
   - Relative paths only (Icepi P15): the next rule.
   - The KiCad AppImage path comes from an environment variable with a default.
 - **All paths are relative** (Jason, 2026-10-06: "In general, *all* paths should be
@@ -57,6 +58,11 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   too (BenchPower `gen/board.py`, `tools/check_board.py nets`, 2026-12-23). In a chain typed by hand: `set -e -o pipefail`.
   **A filter on a finished log hides as much:** the last three lines of a run in eight parts showed three that had passed and not the two that had failed,
   and the owner was told it was clean. Print every command's exit code, and search for the bad words, not for the good ones.
+- **Let the build keep a digest of every file that each step read and wrote, and give it a command that only compares.** One board's published files
+  were of three ages side by side, and a neighbour found it first. One hash over all inputs then said only "stale", twice, after a build of 35
+  minutes; with a digest for each file the same command names the one that changed. Narrow the record to what the step uses, the land patterns on this
+  board and the shared scripts that are imported, or every change elsewhere counts. If it covers files of another board that are not committed yet,
+  the commit message names them. (a private radio project, 2026-12-30)
 - **A stage that reads another stage's output must make it if it is missing**: the sim ran
   before the schematic and read `out/*.net`, which is not committed, so a fresh clone fell
   back to the committed results with a misleading message. (PID motor board)
@@ -81,6 +87,9 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   lacked that board's plan data and three hunks that had been ruled but never installed; only a test build from
   the repo, compared item by item against the release plan, showed it. List every file where the copy and the repo
   differ, with md5s, and rebuild from the repo plus the flags list before release.
+  Compare every file of the rebuilt folder, the ones that nobody looks at too. A hand-back built again in a clean copy gave the same board, outline
+  and parts list, and a schematic with one sentence more: the folder's had been drawn before a result file existed, and the new sentence quoted 31 dB
+  where the published figure was 27. (a private radio project, 2026-12-30)
 - **Moving a jack moves what was behind it.**  The back's QR code, the board's long back wires (the Pmod lines), the
   gutter labels of the tiles above and below, and a neighbour's ground symbol all met the moved jacks.  Each was
   caught by a check (the QR-over-hole check, DRC's silk rules), so run the full build after every tile, not at the
@@ -189,6 +198,9 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   - An author changed two constants of a published formula. The program read the file and was right; its page, one scenario and two unit tests carried the old
     figures typed in, and three tests failed twenty minutes after a run with 83 of 83 planted faults seen.
   (a private radio project, 2026-12-30)
+  - An amplifier's law, copied from another board's early budget, stayed wrong by up to 0.7 dB after its owner had corrected it there, until a third
+    reader compared the tables. And a coupling of "22 dB, an estimate" stood in two scripts, two tables and several sentences: when it was solved, 29
+    dB, each place had to be found by search. A number taken from a neighbour is a function call. (a private radio project, 2026-12-30)
 - **Keep the old board's block beside the new one** (`power` and `power_rc21`) and make each reader choose its board
   explicitly. Otherwise rerunning the budget silently changes the old board's gates: here a waived rail on the old
   board became a pass because the new board's DNP part drew nothing. (DroneChirp-TXR, 2026-12-09)
@@ -213,6 +225,8 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   their limits from the data sheet; blocks are functions that connect pins by name. The netlist, the power tree, the
   bill of materials and the drawn sheets all come from it. On the earlier boards the drawing was the source, so a
   drawing slip was a circuit fault and every check ran on a list someone kept by hand. (CostasLink-FMC, 2026-11-25)
+  Blocks that several boards share are expanded into the real netlist before the floorplan, so that rules, router, parts list and checks all work on
+  one. (a private radio project, 2026-12-30)
 - **Declare every loose end, with who will take it.** A net that leaves a block for one not yet in the model is
   entered as "expected by ..." and reported as waiting. Anything alone on a net without such a line is an error. The
   loads of blocks not yet modelled are entered the same way, so the power tree means something from the first day. (CostasLink-FMC, 2026-11-25)
@@ -295,6 +309,9 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   README's trajectory figure read that file and fell back, silently, to each pair's delay to its array. Its text
   quoted the tool's printed figures, which were right. Write a tool's output last. Have a consumer say when it falls
   back, or fail if the key it was written for is missing. (CostasLink-FMC rev B, 2026-12-09)
+  A script that remembers old values for a missing key draws the old design under the new name; a look-up by name "or else the whole file" hides a
+  renamed part, and the error comes later and elsewhere. Stop, and print the name that is missing and the names that there are. (a private radio
+  project, 2026-12-30)
 
 ## Determinism
 
@@ -302,6 +319,8 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   same zip. Stamp the design date over `TF.CreationDate`, the job file's `CreationDate` and
   the header comments, and give the zip entries a fixed date (GPS adapters'
   `mfg/make_release.py`); then an unchanged board makes the same bytes.
+  KiCad 10.0.7 writes the time of the export into each GLB as well: to ask whether a model has changed, compare its binary part, not the file. (a
+  private radio project, 2026-12-30)
 - **Hash every UUID the generator writes.**  The schematic's rectangles wrote their key
   ("box/fuse") as the UUID; `kicad-cli sch upgrade` replaced the invalid strings with random
   ones, so the sheet changed on every build.  `uid(key)` (uuid5) everywhere. (PID motor board)
@@ -315,6 +334,10 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   items, blank every UUID and date, and compare the two multisets. A one-area change then shows as exactly that
   area (2 zones only on one side), and a true no-op shows as nothing. Build a control from the same code as well,
   so the comparison isolates the change.
+  The same for a board that is built again from its scripts. All 25 steps passed, and the file differed from the committed one in 233,968 lines,
+  because KiCad gives every item a new identifier and writes the items in that order. Compared without identifiers, 1,061 footprints, 11,362 tracks,
+  4,791 vias and 1,812 filled areas, not one differed. Without that, "the rebuild passed" says only that the checks pass twice. (KiCad 10.0.7; a
+  private radio project, 2026-12-30)
 - **A clean-up that runs only under a one-off flag must run at every build.** A flag let old routes survive a small
   change of placement: under it the generator dropped each planned ground via that now stood on a kept track, and
   stored the new fingerprint with the routes. The next plain build found the fingerprint right, skipped the

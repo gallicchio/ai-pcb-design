@@ -59,6 +59,8 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   2026-12-30; finite differences)
   Ground beside such a line counts as well: 2.4 mm for 50 ohm became 2.0 mm with ground 0.8 mm away on two layers. Solve the cross-section with the pour
   that will stand there. (a private radio project, 2026-12-30; finite differences)
+  Forbid tracks on the third layer below it with a rule area, the moment the line is drawn. A supply track drawn by hand went there, with a comment
+  that gave a false reason, and the area stopped it. (KiCad 10.0.7; a private radio project, 2026-12-30)
 
 ## Ground, supplies and isolation
 

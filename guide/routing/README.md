@@ -1,6 +1,6 @@
 # Routing
 
-Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks.
+Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure, with trials and diagnosis for a board that does not close; then tidy passes and checks.
 
 ## Start with these
 
@@ -39,10 +39,11 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 37 | 24 KB (~6k tokens) | 2026-12-26 |
-| [planned-copper.md](planned-copper.md) | Planned copper | 62 | 33 KB (~8k tokens) | 2026-12-30 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 70 | 45 KB (~11k tokens) | 2026-12-30 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 46 KB (~11k tokens) | 2026-12-30 |
+| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 38 | 25 KB (~6k tokens) | 2026-12-30 |
+| [planned-copper.md](planned-copper.md) | Planned copper | 62 | 34 KB (~9k tokens) | 2026-12-30 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 51 | 38 KB (~10k tokens) | 2026-12-30 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 47 KB (~12k tokens) | 2026-12-30 |
+| [trials-and-diagnosis.md](trials-and-diagnosis.md) | Trials, reworks and diagnosis | 20 | 11 KB (~3k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -51,7 +52,7 @@ the evidence and how to check it.
 
 ### [Tidy passes and checks on routed copper](cleanup-and-checks.md)
 
-**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (26 rules, newest 2026-12-26)
+**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (26 rules, newest 2026-12-30)
 
 - A radius-0 cell query on a line laid at pad coordinates finds no cell at all
 - Join a track that ends inside its own via, off the via's centre, to the centre
@@ -87,9 +88,10 @@ the evidence and how to check it.
 - And every RF net's length against the shortest path through its pads
 - On a latency board, the fast path is placed and routed first, and measured pin to pin
 
-**[Exact-geometry clearance tests](cleanup-and-checks.md#exact-geometry-clearance-tests)** (7 rules, newest 2026-12-16)
+**[Exact-geometry clearance tests](cleanup-and-checks.md#exact-geometry-clearance-tests)** (8 rules, newest 2026-12-30)
 
 - The exact-geometry checks a generator places vias with must use each neighbour's class clearance
+- Give a router of your own 4 um more than the rule
 - When the track clearance goes under the hole clearance's reach, the via's keep-out is set by its drill
 - Check a widened or moved track against holes, not only copper
 - Judge "a pad ahead" by the pads' outlines, not their centres
@@ -118,7 +120,7 @@ the evidence and how to check it.
 - A net laid first can wall in its own sibling
 - Check the list of "critical" nets against the schematic, net by net
 
-**[Planned differential pairs](planned-copper.md#planned-differential-pairs)** (14 rules, newest 2026-12-24)
+**[Planned differential pairs](planned-copper.md#planned-differential-pairs)** (14 rules, newest 2026-12-30)
 
 - Give a differential pair's second leg a corridor wide enough for its own via beside the first leg's,
 - When a coupled pair can't be laid, rip the nearest coupled pair, lay the failed one, then relay the ripped one
@@ -178,13 +180,14 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (21 rules, newest 2026-12-30)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (22 rules, newest 2026-12-30)
 
 - Use KiCadRoutingTools for what the plan leaves, before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse
 - A board at the router's limit fails one net at a time, and a different one each run
 - Join a net's short connections before routing any net whole
 - Two nets that wall each other in either order need negotiation, not a deeper rip-up
+- Where a rip-up router keeps leaving a few nets open, let all nets bid for the places, and near the end lift little
 - Paste-only windows aren't copper
 - A "free room" check for a part or via must read the outline and its slots, holes, courtyards and keep-outs as well as copper
 - Two grid cells a track, not three
@@ -234,29 +237,6 @@ the evidence and how to check it.
 - Two more layers can beat a placement rework
 - On a crowded board, let the open router lay the filtered supply branches last, then lift and relay only the nets still open, and let KiCad decide which run to keep
 
-**[Trials, reworks and diagnosis](router-and-closure.md#trials-reworks-and-diagnosis)** (20 rules, newest 2026-12-30)
-
-- Record the router's obstacle grid whenever a search fails
-- Test each wall fix alone, against the planned copper, with only the walled nets routed
-- Measure before re-planning copper for a rule
-- More layers isn't a free fix on an RF board
-- When a custom router plateaus, get a second opinion before changing the stack
-- Before growing a board, measure its cut-line capacity
-- In a rework that keeps all other copper, the seed changes nothing
-- Don't model an added block as a keep-out box for trials on the old board
-- Before enforcing a layout constraint, compute what it protects
-- Growing a board to free a corridor costs more than the area
-- Find a systematic open-net list's cause by removing one copper class at a time
-- State what a proxy limit protects
-- Count a corridor's capacity in real tracks, not lattice paths
-- Judge a local layout change by whole-board counts against its base, not by the rows it targets
-- A router's search can leave hidden state behind: trial vias laid and ripped may keep their clearance bans
-- A net "in pieces" is the end of a chain: follow it one link at a time, with a tool for each link
-- Try the obvious layer rule before believing it
-- Run DRC on the routed board while nets are still in pieces
-- Make a long route resumable before the second one
-- When a route is resumed onto a changed placement, anything kept from the file must be checked against the new planned copper, the buses too
-
 ### [Stack-up, pours, fan-out and tracks](stackup-pours-and-fanout.md)
 
 **[Stack-up, ground and layout basics](stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)** (12 rules, newest 2026-12-30)
@@ -298,7 +278,7 @@ the evidence and how to check it.
 - After routing, count the pieces of each supply pour, and keep the router off the supply layers
 - No copper on any layer between a card edge and the tips of its contacts, and no contact that gets its net from there
 
-**[Fine-pitch fan-out](stackup-pours-and-fanout.md#fine-pitch-fan-out)** (16 rules, newest 2026-12-26)
+**[Fine-pitch fan-out](stackup-pours-and-fanout.md#fine-pitch-fan-out)** (16 rules, newest 2026-12-30)
 
 - Every chip's fan-out before any chip's local nets, and a planned line runs straight out of a fine pin for the fan band's depth before it turns
 - Plan every fine-pitch chip's fan-out; never leave it to the router
@@ -317,7 +297,7 @@ the evidence and how to check it.
 - A via in a pad of a 0.4 mm pitch row puts its hole 0.175 mm from the next pad
 - An eMMC BGA-153 at 0.5 mm pitch needs via-in-pad at JLCPCB
 
-**[Vias in pads and exposed paddles](stackup-pours-and-fanout.md#vias-in-pads-and-exposed-paddles)** (4 rules, newest 2026-12-08)
+**[Vias in pads and exposed paddles](stackup-pours-and-fanout.md#vias-in-pads-and-exposed-paddles)** (4 rules, newest 2026-12-30)
 
 - A wire end dropped at a pad's edge is a via in the pad
 - A via in a paddle is a through via too
@@ -345,4 +325,29 @@ the evidence and how to check it.
 - Two side-entry headers on one side of a board always meet in reverse pin order
 - Choose a connector's free pins by routing trials, then draw the symbol to match
 - Two or three nets the router leaves open round one chip are an order of pins, not a lack of room
+
+### [Trials, reworks and diagnosis](trials-and-diagnosis.md)
+
+**[Trials, reworks and diagnosis](trials-and-diagnosis.md#trials-reworks-and-diagnosis)** (20 rules, newest 2026-12-30)
+
+- Record the router's obstacle grid whenever a search fails
+- Test each wall fix alone, against the planned copper, with only the walled nets routed
+- Measure before re-planning copper for a rule
+- More layers isn't a free fix on an RF board
+- When a custom router plateaus, get a second opinion before changing the stack
+- Before growing a board, measure its cut-line capacity
+- In a rework that keeps all other copper, the seed changes nothing
+- Don't model an added block as a keep-out box for trials on the old board
+- Before enforcing a layout constraint, compute what it protects
+- Growing a board to free a corridor costs more than the area
+- Find a systematic open-net list's cause by removing one copper class at a time
+- State what a proxy limit protects
+- Count a corridor's capacity in real tracks, not lattice paths
+- Judge a local layout change by whole-board counts against its base, not by the rows it targets
+- A router's search can leave hidden state behind: trial vias laid and ripped may keep their clearance bans
+- A net "in pieces" is the end of a chain: follow it one link at a time, with a tool for each link
+- Try the obvious layer rule before believing it
+- Run DRC on the routed board while nets are still in pieces
+- Make a long route resumable before the second one
+- When a route is resumed onto a changed placement, anything kept from the file must be checked against the new planned copper, the buses too
 <!-- index:end -->

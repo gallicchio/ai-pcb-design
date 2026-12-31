@@ -91,7 +91,12 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   - small metal (vias, pads, fill edges) inside the boundary's outer 8 cells;
   - dispersive (Debye/Lorentz) dielectrics with a pole near the time step;
   - MUR next to dielectric slabs;
-  - sliver cells or mesh ratios above about 1.4.
+  - sliver cells or mesh ratios above about 1.4;
+  - a plated slot drawn as a block of via posts side by side: the energy rose again from -30 dB, and a time step 0.7 times as long changed nothing.
+    Drawn as the slot is, a wall of posts round an empty hole, it was stable. Leave suspects out one after another on one port, 13 s each (a private
+    radio project, 2026-12-30);
+  - thin conducting sheets on a fine mesh: down to -44 dB in 5000 steps, still, then rising from step 9000 on. 0.6 times the usual time step ended it.
+    Stop such a run at a given time and let the script look whether the energy still rises (a private radio project, 2026-12-30).
 
   Bisect one change per run on a small window, and dump the late field to see where the growth starts. The proven
   fix is the recipe above.
@@ -134,6 +139,9 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **Check that both ends of every port touch copper, and look at every line's loss before joining anything.** A SOT-89's ground tab is
   T-shaped; the script took the edge of its bounding box, so the port ended 0.4 mm short of the ground leg. The solve ran without complaint and the amplifier's output
   line came out 22 dB down, 0.09 pF where a line should be. A direct line that loses more than a decibel or two is a wrong model until shown otherwise. (a private radar receiver board, 2026-12-23)
+  A resistor moved by 0.6 mm had one land outside the solved window. Its port was pressed against the absorbing wall and saw 0.9 ohm where an open
+  line was drawn, and no test between ports could tell, because no other port hears it. Drive each port by itself at the lowest frequency too, and ask
+  whether what it sees fits the drawing; a port whose ends are not inside the window now stops the run. (openEMS; a private radio project, 2026-12-30)
 - **Terminate each undriven port in its own impedance,** not an assumed 50 ohm. Use the solved line's (53.7 ohm here)
   as the reference. (DroneChirp, 2026-11-26)
 - **Read the impedance of the model's own line before believing a small reflection, and state every S-parameter in
@@ -172,6 +180,9 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **Let the script find every node of the mesh that two nets share, and stop.** Copper of two nets becomes one when the gap is under half a cell: with
   0.35 mm cells away from the parts, a third net's via joined 12 V to ground and nothing in the result said so. The check takes a second
   (BenchPower `Window.meets()`, 2026-12-23).
+  A corner is enough. The board kept 0.35 mm between ground and drain; in cells, one cell of ground touched the drain by its corner, and that cost 26
+  dB. The script now looks for corners between nets, takes the ground's cell away and counts what it took. The admittance at 200 MHz showed it first:
+  every short shows there. (openEMS; a private radio project, 2026-12-30)
 - **Before believing a loop's inductance, solve it with the supply's port alone:** the pour has to look like a capacitor. If it does not, take things out one at a time;
   each coarse window ran in 20 s and three of them found the cause that an hour of reasoning had missed (BenchPower, 2026-12-23).
 - **A window with metal walls shorts every pour that reaches them.** Good for ground, wrong for a supply: end all other copper half a millimetre before the wall
@@ -184,6 +195,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   through the opening under a resistor made the port's line 70 ohm, and a switch's pad seemed to reflect -15 dB at 1 GHz; cut 0.2 mm further on it was -39. A
   window without the third layer left a pull-up supply in two pieces, and the synthesizer's pin seemed 7 dB mismatched. Look at the port's own impedance and
   at every net's pieces inside the window before believing a bad figure. (BenchRF, 2026-12-24, openEMS)
+  A third: a window that ended 0.4 mm inside the wide land of another part showed 40 ohm for a port of a 51 ohm line. (openEMS; a private radio
+  project, 2026-12-30)
 
 - **Ask every passive port of every solve for its own resistance: voltage over current must be -50 ohm.** A 50 ohm port
   0.2 mm wide fell between two mesh lines, 0.29 mm apart there: openEMS 0.37 left it out and said nothing. All else in that solve was
@@ -193,6 +206,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   the stray field's.) (DroneSAR-C, 2026-12-28)
   Bridged ports read 0, 25, 38 and 72 ohm; a good one 50 - 4j, the 0.07 pF of the gap that it lies in. Judge each port in the runs where it gets a signal,
   and ask at the end that every port was judged: one that is 60 dB down read 56 ohm and stopped a good run. (openEMS; a private radio project, 2026-12-30)
+  What that test asks now: 45 to 55 ohm where 2 % of the wave or more arrives, and elsewhere an added wave under 0.0005. A planted bridge of 10 ohm is
+  still found. Before it, "57 ohm" at a port that hears -50 dB had stopped two more good runs. (openEMS; a private radio project, 2026-12-30)
 - **Count the vias that no mesh line meets, after meshing, and stop on the first.** A barrel of 0.25 mm between two lines 0.3 to 0.5 mm apart is not in the solve, and
   openEMS says nothing. Windows with 0.15 mm steps had lost none of 323; coarser ones had lost 137 of 722 round three shield cans and 162 of 281 in a strip across the board. What it did hung on the
   question. Four test lines on a coupon seemed to lose 0.3 dB at 9 and 10 GHz, as the ground beside each fence, without its outer row of vias, was a duct open from 8 GHz (a quarter wave across);
@@ -282,6 +297,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   effect larger. With such lines taken out, the same copper matched 80 to 150 MHz away from where it had. So print the
   lines within a cell of each resonant edge for every case, and solve one case on a finer mesh before spending solves on
   the last 1 to 2 % of a frequency. (DroneSAR, `antenna/sim/element.py`, 2026-12-24)
+  Compare meshes by what the design uses, with its parts in, and as a shift of frequency. On a filter's flank two meshes differed by 14 dB at one
+  frequency; the flank itself had moved by 1.4 %, less than parts of 5 % move it. (openEMS; a private radio project, 2026-12-30)
 - **Print the largest step between neighbouring cells, and look where a line's edge is.** `SmoothMeshLines` leaves alone any gap already under the largest cell allowed, however sudden the
   step (the usual limit is a ratio of about 1.4). A cell of air 1.7 mm high beside board cells of 0.17, right under the microstrip, moved every slot by 10 to 16 ohm, made a jack's transition read 19 dB for
   15 and a feed 22 for 16, the same on two meshes, and sizes were tuned on it for a day. Lines of your own that grow by 1.4 cured it for 5 % more cells.

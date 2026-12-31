@@ -65,6 +65,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   - DRC does not compare copper of no net in one footprint with copper of no net in
     another, so the courtyard must enclose all of a coil's copper: it is the only check
     that keeps two spirals apart.
+- **Across an isolation barrier, measure what a part's land leaves.** KiCad's 1812 land leaves 2.7 mm between its pads; one with short pads leaves
+  3.2. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **A stock 3D model's axes are the stock footprint's.**  A footprint drawn in another frame
   (CostasLink's underside socket: rows along -x, the even row at -y) shows KiCad's socket
   model turned 90 degrees.  Give the model a `rotate` in the footprint (gen/footprints.MODEL_ROT)
@@ -125,8 +127,17 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
 - **Let the script refuse a picture:** a name on a name, on a thing or on a cable, a line through a name, a name outside the picture, a target that is
   hidden (one ray from the camera). A hidden target is easy to miss by eye, because the line still ends on something. (a private radio project,
   2026-12-30)
+  Arrows and measures must be known to that test too: a name lay on an arrow that was only paint to it. And a self-test that plans every picture
+  renders none. On the first run with a board's real 3D model a capacitor hid the place that a name points at, and one chip was drawn twice, by the
+  model and as the scene's own block. After a model is put in for the first time, render every picture in which the board stands, and look at each. (a
+  private radio project, 2026-12-30)
 - **Make the solder mask half transparent for a view from a distance.** KiCad exports one that hides the copper. An alpha of about 0.6 and a darker
   laminate show traces and printed antennas. (a private radio project, 2026-12-30; seen in the pictures)
+  Polished copper on a board that stands upright mirrors the horizon and turns as dark as the mask over it. More light makes it worse, because the
+  mask gets brighter and the copper does not. Metallic 0, roughness 0.6 and a mask with an alpha of 0.5 bring it back. (a private radio project,
+  2026-12-30; seen in the pictures)
+- **Look at an upright flat board well from the side, not along its plane.** With the camera about 50 degrees off the direction in which the board
+  points it reads as a board; at 28 degrees it is half as wide as it should look. (a private radio project, 2026-12-30; seen in the pictures)
 - **A grey band at a picture's lower edge can be an orthographic camera that stands below the floor.** It happens when the camera looks down only a
   little. Move it back until every line of sight starts above the floor. (Blender 5.0.1; a private radio project, 2026-12-30)
 - **After an import in headless Blender call `view_layer.update()` before reading a place:** until then every world matrix is still the identity. (a

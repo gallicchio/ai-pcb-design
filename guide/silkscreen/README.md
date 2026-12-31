@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 68 | 37 KB (~9k tokens) | 2026-12-30 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 68 | 38 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 

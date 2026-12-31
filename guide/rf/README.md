@@ -52,7 +52,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
 | [launches-and-taps.md](launches-and-taps.md) | RF connector launches, and pads and taps on a line | 26 | 19 KB (~5k tokens) | 2026-12-30 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, ground and layout | 49 | 32 KB (~8k tokens) | 2026-12-30 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 76 | 42 KB (~11k tokens) | 2026-12-30 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 77 | 43 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -274,7 +274,7 @@ the evidence and how to check it.
 - A chip load's 20 W is a promise about its lower face, not about the board
 - Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says
 
-**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (18 rules, newest 2026-12-30)
+**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (19 rules, newest 2026-12-30)
 
 - A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz
 - Make a multi-throw switch pair's geometry do the decoding
@@ -286,6 +286,7 @@ the evidence and how to check it.
 - A ladder of resonators hanging off a row needs its sides tracked
 - Never leave an RF filter's shunt arms to the autorouter
 - Extract the layout and refit before ordering
+- Before believing a filter bank, leave all its parts out and solve what still gets across
 - A row's arms set the rows' spacing
 - An RF switch's control pins can face into its own bank
 - A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces

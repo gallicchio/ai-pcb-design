@@ -64,6 +64,10 @@ What gateware and its programs showed on real boards and in links between two of
   stored value only at its start. The round trip was 3.3 ns short, and that number, 8000 - (7100 - 2389), gave it away. Read back the value that the working code uses, or measure a known shift. (the same, 2026-12-25)
   An output line, too, is read back at the pin, and the status goes by the line and not by what was written: one that does not follow is a fault that
   nobody else will report. (a private radio project, 2026-12-30; simulated)
+  Nor is an acknowledged write a stored value. Every byte on a two-wire bus is acknowledged by the chip's interface, also when what lies behind it
+  does not work; and a radio that obeyed at once wrote its clock chip only as the next second began, so a tool that ended right after its command
+  would have let somebody pull the cable first. A program that says "the clock is set" reads it back some time later, which also shows whether the
+  clock runs, and is tested with the power cut right after its last word. (a private radio project, 2026-12-30; read in the source, then simulated)
 
 ## Lines that two boards or two programs share
 

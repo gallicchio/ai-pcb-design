@@ -366,6 +366,8 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   distance from where the tile asks.  A block that does not fit drops its last lines with a warning, so the build
   says what the silk lost.  Tented vias are not obstacles.  KiCad's DRC (`silk_overlap`, `silk_over_copper`) is the
   check.  Of 56 tiles, about 15 had no room for their ranges; their titles and jack names fit. (AMOD and RF-MOD, 2026-10-28)
+  On a board of 1,052 parts, 178 texts and 358 designators took 10 s: places tried in rings round the part, a list of the boxes taken, and a report of
+  what found no room (three, which were shortened). (a private radio project, 2026-12-30)
 - **A change of case changes the silk's clearances.**  Two 0.8 mm lines 1.3 mm apart cleared each other in capitals and
   collided once "Clipper" and "pass" had descenders.  Allow 1.5 mm between line centres in mixed case.  About ten
   characters of 0.9 mm text fit a one-cell tile's top frame beside its jack: name tiles to fit (Attenuator, Balun, Preamp). (AMOD-P2, PhMOD and the placement audit, 2026-10-28)
@@ -377,6 +379,9 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   54.7 mm flange) is dropped when the board shrinks inside it. (GPiBridge rev B, 2026-11-21)
 - **No word under a shield's rim, and no via under a coin-cell holder's contact on the other side.** Both places look free in the layout program; a
   render showed them. (a private radio project, 2026-12-30)
+  Nor under any part: once it is soldered nobody reads that word, and for KiCad text over a body is no clash. Test every word against the outline, on
+  the fabrication layer, of every body larger than 3 mm2. Ten designators stood under their own chips. (KiCad 10.0.7; a private radio project,
+  2026-12-30)
 
 ## Back side as a manual
 
@@ -420,3 +425,5 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   (flat) frequency response. (AMOD and RF-MOD boards' back panels, 2026-10-28)
 - **Pin names on the soldered side, where the probe goes, are mirrored columns.** Two names a row on the inner side, in the order of the two pins as
   seen from below, fit where one on each side ran over the edge. (a private radio project, 2026-12-30)
+  A two-row plug's box hides the top, so its names go on the bottom, where the pins stand open. For pins 1 mm apart print one line that counts them:
+  "1 TX 2 GND 3 RX". (a private radio project, 2026-12-30)

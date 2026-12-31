@@ -111,12 +111,17 @@ Running the agent's own machinery on a shared workstation.
   reported "finished" when all three had crashed on a wrong folder name, and the agent announced a success it had to take back a
   minute later. Wait for the job's own success line or its exit, and print which of the two it was.
   (RabbitEars, 2026-12-24.)
+  After starting long jobs, look whether they are alive, not only whether results exist: two had been dead for 40 minutes. Write down their process
+  numbers and ask for them at every look. (a private radio project, 2026-12-30)
 - **To keep a queue from starting more, leave it a file to look for; do not freeze or stop its shell.** `kill -STOP` on a queue script, meant to spare
   the three solves under it, made the agent harness report the background task as failed (exit code 147) and end all three, 6 minutes of work each. A
   queue that looks for a "hold" file before each start has no such side effect. (Claude Code's Bash tool; a private radio project, 2026-12-30)
 - **A sub-agent's turn can end while its own long run is still going, and then nothing wakes it.** Seen twice in one afternoon: a check of 85 minutes, and a
   set of field solves. The brief says: wait for your run in the foreground, with a loop that sleeps and looks, and hand back only when it has ended. The
   coordinating session looks for agents that are "completed" with files still owed. (Claude Code; a private radio project, 2026-12-30)
+  A list of work ends the same way. Two agents closed their turn with "next: item 2, not begun", and nothing ran until somebody wrote to them. The
+  brief for several items says "hand back each item and go on with the next without waiting", and the message that accepts a hand-back says what comes
+  next. (a private radio project, 2026-12-30)
 
 ## Long campaign jobs
 
@@ -171,6 +176,8 @@ Running the agent's own machinery on a shared workstation.
   - **Check a queue's limit against the whole budget, not only at each start.** The one-minute load lags: three solves of 4 threads started within 40
     s while it read 21 to 28, on top of two that were running, and it went to 46 on 32 cores. Count every solve of the user, allow two, and wait 60 s
     after each start. (a private radio project, 2026-12-30)
+  - **A loop that waits for a quiet machine must not run the job when it gives up waiting.** And a job of three seconds does not belong in the queue
+    for heavy ones. (a private radio project, 2026-12-30)
 - **Pin every maths library's thread count, not just OpenMP's.** A batch of 2D solves ignored OMP_NUM_THREADS through
   NumPy's BLAS and pushed a 32-core machine to a load of 92. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and
   OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)
@@ -181,6 +188,9 @@ Running the agent's own machinery on a shared workstation.
   (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **Keep every spec decision in one shared spec file** (`docs/SIMULATION_PLAN.md` §5), pushed to both boards' repos.
   Agents cite it; a decision made only in a message gets lost at the next hand-off. (DroneChirp, 2026-11-26)
+  A new section goes at once to the authors whose work it leans on, with a question for each sentence that leans: "is this what the receiver gives for
+  each burst?", not "any comments?". The answer came within the hour, in numbers, and named two sentences that the other author's logic cannot do;
+  otherwise a bench would have found them. (a private radio project, 2026-12-30)
 - **Two authors must not compute the same figure in two ways: one owner publishes it in a file, and the other reads the file and tests its own
   arithmetic against it.** A control program's straight-line power budget and the carrier board's solved converter curve were 0.1 to 0.3 dB apart on a
   51 W source. The board's author now writes the rail's watts for each power class to a file, and the program reads it. (a private radio project,
@@ -190,6 +200,10 @@ Running the agent's own machinery on a shared workstation.
   to 8 dB less is right. More than sixteen thousand checks passed, because the expectation used the same sum as the program. It came out only when a
   sentence for one author was compared with that author's page. Write beside each figure at which point of the cable it holds. (a private radio project, 2026-12-30;
   computed, found by reading)
+  Write in the data file for which variant a number holds. That loss, 15.2 dB, was true for one of two modules, and its field did not say which; one
+  row for each connector, with "amplifier behind it: yes or no", ended the question. And hold what one side gives against what the other asks: a
+  program knew its own clock's error, 1.5 s, the receiver had a limit of 1 s, and nobody had put the two side by side. (a private radio project,
+  2026-12-30; found by reading)
 - **For every line between two boards, write what each code means in every state, and check all states.** Two boards
   by two agents shared three band-select lines. The carrier board idled them at code 7 while nothing sent; the
   amplifier board passed nothing at codes 4 to 7, in either direction, because its transmit filters also stand in the
@@ -211,6 +225,8 @@ Running the agent's own machinery on a shared workstation.
 - **A signal between two boards is written as connector and pin, on each board's own page; never as a sentence that says where it "comes from".** Two pages
   each believed that the other provided a frame clock. The board had it on another connector than the module's plug, and nobody had drawn the cable. Listing
   the module's eight lines against the plug's pins showed it. (a private radio project, 2026-12-30)
+  Two connectors that carry the same signals in nearly the same order are the dangerous ones. Two plugs of one system agree on pins 3 to 7, and pin 1
+  is 3.3 V on the one and ground on the other: write such a cable down wire by wire. (a private radio project, 2026-12-30)
 - **To compare boards, read their netlists with a small reader of your own, and look twice at a file that somebody is changing.** The pages are then
   checked against the netlists, not the other way round. One apparent fault was gone five minutes later, because its author had been in the middle of
   a change. Write down the time of each file you read, and read the facts of a finding again before you report it. (a private radio project,
@@ -281,6 +297,8 @@ Running the agent's own machinery on a shared workstation.
     not added yet. A `--check` says whether the pages in the index are what the tools write from it.
   - Its first run found a row of the cost page that had been stale for hours: a board's outline was committed, and the page still said "not known".
   (a private radio project, 2026-12-30)
+  Pictures too say which state of the files they show. "What git holds" is one state; "the working tree" is as many as there are authors. (a private
+  radio project, 2026-12-30)
 - **A tool that writes into a shared working tree names the files that it may write; it never infers them, not from their times and not from their
   folders.** The script of the rule above had a second version for ten minutes. It took for "the tools' outputs" every file in the export that was
   newer than the start of the run. But `git archive` of a tree, not of a commit, gives every file the present time, so nearly the whole export
@@ -320,6 +338,8 @@ Running the agent's own machinery on a shared workstation.
   first commit. (KiCad 10.0.7, 2026-12-30)
 - **Strip a generator that you copy into a private project of its credit lines, and search for names before the first commit.** The copied file
   brought its own along, and `grep` found them. (a private radio project, 2026-12-30)
+  A check for words that must not stand on a board (user, host, the repository's author) looks them up when it runs; they are not written into the
+  check. (a private radio project, 2026-12-30)
 
 ## Scratch trees and clones
 
@@ -349,10 +369,15 @@ Running the agent's own machinery on a shared workstation.
 - **When a check fails with a write error, look at the disk before the code.** A firmware's whole check "failed" in a scratch copy because the compiler could
   not write its temporary files: the system's temporary folder was a memory disk with a quota for each user, and full. Trial copies and `TMPDIR` belong
   under the project's ignored `build/`. (GCC 15.2, tmpfs with `usrquota`; a private radio project, 2026-12-30)
+  Other people's work fills that disk as well. Every command of one session failed for a minute while the temporary volume held 48 GB, 3 of them its
+  own. (a private radio project, 2026-12-30)
 - **Check a commit from an export of it, not in the working tree, and do not let git find the repository around the export.** A program whose check was green
   in the tree stopped at its first line when started from the commit: nine data files, a library and a script had not been committed with it. An export that
   lies inside a repository has a trap of its own: a tool in it that asks git for the top folder gets the real one, and tests the working tree after all.
   `GIT_CEILING_DIRECTORIES`, set to the export's parent, stops that search. (a private radio project, 2026-12-30; the trap was found by thinking, not by a failure)
+  A check of more than an hour runs on the commit and not before it, once a short one has shown in minutes that the files are whole: to hold the
+  staged files for 50 to 70 minutes holds every other commit. A failure is then a new commit that says so, and the message says which of the two
+  checks was run. Two hand-backs of one work within the hour share one long check, on the later commit. (a private radio project, 2026-12-30)
 - **Absolute paths in every shell command** (CostasLink, 2026-10-09).  The tool shell's working
   directory can be reset between commands; one batch wrote four datasheet PDFs at the repository root.
   Use absolute paths, and check `git status` at the repository root before calling a response done.
@@ -400,5 +425,9 @@ Running the agent's own machinery on a shared workstation.
   **A project's own folders can clash in the same way:** a tool that had the file name of a shared
   module in another folder hid that module from every script beside it, and a check for the standard library's names does
   not see that. Never give a tool the name of a module that it needs. (a private radio project, 2026-12-30)
+  Twice more since: `import route` loaded the plan in place of the router, and a script with the name of a module that it imports imported itself.
+  Load such a file by its path (`importlib.util.spec_from_file_location`), or rename it. (a private radio project, 2026-12-30)
+- **A virtual environment's Python has the same real path as the system's.** A script that restarts itself inside the environment needs a flag to know
+  that it is there, not a comparison of paths. (a private radio project, 2026-12-30)
 - **Two scopes that `systemd-run` starts in one moment can get one name, and the second job does not start.** Read the first line of its log. (`systemd-run
   --scope`; a private radio project, 2026-12-30)

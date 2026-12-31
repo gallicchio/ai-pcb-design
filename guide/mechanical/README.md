@@ -31,8 +31,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 24 | 15 KB (~4k tokens) | 2026-12-29 |
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 34 KB (~8k tokens) | 2026-12-30 |
+| [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 24 | 15 KB (~4k tokens) | 2026-12-30 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 35 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -41,7 +41,7 @@ the evidence and how to check it.
 
 ### [Housings, covers and printed parts](housings-and-printed-parts.md)
 
-**[Housings and collision checks](housings-and-printed-parts.md#housings-and-collision-checks)** (13 rules, newest 2026-12-29)
+**[Housings and collision checks](housings-and-printed-parts.md#housings-and-collision-checks)** (13 rules, newest 2026-12-30)
 
 - Enclosures: Design for a real one and check it against its drawing
 - Check every cover against the placement with a script

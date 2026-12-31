@@ -47,6 +47,8 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   as the router receives it. A cleanup pass that removes dangling copper must not run
   on that view: every fan-out via dangles before routing, and the tidied view showed
   nothing round the chip that was walled in.
+  A keep-out drawn for a decoration can be that wall: the square for the layer numbers lay over two pins of a chip, and only the router noticed. (a
+  private radio project, 2026-12-30)
 - **Lay an RF chain's lines straight, pad to pad, before any search**, where two pads of the net share an axis and the
   run keeps the class's clearance by exact geometry. The search had failed on an 8 mm run through a clear corridor
   and its fallback laid it at 0.15 mm. (CostasLink-FMC, 2026-11-26)
@@ -129,6 +131,9 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   by h, a corner of angle a makes the inner leg 2h tan(a/2) shorter. A pair that leaves and arrives on the same
   heading turns left as much as it turns right, so with all corners at 45 degrees the differences cancel. A search
   that mixed 45 and 90 degree corners left the legs 0.03 to 0.1 mm apart. (CostasLink-FMC D+2, 2026-12-16)
+  Where the ends themselves differ, compute the bumps from the two lengths and do not draw them: a script that finds the height at which both legs are
+  equal needs no second thought when a corner moves. Four long pairs had been 1.3 to 4.6 mm apart because of a plug's staggered pins; the module's
+  data sheet allows 0.15, and the check had allowed 1.0. (a private radio project, 2026-12-30)
 - **In a grid search with a minimum run between corners, make the turn and the run one move** (same day). With
   the run length kept as a count in the state, a cell reached cheaply just after a turn shut out a dearer arrival
   that was already straight. No path reached the goal on the required heading, though the cells beside it were free. (CostasLink-FMC D+2, 2026-12-16)
@@ -149,6 +154,10 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   the other side of the board and bring up P's vias on one side of it and N's on the other. (ECP5-white-rabbit, a 250 MHz clock past three flip-flops, 2026-12-24)
 - **Run the design-rule check on the planned copper alone, before the router.** It found 14 faults that the router would have worked round for an hour:
   the lane search knew the vias and not the capacitors on the back, and a clock's leg went through a capacitor's ground pad. (ECP5-white-rabbit, 2026-12-24)
+  Run the finished board's own checks on it as well: of 200 findings on one first run 150 were the checks' misunderstandings and the rest real, and
+  both kinds are cheaper before the router runs. And leave "unconnected" on. One such check had thrown the list of open nets away as "expected", and
+  with it a line that no router was meant to lay: a filter bank's link stood 8 mm from its line, because one replaced name did not match. (a private
+  radio project, 2026-12-30)
 
 ## Supply trunks and supply-pin vias
 
@@ -283,6 +292,10 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   only In1's ground, the edge-stitch step's ground vias there touched one layer: KiCad's via_dangling, and they counted
   as edge stitches they were not. Test that a stitch via lands in ground fill on at least two layers. A final DRC
   clean-up (delete what KiCad calls dangling, one dead branch a round) catches what the steps leave.
+  Nor may a via "to the plane": ask whether the plane is there. A patch of ground had been drawn into the 3.3 V layer under fast pairs, and a script
+  had set a resistor's 3.3 V via in the last 0.6 mm of that patch, on a piece of copper of 0.3 mm2 with nothing else on it. The router took "has a
+  via, and the net has a plane" for joined; only KiCad's list of open connections on the poured board said it. Ask at each such via which area wins
+  there by priority. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **A planned row must end exactly on its via's centre** (DroneChirp-TXR RC3, 2026-12-11). Vias with
   remove_unused_layers get a pad only on the layers where copper touches them. An In2 row that ended 0.2 mm off the
   via's centre got no In2 pad there, and KiCad saw the net in three pieces, though the router called it joined. Snap

@@ -33,6 +33,9 @@ vendors' PCB guides (AMD/Xilinx UG583, Lattice's ECP5 notes).
   inside one DAC's thresholds, and its sheet states no hysteresis: it could count one clock twice, at any bus speed. 33 ohm left
   0.9 V, 330 ohm 0.12 V at the price of a 40 ns edge (5 MHz at most). A tree of stubs has no matched value: take the largest the clock rate allows.
   Clock lines first; a select or latch line that rings before its data matters changes nothing. (`sim/slow_lines.py` solves the net's own copper; computed; CostasLink-FMC, 2026-12-24)
+  Nor does the FPGA's own slow setting replace the resistor. With its maker's IBIS figures the push on a neighbouring wire stayed at 1.1 to 1.5 V for
+  every drive and slew setting (0.8 V allowed), and at 0.29 V for each with 330 ohm. "Slow" slowed the rising edge to a third and left the falling one
+  at 1.4 ns. (Vivado 2022.1, zynq.ibs 2.8; a private radio project, 2026-12-30; computed)
 - **A trace is a transmission line** once its one-way delay exceeds about a sixth of the
   rise time. FR4 delays are about 6 ps/mm for outer-layer microstrip and 7 ps/mm for
   stripline, so with 1 ns edges anything over about 25 mm is a line. A line gets a
@@ -207,6 +210,8 @@ Compact models (series L, then shunt C on the far side):
   - On both DroneChirp boards, pad geometry alone twisted many pairs: P west of N at the connector, but east at the DC
     blocks. The pod had all four transceiver lanes twisted; the ECP5 had 15 pairs.
   - The routers had been forcing the legs apart, and every DRC passed.
+  - The left and right order survives every bend. Turn the chip so that its line side faces the jack, deal out equal channels, and twist with two vias
+    only where nothing else helps. (a private radio project, 2026-12-30)
 - **Walk each pair's pads, station by station, and record which side P is on** (a script, before the first routing
   pass). Then fix it in the netlist (DroneChirp, 2026-11-26):
   - swap P/N at a DC block, and invert the transceiver's polarity bit;

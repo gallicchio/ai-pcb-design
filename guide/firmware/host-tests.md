@@ -295,6 +295,10 @@
 - **List the states that the real part can be in, and give its stand-in every one of them.** One that always answered "all is well" hid what nobody
   had thought of: the real part has seven states, and one of them, "has a key and cannot use it", was taken for ready. (a private radio project,
   2026-12-30; found by reading, then simulated)
+  For a part with a memory of its own, model what clears it before you model what it does. A clock chip's stand-in of 16 bytes and one register,
+  written by the program's author from the same belief, passed 7,500 power cuts. The model that replaced it, 140 lines from the manual, has the chip's
+  reload, its midnight, its coin cell and its flags; with it the old program lost its stored secret 200 times of 200. (a private radio project,
+  2026-12-30; simulated)
 - **Put the real thing in the place of a stand-in before believing the timing.** The stand-in's message was 4 bytes shorter than the real one. With
   the real one a frame was full to 38.5 of its 40 ms, the next one was planned too late, and a radio behind a relay joined its network after 17 to 23
   s, not after 9. The first run showed it. (a private radio project, 2026-12-30; simulated)
@@ -304,6 +308,8 @@
 - **Draw the rare value on purpose.** A receive filter chosen wrongly for one channel in 250 passed 240 random slots. A run that allows only the
   channels beside the filters' edges meets them 37 times in 600 slots. A planted fault showed the gap. (a private radio project, 2026-12-30;
   simulated)
+  Where two users share a port, aim the bench at the change of hands. Changes at random times met a running transfer in none of 700 slots, and the
+  planted fault survived; every second change now falls into the middle of one. (a private radio project, 2026-12-30; simulated)
 - **When a bench's random numbers change, look at the bench's own limits again.** A clock that stopped for 4 us was reported as an amplifier left on.
   The guard under test rightly ignores stops shorter than 10 us, and the bench had never before drawn one so short during a burst. (a private radio
   project, 2026-12-30; simulated)
@@ -314,6 +320,9 @@
   planned. Without the second counter a burst that another board had refused looked sent. Test a counter called "all others" for "all", too: bursts
   dropped before they had a slot were in neither, and a bring-up test that queued impossible packets read 0 in both. The bench now interrupts the
   planner at random clocks and wants the sum to equal the number of orders. (a private radio project, 2026-12-30; simulated)
+  A share of messages delivered has to say what it leaves out. "Arrived, of those accepted for sending" stayed at 100 % while a planted fault made a
+  full queue refuse a third of all commands. Print the refused ones beside it, and let a test demand that there are none. (a private radio project,
+  2026-12-30; simulated)
 - **Cap the log of a bench.** With one wrong setting every clock was a violation, and three minutes wrote 1 GB to a shared disk. Let it stop itself
   after a set number of violations. (a private radio project, 2026-12-30)
 - **A part's memory works line by line: test it with the same line twice.** Two faults in a row, on different lines, let the step that arms an input
@@ -322,6 +331,13 @@
 - **Test the participant that does nothing.** Every simulated unit of a network had something to send, because that makes a test interesting. The one that
   only listened got 13 % of the traffic, for the system learned of it only when it spoke. Put one silent member into every scenario. (a private radio project, 2026-12-30;
   simulated)
+  The same member showed a second fault. The time was written to flash just before a radio sent something, so one that only listened did not know even
+  the year after a power cut with an empty coin cell. Store what a device knows when it learns it, not when it first uses it. (a private radio
+  project, 2026-12-30; simulated)
+- **Start one test from the state in which a device leaves the factory.** Every simulated radio came from a workshop that had set its clock, so all
+  240 runs of "starts by itself" passed. A radio with a clock that nobody had set could never have started: the only code that sets the clock ran
+  after a start. It was found by asking of each sentence of the finished page which line of the program does it; the test that was then written found
+  a second fault within a minute. (a private radio project, 2026-12-30; simulated)
 - **Test a reader with its author's own writer, not with bytes made by yourself.** One board's program packed a memory and another's read it. Compared over
   all channels, two steps at the edges of bands showed where the two disagreed; the example in the file has one channel and could not. (a private radio project, 2026-12-30)
 - **A model of a register bank that accepts everything tests nothing: give it the logic's own rules.** The first test of an FPGA's set-up wrote a table and
@@ -342,6 +358,10 @@
   gave three small errors in the model and the core that a tolerance of one microsecond would have hidden. A transform that rounded down in place of
   to the nearest gave the same rounded output samples in 60 bursts, so that planted fault survived until the transform's own words were compared.
   (Icarus Verilog 14, Verilator 5.053; a private radio project, 2026-12-30; simulated)
+  No comparison sees what model and logic both have wrong because they were written from one idea. A counter was wrong in both, and 1000 slots were
+  "equal to the clock" in every word; it showed only when a third part needed the same fact for another purpose. For each fact that the two share,
+  look for a second user of it, or for a rule from outside that is checked by itself: "at each recall exactly one pin moves". (Verilator 5.053; a
+  private radio project, 2026-12-30; simulated)
 - **Hold your quick model against the real logic with your own program's writes.** Recording the writes with their times and playing them into the simulated
   FPGA took a hundred lines, and found two places where the model counted at another time. Compare the answer to every read, not only the end.
   (a private radio project, 2026-12-30; simulated)
