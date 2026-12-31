@@ -85,6 +85,20 @@ Models of the supplies' copper and of the heat, and what to hold them against be
   times off.** The same copper cells with 3.45 J/(cm³ K) for copper and 2.0 for laminate said that a board needs two minutes and a spot on it half a
   second. The control that keeps the spot cool passed from 2.5 times faster to 3 times slower. That range, and not the computed value, is what the
   bench must confirm. (a private radio project, 2026-12-31; computed)
+  **"Whole heat resistance times the mass's heat capacity" is not the time constant.** For a transistor on a copper slug it was five times too long,
+  because most of the resistance lies behind the mass. Solved over time, half of the rise came in 0.06 s and not in 0.3, and a burst of 500 ms ended
+  at 226 °C and not at 220. The matrix of the settled state, with a store in each cell, takes a minute. (a private radio project, 2026-12-31; computed
+  in implicit steps)
+- **A margin smaller than the error of the computation is no margin: put the sensitivities beside it, and buy margin where one unit buys most.** 0.4 K
+  under the limit of a transistor's channel had read like "met". Beside it stand 1.0 K for each kelvin of the plate, 2 K for the plate's thermometer,
+  1.6 K for each percent of heat, 2.6 to 2.8 K for each 0.1 K/W and 1.8 K for a quarter of a decibel. (a private radio project, 2026-12-31; computed)
+  The same table says which lever to pull:
+  - the plate's limit one kelvin lower buys one kelvin, and silences the unit in the weather it is built for;
+  - a burst 40 ms shorter buys half a kelvin, and forbids the longest packet;
+  - one decibel less on the hottest channels buys 11 K. Up to 0.9 dB less on 30 of 125 channels gave 9 K and cost nothing on the others. Only a table
+    of levels by channel makes such a cure possible.
+  Ask the reviewer of a thin margin for these sensitivities, and choose after they are there. A coordinating session had recommended the plate's limit
+  before. (a private radio project, 2026-12-31)
 - **One heat solution with the source at the thermometer answers for every hot part.** The rise at a thermometer from watts at a place equals the rise at
   that place from the same watts at the thermometer. (a private radio project, 2026-12-30; computed)
 - **Solve a box's wall as a sheet, not the box as one lump.** As a lump one box stood at 60 C; the skin on a grid gave 65 to 70 C behind the

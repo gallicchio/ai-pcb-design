@@ -38,11 +38,11 @@ Rules a reader of this topic needs that are filed under another one.
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
 | [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 52 | 35 KB (~9k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 29 | 19 KB (~5k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 30 | 19 KB (~5k tokens) | 2026-12-31 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 28 | 15 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 45 | 24 KB (~6k tokens) | 2026-12-31 |
-| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 22 | 14 KB (~3k tokens) | 2026-12-31 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 47 | 27 KB (~7k tokens) | 2026-12-31 |
+| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 23 | 15 KB (~4k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -265,13 +265,14 @@ the evidence and how to check it.
 - Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
 - A setting that the shell confirms is not in use until its effect is seen
 
-**[Lines that two boards or two programs share](links-and-running-boards.md#lines-that-two-boards-or-two-programs-share)** (6 rules, newest 2026-12-30)
+**[Lines that two boards or two programs share](links-and-running-boards.md#lines-that-two-boards-or-two-programs-share)** (7 rules, newest 2026-12-31)
 
 - Ask of every "done" which wire tells it, and in every simulated run compare what was reported sent with what left the antenna
 - Simulate together all the units that share a line or a time slot: each one alone passes
 - Look, then act, must be one step
 - When two owners take turns on a set of lines, make one line say who has them, and let the other owner drive only while it says so
 - Read a fault line before enabling as well as after: low before means "not ready", low after means "fault", and only the second is counted
+- A start-up time has a least, a usual and a most: whoever waits needs the most, or better the line itself; whoever checks "nothing happens before" needs the least
 - A shared open-drain line cannot be read while you pull it, nor for some microseconds after,
 
 ### [Radio chips and radio protocols](radio-chips-and-protocols.md)
@@ -378,12 +379,14 @@ the evidence and how to check it.
 - Repeat a command that got no answer once, then give up loudly
 - A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (19 rules, newest 2026-12-31)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (21 rules, newest 2026-12-31)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
 - A rate limiter whose bucket is smaller than one packet lets nothing through, for ever
 - Limit an average by a small purse that fills all the time, not by a sum over a window
+- A limit on heat is one sum over one sliding window: "half of the time, and no burst longer than X" lets a train of short bursts through
+- Build a limit on the most that the format allows, not on the usual value: "the longest packet" is computed from the largest payload
 - Know which side of an error is the dangerous one, and send every unknown to the other
 - "Not measured" needs a value of its own, and the reader must keep it
 - Do not note "done" before the called function has said that it worked
@@ -402,7 +405,7 @@ the evidence and how to check it.
 
 ### [Time, load and chance in tests](time-load-and-chance.md)
 
-**[Tests in simulated time](time-load-and-chance.md#tests-in-simulated-time)** (22 rules, newest 2026-12-31)
+**[Tests in simulated time](time-load-and-chance.md#tests-in-simulated-time)** (23 rules, newest 2026-12-31)
 
 - Start a block at every phase of every counter that runs on between its runs
 - A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
@@ -411,6 +414,7 @@ the evidence and how to check it.
 - Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on
 - A test draws its random numbers from one seed, prints it, and can be given one
 - When a check fails now and then, work out how often before you blame the load
+- To show that a call never waits, take its quickest time, not its slowest
 - Try an asynchronous event at many moments, and count how many of them catch a planted fault
 - Work out when each counter overflows, make it turn over where everything timed by it comes out even, and start a test just before that moment
 - Test a scheduler with as many units as it is made for: two hide what ten show

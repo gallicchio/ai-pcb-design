@@ -55,6 +55,20 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   2026-12-30; computed)
   The same for a safe distance: two pages had 2 m and 4 m for one antenna, both "computed", one of them without a reflection from the ground. It is
   written in one place, and every test instruction points there. (a private radio project, 2026-12-30)
+- **A rule that rests on another piece's number is shown to that number's owner before anybody builds on it: "is this the most you ever do?"** A
+  board's author cured a heat finding with "no burst longer than the longest packet, 267 ms", read from a row of the shared table. That row held the
+  usual packet; the same cell named the longest, which [lasts 308 ms](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program). Only
+  the author of the program that sends saw it, because the coordinating session asked whether the rule touched anything there. So each sentence of a
+  hand-back about what another piece does (how long it sends, how much it draws, how fast it switches) goes to that piece's author before it goes into
+  a shared page. (a private radio project, 2026-12-31)
+- **A brief for a cure that touches a limit names every other place where that limit is acted on.** A board's page said that nothing is sent while a
+  plate is above 60 °C. The program that reads the plate lowers its sending by steps up to 68 °C, chosen from that board's earlier figures. Neither
+  author had the other's rule before them. Name the files, and ask for a table under which the other piece's steps must lie, so that a check can
+  compare the two. (a private radio project, 2026-12-31)
+- **A brief for a figure names the interpreter that the build draws with.** One agent drew with the system's plotting library, where a heading fitted.
+  The board's build draws with a newer one, whose letters are a little wider, and stopped with "text leaves the figure". The check was right: the
+  picture in the repository would have been one that the build cannot make. Leave a few per cent of room in every line of text as well. (a private
+  radio project, 2026-12-31)
 - **Test a chain of figures from one end to the other, from the authors' own files, with an upper and a lower bound.** One file gave a module's power behind
   its attenuator, another the loss from in front of it. Added up, the attenuator counted twice, and an amplifier would have been driven to its limit where 4
   to 8 dB less is right. More than sixteen thousand checks passed, because the expectation used the same sum as the program. It came out only when a
@@ -82,6 +96,10 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   That program did not exist, and it could not have followed a channel that changes every 5 ms. A table inside the radio's own firmware, a fifth
   place, already held the working answer. For each register and line that a page hands to somebody, search for the program that writes it. (a private
   radio project, 2026-12-30; found in review)
+  Ask of every check, too, who makes it, and when. "Forward power within 3 dB while sending" was written for a program that does not know when a burst
+  is on, and that reads a converter which samples when it is asked. If no hardware holds the reading, such a check belongs to the bench. What a
+  program can do by chance: read the supply current before and after the detectors, and count only the sets in which both say "sending". (a private
+  radio project, 2026-12-31; from the data sheets)
 - **A signal between two boards is written as connector and pin, on each board's own page; never as a sentence that says where it "comes from".** Two pages
   each believed that the other provided a frame clock. The board had it on another connector than the module's plug, and nobody had drawn the cable. Listing
   the module's eight lines against the plug's pins showed it. (a private radio project, 2026-12-30)
@@ -201,6 +219,9 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   back from its layout with every row of its table of levels new. The program that reads the table passed all its tests of behaviour, and failed
   thirteen checks of the one test that holds the numbers typed on its page to the files. Its author, asked at once, had the answer in ten minutes, and
   the main branch stayed green. (a private radio project, 2026-12-31)
+  Whoever changes a table runs its readers first. Two levels 0.1 dB apart were both right, and made another program refuse good boards, because it
+  adds each board's own corrections and wants the result to rise. State the least step and the largest correction in the file, so that both sides can
+  compare. (a private radio project, 2026-12-31; tests of three programs in a copy)
 - **A check whose output passes through a pipe no longer stops the commit behind `&&`.**
   `check.py | tail -1 && git commit ...` committed while the check reported one problem, because `&&` saw `tail`'s exit
   status. Run the check on a line of its own and test its status, or set `pipefail`. (a private radio project,

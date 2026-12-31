@@ -323,6 +323,12 @@
   fuse, on the battery's plus, 3.36 mm from the middle of another screw hole. The check that followed looked at all six holes, and found three tracks
   under a washer's edge that nobody had named. The reach of M2.5: 3.3 mm from the middle (washer 6.0 mm, hexagon 5.5 mm across the flats, play), and
   0.5 mm more to a bare land. (a private radio project, 2026-12-31; computed)
+  **Everything that presses on the board is such a foot: a plug-in module's screws and spacers, a strap, a washer.** The four M2.5 holes of a
+  controller module on a carrier board had no zone at all. Tracks and holes of eight signals ran 1.6 to 2.5 mm from the holes' centres, where a head
+  or a spacer of about 5 mm covers 2.5 mm; one of these signals, held at ground, keeps the controller from starting. On a second board the zones had
+  been checked for bare lands only, and three tracks under the solder mask passed 3.35 mm from the centres of M3 screws, whose usual washer reaches
+  3.5. Check tracks and holes too, on both faces, and write the spacers and the largest washer into the parts list and the assembly text. (a private
+  radio project, 2026-12-31; distances measured on the board files in two reviews, the hardware's sizes from general knowledge)
 - **Between two edge jacks that face each other, leave twice the jack's reach, twice the plug's length and twice the cable's bend: about 60 mm between
   the boards' edges for straight SMA plugs.** It looks generous and is not: 38.6 mm from mouth to mouth left 18.6 mm after two plugs of 10 mm
   (assumed), a bend of 9.3 mm where the cable asks for 8. A jack that points at a wall with a jack in it needs as much: 33.1 mm to the wall left 3.1

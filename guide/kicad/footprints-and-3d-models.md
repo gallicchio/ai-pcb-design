@@ -126,9 +126,19 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
 - **In Blender a KiCad GLB lies x right and y up as on the board, in metres; do not trust its origin.** Find the mesh whose name ends in `_PCB`, take
   its bounding box and set that on the outline file. It also shows when model and outline file differ in size. (Blender 5.0.1; a private radio
   project, 2026-12-30)
+- **In a KiCad GLB each part is a node named by its reference, so a part or a corner of a board can be taken out of the model.** The board's own
+  layers are meshes whose names end in `_PCB`, `_soldermask`, `_silkscreen`, `_copper`, `_pad` and `_via`. To cut a piece out, remove what lies
+  outside, cut what crosses the edge with `bmesh.ops.bisect_plane`, and close the cut with four thin strips in the laminate's colour. List every part
+  that the cut runs through: with the place wrong by 5 mm the list named seven, so it also checks that the piece stands where its file says. (KiCad
+  10.0.7, Blender 5.0.1; a private radio project, 2026-12-31)
+- **A table that turns a model's colours into materials by the nearest colour is wrong without a word for any colour that it does not list.** Steel
+  shields were drawn as copper, and nobody saw it until a close-up of one board was made. List the colours of all models once, and compare them with
+  the table. (a private radio project, 2026-12-31; seen in a picture)
 - **Plan the picture in Python and let Blender only render it.** Python reads the boards' files, places everything, checks the fit and works out the
   camera; Blender computes the same points, and the script stops if the two differ by more than a pixel. Names, lines and all checks then need no
   Blender, and new names on an old render take a second instead of ten minutes. (a private radio project, 2026-12-30)
+  Find the places for new names in the same way: a stand-in that draws only the outlines of things and cables, and then runs the real writer of names
+  with its checks, answered for all pictures in 4 s. One render at the end is enough. (a private radio project, 2026-12-31)
 - **Let the script refuse a picture:** a name on a name, on a thing or on a cable, a line through a name, a name outside the picture, a target that is
   hidden (one ray from the camera). A hidden target is easy to miss by eye, because the line still ends on something. (a private radio project,
   2026-12-30)
@@ -143,6 +153,9 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   2026-12-30; seen in the pictures)
 - **Look at an upright flat board well from the side, not along its plane.** With the camera about 50 degrees off the direction in which the board
   points it reads as a board; at 28 degrees it is half as wide as it should look. (a private radio project, 2026-12-30; seen in the pictures)
+- **Use parallel projection for a picture with a scale bar, and print the sizes as numbers too.** In perspective the bar holds at one depth only. In a
+  parallel view from a slant it holds in one direction: for boards seen from 48 degrees above the table and turned by 14, a long side measured with
+  the bar comes out 1 % short and a short side 24 %. (a private radio project, 2026-12-31)
 - **A grey band at a picture's lower edge can be an orthographic camera that stands below the floor.** It happens when the camera looks down only a
   little. Move it back until every line of sight starts above the floor. (Blender 5.0.1; a private radio project, 2026-12-30)
 - **After an import in headless Blender call `view_layer.update()` before reading a place:** until then every world matrix is still the identity. (a

@@ -32,8 +32,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 51 | 35 KB (~9k tokens) | 2026-12-31 |
-| [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 33 | 20 KB (~5k tokens) | 2026-12-30 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 51 | 36 KB (~9k tokens) | 2026-12-31 |
+| [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 34 | 21 KB (~5k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -102,7 +102,7 @@ the evidence and how to check it.
 - A pass vendored from another board: check each of its functions is called
 - A consumer's fallback hides a producer's missing key
 
-**[Determinism](generators-and-build.md#determinism)** (6 rules, newest 2026-12-30)
+**[Determinism](generators-and-build.md#determinism)** (6 rules, newest 2026-12-31)
 
 - Gerber and drill files carry the time they were plotted
 - Hash every UUID the generator writes
@@ -141,7 +141,7 @@ the evidence and how to check it.
 - Rename the file with its references
 - After a scripted edit of a generator, list its definitions
 
-**[Generated documents](siblings-and-documents.md#generated-documents)** (11 rules, newest 2026-12-30)
+**[Generated documents](siblings-and-documents.md#generated-documents)** (12 rules, newest 2026-12-31)
 
 - Generated documents: From the source of truth, generate: - the pinout (ASCII art), a bring-up handbook and the end-user guide (GPSDO P29); - PDFs and P
 - Look at the output
@@ -153,5 +153,6 @@ the evidence and how to check it.
 - Generate the README's tables and the handbooks from one source
 - An assembly drawing is plotted from Fab, silkscreen and outline, without the drawing sheet
 - Numbers written into prose get a script that computes each one and looks for its words in the page
+- A corrected dimension also lives in the parts list: let the last step of the build search every written file for retired numbers
 - Check each connector's sentence in the documents against the model
 <!-- index:end -->

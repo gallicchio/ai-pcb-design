@@ -100,6 +100,10 @@
   (a private radio project, 2026-12-30)
   - **Play the whole logic at the resting levels as well.** Then "what does the board at the other end of the cable do with this code?" has an answer
     for reset, not loaded, absent and unpowered. (a private radio project, 2026-12-30; computed)
+  - **Hold each line at 0 and at 1 as well, and let it break in the middle of an action.** On a carrier board three permission lines let two
+    transmitters on at once when they are stuck, not all of them from rest: one has to break during a burst. Prove first that the model can say yes: a
+    reviewer's reported "never sends" until a resistor and a diode that carry a signal had been added to it. (a private radio project, 2026-12-31; a
+    model made from the netlist, in review)
 - **List every I2C address by bus with a script.** Two parts of different makers may share one default: 0x48 is a common one. (a private radio project, 2026-12-30)
 - **Give each pin of a level shifter the direction that it is strapped to.** Typed "bidirectional", it makes KiCad's electrical rules report errors that are none and
   miss a line with two real drivers. (KiCad 10.0.7; a private radio project, 2026-12-30)
@@ -126,6 +130,8 @@
   the network was on no list. The receive amplifier (PGA-103+) was drawn with the 51 ohm of its feed in series with the supply, where the simulation
   had 51 ohm and 10 nF as a branch to ground. At the rated 97 mA the resistor would lose 4.9 V of a 5 V rail; the amplifier would have settled near
   2.4 V and 50 mA. A reader who had never seen the board found it in a quarter of an hour. (a private radio project, 2026-12-31; found in review)
+  Make that list complete by construction: a script walks from jack to jack, and every part that hangs on the way (101 parts on 56 nets there) is
+  compared, or named with a reason, or stops it. Plant a missing entry too. (a private radio project, 2026-12-31)
 - **A line's name is not its meaning: list every part that a control line reaches in the netlist, then read the interface's sentence again.** A line
   called "receive select" also chose the source of the transmit amplifier, and the page between two boards spoke of receiving only. So the other
   side's FPGA lowered it while it sent: the amplifier would have been on, its input joined to a silent radio, and nothing at the antenna. (a private
@@ -164,6 +170,8 @@
   On another board 5 of 99 such lines, read at 158 inputs, had less than 0.05 V left or were on the wrong side. One "had a pull-up" and rested at 1.69
   V, where 2.0 V is the least that reads as high: that line erased the keys. Put all errors against it at once: supplies 3 %, resistors 1 %, every
   input's leakage, and the pulls of the next rule. (a private radio project, 2026-12-30; computed)
+  Choose a pull-down against every pin that touches the line, one that is stuck high included. A port's pin behind 102 k held a line with 102 k to
+  ground at 1.8 V, neither high nor low; 10 k hold it. (a private radio project, 2026-12-31; computed)
 - **Work out a line's resting voltage with the pulls that no drawing shows: a processor in reset, a pin released, a neighbour plugged in and not
   configured.**
   - An RP2350's pads pull down with 36 to 113 k in reset (data sheet, table 1683): a line with 100 k to 3.3 V stands at 0.70 to 2.11 V, neither 0 nor

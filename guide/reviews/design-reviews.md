@@ -72,6 +72,11 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   with the note "a short pulls the supply down first". The reviewer did the sum: the supply's switch limits at 129 mA at the least, the short draws 105. The note was
   wrong and had stood through the author's own reviews, because it read like a reason. The cure was a resistor's value. Search the rules table for every
   limit set above the data sheet's and for every "except", and compute each. (ECP5-white-rabbit, 2026-12-24)
+- **When a figure stands above an absolute maximum, decide: change the design, or write who accepts it, how often and for how long.** "130 V of 120,
+  for 0.8 us" stood on a board's page after its first review, and read like a cure. The maker's sheet says that this limit is the breakdown voltage of
+  the open switch and names no time above it (TS8541L, page 30), and each new try into a loose connector is another pulse. Nobody had accepted the
+  risk, and the page's list of what is not known did not have it. The cure was a line in a table of levels, 1.8 dB less at one frequency. (a private
+  radio project, 2026-12-31; computed, found by a third reader)
 - **A threshold row is checked at its worst corner, not at its typical value.** A converter's enable divider started it at 5.94 V typical for a 6 V input; with
   the threshold's own tolerance (5 % in the table, 8 % in the text of the same data sheet) the start moved to 6.3 or 6.5 V. The row had passed because it was
   written with the typical figure. Each row for a threshold now has three numbers: typical, latest, and the input it must start from. (ECP5-white-rabbit, 2026-12-24)
@@ -88,6 +93,10 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   - **The brief for a cure asks for three things:** a table of the findings with what became of each, every value that moved in a file which another
     program reads, old and new, and the order of commits that follows. One moved value, an amplifier's pad 31.6 K above its thermometer and no longer
     28.1, was compiled into a program's heat limit. (a private radio project, 2026-12-31)
+- **Say what a cure does not cure: run it over the whole range, not only where the fault was found.** A correction to a program that chooses the speed
+  of a radio link was announced as the end of its going to and fro. Run over thirteen distances, it lowers the losses at five of them and ends the
+  changes only at the one border where the power of the two modes differs most. One distance had looked like a proof. (a private radio project,
+  2026-12-31; simulated)
 - **After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote of the ratings.** Ask of each whether the board does it, with the pin's net and
   the part's value in hand. The blocks had been drawn from the same sheets and reviewed three times; this pass still found a converter whose coil gave less ripple than its control needs, a supply that rose in 46 ms where the chip behind it allows 20, 100 nF
   where 1 uF is "required", a negative rail that nothing held at ground at switch-off, and a power switch whose sheet asks for a diode wherever its output sees a coil. (CostasLink-FMC, 2026-12-29)

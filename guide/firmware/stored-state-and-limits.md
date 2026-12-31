@@ -28,6 +28,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   **Whatever shares a nonce or a counter must also share the rule that keeps it from repeating.** A slot number was safe after a power cut because the
   radio stored how far it had come whenever it sent. A second transmitter used the same numbers and did not move that mark: after a restart the same
   number could have come twice under one key. (a private radio project, 2026-12-31; found in review of the code)
+  **A device that was off for seconds may never have been away for the others.** A base unit kept a radio as its member through a short power cut. The
+  radio's counter had begun at 1 again, unnoticed, and its second alarm with the number 1 counted as a repetition of the first. Give such numbers an
+  age. (a private radio project, 2026-12-31; simulated)
 - **Whatever you hand out is stored before the other side can use it.** Ask of each counter: what if the power fails right after this line? A radio
   that gave out members' numbers stored the next free one only with its regular write, every 5 s. With its power cut soon after a number was given, it
   gave the same one to a second radio: in 14 of 48 runs two radios then used one key with the same counter. Stored in the same step, none of 25 runs
@@ -100,6 +103,8 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   The same for a number that a newer program may send: a client looked up a 4-bit stream number in a list of six names, and one packet with a seventh
   would have ended the program. Count what you do not know, drop it or show the bare number, and go on. (a private radio project, 2026-12-31; found by
   a fuzzer)
+  **A decoder that raises an error hands the whole program to whoever sends.** One number out of range in one message ended a second program of the
+  same project. Catch the error where the message comes in, leave that message out, and count it. (a private radio project, 2026-12-31; simulated)
 - **A list and the event that needs it may come in either order.** The keys of the next period reached a computer before the list of channels that
   belongs to them; it set its radio up without the list, and again each time the list came. Wait until just before the event, then use what is there.
   (a private radio project, 2026-12-31; simulated)
@@ -135,6 +140,16 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   part of each second and then rest: pauses of up to 58 slots of 5 ms, and an amplifier's pad 2 to 3 K hotter than with the same share spread evenly.
   A purse that holds 40 ms and pays for each slot gave the same share with pauses of 3 slots. The purse must still hold the largest single packet (the
   rule above). (a private radio project, 2026-12-31; simulated)
+- **A limit on heat is one sum over one sliding window: "half of the time, and no burst longer than X" lets a train of short bursts through.** They
+  heat like one long burst. Under such a rule 250 ms of sending, a pause of 5 ms and 250 ms more were allowed, and took a transistor's channel to
+  225.7 °C of 225, where the even pattern stayed below. "At most X in any 2X" closes the gap. It also makes the worst pattern a linear program, since
+  the heat is a sum over slots and the rule a set of limits on sums: with slots of 5 ms it takes seconds and gives a bound, and random patterns then
+  only check the program. The first of them came out hotter than the bound, because they broke the rule where two windows met. (scipy `linprog`; a
+  private radio project, 2026-12-31; computed)
+- **Build a limit on the most that the format allows, not on the usual value: "the longest packet" is computed from the largest payload.** A heat rule
+  stood on the everyday packet of 48 bytes, 267 ms. The format allows 60 bytes, which last 308 ms. At that length the margin was 0.4 K, and a program
+  that enforced the 267 ms would have refused packets which the system sends. Let the script compute the length with the modulation's formula. (LoRa;
+  a private radio project, 2026-12-31; computed)
 - **Know which side of an error is the dangerous one, and send every unknown to the other.** A correction that is taken off a thermometer's reading makes
   the plate look cooler than it is. So its author publishes the least value, a rule for a whole band is not taken from its hottest channel, and power
   that nobody counted counts as none and is never guessed. (a private radio project, 2026-12-30; computed)
@@ -184,6 +199,10 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   too: 20 s looked careful and let the hot pad pass its limit by 5 K. (a private radio project, 2026-12-31; simulated)
   The time is worth what its figures are worth. When the pad's distance from the thermometer was computed anew, 31.6 K and not 28.1, the 8 s let it
   reach 87 °C of 85, and they became 5. (a private radio project, 2026-12-31; simulated)
+  **A check "this sensor must read more than nothing" needs the best case of a good unit, not only the worst of a bad one.** A detector for reflected
+  power counted as blind if it showed nothing while the amplifier sent. A good antenna sends back so little on some channels that the detector rightly
+  shows nothing, and a good unit would have been stopped. Ask for silence on many channels in a row. (a private radio project, 2026-12-31; computed
+  from the data of coupler and detector)
 - **A rule that lets go "after a while without an error" counts the uses in that while, not the time.** A radio lowered its power on frequencies where
   its antenna sent too much back, and raised it again after a minute without a trip. One that sends twice in 5 s comes to each of its 83 frequency
   pieces every 3.5 minutes: nothing had tripped for a minute because nothing had been sent, every level was up again before its next use, and 67 % of

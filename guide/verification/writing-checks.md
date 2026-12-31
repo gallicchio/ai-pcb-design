@@ -49,11 +49,16 @@
   **What a check needs from outside the repository it takes from a named environment variable, says in one line what that is, and ends as "NOT RUN"
   when it is not there.** The build may still pass; the gate lists every "NOT RUN", and everything that it lent to its export. (a private radio
   project, 2026-12-31)
+  **A step that cannot run must not look like one that passed.** Give "cannot run here" an exit code of its own, list such steps at the end of the
+  build and in a file, and let later steps read the committed results. Prove it in an export that lacks those files. (a private radio project,
+  2026-12-31)
 - **Where an input has two states, run both before the second one arrives.** A tool drew one board's parts itself while that board had no 3D model,
   and left them to the model otherwise; names elsewhere in the pictures asked for those parts. Every run had been without a model. On the day that one
   came the tool stopped with `StopIteration` and named nothing. Now a part that a name or a check asks for exists in both states, drawn or not; a
   missing one stops the tool with its name and the list of those that there are; and the self-test turns each input's state round and plans every
   picture again, which the old tool fails. (a private radio project, 2026-12-30)
+  A sentence too: text that says what a thing is drawn from is computed from the state that it describes, and tested in both. The self-test takes each
+  board's model away and compares the words. (a private radio project, 2026-12-31)
 - **A check that passes because of what ran before it proves nothing** (GPiBridge `bare`): "a setting
   survives a reboot" passed only because the capture before it had started core 1. Put each check
   where it depends on nothing earlier in the step, or run it first.
@@ -141,6 +146,11 @@
   reject non-finite results and any part outside the model; list what was modeled and what was not. (CostasLink-FMC design review round 1, 2026-12-16)
   Python's `min()` over a list that holds a NaN depends on the order of the list: a curve got a curl at its end that looked like physics. (a private radio
   project, 2026-12-30; seen in the figure)
+- **A search that returns the first point of its own window has found nothing: let it stop there, before any results are compared.** A script compared
+  the edge of a filter on three solver grids and reported "0.0 % apart". It had searched only above 1600 MHz, each curve had passed the mark below
+  that, near 1500, and so it returned its first point three times. A caption then gave the edge as 1625 MHz. Test that the point before the
+  crossing lies on the other side of the mark, and distrust an agreement that is too good. No script found it; a reader did, who held the number
+  against the curve with the caption covered. (a private radio project, 2026-12-31; found in a reader test)
 - **A count the notes promise must be counted again on the routed board, by the release gate.** The notes said
   the PA's paddle got nine vias on 12-08. A later route ran a 0.5 mm supply track on In4 through the paddle, and
   the via tool, which only adds vias where every layer is clear, kept two. Nothing failed. Check the routed board
@@ -263,6 +273,11 @@
   current. (See also [a report kept in git](gates.md#gates-added-on-dronechirp).) (a private radio project, 2026-12-30)
   So delete the report before the run that writes it. And a planted run must not write the result file of the good design: one page's table had been
   written from the last planted circuit. (a private radio project, 2026-12-30)
+  **"NOT RUN" is honest, and not enough.** In a copy without the makers' files a reviewer changed the stem of a copper slug from 3.6 x 5.4 to 2 x 3
+  mm. The two steps that compute the heat were left out and said so; four others passed, and the page still promised the old temperature. So the
+  digest of the inputs is compared for a step that cannot run, too. Do not list the inputs by hand: a hook in `sitecustomize.py` (Python's audit hook)
+  notes every file that a step opens. Try it: change one dimension grossly in a copy that lacks the tools, and see whether anything stops. (a private
+  radio project, 2026-12-31; tried by a third reader)
 - **A sentence about a check is copied from its output at that moment, and each sentence "the bench does X" is looked up in the bench.** Not from
   memory of an earlier run, and not in expectation of the next. One hand-off said that a bench resets the core and finds the old table gone; every
   bench loaded the table once, after power-up, and a core that kept its table through a reset would have passed them all. Reading the bench for this

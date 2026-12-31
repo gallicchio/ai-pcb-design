@@ -106,6 +106,10 @@ Placement by a script, with its anchors and keep-outs, is in [`placers-and-keep-
     one track to two vias and a detour over an inner layer: a new enable line had taken the direct way. A shortest-path search on a grid of 0.05 mm
     inside the net's copper of one layer takes seconds. Ask it of the inputs and outputs of switching converters; linear regulators may hang on a
     pour. (a private radio project, 2026-12-31; found by a second reader)
+  - On a sister board a charge pump's input stood 2.0 mm from its capacitor through the air and 6.8 mm along the copper, through two vias, because the
+    flying capacitor's track had been laid between them; and a regulator's output went 6.3 mm through a plane to a capacitor 1.1 mm away. With the
+    vias as links between the layers' grids one search covers the whole net, about a second for each pin (scipy's `dijkstra`). The first was left
+    after a sum, a few nanohenry against 15 ohm; the second got a track. (a private radio project, 2026-12-31; own check)
 - **Measure how far every passive stands from the pin it serves, on every build, and gate on it.** The largest fault
   of all was found last, by accident: on the boards routed until then 69 of 132 bypass capacitors were over 4 mm from
   their supply pin (median 4.2 mm, worst 25), the ADC's were 15 to 20 mm from it, a synthesizer's 11 to 17 mm, a

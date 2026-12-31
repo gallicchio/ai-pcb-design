@@ -36,7 +36,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 26 | 38 KB (~9k tokens) | 2026-12-29 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 30 | 27 KB (~7k tokens) | 2026-12-31 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 31 | 29 KB (~7k tokens) | 2026-12-31 |
 | [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 16 | 25 KB (~6k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -100,7 +100,7 @@ the evidence and how to check it.
 - Weigh the solder under a heat pad against the stencil drawing in the part's own data sheet
 - Make the hand-solder list from the circuit, not from the position file
 
-**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (6 rules, newest 2026-12-27)
+**[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (6 rules, newest 2026-12-31)
 
 - Two-sided assembly at JLCPCB means Standard PCBA, whose smallest board is 70 x 70 mm
 - JLCPCB counts panels, not boards
@@ -109,10 +109,11 @@ the evidence and how to check it.
 - Make the whole order package while the board is on hold, under names that cannot be uploaded by mistake
 - A small plug-in board with parts on both sides and gold contacts has to be ordered as a panel, and the panel decides whether it can be bevelled
 
-**[Through-hole and hand-soldered parts](fab-package-and-order.md#through-hole-and-hand-soldered-parts)** (2 rules, newest 2026-12-22)
+**[Through-hole and hand-soldered parts](fab-package-and-order.md#through-hole-and-hand-soldered-parts)** (3 rules, newest 2026-12-31)
 
 - Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
 - Through-hole parts: have JLCPCB fit them
+- High voltage beside a hand-soldered pin needs far more room than the board maker's least distance
 
 **[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-30)
 

@@ -206,6 +206,10 @@ pattern tools still had a superseded filter row. Its enclosure was still the fir
   Two band borders typed into a page were wrong on the day they were written. (a private radio project, 2026-12-30)
   **When a number has a cautious published form and a raw one, let one function choose, and take every print from it.** A board's own sheet had the
   raw one, 3 dB better than the published. (a private radio project, 2026-12-30)
+- **A corrected dimension also lives in the parts list: let the last step of the build search every written file for retired numbers.** After a review
+  the stem of a copper slug went from 3.7 x 5.5 to 3.6 x 5.4 mm in the drawing, the outline file and the notes. The parts list still ordered the old
+  size, typed in the script that writes it: 0.01 mm of play a side in a slot that may end at 3.72 x 5.52. Write the text from the one place that holds
+  the size. The search found six more places on its first run over 113 files. (a private radio project, 2026-12-31; found by a third reader)
 - **Check each connector's sentence in the documents against the model.** The notes, the README and the label said
   the 1 pps input was 50 ohm; the model had the termination unfitted (rightly: a 3.3 V source of 50 ohm would be
   1.65 V into 50 ohm, under the threshold). (CostasLink-FMC, 2026-11-26)

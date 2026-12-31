@@ -30,13 +30,14 @@ Rules a reader of this topic needs that are filed under another one.
 - A placer's model of the back must be KiCad's: [placement/placement.md](../placement/placement.md#reversed-parts-on-the-back)
 - An island with a pad and no via passes the net check and fails DRC as zone against zone: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#tidy-passes-after-routing)
 - Strips of solder mask over the holes of a heat pad: a footprint of your own instead of a stock `_ThermalVias` one: [manufacturing/order-form-and-release.md](../manufacturing/order-form-and-release.md#order-form-options)
+- Design a picture for the width at which it is shown, and label its parts in words: [working/with-the-owner.md](../working/with-the-owner.md#figures-that-outlive-the-conversation)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 26 | 17 KB (~4k tokens) | 2026-12-31 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 29 | 18 KB (~5k tokens) | 2026-12-31 |
 | [kicad.md](kicad.md) | KiCad 10 | 74 | 44 KB (~11k tokens) | 2026-12-30 |
 | [other-software.md](other-software.md) | Other software | 12 | 6 KB (~1k tokens) | 2026-12-30 |
 
@@ -69,13 +70,16 @@ the evidence and how to check it.
 - A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing
 - A thin stray line in a render: render again at another size before looking for copper
 
-**[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (7 rules, newest 2026-12-30)
+**[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (10 rules, newest 2026-12-31)
 
 - In Blender a KiCad GLB lies x right and y up as on the board, in metres; do not trust its origin
+- In a KiCad GLB each part is a node named by its reference, so a part or a corner of a board can be taken out of the model
+- A table that turns a model's colours into materials by the nearest colour is wrong without a word for any colour that it does not list
 - Plan the picture in Python and let Blender only render it
 - Let the script refuse a picture
 - Make the solder mask half transparent for a view from a distance
 - Look at an upright flat board well from the side, not along its plane
+- Use parallel projection for a picture with a scale bar, and print the sizes as numbers too
 - A grey band at a picture's lower edge can be an orthographic camera that stands below the floor
 - After an import in headless Blender call `view_layer.update()` before reading a place
 

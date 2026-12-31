@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns, scratch trees and shell traps | 31 | 24 KB (~6k tokens) | 2026-12-31 |
-| [several-agents.md](several-agents.md) | Several agents at once | 30 | 23 KB (~6k tokens) | 2026-12-31 |
+| [several-agents.md](several-agents.md) | Several agents at once | 33 | 26 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -82,7 +82,7 @@ the evidence and how to check it.
 
 ### [Several agents at once](several-agents.md)
 
-**[Several agents at once](several-agents.md#several-agents-at-once)** (30 rules, newest 2026-12-31)
+**[Several agents at once](several-agents.md#several-agents-at-once)** (33 rules, newest 2026-12-31)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -93,6 +93,9 @@ the evidence and how to check it.
 - Pin every maths library's thread count, not just OpenMP's
 - Keep every spec decision in one shared spec file
 - Two authors must not compute the same figure in two ways: one owner publishes it in a file, and the other reads the file and tests its own arithmetic against it
+- A rule that rests on another piece's number is shown to that number's owner before anybody builds on it: "is this the most you ever do?"
+- A brief for a cure that touches a limit names every other place where that limit is acted on
+- A brief for a figure names the interpreter that the build draws with
 - Test a chain of figures from one end to the other, from the authors' own files, with an upper and a lower bound
 - For every line between two boards, write what each code means in every state, and check all states
 - "The controller does it" needs a file name

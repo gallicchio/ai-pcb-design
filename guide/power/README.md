@@ -40,9 +40,9 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 28 | 21 KB (~5k tokens) | 2026-12-31 |
-| [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 30 | 22 KB (~6k tokens) | 2026-12-31 |
-| [power.md](power.md) | Power, current and heat | 46 | 28 KB (~7k tokens) | 2026-12-31 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 30 | 25 KB (~6k tokens) | 2026-12-31 |
+| [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 24 KB (~6k tokens) | 2026-12-31 |
+| [power.md](power.md) | Power, current and heat | 46 | 29 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -119,7 +119,7 @@ the evidence and how to check it.
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (14 rules, newest 2026-12-31)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (15 rules, newest 2026-12-31)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
 - A current monitor that switches an outlet off must read for longer than a board's start lasts
@@ -133,15 +133,17 @@ the evidence and how to check it.
 - A trip level has to part two cases: hold it against both, by the detector's whole spread
 - An electronic fuse's RTN pin is not ground
 - Ask what a supply's "current limit" does: hold the current, or cut off
+- When two limits stand in one path, compare their ranges with tolerances, in the conditions of the test: the wrong one may act first
 - A monitor's full scale must lie beyond the limit that it watches
 - Of several thermometers near a plate, none of them on it, the coolest is the closest upper bound,
 
-**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (14 rules, newest 2026-12-31)
+**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (15 rules, newest 2026-12-31)
 
 - Every line that turns power on needs a resistor that holds it off with its driver blank
 - Ask of every protection what it reads when its own supply is gone: a dead one often says "all is well"
 - List what a heater's over-temperature cut-off actually stops, failure by failure
 - Count the switches between a fault and the harm: many sensors that act through one transistor are one protection when that transistor shorts
+- If people rely on a switch for their safety, give it two paths that share no chip, or let it cut the supply
 - Compute a protection in the very fault that it is there for, not in normal use
 - After a stop, ask what still flows
 - A protection may switch off more than what it protects from: ask of each of its steps what else ends with it
@@ -155,7 +157,7 @@ the evidence and how to check it.
 
 ### [Supply inputs, joined supplies and mains](inputs-and-mains.md)
 
-**[Input protection and mains](inputs-and-mains.md#input-protection-and-mains)** (30 rules, newest 2026-12-31)
+**[Input protection and mains](inputs-and-mains.md#input-protection-and-mains)** (33 rules, newest 2026-12-31)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -169,6 +171,9 @@ the evidence and how to check it.
 - Protect the input: reverse polarity: a P-MOSFET with its gate pulled to ground through a resistor and clamped by a zener, or an ideal-diode controlle
 - An input switch that slows the inrush works its MOSFET in the linear region: check the switch-on current against the safe-operating-area diagram's DC line, at the high...
 - Mains stays off the board
+- An isolation gap is measured in the finished box, not on the bare board
+- A shielded cable can join two earths that the board keeps apart: decide what happens to its shield, and write that beside the plug
+- "Surge protected" needs a place: a diode chosen from a data sheet's indoor example is not enough for a cable that hangs outdoors
 - Budget the bench input from the supply's terminals to the rail, at full load
 - An eFuse with an output clamp is "not recommended" for joining two supplies
 - Joining two supplies: use the eFuse maker's own figure, then read the footnotes around it
@@ -206,7 +211,7 @@ the evidence and how to check it.
 - Check the short nets between two parts, not only the rails
 - Solve the supply drops on the planned board, before the router
 
-**[Rail current budgets](power.md#rail-current-budgets)** (11 rules, newest 2026-12-30)
+**[Rail current budgets](power.md#rail-current-budgets)** (11 rules, newest 2026-12-31)
 
 - Budget a rail in the board's worst state, not its working one
 - A part's maximum supply against the rail's tolerance, not its nominal

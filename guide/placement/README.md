@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 58 | 31 KB (~8k tokens) | 2026-12-31 |
+| [placement.md](placement.md) | Placement | 58 | 32 KB (~8k tokens) | 2026-12-31 |
 | [placers-and-keep-outs.md](placers-and-keep-outs.md) | Placing by rule: anchors, placers and keep-outs | 27 | 17 KB (~4k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading

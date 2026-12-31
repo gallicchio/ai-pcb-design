@@ -73,6 +73,11 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   **Whatever it does, the limit does not hold back the supply's own output capacitor.** 100 to 2200 uF charged to the full voltage stand behind the
   plug and give tens of amperes for the first 100 us. So every bring-up procedure says "connect first, then switch on". (a private radio project,
   2026-12-31; simulated)
+- **When two limits stand in one path, compare their ranges with tolerances, in the conditions of the test: the wrong one may act first.** A board's
+  own current limit of 1.47 to 1.53 A was to be tried through one connector, whose electronic fuse is set to 65 W ±6 %, that is 1.22 to 1.38 A at 50 V
+  (TPS1663). The idle board takes 0.20 A of the limit itself, so the connector carries 1.27 to 1.33 A at the trip, inside the fuse's range. If the
+  fuse is first, it holds the current for some 160 ms, switches off and stays off, and a good board fails the step. Test at a setting where the ranges
+  cannot meet, or share the load between two connectors. (a private radio project, 2026-12-31; from the data sheet and a sum, found in review)
 - **A monitor's full scale must lie beyond the limit that it watches.** A divider put full scale at 55.0 V on a converter's output, and the trip point
   was 55.0 V: the fault could not be seen. A planted fault that was not reported showed it. (a private radio project, 2026-12-30; simulated)
   The two had shared one divider; give the converter one of its own. (a private radio project, 2026-12-30)
@@ -108,6 +113,12 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   - The cure of the first case cost no part: the pull-up of the permit now hangs on the detectors' own supply. With that supply gone, the enable went
     from 1 to 0 in the 10 of 1024 states in which it had been wrong. A supply that only sags is not caught by it; for that the program looks whether
     the detector moves when power is sent. (a private radio project, 2026-12-31; truth table from both netlists)
+  - **Make a living chip pull the "good" up, and prove it chip by chip.** The open-drain comparators now pull a transistor that lifts the line. The
+    netlist check takes the supply from each chip in turn; with all chips alive the new logic equals the old in all 12,288 states. (a private radio
+    project, 2026-12-31; truth table from both netlists, by a second reader)
+  - **List what each single line hides when it is stuck at "good", and give each threshold a way to be tripped once at the first switching-on.** A
+    resistor held to a divider's capacitor does it, without raising any supply. (a private radio project, 2026-12-31; computed on the netlist, not
+    tried)
 - **List what a heater's over-temperature cut-off actually stops, failure by failure.** It acts through the zone's
   sensors and the heaters' gates, so it can miss the failures that matter (DroneChirp, 2026-12-01; plate model):
   - **A pass device stuck at half supply:** the zone's sensors never reached the trip level for two of four groups on
@@ -127,11 +138,20 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   - **Do not hang the converter's enable on the whole permit when a monitor of that converter's own output is part of the permit:** the board would
     hold itself off for ever, since the output never rises to be found good. This rule said "the same permit" until the cure was drawn. Take the one
     alarm the second barrier is for; here it was heat, on a line of its own. (a private radio project, 2026-12-31; found while the cure was drawn)
+- **If people rely on a switch for their safety, give it two paths that share no chip, or let it cut the supply.** A switch was to keep a board's
+  transmitters off while somebody works at the antennas, "whatever any program does". That held for programs and not for one broken gate: the switch
+  acted through single logic gates, and with any one of three lines stuck high a transmitter could be switched on although the switch was open. The
+  second path costs little there, since the switch can also hold down the enables of the amplifiers' supply. Until it exists the instructions
+  should say: pull the supply cable first. (a private radio project, 2026-12-31; a reviewer's simulation from the netlist)
 - **Compute a protection in the very fault that it is there for, not in normal use.** A thermometer's alarm was given a second way to stop an
   amplifier whose supply switch had shorted. In normal use the amplifier's pad stands 32 K above the thermometer. In that fault more heat flows and it
   is 44 K, so at the alarm's 80 °C the pad has 124 °C and the transistor's junction 187, 8 K over its limit: the alarm prevents a fire and does not
   save the part. A reading of the amplifier's current while it should be off sees the fault at once. (a private radio project, 2026-12-31; computed,
   found by a second reader)
+  **And in the very start.** A thermometer beside a power transistor is no protection against full power on a plate that is already warm: it needs
+  seconds, the transistor's channel a tenth of one. A start on a plate of 71 °C takes the channel to 237 °C, where 225 are allowed, and a trip low
+  enough to prevent it would stop honest use. Only a rule of the program stands in between. Say which rule closes the gap, and what remains if the
+  program breaks it. (a private radio project, 2026-12-31; heat computed over time)
 - **After a stop, ask what still flows.** A step-up converter without a disconnect passes its input to its output when it is switched off: "off" was
   4.6 V at an 11 V amplifier, and up to 1.9 W, 58 K above still air at an assumed 1.6 W. No data sheet gives such an amplifier's current at
   4.6 V. Write bounds, put the measurement into the bring-up, and say in the instructions for the user that the supply has to be taken away.
@@ -166,10 +186,19 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   and the switch carried a peak of 21 to 28 A, all before the control circuit had its supply. Behind it stood a GaN transistor that must never see
   drain voltage before its negative gate voltage. The board's own simulation had missed it because its source was limited to 6 A.
   - **Simulate the supply arriving in a microsecond from a charged capacitor through 0.1 to 0.3 ohm,** not only from a current-limited source.
-  - About 33 k in series with the capacitor kept the switch off in the same model (at most 0.1 A); work out the slow start again with it. A capacitor
-    from gate to source helped less: with 100 nF still 4.5 to 7 A.
-  - Write "connect first, then switch on" into the procedure as well. (a private radio project, 2026-12-31; simulated with a square-law model, in
-    review)
+  - **A resistor in series with the capacitor only makes it smaller; a diode ends it.** This rule named 33 k as the cure until the corners were
+    computed: at the switch's lowest threshold 26 of 39 A were left, because the resistor's own current still pulls at the gate. What ended it: a
+    diode that lets the capacitor push the gate only towards "off"; 20 k beside the diode, which charge the capacitor again; and 1 nF from the input
+    to the base of the transistor that holds the gate at the source, so that the base is lifted as fast as the source (with 30 pF there, 6.8 A for 7
+    us were left). At most 2 mA flow then, at the least threshold of the data sheet, in two models written apart. A capacitor from gate to source
+    helped less: with 100 nF still 4.5 to 7 A. (a private radio project, 2026-12-31; square-law models of the author and of a third reader)
+  - **A capacitor behind a diode must be charged again before the next slow start.** With 102 k beside the diode the restart came while it was still
+    empty, and 13 A flowed; with 20 k it is ready in 0.44 ms. (a private radio project, 2026-12-31; simulated)
+  - **Then try a supply that goes away and comes back with the load on.** After gaps of 1 to 40 ms the capacitor still holds its old charge and
+    nothing slows the refill: 2.4 to 9.4 A, where a limit of 1.8 A trips and latches. Nothing breaks, but the board then blames its amplifier for a
+    fault of the supply. Tell the program that these two alarms together mean the supply. (a private radio project, 2026-12-31; simulated, found by a
+    third reader)
+  - Write "connect first, then switch on" into the procedure as well. (a private radio project, 2026-12-31; simulated, in review)
 - **A latch whose set and clear are both active has both outputs high, and that can be used:** a fault shows although the latch is held cleared. It is in
   the function table of a 1G74; its footnote says that the state does not last once either input goes inactive, so decide which of
   the two goes first. (a private radio project, 2026-12-30; from the data sheet)

@@ -32,7 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 26 KB (~6k tokens) | 2026-12-31 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 47 | 43 KB (~11k tokens) | 2026-12-31 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 48 | 44 KB (~11k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -123,13 +123,14 @@ the evidence and how to check it.
 - Tap the node nothing else reaches
 - A power limit that belongs to one board is a register with a key, and safe after every reset
 
-**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (14 rules, newest 2026-12-31)
+**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (15 rules, newest 2026-12-31)
 
 - Before the step that joins two boards of one kind, ask what must differ between them
 - A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one
 - A picture beside every place a bring-up step names
 - Read the DNP flag before saying what is fitted
 - Bring-up order in a `HANDBOOK.md`: current-limited bench supply first, then each rail, then the programmer, then the first firmware, then the int
+- Every step gives the supply's current limit, one with which a good board starts, and says when it changes
 - Calibrate a protection before the first step that relies on it
 - A test of a protection must fail when the protection is missing: ask what else would light the same lamp
 - Say exactly what to buy and what plugs where

@@ -37,6 +37,10 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   failed every time: at 20 ppm the code ran away by 5 words a millisecond. Whatever must happen at a moment belongs in the
   program on the board; the PC sends a rule, not a number that is true now. Run long enough for the clocks to part, too:
   slots lined up once are out of line after 0.2 s. (2026-12-24, simulated; `gateware/sw/rabbit.py`, `SimLink`)
+  **But hold the simulated time while the test itself asks a question.** A program's control socket answers in true time. When the simulation ran on
+  meanwhile, the answer was right for a moment that had gone. For a test that only looks, let the simulation run while a question waits for its answer
+  and stand still otherwise; the time that the real system would lose still has to count. (a private radio project, 2026-12-31; 24 copies on one core,
+  none failed)
 - **Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on.** With 27 trials a change from 95 to 98 % cannot be seen, and
   the best of twelve variants is partly luck. Two of twelve held up on 480 fresh starts. (EGGdy Currents, 2026-12-24)
   Judge a change of a protocol in the same way: one seed gave 0.82 or 1.0 for the same setting, and 30 seeds showed what the change did. (a private radio project,
@@ -49,10 +53,14 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   repeated, passed twice afterwards, and read like a fault of the busy machine. Give the daily check a fixed seed, and run a hundred others after a
   change. A drawn key changes more than itself: where the hop pattern hangs on it, every lost packet differs from run to run, and a published figure
   with it (0.93 one day, 0.97 the next). (a private radio project, 2026-12-31; shown in an independent review)
+  The first round of all tests after that had one failure. Its printed number repeated it at will, and it was a real fault: a message "all is well",
+  under way when an alarm came, ended the alarm. (a private radio project, 2026-12-31; simulated)
 - **When a check fails now and then, work out how often before you blame the load.** One failure in some fifteen runs fits a zero in a random key of
   16 bytes: 1 - (255/256)^16 = 6.1 %. With the key chosen to have a zero the test failed 6 times of 6, without one 0 of 6, and twelve copies at once
   on one core changed nothing. Both experiments together took ten minutes; a longer time limit would have cured nothing. (a private radio project,
   2026-12-31)
+- **To show that a call never waits, take its quickest time, not its slowest.** A call that waits does so every time; a busy computer does not get in
+  the way every time. (a private radio project, 2026-12-31; from tests on a loaded machine)
 - **Try an asynchronous event at many moments, and count how many of them catch a planted fault.** Forty presses of a stop button, 0.2 ms apart, caught
   a planted race by luck: a change elsewhere moved the timing and it slipped through. 160 presses at a step that is no multiple of the
   loop's period caught 24 of 24 (BenchPower `test_button_at_any_moment`, 2026-12-23).

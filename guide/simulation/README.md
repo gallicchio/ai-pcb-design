@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [cascades-and-part-files.md](cascades-and-part-files.md) | S-parameter cascades, part files and extraction | 21 | 12 KB (~3k tokens) | 2026-12-31 |
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 43 KB (~11k tokens) | 2026-12-30 |
 | [field-solves.md](field-solves.md) | 3D field solves | 67 | 42 KB (~10k tokens) | 2026-12-31 |
-| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 16 | 11 KB (~3k tokens) | 2026-12-31 |
+| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 17 | 13 KB (~3k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -273,7 +273,7 @@ the evidence and how to check it.
 - Judge current density over the length in which copper spreads its heat, not at one point
 - In a grid solver, join a via to all squares under its wall
 
-**[Thermal models](power-and-thermal-models.md#thermal-models)** (12 rules, newest 2026-12-31)
+**[Thermal models](power-and-thermal-models.md#thermal-models)** (13 rules, newest 2026-12-31)
 
 - Take a thermal model's copper from the routed board, not from fixed tables
 - Take every part that crosses a thermal model's insulated boundary from the placement, not from memory
@@ -283,6 +283,7 @@ the evidence and how to check it.
 - A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip
 - To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, not its height above the air
 - If a thermal model gives only the settled state, give its cells a heat capacity and compute the time as well; then test the control with times ten times off
+- A margin smaller than the error of the computation is no margin: put the sensitivities beside it, and buy margin where one unit buys most
 - One heat solution with the source at the thermometer answers for every hot part
 - Solve a box's wall as a sheet, not the box as one lump
 - Compute a sun shade; "without sun" is not "with a shade"

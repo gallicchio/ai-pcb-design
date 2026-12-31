@@ -26,6 +26,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     your recommendations", which settles the first and leaves the second to be read either way. The agent took the
     narrow reading, said so in its reply, and gave the missing recommendation then: a round trip that one more
     sentence would have saved. (a private radio project, 2026-12-30)
+- **A figure from an agent's hand-back goes to the owner as "by its author's account" until a second pair of eyes has read it.** A coordinating
+  session told the owner that a new limit "sits exactly on the longest packet", from the hand-back alone, and had to take it back twenty minutes
+  later. Name the check that is still open in the same sentence. (a private radio project, 2026-12-31)
 - **Every request is a lesson.** When Jason asks for something on one board it goes into
   this guide at once, as a rule with its reason, so he never asks for it again on the
   next board (ECP5 P26: "Put this requirement and lessons on how to do it in
@@ -89,6 +92,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   refused the heated-zone slide three times running for labels off its right edge (2026-12-28). It does not see a
   label lying on a curve or beside a tick label, so the look is still owed: that evening's budget chart had group
   names over its tick labels and passed the check.
+  Look again after every change of words: a longer label leaves the figure, covers a trace or meets its neighbour. Longer names put in the old places
+  made 205 faults in seven pictures. (a private radio project, 2026-12-31; counted by the pictures' own script)
 - **Write the page the collaborators need while you wait on them** (same day). The order waited on collaborators
   for the detector inputs and trigger outputs, with nothing sent to them. One page fixes that: each circuit as
   fitted, with numbers from the data sheets; the part swaps that change it without a new layout (bridging a
@@ -98,6 +103,31 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   reader saw it at once; two authors' looks had not. (a private radio project, 2026-12-30)
   Never copy a caption from the text of a plan. One said "levels in dBm, out and in" under a chart of gain in dB of the receive path alone. Read each
   caption beside its picture once, at the end, axis by axis. (a private radio project, 2026-12-30)
+  **Draw first, look, then write: a caption written before its picture is a debt.** A front page described a redrawn diagram before it was redrawn;
+  committed at that moment, the two would have disagreed. And read a rule at its source before you name a threshold in a label: a survey took a line
+  at 10 % for a program's limit, which was 16 of 64. (a private radio project, 2026-12-31)
+- **Say what the thing is, then its letter, wherever it is named: "the 16 W amplifier board (board B)".** In every paragraph, table row, title and
+  label, and not once at the top, because a reader comes in by a search, a link or a picture. The owner skimmed the front page of a project and could
+  not tell what its tables were about; each name was right, and every check had passed. (a private radio project, 2026-12-31)
+  - **In a figure name a part by what it does, and put its reference into the foot line.** "U203 114 K" tells a reader nothing; "0.5 W amplifier +114
+    K" is the result itself. A cable's label names both of its ends.
+  - **A label must not point outside the picture.** "Not used in this test" asks: which test?
+  - **Keep the words in one table that pictures, pages and checks all read, and let the tool refuse a bare letter,** with a planted one in its
+    self-test. A rule that is only written down is forgotten with the next label. Whether a label is understood no check can say; a reader who has not
+    seen the project can.
+- **A figure must be readable with its caption covered: ask of your own whether you could name every trace.** Two plots had passed "no text leaves the
+  figure" and their authors' looks, and the owner could not read them. (a private radio project, 2026-12-31)
+  - **The title says what to take from the plot,** and names the board in words. The solver's details go to a foot line; a title that names the axes
+    repeats the axes.
+  - **Bars and legend stand in the order of the quantity that the figure is about, and the script asserts it.** One plot listed its curves as the
+    program defines them, while the bars lay by length. Where curves cross, say at which x the order is read.
+  - **Label each trace at its end, in every panel, with an arrow to a marked point where the place could be mistaken.** One plot wrote each name over
+    the point where its curve crosses 10 %, which is where the neighbour still stands at 100 %. One legend between two panels is seen from neither.
+  - **Curves that lie on each other get one label that says so.** Two labels, or a legend of four colours, make a reader look for a line that is not
+    there.
+  - **A curve is named by what it is** ("filter for 300 to 415 MHz") and not by its code, an axis by its quantity and not only its unit.
+- **Design a picture for the width at which it is shown, and look at a copy of that size before you accept it.** A sheet 2400 pixels wide on a page
+  900 wide is scaled by 3/8: a name needs 50 pixels to be read there at 19, small print 30 for 11. (a private radio project, 2026-12-31)
 
 ## Revisions, git and licences
 
@@ -160,6 +190,12 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   from the active board to the passive one, or renumbering a board with gaps, would have turned every stale "A4" or "R5"
   into a silent error.  Avoid letters that already mean something on the boards (s11 is a reflection coefficient) and
   letters that read as digits (i, l, o). (renaming the AMOD and RF-MOD boards' tiles, 2026-10-28)
+- **Short codes collide as soon as pages are read together: give the codes of a page a form that no other page uses.** In one project the same letter
+  and number stood for a filter's band and nearly for a board, another pair for a review's finding and an antenna, a third for a bit of a port and a
+  board. Nobody who wrote one page saw it. A script that explains the boards' names in the text put an antenna's name behind a finding, and that
+  showed it. Now a finding is written with a hyphen and a bit as "bit 1". A plain word can collide as well: "cell" was a circuit, the area of a
+  network and a part of a battery on one page, and a reader who knew nothing of the project put that first among 79 findings. (a private radio
+  project, 2026-12-31)
 
 ## README as a showcase
 
@@ -169,6 +205,15 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - a specs table: target, simulated (with the tool and file it came from), and measured (TBD until bring-up);
   - a gallery of the interesting schematic, PCB, simulated-spectrum and 3D-EM figures, each with a 1-3 sentence
     caption written for someone in the field who might dig in or get in touch.
+- **A front page opens with one sheet that shows every part alone under its name.** Each part fills its tile, with the name in large type, one line of
+  plain words and a scale bar of its own. It is the key to every table and label that uses a short name, so it stands before the first of them: on one
+  page the pictures of the boards came two thirds down, after every table that named them. Nothing refers to a thing by its position ("the third
+  figure") or by "this". The first screen also says what was reached, with one or two numbers, and how to read the page in a hurry. (a private radio
+  project, 2026-12-31; from the owner's reading and a reader test)
+- **A table of 47 rows is not read; seven small ones are.** Group the numbers by the question that a reader asks (how far, how strong, how fast, from
+  which battery, at what price), and give each group its common conditions once above it; four rows had repeated one paragraph of conditions, up to 94
+  words each. Explain a word before the table uses it. The short words of the front page are held to the long row that they shorten by a check. (a
+  private radio project, 2026-12-31; found by a reader test)
 - **Credit and contact:** "Designed by Jason Gallicchio and Claude", linking CLAUDE_CODE_CHAT.md, and his contact
   line at the very bottom. (Jason, DroneChirp, 2026-11-26)
 - **Upkeep:** keep a script (`tools/readme_figures.py`) that regenerates the renders from the current board, and
@@ -274,6 +319,11 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
     that held: the generator of the range figure applies every limit and writes the one table; the page checker got a
     list of outdated wordings of shared values (allowed where the paragraph says "the first plan" or "was") and tests
     pages and paths named in code marks, which a link check does not see. (a private radio project, 2026-12-30)
+  - **And let one read the front page as a person who skims:** once from top to bottom, then each picture with its caption covered, writing down every
+    name, code and reference that it cannot resolve where it stands. One such reader (an AI agent, not a person) had 79 findings, each with a line
+    number and a proposed wording: names used 50 lines before they are explained, captions that leave out one curve or the picture's bad news, and one
+    piece's state told in four ways ("designed", "specified and not built", "being built", and as a test result). The page was rewritten against the
+    list in one pass. (a private radio project, 2026-12-31)
   - **Define what a column means, not only its name.** A parts list had a column "not fitted" holding the names of
     further, empty places for the same part; the cost tool of another author read any entry there as "this line is not
     fitted" and dropped four lines and ten pieces. The reader test found it by counting. (the same project)

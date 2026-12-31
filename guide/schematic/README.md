@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 22 KB (~6k tokens) | 2026-12-31 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 23 KB (~6k tokens) | 2026-12-31 |
 | [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -61,7 +61,7 @@ the evidence and how to check it.
 - Tie a strap to the supply its limit is written against
 - A mode pin can demand wiring as well as a level: check the two together
 
-**[Resting levels of control lines](checks-and-resting-levels.md#resting-levels-of-control-lines)** (9 rules, newest 2026-12-30)
+**[Resting levels of control lines](checks-and-resting-levels.md#resting-levels-of-control-lines)** (9 rules, newest 2026-12-31)
 
 - Every host line needs a level of its own when the host is not there
 - A line's resting level is a voltage to compute, not a pull resistor to count

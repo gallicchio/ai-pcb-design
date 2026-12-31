@@ -205,10 +205,21 @@
   **Connect first, then switch the supply on**, at every step that joins a supply to a board. The supply's current limit does not hold back its own
   output capacitor, and [a live plug can turn an input switch on](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs) before the board's
   control circuit has its supply. (a private radio project, 2026-12-31; simulated)
+- **Every step gives the supply's current limit, one with which a good board starts, and says when it changes.** A plan began at 0.3 A. The board's
+  input controller alone charges its capacitors with 275 to 395 mA (TPS2373), and the converter behind it then takes some 0.54 A at 48 V to charge 280
+  uF to 50 V in 30 ms: a good board would have pulsed, or looked dead. A later step asked for 1.5 A at 50 V, some 1.7 A at 48 V, while the supply
+  still stood at the 0.6 A of two steps before. Work out the most that each step takes, its start included, from the data sheets. (a private radio
+  project, 2026-12-31; from data sheets and sums, the board's behaviour inferred; found in review)
 - **Calibrate a protection before the first step that relies on it.** A bring-up plan sent an amplifier's first 16 W in step 9 and calibrated the
   reflected-power trip in step 10. Until then the trip could stand anywhere within ±10 dB, on some boards above anything the amplifier can send, where
   a loose connector never trips it. Calibrate at low power, into a load and then into an open jack, and send full power after that. For each step ask
   which protection it counts on, and which earlier step has seen that one trip. (a private radio project, 2026-12-31; found in review)
+  - **Calibrate at a sixteenth of the power: all voltages are then a quarter.** Set the trip there, prove it with an open jack, and only then go up.
+    (a private radio project, 2026-12-31; computed)
+  - **Set a reflected-power trip by what the forward detector shows, not by the table of drive levels.** That table holds for 50 ohm. Into an open
+    jack the amplifier sends another power, by a sum some -2.5 to +3.5 dB, so a good board could fail the step. Take the known load as the reference,
+    and the mean of several channels, because at full reflection the coupler's own error is over 1 dB either way. (a private radio project,
+    2026-12-31; inferred, with an assumed reflection at the amplifier's output; found by a third reader)
 - **A test of a protection must fail when the protection is missing: ask what else would light the same lamp.** A step was to show that a diode takes
   an alarm to an amplifier's enable. With the diode's joint open, the alarm still stops the converter, the voltage sags, and a second monitor lights
   the same lamp 10 ms later. The eye cannot tell; an oscilloscope on both lines can. The same step could also fail on a good board, because it crossed

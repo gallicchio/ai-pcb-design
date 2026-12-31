@@ -25,6 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 - "Pmod pin k is pad 2k-1" is true of KiCad's numbering only: [standards/interface-standards.md](../standards/interface-standards.md#pmod)
 - When a carrier leaves room, the pod's shape is a design variable: [standards/interface-standards.md](../standards/interface-standards.md#syzygy)
 - The carrier's real mechanics, measured: [standards/interface-standards.md](../standards/interface-standards.md#fmc-modules-and-their-carriers)
+- An isolation gap is measured in the finished box, not on the bare board: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -32,7 +33,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 24 | 16 KB (~4k tokens) | 2026-12-31 |
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 35 KB (~9k tokens) | 2026-12-31 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 36 KB (~9k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 

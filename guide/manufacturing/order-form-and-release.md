@@ -172,6 +172,9 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
     under a 2.9 W amplifier, every one under a window of the stencil: the holes take 4.9 mm³ of solder, and 1.0 mm³ of paste was printed there, half
     of it metal. A rule that only a reader applies is not applied: let the release lay the paste layer over the drill file, and fail on a hole under
     paste that no remark orders filled. (a private radio project, 2026-12-31; found in review of the files, nothing built)
+  - **Count the solder that the holes take, and order them by a list of places.** On a second board 30 holes of 0.25 mm in one heat pad hold 1.9 mm³,
+    and the stencil prints 0.65. The order now asks for filled and capped holes and lists all 108 places under nine chips; a second reader held the
+    list against the drill file. (a private radio project, 2026-12-31; volumes computed)
   - **Read the notes on the maker's land drawing too, not only its dimensions.** "Plugged with epoxy from top side" (Mini-Circuits' drawing 98-PL522)
     and "avoid paste over the holes" (the TS8541L switch's sheet) are in no footprint file. Hold each such note against the text that goes to the
     board maker. (a private radio project, 2026-12-31; read)

@@ -27,6 +27,9 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   - Record the proof with the checker's md5, and have the release refuse a gate whose proof is missing or older than
     its checker. Shared checkers change under a release: tools/launch_check.py changed three times in one hour that
     evening, and each change was re-proved before the release ran (DroneChirp's mfg/gate_proofs.py).
+  - **After each change of a test, plant the faults that it must see again.** A fault had been seen; then the scenario got one more step ahead of the
+    check, and the same fault passed, because the state that the check asked for holds by itself for a moment after a restart. Wait longer than that
+    state lasts by itself, then ask. (a private radio project, 2026-12-31; found by the whole check)
 - **Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows.**
   A reviewer planted six faults blind in the model of a generated board: a diode turned, a shunt halved, a monitor's inputs exchanged, two
   enables exchanged, a dual diode's pins exchanged, and 1 uF for 0.1 uF on an isolator's regulator pin. The first five stopped the build,
@@ -84,6 +87,8 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
     showed it.
   - **No input may be able to show it.** The term "at least one symbol" was already contained in "the packet fits". It was taken out.
   - **Two guards for one rule hide each other.** Taking either out changed nothing, so neither was tested. Keep the one that asks the part itself.
+  - **Two ways for one message hide each other as well.** A dead detector was told by radio and by the computer beside it, and taking either out
+    changed nothing. The test now loses one of the two for a while. (a private radio project, 2026-12-31; simulated)
   - **It may look harmless, and point at a real fault.** Leaving out a step for two listening receivers changed nothing in any test. Asking why led to
     a test that switches such a receiver off at that moment, and it came back with the old secret and stayed deaf: a fault that had been there since
     the first version. (a private radio project, 2026-12-31; simulated)

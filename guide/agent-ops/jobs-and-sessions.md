@@ -166,6 +166,9 @@ Rules for several agents that share a computer, a tree or a design are in [`seve
   mode writes its report into hardware/checks/, so two test runs rewrote a file of the sister board's release (DroneChirp,
   2026-12-01). Copy, don't link, every directory a tool can write to, or run it with its outputs pointed into the
   scratch dir. Check `git status` in the other repo afterwards.
+  A build step met it from the inside: it wrote its result through a link into the copy that was to stay untouched, and the bytes were the same by
+  luck. Let a step write to a new file and rename it over the old name; that replaces a link and does not follow it. (a private radio project,
+  2026-12-31; seen in the file dates)
 - **The boards' parent directory is a symlink**, and `find` does not follow a
   symlink given as its starting point: `find ~/boards -name fit_pdf.py` found nothing
   and the op-amp board nearly got a second, divergent fitter.  Search with `find -L` or a
@@ -211,6 +214,8 @@ Rules for several agents that share a computer, a tree or a design are in [`seve
   published four lines of the owner's, which linked to files that were not on GitHub (2026-12-22). To commit
   only your lines, apply your edit to `git show HEAD:<file>` in the index and leave the working file alone.
   Afterwards compare the commit's line count with what you wrote: that is how this one was caught.
+  **Before a page goes back from a working copy, compare the copy's base with the real tree.** One page had been rewritten there meanwhile, and a
+  plain copy would have undone that. (a private radio project, 2026-12-31)
 
 ## Shell traps
 

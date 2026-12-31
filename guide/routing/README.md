@@ -33,13 +33,14 @@ Rules a reader of this topic needs that are filed under another one.
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces: [mechanical/mechanical.md](../mechanical/mechanical.md#board-outline-holes-and-cable-room)
 - Match differential pairs in delay, not length, and keep both legs on one layer class: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#differential-pair-skew-and-twist)
 - A net that carries a rail's current is a power net, whatever it's called: [power/power.md](../power/power.md#current-in-copper-vias-and-connectors)
+- High voltage beside a hand-soldered pin needs far more room than the board maker's least distance: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#through-hole-and-hand-soldered-parts)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 38 | 25 KB (~6k tokens) | 2026-12-30 |
+| [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 39 | 26 KB (~7k tokens) | 2026-12-31 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 62 | 34 KB (~9k tokens) | 2026-12-30 |
 | [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 51 | 38 KB (~10k tokens) | 2026-12-30 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 47 KB (~12k tokens) | 2026-12-30 |
@@ -52,7 +53,7 @@ the evidence and how to check it.
 
 ### [Tidy passes and checks on routed copper](cleanup-and-checks.md)
 
-**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (26 rules, newest 2026-12-30)
+**[Tidy passes after routing](cleanup-and-checks.md#tidy-passes-after-routing)** (27 rules, newest 2026-12-31)
 
 - A radius-0 cell query on a line laid at pad coordinates finds no cell at all
 - Join a track that ends inside its own via, off the via's centre, to the centre
@@ -71,6 +72,7 @@ the evidence and how to check it.
 - Merging duplicates by a key of their position removes BOTH of two items at one point
 - A router can leave two vias of one net with their holes overlapping
 - A cleanup pass must not reshape frozen copper
+- After a late change keep every old track that still fits, above all inside a window that was solved for fields
 - Check every copy of a repeated block after routing, not one of each kind
 - A power lane is closed by a row of vias, each of which was allowed,
 - Read DRC's "unconnected" between two zones of one net as a pad joined to nothing, and find the pad

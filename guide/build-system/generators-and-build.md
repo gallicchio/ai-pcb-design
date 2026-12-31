@@ -9,6 +9,8 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   had been run by hand once and `build.py` never called it. An edit to it (paste off 120 pads) left the library and the board as they
   were, and the build passed. It was caught only because the board's diff was read and showed no pad changed, after a route of 27
   minutes. (BenchRF, 2026-12-24)
+  The same for a figure: draw it again whenever the form of the log that it reads changes. One could no longer be drawn, and nobody noticed, because
+  no check drew it. (a private radio project, 2026-12-31)
 - **One command makes everything:** schematic, PCB, checks, manufacturing files,
   renders, documents and cost estimate. `--clean` removes exactly what it generates, so
   it is obvious what lives in git (Lorenz P1, P2).
@@ -345,6 +347,10 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   because KiCad gives every item a new identifier and writes the items in that order. Compared without identifiers, 1,061 footprints, 11,362 tracks,
   4,791 vias and 1,812 filled areas, not one differed. Without that, "the rebuild passed" says only that the checks pass twice. (KiCad 10.0.7; a
   private radio project, 2026-12-30)
+  **When shared functions are cut out of working code, store what the old code hands to the next program, and compare byte for byte.** Seven scenes
+  gave Blender the same job files after the cut as before: a second of comparing in place of seven renders. A change of words alone is proved in the
+  same way: run each changed script twice, compare its result files with the committed ones, and a reviewer need only look at the pictures. (a private
+  radio project, 2026-12-31)
 - **A clean-up that runs only under a one-off flag must run at every build.** A flag let old routes survive a small
   change of placement: under it the generator dropped each planned ground via that now stood on a kept track, and
   stored the new fingerprint with the routes. The next plain build found the fingerprint right, skipped the

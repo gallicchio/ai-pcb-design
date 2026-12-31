@@ -105,6 +105,13 @@ What the fab can make, paste, panels, hand-soldered parts, the BOM and its cost.
   - **Two ways out:** windows round the holes with ribs of 0.20 mm for the stencil (96 % reached), or no holes in the land where the part has little
     heat to lose (0.05 W: one window, 88 %).
   - **Put every part with a hidden joint on the X-ray list,** not only the hottest one. A chip whose middle pad is its only ground comes first.
+  - **A land that agrees with its drawing says nothing about its paste.** On a sister board the openings under a 28 W transistor printed 68 % of the
+    drawn volume, and those under three switches 71 %. A pad that stands on a copper slug needs more, not less: the slug's top may lie 0.05 mm low,
+    and 68 % leave 0.043 mm of metal. KiCad's own footprint of a SOIC-8 with a heat pad prints 62 %. (KiCad 10.0.7; a private radio project,
+    2026-12-31; computed from the makers' stencil drawings)
+  - **Count only the paste that lies under the part's own pad, and write the stencil's thickness into the notes.** 106 % on the board's copper were 94
+    % under the part; the rest can bead beside it. Without the thickness no volume is known. (a private radio project, 2026-12-31; computed from the
+    maker's drawing, found by a third reader)
 - **Make the hand-solder list from the circuit, not from the position file.** KiCad leaves a footprint marked "exclude from position
   files" out of its export, so a list filtered from that export held the header and not the three shield frames, which were then in no
   list of the release. Both reviewers of the order's files missed them there. (DroneSAR-C, 2026-12-24)
@@ -127,6 +134,8 @@ What the fab can make, paste, panels, hand-soldered parts, the BOM and its cost.
     and a routed gap in the Assembly remark, and lists the stretches without tabs in a text in the zip. (DroneSAR-C, 2026-12-24, found by a sister board's reader)
 - **Every sentence of the notes that describes the board comes from the board file.** A fixed sentence announced "long mask openings" over the RF lines; the layout had
   given them up before and the mask layer held only the fiducials. A fab engineer stops such an order with a question. (the same board)
+  Let the script that knows the board write the notes, and check the mask against them: one set of notes called the holes under the chips open, and
+  the mask had closed them. (a private radio project, 2026-12-31; found in review)
 - **Make the whole order package while the board is on hold, under names that cannot be uploaded by mistake.** While a hold file stands, the release script writes to
   `mfg/draft/`, puts DRAFT_DO_NOT_ORDER in every file name and heads the notes with the reason. Rotations, stock and cost were then settled before the last blocker
   was, and four faults came out of it. (the same board)
@@ -173,6 +182,11 @@ What the fab can make, paste, panels, hand-soldered parts, the BOM and its cost.
     the name.
   - Say which through-hole parts are keyed (SMA, RJ45, DIP) and which the preview must show
     pointing the right way (SMA barrels off the edge, Pmod openings off the edge).
+- **High voltage beside a hand-soldered pin needs far more room than the board maker's least distance.** Logic tracks ran 0.175 mm from the 50 V pins
+  of two plugs that are soldered by hand or by a selective machine, and holes on 50 V stood 0.16 mm from a 3.3 V track and from slow control lines.
+  The rules check was clean. One small bridge of solder there puts 50 V on a logic line and destroys what hangs on it. Give the 50 V nets a distance
+  class of their own before the router starts: 0.5 mm, and 1 mm round the hand-soldered pins, were the reviewer's proposal. (a private radio project,
+  2026-12-31; measured on the board file in review)
 
 ## BOM and cost
 

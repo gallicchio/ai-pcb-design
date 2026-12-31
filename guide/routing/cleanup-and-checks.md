@@ -81,6 +81,9 @@
   - Take the final "nets in pieces" from KiCad's DRC on the finished board, not from the router.
   - KiCad 10 joins overlapping copper of one net, not only touching ends (a track ending 0.3 mm from a via's centre,
     two tracks crossing mid-span). Check such claims on a two-item test board before building a fix on them.
+  - **A via at the rim of a plane is a joint for the router and none for a script that asks for a margin.** The 3.3 V of three parts hung on a via
+    0.25 mm inside the plane's edge; a cleaning step held it for a stray via and took the whole branch away. Take "0 unconnected" from KiCad after
+    every cleaning step. (KiCad 10.0.7; a private radio project, 2026-12-31)
 - **Measure the copper across a joint with everything in it, not from the tracks alone.** Two track ends that only touch (round ends of 0.15 mm, 0.141 mm
   apart: a neck of 0.05 mm) are joined for KiCad, and DRC has no rule for the neck. But all 16 such pairs that a router left on one board lay on a
   pad or a via, which joined them at full width; judged from the tracks alone they were reported as faults, bridged, and written up here before anybody
@@ -120,6 +123,14 @@
   - **Straighten routed tracks once, and store the result.** Straightened again after later copper had been laid beside it, an earlier stage moved two
     nets into that copper: 167 violations. A flag "done" beside each stage, which only the last may lack, ended that. (KiCad 10.0.7; a private radio
     project, 2026-12-30)
+- **After a late change keep every old track that still fits, above all inside a window that was solved for fields.** The cures of a review changed
+  parts and nets on a finished amplifier board. All slow nets laid anew gave a clean board, but 87 of 754 mm² of copper beside the solved output
+  network and 143 of 2234 beside the filters were no longer the solved ones; a comparison of the solved with the drawn copper stopped it. At the
+  second try the 44 nets with copper in those windows stayed, and the 71 without and the changed ones were laid again: 0 and 21 mm² differed, and no
+  field solution had to be run again. (a private radio project, 2026-12-31; own check with shapely)
+  - **Let KiCad's report name the tracks that clash with a changed part, take away only these, and prune the ends that then hang.** The report's JSON
+    form gives each item's uuid. 30 tracks and vias and 35 loose ends went, and the router closed the gaps in about ten minutes. (KiCad 10.0.7; a
+    private radio project, 2026-12-31)
 - **Check every copy of a repeated block after routing, not one of each kind.** The blocks are alike; the tracks the
   router laid across them are not. The drop in one 12 V output of eight was solved as the example; another's 3 A went through
   one via, 167 % of its rating, and DRC was clean. (BenchPower, 2026-12-23)

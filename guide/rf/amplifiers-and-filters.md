@@ -41,6 +41,13 @@ The output match of an amplifier, its stability and its heat, and filters made o
   gave 212 V and 2.9 A at a VSWR of 3, against parts rated 250 V and 4 A. With everything reflected the same power gives about 340 V and more than 4 A
   until the trip acts. If that lasts a microsecond it may do no harm; the page has to say so, and that it rests on the trip. (a private radio project,
   2026-12-31; scaled from the solved case, in review)
+  Solved, and no longer scaled, the open jack gave 327 V in the filters, and 130 V at a switch that bears 120. Compute the full reflection at every
+  angle, once with a source that does not give way and once with the amplifier's swing limited by its supply (then the worst capacitor sees 240 of its
+  250 V). Take each channel over its whole width, with the filter that it really uses: on one that lies across the edge of two bands the middle gave
+  130 V and the worst edge 137. (a private radio project, 2026-12-31; nodal solver)
+- **Say of each limit whether it binds the average or the peak.** Heat binds the average, a breakdown voltage the peak. One number for both would have
+  held a signal with 8 dB of peaks down by 8 dB on the 30 channels that only heat limits, for nothing. Publish two columns. (a private radio project,
+  2026-12-31; computed, after a question from the author of the program that sends)
 
 ## Lumped filter design and layout
 

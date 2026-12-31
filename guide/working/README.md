@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 50 | 34 KB (~8k tokens) | 2026-12-30 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 57 | 40 KB (~10k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -25,12 +25,13 @@ the evidence and how to check it.
 
 ### [Working with the owner](with-the-owner.md)
 
-**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (10 rules, newest 2026-12-30)
+**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (11 rules, newest 2026-12-31)
 
 - Log everything: Each prompt goes verbatim, with minor typos fixed, into the project's `CLAUDE_CODE_CHAT.md`, followed by your response
 - Questions: Ask in the chat and in a temporary `QUESTIONS.md`; he answers in `ANSWERS.md`
 - "Go all night": Keep going, log progress in the chat as you go, and write findings down before a session or the power could die (GPSDO r28)
 - Be opinionated: Recommend, with the trade-off stated; do not survey options you will not pursue (GPSDO P14)
+- A figure from an agent's hand-back goes to the owner as "by its author's account" until a second pair of eyes has read it
 - Every request is a lesson
 - A one-line instruction ("wait until 14:00", "keep going") changes what happens next
 - When a project starts from earlier work in the same session,
@@ -38,7 +39,7 @@ the evidence and how to check it.
 - One conversation that plans several boards is kept whole in a `shared/` directory that is byte for byte the same in each board's repository
 - In a repository that will be public, a prompt that names a private project is logged with the name replaced, and the owner is told
 
-**[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (8 rules, newest 2026-12-30)
+**[Figures that outlive the conversation](with-the-owner.md#figures-that-outlive-the-conversation)** (11 rules, newest 2026-12-31)
 
 - Every image and infographic shown to the user goes in the repo
 - Name what is compared, not when
@@ -48,6 +49,9 @@ the evidence and how to check it.
 - Check the rendered PNG for clipped titles and notes
 - Write the page the collaborators need while you wait on them
 - In a figure, mark the choice that the text states
+- Say what the thing is, then its letter, wherever it is named: "the 16 W amplifier board (board B)"
+- A figure must be readable with its caption covered: ask of your own whether you could name every trace
+- Design a picture for the width at which it is shown, and look at a copy of that size before you accept it
 
 **[Revisions, git and licences](with-the-owner.md#revisions-git-and-licences)** (8 rules, newest 2026-12-30)
 
@@ -60,15 +64,18 @@ the evidence and how to check it.
 - Licence: CERN-OHL-P-2.0 for hardware, MIT for software (LICENSE and LICENSE-HARDWARE.txt), unless Jason says otherwise
 - Snapshot before a rebuild when nothing is committed
 
-**[Naming boards and tiles](with-the-owner.md#naming-boards-and-tiles)** (3 rules, newest 2026-10-28)
+**[Naming boards and tiles](with-the-owner.md#naming-boards-and-tiles)** (4 rules, newest 2026-12-31)
 
 - Give a new board a new name
 - Give a family of boards one letter each, and name a tile by its letter and a number, in lower case
 - A rename must never move a name onto something else
+- Short codes collide as soon as pages are read together: give the codes of a page a form that no other page uses
 
-**[README as a showcase](with-the-owner.md#readme-as-a-showcase)** (10 rules, newest 2026-12-30)
+**[README as a showcase](with-the-owner.md#readme-as-a-showcase)** (12 rules, newest 2026-12-31)
 
 - Content: (Jason, DroneChirp, 2026-11-26) - 3D renders of the board (top and bottom) and of its enclosure, if it has one; - a short motivati
+- A front page opens with one sheet that shows every part alone under its name
+- A table of 47 rows is not read; seven small ones are
 - Credit and contact: "Designed by Jason Gallicchio and Claude", linking CLAUDE_CODE_CHAT.md, and his contact line at the very bottom
 - Upkeep: keep a script (`tools/readme_figures.py`) that regenerates the renders from the current board, and refresh them at every release
 - A picture that shows what the thing does needs a scene, not only KiCad's render of the bare board
@@ -79,7 +86,7 @@ the evidence and how to check it.
 - Check each README number against its source, not against your own notes
 - A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell
 
-**[Documents for a student and an assistant](with-the-owner.md#documents-for-a-student-and-an-assistant)** (6 rules, newest 2026-12-30)
+**[Documents for a student and an assistant](with-the-owner.md#documents-for-a-student-and-an-assistant)** (6 rules, newest 2026-12-31)
 
 - A repository is written for two readers: a student, and an AI assistant that the student points at it to ask questions at every level,
 - Let one tool write the cost tables from the boards' own files

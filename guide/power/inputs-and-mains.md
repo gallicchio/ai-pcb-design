@@ -104,6 +104,22 @@ What stands between a plug and the first rail: fuses, reverse polarity, surges, 
 - **Mains stays off the board:** a certified (UL/ETL-listed) external adapter. A board
   that touches mains needs the creepage and clearance of a safety standard (IEC
   62368-1), which no board here has had.
+- **An isolation gap is measured in the finished box, not on the bare board.** A carrier board kept 5.0 mm between the supply cable's side and
+  everything else on all four layers. In its box an earthed aluminium strap bends over the board's edge, 3.0 mm away from it, and the cable side's
+  copper ends 0.6 mm inside that edge: 3.6 mm, in the drawing, to a strap that is bent by hand. That much air still holds the test voltage of 1500 V,
+  so only margin was lost; but the page promised 5 mm, and no check knew the strap. Count every piece of metal that passes the board's edge, its
+  screws and the wall, and the copper that ends near that edge, and give the check their places. (a private radio project, 2026-12-31; measured on the
+  files in review)
+- **A shielded cable can join two earths that the board keeps apart: decide what happens to its shield, and write that beside the plug.** The jack of
+  an isolated input had its shield on the board's ground, which is the box. Outdoor cable is often shielded and earthed at its far end: the isolation
+  would have been bypassed, and the current between the two earths would have run through the shield and the jack. Prescribe an unshielded cable, or
+  one whose shield is open at one end, or join the shield to ground through a high-voltage capacitor and a resistor. (a private radio project,
+  2026-12-31; the net read in the netlist, the rest inferred, in review)
+- **"Surge protected" needs a place: a diode chosen from a data sheet's indoor example is not enough for a cable that hangs outdoors.** A board fed by
+  Power over Ethernet had one SMAJ58A, as in its controller's sheet. The same sheet calls that diode fit for "general indoor applications" and asks
+  for additional protection against outdoor transients (TPS2373, page 33). It also stood 10.6 and 13.0 mm from the bridges, which lie ahead of it.
+  Cures: an outdoor surge protector at the box, named in the parts list, or a larger diode and one part for each pair ahead of the bridges. (a private
+  radio project, 2026-12-31; read, in review)
 - **Budget the bench input from the supply's terminals to the rail, at full load.** ECP5-2ADC-2DAC's J601 is a 0.1"
   2-pin header, then an SS34 and a PTC: 5.00 V at the supply was 4.52 V at J601 through a BNC cable and thin wire,
   and 4.22 V on +5V, at 0.385 A with the FPGA unconfigured. Configured, it draws nearly twice that. Give a bench

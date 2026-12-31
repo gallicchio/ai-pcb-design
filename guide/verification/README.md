@@ -45,8 +45,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
 | [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
-| [planted-faults.md](planted-faults.md) | Planted faults | 13 | 12 KB (~3k tokens) | 2026-12-31 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 58 | 39 KB (~10k tokens) | 2026-12-31 |
+| [planted-faults.md](planted-faults.md) | Planted faults | 13 | 13 KB (~3k tokens) | 2026-12-31 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 59 | 41 KB (~10k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -183,7 +183,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (53 rules, newest 2026-12-31)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (54 rules, newest 2026-12-31)
 
 - When a check leaves out "the part's own nets", ask those separately
 - Exempt by size or by role, never by reference letter
@@ -208,6 +208,7 @@ the evidence and how to check it.
 - Every gate's exit status is part of the gate
 - Turn each of the last board's bench findings into a gate on the routed copper, not a line in the notes
 - A check that compares numbers must fail on NaN, and on a part outside its model
+- A search that returns the first point of its own window has found nothing: let it stop there, before any results are compared
 - A count the notes promise must be counted again on the routed board, by the release gate
 - A current path the model does not carry is a path no gate checks
 - A check that measures nothing must fail, not pass

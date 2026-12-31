@@ -136,5 +136,10 @@ What gateware and its programs showed on real boards and in links between two of
   long as it had no supply. (a private radio project, 2026-12-30; simulated)
   A counter of faults otherwise counts one fault twice, because the next slot starts within those 5 ms: "not ready" needs an event of its own. The
   bench holds the line low for random times, the longest a quarter longer than a slot. (a private radio project, 2026-12-30; simulated)
+- **A start-up time has a least, a usual and a most: whoever waits needs the most, or better the line itself; whoever checks "nothing happens before"
+  needs the least.** An amplifier board was "ready 6 ms after power-on", computed for a supply that is there at once. The electronic fuse that feeds
+  it takes 78 to 132 ms to raise its output, over all limits of its sheet (TPS1663), and the board is ready 70 to 121 ms after that begins. The first
+  correction said "73 ms", which was near the least again. Give a file of times one zero, too: in one, some figures counted from the plug and others
+  from the start of the simulation. (a private radio project, 2026-12-31; computed, found by a third reader)
 - **A shared open-drain line cannot be read while you pull it, nor for some microseconds after,** because it rises through a resistor. Give the reader
   a dead time (4 us there), and the two units a rule for who goes first. (a private radio project, 2026-12-30; simulated)
