@@ -100,7 +100,7 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   5.8 GHz; a balun's ground pad, an ESD shunt, a 49.9 ohm load or an SMA's leg through them is not grounded
   at RF.  Set the zone's pad connection to solid (gen/routing.zone connect="solid"); give the one
   hand-soldered part its own thermal setting on its pads (zone_connect 1) and leave the back fill thermal.
-  Reflow does not need reliefs.
+  Reflow needs no reliefs. On one filter the spokes gave 50 warnings. (a private radio project, 2026-12-30)
 - **A 6 mm stitching grid lets plane pairs ring at 11 GHz** (DroneChirp-TXR RC3, 2026-12-11). Six millimetres is
   about half a wavelength at 11.25 GHz in FR-4, so a patch of ground fill on two layers with vias only every 6 mm
   resonated at a clock harmonic. The patch lay under a transistor's B-side drain pour, where through-vias can't land.
@@ -173,6 +173,10 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
 
 - **Every jack gets launch voids in every plane under its pads, receive inputs included.** The GNSS SMA was -9.0 dB at
   1.16-1.61 GHz as built (a 0.59 dB mismatch loss). With the voids it was -24.6 dB. (DroneChirp, 2026-11-26)
+  The planes had stood 0.2 mm from the hole, about 2 pF. Every RF net, receive included, goes in the RF class, so that its
+  CPWG gap rule applies. (DroneChirp-TXR, 2026-11-25)
+  An edge jack's land, 1.5 mm wide, 0.2 mm above ground, is a 20 ohm line: -14 dB at 1.3 GHz. With layer 2 open and ground
+  on layer 3: 49 to 52 ohm, -41 dB. (a private radio project, 2026-12-30; computed)
 - **Judge a jack in the band its signal uses.** (DroneChirp, 2026-11-26)
   - A through-hole right-angle SMA resonated near 12 GHz (-0.5 dB) and was -9 dB at 6 GHz. That is harmless for a
     10 MHz-1.875 GHz band.
@@ -285,9 +289,6 @@ been filed beside them (CostasLink rev A, 2026-10-29; CostasLink-FMC and DroneCh
   - **The strip starts where your planes start.** Copied as "to 0.55 mm from the edge" onto a board whose planes begin at
     0.50, not 0.30, it was 0.05 mm wide, under the zone's least width, and the fill left it out without a word: read
     its width back from the filled polygon. (a private radar receiver board, 2026-12-23)
-- **Every RF jack gets launch voids, the receive inputs included.** The GNSS SMAs had none (inner planes 0.2 mm from
-  the hole): about 2 pF, roughly 1 dB of noise figure at L1. Every RF net, the receive chain included, goes in the RF
-  class, so its CPWG gap rule applies. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **Orient a receive chain so its input sits nearest the jack.** Line loss ahead of the first stage adds directly to
   the noise figure. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **Count the vendor's stabilization network in the noise budget.** The PGA-103+'s (620 nH, 150 ohm, 330 pF to

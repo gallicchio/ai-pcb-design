@@ -29,8 +29,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 20 | 16 KB (~4k tokens) | 2026-12-30 |
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 54 | 39 KB (~10k tokens) | 2026-12-30 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 19 KB (~5k tokens) | 2026-12-30 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -60,9 +60,13 @@ the evidence and how to check it.
 - Tie a strap to the supply its limit is written against
 - A mode pin can demand wiring as well as a level: check the two together
 
-**[Resting levels of control lines](checks-and-resting-levels.md#resting-levels-of-control-lines)** (5 rules, newest 2026-12-30)
+**[Resting levels of control lines](checks-and-resting-levels.md#resting-levels-of-control-lines)** (9 rules, newest 2026-12-30)
 
 - Every host line needs a level of its own when the host is not there
+- A line's resting level is a voltage to compute, not a pull resistor to count
+- Work out a line's resting voltage with the pulls that no drawing shows: a processor in reset, a pin released, a neighbour plugged in and not configured
+- Before a pull resistor is made stronger, look at everything the line drives and at whoever drives it
+- An input without a resistor of its own rests where the processor's reset pull puts it, not where the program's pull-up would
 - Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees
 - A pull-up on a wire that a chip's pad can pull down is divided against the pad's strongest pull-down: in reset, and for as long as its program leaves the pin alone
 - A USB bridge's spare JTAG-side pins are modem outputs until a program changes the mode: wire a reset only to one that is an input in both
@@ -85,7 +89,7 @@ the evidence and how to check it.
 - Draw a switch matrix's root sheet as its signal flow, from the plan that places the switches
 - KiCad paints a sheet's filled shapes in an order of its own, and all lines after them
 
-**[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (19 rules, newest 2026-12-25)
+**[Symbols and IC drawing](drawing-and-netlist.md#symbols-and-ic-drawing)** (20 rules, newest 2026-12-30)
 
 - Symbols the right way up
 - Hierarchical and global arrows
@@ -99,6 +103,7 @@ the evidence and how to check it.
 - A root sheet's wiring columns must stay clear of the sheet boxes, and the sheets' pin rows must not share a y with another sheet's pin rows that the same wires cross
 - Adding the pins a symbol lacked must not widen it
 - The generic schematic block
+- A large board's sheets can be laid out from the netlist
 - A single-cell tile's schematic block is small
 - A schematic joined by names needs one cell per part
 - When the schematic is a drawn view of a model, compare the two after every drawing change

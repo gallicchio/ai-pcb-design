@@ -273,6 +273,19 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   boards cost twenty times its parts at the one public price that was read. Print beside every sum what is not in it;
   "nothing known to be missing" was the tool's first wording and was wrong within a minute. (a private radio project,
   2026-12-30)
+- **Give each piece of work one file of numbers, and let one tool write the page of numbers from all of them.** Each author keeps a JSON file: key,
+  value or low and high, unit, conditions, a status from a fixed list (measured, simulated, computed, data sheet, decided, assumed, price), the source
+  file, the page. The tool refuses a row whose source or page does not exist, and its self-test plants 15 kinds of fault and must see each. The first
+  day found:
+  - a headline of 1,312 channels that was one mode's allowed list, where the total is 1,319;
+  - a row that put a 30 km path beyond the horizon, when only the longer range that the power alone would give was beyond it;
+  - the word "assumed" on the receiver's sensitivity at the antenna jack, which the status column forced, and which led to the finding that no data
+    sheet gives the bare radio chip's noise figure.
+  (a private radio project, 2026-12-30)
+- **A page of reasons says more than its sources on the first draft: give every row the place where it is shown, and open that place for every row
+  before the commit.** A page on why each choice was made had a dozen statements or more corrected in this way. One compared the design with two chips
+  whose data sheets nobody had read. One explained a board's size by a guess, when the documented reason was the largest board that makers offer. One
+  wrote "30 km across" for "30 km from the hub". (a private radio project, 2026-12-30)
 - **In a page on use, mark every step designed, simulated or not built, and look each claim up again before the
   commit.** Seven claims of about 40 in a first draft did not match the boards' pages: where a key is stored, a fuse's
   cut-off, the power classes, two row numbers, a section number, a boot note. (a private radio project, 2026-12-30)

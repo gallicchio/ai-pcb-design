@@ -22,6 +22,10 @@ Rules a reader of this topic needs that are filed under another one.
 - pcbnew from a script: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
 - Run every electrical rule on every pin in every power state, and name the states: [verification/pin-audit-and-circuit-rules.md](../verification/pin-audit-and-circuit-rules.md#electrical-rules-on-a-circuit-model)
 - A repository is written for two readers, a student and an AI assistant: [working/with-the-owner.md](../working/with-the-owner.md#documents-for-a-student-and-an-assistant)
+- Give each piece of work one file of numbers, and let one tool write the page of numbers from all of them: [working/with-the-owner.md](../working/with-the-owner.md#documents-for-a-student-and-an-assistant)
+- A page generated in a working tree that several authors share is written from what git holds, not from what lies there: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
+- A tool that writes into a shared working tree names the files that it may write; it never infers them: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
+- A safety figure that was derived is computed again when its inputs are solved: [planning/before-the-schematic.md](../planning/before-the-schematic.md#budgets-estimates-and-prices)
 
 <!-- index:begin -->
 ## Files in this topic

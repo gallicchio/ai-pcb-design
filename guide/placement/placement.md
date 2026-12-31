@@ -61,6 +61,8 @@
   the picture. (a private radio project, 2026-12-30)
 - **Measure a promised distance, do not only draw it.** The text gave an isolation gap as 5 mm; on two sides it was 2. One line of
   script measures it to every block. (a private radio project, 2026-12-30)
+- **Choose the size of a shield's frame from a packing estimate before placing:** about 45 mm2 for each filter of five to seven 0402 and 0603 parts
+  with its via fence, more than twice the parts' courtyards. (a private radio project, 2026-12-30)
 
 ## Passives at their pins
 
@@ -191,6 +193,8 @@
   GE0805C (2.0 x 1.25 mm) is a ground field 4.6 mm across with through-vias. It blocks bottom parts under it and sets
   the spacing of neighbouring filter rows. Measure footprints from the generated library before fixing a floorplan
   table. (DroneChirp-TXR rev B, 2026-11-23)
+- **A shield frame's footprint needs a courtyard shaped as a ring.** With a full rectangle every part inside collides with it. (a private radio
+  project, 2026-12-30)
 
 ## Placing for routability
 

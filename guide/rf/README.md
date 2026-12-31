@@ -47,10 +47,10 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 20 | 16 KB (~4k tokens) | 2026-12-30 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 26 | 19 KB (~5k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 73 | 48 KB (~12k tokens) | 2026-12-30 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 70 | 39 KB (~10k tokens) | 2026-12-30 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-30 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 74 | 41 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -59,7 +59,7 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (20 rules, newest 2026-12-30)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (26 rules, newest 2026-12-30)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it
@@ -81,6 +81,12 @@ the evidence and how to check it.
 - Ask how far the platform leans before choosing an antenna's gain: more elements put a null inside the lean
 - A wire-outline model gets a flat plate antenna's match right and misses how its gain varies round the plate: quote least, mean and most over azimuth, never one number
 - For an antenna worn on the body, solve it beside a block of tissue, and move the antenna as well as the block
+- Look up two makers' largest board before choosing a printed antenna's size, and bend the longest element back at its tips if it is a little too wide
+- Never tune a printed antenna on VSWR alone: print efficiency or gain beside it
+- Tune a matching network for the power delivered, not for VSWR, and check the circuit once against a full field solve
+- A fast stand-in for the field solver has to carry the material's loss before it can rank designs
+- Look at the centre of the reflection curve before its peaks
+- When a wideband antenna has narrow spikes, split its far field by symmetry before tuning anything
 
 ### [Low-latency links, detectors and time transfer](latency-links.md)
 
@@ -133,7 +139,7 @@ the evidence and how to check it.
 - Sanity-check line-loss figures: FR4 50 ohm microstrip near 1.5 GHz is about 0.08-0.1 dB/cm; an inner-layer stripline is about 0.12 dB/cm; a via is about 0.02 dB
 - Run a wide 50 ohm line that carries power over the third layer of a four-layer board, the second cut away
 
-**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (18 rules, newest 2026-12-29)
+**[Ground, supplies and isolation](lines-launches-and-layout.md#ground-supplies-and-isolation)** (18 rules, newest 2026-12-30)
 
 - Give low-level RF lines a clearance class of their own
 - Ground, not a supply plane, under every RF chain
@@ -154,7 +160,7 @@ the evidence and how to check it.
 - Ground vias between two parallel lines are worth 7 dB, not a total cure
 - No supply plane runs from one RF launch to the next: make that layer ground along the edge
 
-**[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (16 rules, newest 2026-12-25)
+**[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (15 rules, newest 2026-12-30)
 
 - Every jack gets launch voids in every plane under its pads, receive inputs included
 - Judge a jack in the band its signal uses
@@ -169,7 +175,6 @@ the evidence and how to check it.
 - A floating jack needs its legs on their own net and a void on every layer
 - An end launch's taper lies beyond the voids, over the first plane, and is a capacitance: make it short
 - Leave a strip of the first inner ground across an end launch's void, right at the board's edge
-- Every RF jack gets launch voids, the receive inputs included
 - Orient a receive chain so its input sits nearest the jack
 - Count the vendor's stabilization network in the noise budget
 
@@ -207,7 +212,7 @@ the evidence and how to check it.
 
 ### [RF parts, filters and synthesizers](parts-filters-and-links.md)
 
-**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (21 rules, newest 2026-12-30)
+**[Matching, RF parts and test ports](parts-filters-and-links.md#matching-rf-parts-and-test-ports)** (22 rules, newest 2026-12-30)
 
 - Always leave a tuning network and a test port
 - Parts: C0G capacitors, high-Q wire-wound or thin-film inductors (Murata LQW/LQP), self-resonances well above the band, and the makers' S-
@@ -230,8 +235,9 @@ the evidence and how to check it.
 - Solve the copper as laid before ordering a radio board, even where every match was computed
 - Rate the next chip against an amplifier's table at your supply, plus saturation
 - Read a maker's whole product table before giving up a family
+- Read the footnotes under a balun's power rating, and treat the figure as an absolute maximum
 
-**[Front ends: protection, detectors and gain](parts-filters-and-links.md#front-ends-protection-detectors-and-gain)** (8 rules, newest 2026-12-30)
+**[Front ends: protection, detectors and gain](parts-filters-and-links.md#front-ends-protection-detectors-and-gain)** (11 rules, newest 2026-12-30)
 
 - A single PIN limiter diode needs a way back to ground for its direct current
 - A small directional coupler loses 6 dB with each octave downwards
@@ -241,6 +247,9 @@ the evidence and how to check it.
 - Behind enough gain, an amplifier and a star of resistors can replace a transformer splitter
 - The gain slopes of cascaded amplifiers add up
 - Write a limit for the place where it is measured, and ask whether that value can occur there
+- One pair of Schottky diodes to ground is not a clamp for 0 dBm
+- Where one set of band lines sets two filter banks with different edges, check every channel against both banks, in both directions
+- Say what a level is measured against
 
 **[Amplifiers: output match, stability and heat](parts-filters-and-links.md#amplifiers-output-match-stability-and-heat)** (6 rules, newest 2026-12-30)
 

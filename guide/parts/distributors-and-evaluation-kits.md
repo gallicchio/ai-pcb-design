@@ -40,6 +40,11 @@
     nothing, or another part. (a private radio project, 2026-12-30)
   - **"No results" can be a block, not an answer.** Before writing "not found", search in the same way for a part that is surely there. (a private
     radio project, 2026-12-30)
+  - **A search extract is not the page.** For one jack it said 554 in stock at US$ 7.84; the live page, a minute later, 0 in stock, 25 due in a month,
+    US$ 15.06. (a private radio project, 2026-12-30)
+  - **Never build a shop's product address from a part number.** A guessed DigiKey address returned another maker's connector, 34,571 in stock, with
+    no error; only the part number on the page showed it. Take the address from a search or from a page that links it. (a private radio project,
+    2026-12-30)
 - **For a dear or unobtainable RF part, search the specification, not the part number.** "50 V, 30 to 1200 MHz, input
   matched, 5 x 6 mm" found two makers' counterparts of a transistor with a 28-week lead time, one with 731 in stock at
   a third of the price. Then read each data sheet before calling one a drop-in for another: of two with the same
@@ -58,6 +63,9 @@
   gone; six plain inverters did the same work on that board. (a private radio project, 2026-12-30)
 - **Take a capacitor's can size from the maker's table for that value and voltage.** 100 uF at 100 V came in a can of
   16 mm, not of 12.5 as assumed: the land would have been wrong. (a private radio project, 2026-12-30)
+- **For a scarce part, look for what stands on the same land before the layout is closed, and write down what the board still does without it.**
+  Compare the figure that chose the part: for a low-pass filter that is the attenuation at twice the band's lower edge, where the next filter of the
+  family gave 9 dB and 22 were needed. (a private radio project, 2026-12-30; from the data sheets)
 
 ## Evaluation boards, modules and bench accessories
 

@@ -179,9 +179,20 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   And whether the change-over itself is on: the RV-3032-C7 is delivered with it off (register 0xC0, BSM = 00), so what its memory should keep is gone
   at the first power cut. Set the register at every start, and write the value on the board's page. (a private radio project, 2026-12-30; from its
   manual)
+- **A diode "or" from a coin cell leaks through the diode that does not conduct: add its reverse current to the backup budget, hot.** With the board
+  off, 3 V stand across it. A BAT54C leaks 0.4 uA at 25 C and 27 uA at 85 C (typical), beside a clock chip that takes 0.16 uA: a 40 mAh cell is empty
+  in two months in a hot car. A BAS70-05 leaks 0.4 uA at 75 C and 10 V and drops 0.1 V more. (a private radio project, 2026-12-30; from the data
+  sheets)
 - **Read a circuit's topology from the drawing, never from the text that comes out of the PDF.** In the text a 24.9 ohm gate feed seemed to join at
   the input; the drawing shows it at the gate. With the wrong joint the model missed the measured gain by 4 dB, with the right one by 1.6 dB, although
   the transistor's own model fitted the maker's curves within 0.04 dB. (a private radio project, 2026-12-30; simulated against the maker's table)
+- **When a script pulls one rating out of many data sheets, let it list the sheets that gave nothing.** A search for "power" over some two dozen balun
+  sheets gave no figure for at least five, did not say so, and was cut short by `head` as well. One of the five was rated 2 W and met the requirement;
+  it was found by searching those sheets again before "none does" was written. (a private radio project, 2026-12-30)
+- **A chip whose full data sheet is secret may be described completely by its neighbours.** The ATECC608C's sheet needs an agreement; the "complete"
+  sheets of its pre-configured variants, and the constants and tables in the maker's open library, gave every command, bit and typical time that a
+  driver needed. Write down document, revision and page for each, and list what is still open with the one command on a real chip that would settle
+  it. (a private radio project, 2026-12-30; read, not tried on a chip)
 
 ## Parts the board plugs into
 
@@ -239,6 +250,11 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   changes with it (9 to 10 ns became 8 to 9 ns with a faster comparator, the same evening). (CostasLink-FMC, 2026-11-25)
 - **Mass can be estimated from the netlist** (footprint classes times typical masses, plus FR4 and copper by layer) and
   from the cover's STL volume, before anything is built. Say it's an estimate. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **A safety figure that was derived is computed again when its inputs are solved.** The distance to keep from a transmitting antenna was computed
+  from an assumed gain of 5 dBi and rounded to a rule of 3 m. The field solver gave 5.5 dBi, and with a reflection from the ground the computed
+  distance became 3.0 m: no margin. The rule is 4 m now. Let the tool read each power, gain and cable loss from its owner's published file and print
+  where each came from. With the solved figures no radio range of that project moved by more than 0.1 km, which is worth knowing too. (a private radio
+  project, 2026-12-30; computed)
 
 ## Payload safety and radio silence
 

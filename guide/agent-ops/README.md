@@ -7,6 +7,7 @@ Read before starting any job that runs longer than a minute, before running seve
 The rules of this topic that have cost other sessions their work, or a day, when missed.
 
 - [Never stop a process by a name or a pattern](jobs-and-sessions.md#background-jobs-and-pids)
+- [Never move, rename or hide another author's file to try something: try it in a copy](jobs-and-sessions.md#several-agents-at-once)
 
 ## Rules filed elsewhere
 
@@ -25,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 46 | 31 KB (~8k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 51 | 36 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -34,7 +35,7 @@ the evidence and how to check it.
 
 ### [Background jobs, long campaigns and several agents](jobs-and-sessions.md)
 
-**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (6 rules, newest 2026-12-24)
+**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (7 rules, newest 2026-12-30)
 
 - Never stop a process by a name or a pattern: no `pkill`, no `killall`, no `kill $(pgrep ...)`, no `pgrep ... | xargs kill`. Stop only what you started, by the handle y...
 - Your own background processes: never find them by a pattern your command contains
@@ -42,6 +43,7 @@ the evidence and how to check it.
 - Stop the long jobs that a floorplan change makes stale
 - `cd dir && cmd & echo $! > pid` backgrounds the whole list
 - A watcher that waits for a job to end must say how it ended
+- To keep a queue from starting more, leave it a file to look for; do not freeze or stop its shell
 
 **[Long campaign jobs](jobs-and-sessions.md#long-campaign-jobs)** (5 rules, newest 2026-12-09)
 
@@ -51,7 +53,7 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (22 rules, newest 2026-12-30)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (26 rules, newest 2026-12-30)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -61,6 +63,7 @@ the evidence and how to check it.
 - Cap the cores across all agents, and check the load before each build
 - Pin every maths library's thread count, not just OpenMP's
 - Keep every spec decision in one shared spec file
+- Two authors must not compute the same figure in two ways: one owner publishes it in a file, and the other reads the file and tests its own arithmetic against it
 - For every line between two boards, write what each code means in every state, and check all states
 - "The controller does it" needs a file name
 - To compare boards, read their netlists with a small reader of your own, and look twice at a file that somebody is changing
@@ -71,6 +74,9 @@ the evidence and how to check it.
 - A research note written by another session is a reading list until its source marks have been checked
 - Claude Code: when the model's safety filter stops a sub-agent, pass its message to the owner and do not do that agent's task in the main session or hand it to another...
 - `git add -A` takes another session's files into your commit, under your message: commit by path, and read `git show --stat` after each commit
+- A page generated in a working tree that several authors share is written from what git holds, not from what lies there
+- A tool that writes into a shared working tree names the files that it may write; it never infers them, not from their times and not from their folders
+- Never move, rename or hide another author's file to try something: try it in a copy
 - Before committing a sub-agent's hand-back, sort its files by size and ask of the largest whether they are the project's own work
 - A check whose output passes through a pipe no longer stops the commit behind `&&`
 - KiCad's lock file holds the host's and the user's name

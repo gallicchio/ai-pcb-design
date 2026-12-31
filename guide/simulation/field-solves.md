@@ -60,6 +60,13 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   work. Six windows, one to a match, took 40 s to 3 minutes a port and did about three times the work. Keep the whole board for the question that needs it: what leaks from
   one end to the other. And keep mesh lines a sixth of a step from each copper edge, not midway: midway falsifies a line's impedance by several ohm.
   (RabbitEars, 2026-12-24.)
+  Before adding solves side by side, compare the total rate, not the count of cores: one openEMS solve on 4 threads ran at 75 to 133 million cells/s
+  alone, five together at 28 to 39 each, 140 to 190 in all (32 cores, others' jobs running too, so the ratio is rough). (openEMS 0.37; a private radio
+  project, 2026-12-30; measured)
+- **Run the board's design-rule check on the shared geometry before the first long field solve.** Generator and solver drew from one geometry file.
+  The first DRC found the feed line's bend overlapping a ground land of the edge connector by 0.4 mm; the solver had been running on the same short
+  for 5 minutes and said nothing. A test in the geometry file itself, the distance between copper of different nets, now stops both. (KiCad 10.0.7,
+  openEMS 0.37; a private radio project, 2026-12-30)
 
 ## A stable FDTD recipe
 
@@ -97,10 +104,16 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **Two mesh lines a millimetre apart cost a factor of 3-16 in run time.** The time step follows the smallest
   cell. Lines from neighbouring features (a tube edge 2 mm from a sheet edge) must be merged: keep the feature
   lines, drop any other line closer than the fill spacing, and drop feature lines closer than about 2 mm. (meteor-passive-radar, 2026-12-15)
+  In a mesher of your own, do not turn the borders of refinement zones into mesh lines: beside copper edges they made cells of 0.09 mm. A cell size
+  that grows by 0.25 mm per mm away from the zones, with lines pinned only to copper edges, made the smallest cell 0.19 mm, which about doubles the
+  time step. (openEMS 0.37; a private radio project, 2026-12-30; dry runs)
 - **Print the smallest mesh step before the run, and end ports ON existing lines.** A port edge 0.3 um beside a mesh line set
   the time step of the whole model: 0.56 fs, so 260,000 steps covered 0.15 ns of a 2.6 ns pulse and nothing came out. With
   the port's edges moved to the nearest lines the step was 111 fs, and the same 1.5 million cells finished in 7 minutes. openEMS's hint is "the timestep seems to be
   very small"; stop there. (openEMS, a private radar receiver board, 2026-12-23)
+  The other way round is as bad: a port at 0.23055 mm beside a line rounded to 0.2306 lay on no line, and openEMS 0.37 integrated its current round an
+  empty loop: voltage normal, current 1e-19, no warning. Let the script assert that both faces of a lumped port lie on mesh lines to 1e-9 mm (a
+  tolerance of 0.2 um had let this pass), and look at the port's current after the first minute. (a private radio project, 2026-12-30)
 
 ## Ports in a field solve
 
@@ -259,6 +272,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   from 600 MHz up (7.7 % and more). That was at an end criterion of -50 dB; -40 dB was worse. Keep such a lossless anchor
   in the same script as the real antenna (its efficiency must read 1), run to -50 dB, and do not quote an efficiency
   where the anchor's is off. (a private antenna study, openEMS 0.37, 2026-12-30; simulated)
+- **When a model is laid into the solver by swapping axes, check its handedness.** (u, w, v) to (x, y, z) is a mirror image, (w, u, v) is not. One
+  board of a crossed pair was solved mirrored and the other not, and the layouts then have to be mirror images too. A reflection changes neither gain
+  nor match, so no result shows it. The test is the cross product of the three axes, on both sides of the interface. (openEMS 0.37; a private radio
+  project, 2026-12-30)
 
 ## Whole-chain S-parameter cascade
 

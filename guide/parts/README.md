@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 13 | 7 KB (~2k tokens) | 2026-12-30 |
+| [distributors-and-evaluation-kits.md](distributors-and-evaluation-kits.md) | Parts: distributors, evaluation hardware and sellers' terms | 14 | 8 KB (~2k tokens) | 2026-12-30 |
 | [sourcing-and-choosing.md](sourcing-and-choosing.md) | Parts: sourcing from JLCPCB/LCSC and choosing real components | 68 | 47 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -36,7 +36,7 @@ the evidence and how to check it.
 
 - Read the parts store's and the board assembler's terms on end use at the start of a project, not on the day of the order
 
-**[Finding price and stock](distributors-and-evaluation-kits.md#finding-price-and-stock)** (8 rules, newest 2026-12-30)
+**[Finding price and stock](distributors-and-evaluation-kits.md#finding-price-and-stock)** (9 rules, newest 2026-12-30)
 
 - Look for prices and stock where automated requests are answered
 - Search by the full order code before writing "not sold" or "no price found"
@@ -46,6 +46,7 @@ the evidence and how to check it.
 - Check stock before choosing values, plain resistors too, and let the build stop on a part that is not in the stock list
 - When a logic part is sold out in every package, ask whether its special feature is needed
 - Take a capacitor's can size from the maker's table for that value and voltage
+- For a scarce part, look for what stands on the same land before the layout is closed, and write down what the board still does without it
 
 **[Evaluation boards, modules and bench accessories](distributors-and-evaluation-kits.md#evaluation-boards-modules-and-bench-accessories)** (4 rules, newest 2026-12-30)
 

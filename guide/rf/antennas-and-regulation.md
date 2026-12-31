@@ -130,3 +130,26 @@
   tissue (a tenth of the wavelength inside it at 1300 MHz) and of 2.5 mm agreed within 0.04 dB. A block is kinder than
   a person, with no arm, hand or head: keep the literature's loss for the budget and use the solve for the difference
   between positions. (a private antenna study, openEMS 0.37, 2026-12-30; simulated, not measured)
+- **Look up two makers' largest board before choosing a printed antenna's size, and bend the longest element back at its tips if it is a little too
+  wide.** Standard limits on the makers' pages: OSH Park 406 x 559 mm, Eurocircuits 580 x 425 mm but only 8.75 dm2 without an inquiry, JLCPCB 670 x
+  600 mm, DigiKey's board service 254 x 254 mm. A 440 mm dipole with its last 21 mm bent back at each end fits into 406 mm, and a wire model gives it
+  the same gain. (a private radio project, 2026-12-30; simulated)
+- **Never tune a printed antenna on VSWR alone: print efficiency or gain beside it.** A log-periodic array on FR-4, too short for its lowest
+  frequency, showed VSWR 2.1 there, with 25 % efficiency and -10 dBi: the laminate's loss was the match. A lossless model of the same array showed
+  VSWR 138. (openEMS 0.37 and NEC2; a private radio project, 2026-12-30; simulated)
+- **Tune a matching network for the power delivered, not for VSWR, and check the circuit once against a full field solve.** Lines chosen for the best
+  VSWR on 0.8 mm FR-4 gave 3.2 in the field solve against 2.65 in the circuit, with 6 to 16 % of the power turned to heat (41 % at the lowest
+  frequency). Five small corrections fitted to that one solve (line 4.6 mm longer, open stub 3.5 mm shorter, 1.3 nH, 0.03 pF, 0.02 pF) brought the
+  circuit's error in the reflection from 0.175 to 0.042, and the next choice was made with them. (openEMS 0.37; a private radio project, 2026-12-30;
+  simulated)
+- **A fast stand-in for the field solver has to carry the material's loss before it can rank designs.** NEC2 wires with a complex inductive load for
+  the slab and a shunt conductance on the feed line went from "useless below 350 MHz" to within 0.4 of the field solve's VSWR over an octave. One
+  evaluation takes 0.3 s against 20 to 60 minutes. (PyNEC; a private radio project, 2026-12-30; simulated)
+- **Look at the centre of the reflection curve before its peaks.** The mean of the reflection over the band gave 38 ohm + 3 nH at once: a wrong line
+  impedance and the feed pin's inductance, two separate remedies. A plot of VSWR shows only the peaks. (a private radio project, 2026-12-30;
+  simulated)
+- **When a wideband antenna has narrow spikes, split its far field by symmetry before tuning anything.** If the structure should look the same after
+  half a turn, take the part of the field that has the wrong sign under that turn: `(E(phi) + E(phi + 180)) / 2`. In a printed log-periodic array fed
+  by a cable along one strip, that part held 25 to 43 % of the power at the spikes and 1 to 3 % between them. The cure was a dummy cable on the other
+  strip, not another size of anything. A wire model with an ideal feed line cannot show such a mode: it promised VSWR 1.7 where the field solve gave
+  5.4. (openEMS 0.37, NEC2; a private radio project, 2026-12-30; simulated)

@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 65 | 36 KB (~9k tokens) | 2026-12-29 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 68 | 36 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -61,12 +61,13 @@ the evidence and how to check it.
 - Writing a limit on the board checks the circuit behind it
 - A printed limit must hold in every state the board can enter by itself, not only in the one it is used in
 
-**[Header pin labels](silkscreen.md#header-pin-labels)** (4 rules, newest 2026-12-22)
+**[Header pin labels](silkscreen.md#header-pin-labels)** (5 rules, newest 2026-12-30)
 
 - Header pins: Every pin is labelled next to itself: the top row's labels above it, the bottom row's below
 - Every pin of every connector, even at 1.25 mm pitch
 - Name UART lines by whose they are
 - Print a test header's names next to the pins they name
+- Plan the pin names beside the plugs before routing
 
 **[Jumper and test-point labels](silkscreen.md#jumper-and-test-point-labels)** (2 rules)
 
@@ -109,7 +110,7 @@ the evidence and how to check it.
 - Clockwise is more resistance; say what that does
 - The arc needs 5 mm of clear board above the part
 
-**[Text sizes and clearances](silkscreen.md#text-sizes-and-clearances)** (9 rules, newest 2026-11-21)
+**[Text sizes and clearances](silkscreen.md#text-sizes-and-clearances)** (10 rules, newest 2026-12-30)
 
 - Overlap: Nothing overlaps anything: silk on silk, silk on pads, silk over the edge
 - Printable sizes: At least 0.8 mm text height and 0.15 mm line width at JLCPCB
@@ -120,8 +121,9 @@ the evidence and how to check it.
 - A change of case changes the silk's clearances
 - A letter with a descender changes the silk's clearances
 - A tiny board's silkscreen is planned with the parts
+- No word under a shield's rim, and no via under a coin-cell holder's contact on the other side
 
-**[Back side as a manual](silkscreen.md#back-side-as-a-manual)** (9 rules, newest 2026-12-26)
+**[Back side as a manual](silkscreen.md#back-side-as-a-manual)** (10 rules, newest 2026-12-30)
 
 - The user's instructions go on the back
 - The back silkscreen is the students' manual
@@ -132,4 +134,5 @@ the evidence and how to check it.
 - Budget a line's length by the free space, not by the tile
 - Place a panel in reading order and prefer compact to clear
 - A plot on the back runs mirrored
+- Pin names on the soldered side, where the probe goes, are mirrored columns
 <!-- index:end -->

@@ -111,6 +111,9 @@ Running the agent's own machinery on a shared workstation.
   reported "finished" when all three had crashed on a wrong folder name, and the agent announced a success it had to take back a
   minute later. Wait for the job's own success line or its exit, and print which of the two it was.
   (RabbitEars, 2026-12-24.)
+- **To keep a queue from starting more, leave it a file to look for; do not freeze or stop its shell.** `kill -STOP` on a queue script, meant to spare
+  the three solves under it, made the agent harness report the background task as failed (exit code 147) and end all three, 6 minutes of work each. A
+  queue that looks for a "hold" file before each start has no such side effect. (Claude Code's Bash tool; a private radio project, 2026-12-30)
 
 ## Long campaign jobs
 
@@ -162,6 +165,9 @@ Running the agent's own machinery on a shared workstation.
   - **Printing the load is not heeding it.** An agent started a heavy build at a load of 52, in a command that had just
     printed that number. A wrapper that refuses to start above the limit took the place of the good intention.
     (a private radio project, 2026-12-30)
+  - **Check a queue's limit against the whole budget, not only at each start.** The one-minute load lags: three solves of 4 threads started within 40
+    s while it read 21 to 28, on top of two that were running, and it went to 46 on 32 cores. Count every solve of the user, allow two, and wait 60 s
+    after each start. (a private radio project, 2026-12-30)
 - **Pin every maths library's thread count, not just OpenMP's.** A batch of 2D solves ignored OMP_NUM_THREADS through
   NumPy's BLAS and pushed a 32-core machine to a load of 92. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and
   OMP_NUM_THREADS (or threadpoolctl) in every worker. (DroneChirp, 2026-11-26)
@@ -169,6 +175,10 @@ Running the agent's own machinery on a shared workstation.
   threads, and 3 s on two. (a private radio project, 2026-12-30; measured with `time`)
 - **Keep every spec decision in one shared spec file** (`docs/SIMULATION_PLAN.md` §5), pushed to both boards' repos.
   Agents cite it; a decision made only in a message gets lost at the next hand-off. (DroneChirp, 2026-11-26)
+- **Two authors must not compute the same figure in two ways: one owner publishes it in a file, and the other reads the file and tests its own
+  arithmetic against it.** A control program's straight-line power budget and the carrier board's solved converter curve were 0.1 to 0.3 dB apart on a
+  51 W source. The board's author now writes the rail's watts for each power class to a file, and the program reads it. (a private radio project,
+  2026-12-30; computed)
 - **For every line between two boards, write what each code means in every state, and check all states.** Two boards
   by two agents shared three band-select lines. The carrier board idled them at code 7 while nothing sent; the
   amplifier board passed nothing at codes 4 to 7, in either direction, because its transmit filters also stand in the
@@ -217,6 +227,8 @@ Running the agent's own machinery on a shared workstation.
   frozen copy of the rule above; a check of fit wants today's state. Within two hours three places on one board and the whole plan of the box had
   changed. A script with copied numbers would have drawn the old ones and reported faults that were already cured. (a private radio project,
   2026-12-30)
+  A shared timetable changed between two runs of one check, and the second run stopped at a frame type that it did not know; a copy of the numbers
+  would have stayed green. Pin the shared file's version, or run such checks again last. (a private radio project, 2026-12-30)
 - **A research note written by another session is a reading list until its source marks have been checked.** A
   1,200-line note with every number marked "read in the data sheet", "web page" or "computed" was checked before any
   design used it: 57 of its 103 "data sheet" marks stood on sources that had not been opened, 12 statements were wrong
@@ -243,6 +255,36 @@ Running the agent's own machinery on a shared workstation.
   `git status --short` before and `git show --stat HEAD` after show a stranger's file at once. The safety net is a
   repository check that scans every file git would take, not only the files you wrote. (a private radio project,
   2026-12-30)
+- **A page generated in a working tree that several authors share is written from what git holds, not from what lies there.** A tool that gathers
+  every board's files also reads the unfinished ones, and the committed page then cites files and figures that the repository does not have.
+  - A flag that took only files known to git was not enough and was gone within the hour: a filter on names does not see a tracked file that its
+    author has changed since the commit.
+  - **What holds:** export the index into a temporary folder (`git write-tree`, then `git archive`), run the gathering tools there in the order in
+    which they feed each other, and copy back only the pages that a list in the script names (the next rule says why), never over hand edits that are
+    not added yet. A `--check` says whether the pages in the index are what the tools write from it.
+  - Its first run found a row of the cost page that had been stale for hours: a board's outline was committed, and the page still said "not known".
+  (a private radio project, 2026-12-30)
+- **A tool that writes into a shared working tree names the files that it may write; it never infers them, not from their times and not from their
+  folders.** The script of the rule above had a second version for ten minutes. It took for "the tools' outputs" every file in the export that was
+  newer than the start of the run. But `git archive` of a tree, not of a commit, gives every file the present time, so nearly the whole export
+  counted. One run put committed versions over about forty newer, uncommitted figures of five authors, and brought back four files that authors had
+  deleted. It was noticed at once, because the script printed what it had written and the list was absurd. Within three minutes the four files were
+  deleted again and each author had the exact list of figures to draw again.
+  - **The cure:** a list in the script, ten files long. Any other file that a tool writes is reported and stays in the export.
+  - It never creates a file that the working tree lacks, unless that file is on the list.
+  - The first run after any change to such a script is the mode that changes nothing (`--check`), and somebody reads the full list of what it would
+    write, not the last two lines.
+  - File times mean nothing after an export, a checkout or a copy.
+  (a private radio project, 2026-12-30)
+- **Never move, rename or hide another author's file to try something: try it in a copy.** To run a tool against "the committed state", a coordinating
+  session moved two authors' generated files of the same name into one scratch folder with a single `mv`, its errors sent to `/dev/null`. GNU `mv`
+  will not overwrite a file that it has just created, so only one had moved, and nothing said so. Moving "it" back into the second author's folder
+  then overwrote that author's file with the first one's. Both were restored within three minutes, one of them by its author's script in a scratch
+  copy of the folder, and both authors were told.
+  - The copy is a `git archive` of the index, or a copy of the folder.
+  - Never send the errors of a command that moves or deletes to `/dev/null`.
+  - Two files of one name never go into one folder.
+  (a private radio project, 2026-12-30)
 - **Before committing a sub-agent's hand-back, sort its files by size and ask of the largest whether they are the
   project's own work.** One hand-back of 144 files held 46,925 lines of numbers that a script had read off a maker's
   curves: the maker's data in another format, which that project's notice keeps out of the repository. `git show --stat`
@@ -267,6 +309,9 @@ Running the agent's own machinery on a shared workstation.
   - Make shared inputs read-only, and record their md5 in the run log.
   - Key caches on the input's size and mtime, or on a hash, never on "cache newer than input". `shutil.copy2`
     preserves mtimes and defeats that test.
+  - **A sibling board's tool is not read-only because its job is.** A parts search run from another board's folder wrote `jlc_cache.json` there,
+    beside the script. Copy the script into your own `build/` first, and give such tools a cache path that follows the caller. (a private radio
+    project, 2026-12-30)
 - **A scratch mirror built from symlinks writes into the repo it mirrors.** To test a shared checker against the sister
   board, an agent linked the sister repo's directories into a scratch dir and copied only tools/. The checker's default
   mode writes its report into hardware/checks/, so two test runs rewrote a file of the sister board's release (DroneChirp,

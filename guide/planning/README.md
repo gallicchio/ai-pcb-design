@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 49 | 31 KB (~8k tokens) | 2026-12-30 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 53 | 33 KB (~8k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -56,7 +56,7 @@ the evidence and how to check it.
 - When a design follows a published one, mark every number and part class that came from it, and ask of each what the requirement alone would have chosen
 - Write the firmware against a simulated board before the schematic is drawn: it reviews the circuit
 
-**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (9 rules, newest 2026-12-30)
+**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (12 rules, newest 2026-12-30)
 
 - Read the data sheet of every chosen part before designing its block, and expect it to change the choice
 - A part remembered is a part not read
@@ -66,7 +66,10 @@ the evidence and how to check it.
 - A data sheet whose pages are pictures answers no text search: look at its pages before writing "not given"
 - Check every page number you cite against the page
 - Ask of each function of a chip whether it still works on the backup supply
+- A diode "or" from a coin cell leaks through the diode that does not conduct: add its reverse current to the backup budget, hot
 - Read a circuit's topology from the drawing, never from the text that comes out of the PDF
+- When a script pulls one rating out of many data sheets, let it list the sheets that gave nothing
+- A chip whose full data sheet is secret may be described completely by its neighbours
 
 **[Parts the board plugs into](before-the-schematic.md#parts-the-board-plugs-into)** (3 rules, newest 2026-12-30)
 
@@ -74,7 +77,7 @@ the evidence and how to check it.
 - A bought board's "USB-C" may be power and a serial console only: read its schematic before planning a data link over it
 - Open the schematic of a bought module up to its jack, and compare the most that each jack can give with the most that the other side bears
 
-**[Budgets, estimates and prices](before-the-schematic.md#budgets-estimates-and-prices)** (11 rules, newest 2026-12-30)
+**[Budgets, estimates and prices](before-the-schematic.md#budgets-estimates-and-prices)** (12 rules, newest 2026-12-30)
 
 - Count the microcontroller's free pins before promising a feature; put telemetry on I2C
 - An error budget lists the terms that are not electronics
@@ -87,6 +90,7 @@ the evidence and how to check it.
 - Time a reloadable table as a table
 - An estimate given to the user is a file with each piece's source
 - Mass can be estimated from the netlist
+- A safety figure that was derived is computed again when its inputs are solved
 
 **[Payload safety and radio silence](before-the-schematic.md#payload-safety-and-radio-silence)** (9 rules, newest 2026-12-29)
 

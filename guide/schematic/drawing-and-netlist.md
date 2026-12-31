@@ -154,6 +154,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   pins joined under one label, the passive rows spaced by the longest net name, the rows started
   under the tallest chip symbol, the notes shrunk when the drawing needs the room.  Its layout
   check (text boxes against each other) catches all of this before KiCad does. (AMOD-P and AMOD-A, 2026-10-25)
+- **A large board's sheets can be laid out from the netlist.** Chips with their lines grown from the pins drew 14 pages and 600 parts; only the words
+  in the boxes, what a block does and why, stay hand-written. (a private radio project, 2026-12-30)
 - **A single-cell tile's schematic block is small.**  A part-heavy tile (a 16-pin bridge driver, a buffer, two diodes,
   two terminals) left no room for four lines of notes; the overlap check failed until the notes were one line.  Put
   the long explanation in the docstring and the handbook. (AMOD-2 and RF-MOD-2, 2026-10-25)

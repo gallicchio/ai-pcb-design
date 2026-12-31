@@ -1,0 +1,79 @@
+# Stored state, power cuts, locks and limits in a program
+
+What a program must keep when the power goes, what it can do only once, how one program runs several units, and how it
+keeps a limit. Most of it was found by simulated power cuts and planted faults; none of it has run on hardware yet.
+
+## Power cuts and stored state
+
+- **Test a power cut by cutting the power, not by stopping the program.** One bench could only stop its simulated units, because the simulator refused
+  to switch some of them on again. Once it could, one afternoon found a repeated nonce, a fault counter that blamed the wrong part, and settings that
+  were lost. The first true cut also showed that a part needs 0.3 s before it can answer, which the program had taken for "not there". (a private
+  radio project, 2026-12-30; simulated)
+- **Cut the power inside every write, and between the two halves of every change that takes two steps.**
+  - In the model of the flash, let the bytes be anything between old and new. Two records written in turn are not enough: the reader must also fall
+    back when the newer one is broken, and a log must read back what it wrote, because a torn page does not take the next entry.
+  - On the PC, kill the program once after each step of every two-step change.
+  (a private radio project, 2026-12-30; simulated)
+- **List everything that survives a restart and everything that begins again at 0, and look for whatever joins the two.** A radio kept its key over a
+  power cut, and its report counter did not: two different reports under one key and one nonce. The simulator remembers and compares every encryption
+  of every run, and the fault showed the first time that a test cut the power of a radio that was already a member and had something to report. The
+  cure is a start number that only grows, as a part of the nonce. (More on nonces: [radio chips and
+  protocols](radio-chips-and-protocols.md#protocols-for-hopping-radios).) (a private radio project, 2026-12-30; simulated)
+- **Ask what a device forgets without power before you load anything into it.** A table that was loaded at set-up was gone after the first power cut.
+  Write down for each thing that is loaded whether the device keeps it, and who loads it again if not. (a private radio project, 2026-12-30; read in
+  the other program's source)
+- **"Not there" can mean "not yet".** Wait for a part that has just started before you offer to set it up for good. (a private radio project,
+  2026-12-30; read in the other program's source)
+- **Do not store what a control loop changes.** Levels that arrive while a unit is being set up are kept in flash; levels that arrive while it runs
+  are only in force. A loop that lowers the level with the temperature would otherwise write the flash every few seconds, and wait for it. (a private
+  radio project, 2026-12-30)
+
+## Locks, keys and steps that cannot be undone
+
+- **Before locking anything for ever, read it back and compare; after it, try it.** The settings of a secure element (ATECC608) can be locked once.
+  The order write, read back, compare, lock with a checksum, trial was cut off by a simulated power failure at 118 places, and came to a good end each
+  time that it was repeated. The program that starts such a step asks first, takes only an exact yes, and has a test that a missing answer changes
+  nothing. (a private radio project, 2026-12-30; simulated)
+- **Two chips that share a secret also share a bus, and somebody can hold a probe to it: ask of each result whether it passes in clear.** The ATECC608
+  has a mode that covers it, and a setting (ECDHPROT) that makes that mode the only one; the maker's ready-made variant leaves it open. The one
+  exception, the covering secret itself at the set-up, belongs in the instructions for the person who does it. (a private radio project, 2026-12-30;
+  read, not tried on a chip)
+- **Say in the name or in an assertion of a decryption function whether its length counts the tag; a comment is not enough.** Where the length leaves
+  the authentication tag out, the function will be called with the tag included. It happened twice in one program, with a message of 26 bytes and with
+  a stored record. (a private radio project, 2026-12-30)
+- **An operation that wears a part must have a price for whoever asks for it.** A radio with a wrong key repeated its request without a pause: 20 in
+  85 s, each one a write into a memory good for 400,000. Growing pauses, a memory of what has been answered, and a limit on how much runs at once
+  turned the worst case into one line of arithmetic: 1.2 million writes, three in 7.7 s, last 36 days. (a private radio project, 2026-12-30; simulated
+  and computed)
+- **A button that erases needs a time, and the time needs a test with a line that rises late.** 20 ms is enough against a spark, and not against a
+  slow edge or a bad contact. Measure the time with a clock, not by counting turns of a loop whose turns last 1 to 16 ms. Its line also needs a
+  resistor on the board: see [resting levels](../schematic/checks-and-resting-levels.md#resting-levels-of-control-lines). (a private radio project,
+  2026-12-30; simulated)
+
+## One program that runs several units
+
+- **Take all decisions about a group before you change its first member.** Setting up one of three units updated the note by which the other two were
+  judged, and they kept their old settings. (a private radio project, 2026-12-30; found by a test)
+- **One bad entry in a list must not stop the loading of the others.** A single key that the radio refused kept a whole network from starting. Plant a
+  bad entry in the middle of the list. (a private radio project, 2026-12-30; found by a test)
+- **A start that fails must give back what it took.** A refused start kept its lock on the data folder, and the next start was refused for the wrong
+  reason. (a private radio project, 2026-12-30; found by a test)
+- **Forget what a unit had counted before you restarted it.** A comparison with the old count called a good start a failure. (a private radio project,
+  2026-12-30; simulated)
+- **A cause that clears itself needs a latch of its own, and the latch is armed only after the event is over.** Without one, let the program say "a
+  guess" or "not known", and never name the last thing it saw. An input port that keeps the first change of a line until it is read keeps the wrong
+  one if it is read too early: when the event is over, read it once more. Write the simulated latch from its data sheet, not from what you expect of
+  it; that is how this was found. (a private radio project, 2026-12-30; simulated)
+- **Repeat a command that got no answer once, then give up loudly.** With 2 % of all transfers on an I2C bus damaged, 6 of 60 exchanges failed; with
+  one repetition none did. (a private radio project, 2026-12-30; simulated)
+
+## Limits and budgets in a program
+
+- **Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity.** A table of levels rounded to the
+  nearest half decibel put 5.0 where 4.83 was allowed, and took up to 0.7 W more than the supply had: half a decibel is 12 % of the power. It showed
+  in one case of 300, so test with made-up tables whose every entry lies just above the middle between two steps. Round to the nearest only where a
+  wish sets the value and not a limit. (a private radio project, 2026-12-30; found by a test)
+- **"Lowest" is not "harmless": work out what the lowest setting still gives and takes.** One amplifier at its lowest still gave almost 1 W on some
+  channels and took a third of the supply power of full output; a page had called it weak. (a private radio project, 2026-12-30; computed)
+- **A rate limiter whose bucket is smaller than one packet lets nothing through, for ever.** Test it at its smallest setting. (a private radio
+  project, 2026-12-30; found by a test)

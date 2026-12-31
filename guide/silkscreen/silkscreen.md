@@ -176,6 +176,8 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
   layout and the rule. What it adds: J602 is RAILS, 2 x 9; the first meter walk went where the names pointed, and
   every pin read -2.507 V (ground against +2V5); print "GND" by the ground row too. A note on the silkscreen
   elsewhere ("top row = GND") does not undo what the names' position says. (ECP5-2ADC-2DAC board A, 2026-11-16)
+- **Plan the pin names beside the plugs before routing.** Six names in 0.8 mm letters need 2.0 to 2.7 mm between the pins and the next part; twice
+  parts had to move by 1 to 2 mm for them. (a private radio project, 2026-12-30)
 
 ## Jumper and test-point labels
 
@@ -369,6 +371,8 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
 - **A tiny board's silkscreen is planned with the parts.** LED columns 1.0 mm apart cannot each carry a 0.8 mm
   label with clearance; at 1.08 mm they can. A footprint's own silkscreen drawn for a bigger board (the plug's
   54.7 mm flange) is dropped when the board shrinks inside it. (GPiBridge rev B, 2026-11-21)
+- **No word under a shield's rim, and no via under a coin-cell holder's contact on the other side.** Both places look free in the layout program; a
+  render showed them. (a private radio project, 2026-12-30)
 
 ## Back side as a manual
 
@@ -408,3 +412,5 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   back; the y range in the line above the box ("0 to -60 dB"), the x ends below it, nothing inside but the curve; drop
   to a smaller size when the two x labels would meet.  Plot what the tile does: a clipper's OUT against IN, not its
   (flat) frequency response. (AMOD and RF-MOD boards' back panels, 2026-10-28)
+- **Pin names on the soldered side, where the probe goes, are mirrored columns.** Two names a row on the inner side, in the order of the two pins as
+  seen from below, fit where one on each side ran over the edge. (a private radio project, 2026-12-30)

@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 - Check the heatsink on the board as built, in the build: [power/power.md](../power/power.md#linear-drivers-loops-and-heaters)
 - Model the cover's heat transfer per case, not as one number: [power/power.md](../power/power.md#heated-zones-and-board-temperature)
-- Keep one scenario that must fail for each thing the scenarios are to catch, and end a run later than the longest delay in it: [firmware/firmware-and-gateware.md](../firmware/firmware-and-gateware.md#host-tests-of-firmware-and-gateware)
+- Keep one scenario that must fail for each thing the scenarios are to catch, and end a run later than the longest delay in it: [firmware/host-tests.md](../firmware/host-tests.md#host-tests-of-firmware-and-gateware)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -24,7 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 108 | 47 KB (~12k tokens) | 2026-12-30 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 76 | 40 KB (~10k tokens) | 2026-12-30 |
+| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 78 | 42 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -164,7 +164,7 @@ the evidence and how to check it.
 
 ### [3D field solves and S-parameter cascades](field-solves.md)
 
-**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (15 rules, newest 2026-12-25)
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (16 rules, newest 2026-12-30)
 
 - Check in the first minutes that the port is driven
 - Trace every "Unused primitive" warning to its primitive
@@ -181,8 +181,9 @@ the evidence and how to check it.
 - Give a result its model's fingerprint, never only a name
 - A shape's drawing function must give the mesh both its ends
 - On a shared computer, solve small windows of the board, two threads each, side by side
+- Run the board's design-rule check on the shared geometry before the first long field solve
 
-**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (8 rules, newest 2026-12-25)
+**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (8 rules, newest 2026-12-30)
 
 - The recipe that decayed monotonically to -90 dB
 - openEMS late-time growth, the usual causes
@@ -217,7 +218,7 @@ the evidence and how to check it.
 - A lumped port has a reflection of its own: solve it alone, and read the waves on the line
 - Solve every corner before writing a tolerance or a correction rule down
 
-**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (13 rules, newest 2026-12-30)
+**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (14 rules, newest 2026-12-30)
 
 - Model a coupled pair by its coupled impedance, not as two single lines
 - A constant-conductivity dielectric has the right loss at one frequency only
@@ -232,6 +233,7 @@ the evidence and how to check it.
 - Print the largest step between neighbouring cells, and look where a line's edge is
 - Print every copper edge that has no mesh line of its own
 - An efficiency from the far field is noise wherever the port accepts under a few percent of the power: print the accepted fraction beside it
+- When a model is laid into the solver by swapping axes, check its handedness
 
 **[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (13 rules, newest 2026-12-29)
 

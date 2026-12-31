@@ -111,6 +111,8 @@
   - **Try it on the known-bad drawing first.** The script's first draft called all networks but one different, a correct filter among them: it had
     missed the capacitor at the last node. On the good drawing alone that would have looked like more faults in the drawing.
   (KiCad 10.0.7, own nodal solver; a private radio project, 2026-12-30; computed)
+  On a second board the same script gave 0.00000 for eight networks and 1.4 to 1.9 for each planted swap of two coils from side by side to one after
+  the other. (a private radio project, 2026-12-30; computed)
 - **A line's name is not its meaning: list every part that a control line reaches in the netlist, then read the interface's sentence again.** A line
   called "receive select" also chose the source of the transmit amplifier, and the page between two boards spoke of receiving only. So the other
   side's FPGA lowered it while it sent: the amplifier would have been on, its input joined to a silent radio, and nothing at the antenna. (a private
@@ -142,6 +144,29 @@
   - a load switch whose own pull-down lets go after its first "on".
   - **The rule:** for each line, write down what the tile does with the line floating, low and high, and give it the
     resistor that makes floating the safe one. A board that must work with no host is in that state all the time.
+- **A line's resting level is a voltage to compute, not a pull resistor to count.** Three control lines had 100 k to 3.3 V, and behind each stood a
+  divider of 3.3 + 5.6 k to ground for a switch that takes 2.7 V at most: they rested at 0.27 V. The check had counted "one pull-up, so 1" and passed
+  for a whole phase. It now solves the network of all fitted resistors and wants at most 0.4 V or at least 2.4 V. (a private radio project,
+  2026-12-30; found while answering a reviewer's question, and by the repaired check in the old circuit first; computed)
+- **Work out a line's resting voltage with the pulls that no drawing shows: a processor in reset, a pin released, a neighbour plugged in and not
+  configured.**
+  - An RP2350's pads pull down with 36 to 113 k in reset (data sheet, table 1683): a line with 100 k to 3.3 V stands at 0.70 to 2.11 V, neither 0 nor
+    1.
+  - The pins of a 7-series FPGA or Zynq-7000 that is not loaded can pull up with as much as 330 uA each (DS187, page 4). One strap decides it, PUDC_B,
+    so look for it in the schematic of a bought module: one of two modules tied it low. 10 k to ground on an amplifier's enable then reads "1"; 1 k
+    holds it at 0.33 V.
+  - Pull-ups that make a bare module easy to look at can undo the resting levels of the board it is plugged into. List every pull inside the FPGA
+    beside the resistor it works against, for every board that takes the module; no simulation knows of them.
+  (a private radio project, 2026-12-30; computed over all tolerances, not measured)
+- **Before a pull resistor is made stronger, look at everything the line drives and at whoever drives it.** 2.2 k on a line behind 330 ohm costs 0.5 V
+  of its high level: no matter for a logic gate that wants 2.0 V, too much for a 2N7002 whose threshold may be 2.5 V. For 1 k to ground the
+  processor's pins were set to more than their 4 mA drive, and a level shifter there has to be of the push-pull kind: one that finds its direction by
+  itself cannot feed 1 k. (a private radio project, 2026-12-30; computed)
+- **An input without a resistor of its own rests where the processor's reset pull puts it, not where the program's pull-up would.** An "erase"
+  button's line stood at 0 to 0.34 V, "pressed", until the program ran. It has 4.7 k to 3.3 V now; check the other side too, that the pressed line
+  still falls below the low threshold with that resistor and any series diode in the way. The firmware keeps a list of the lines it must hold, and a
+  check compares it with the board's: of six, two were right, one was pulled the wrong way and three were forgotten, which the firmware's own tests
+  could not see. (a private radio project, 2026-12-30; computed)
 - **Put a pull-up on the driver's side of a series resistor, or work out the zero the receiver sees.** On the receiver's side the two resistors divide.
   An FT2232H's settings memory (93LC56B) had 2.2 k from its data output to EEDATA and the 10 k pull-up on EEDATA: a zero of 0.2 V arrived as 0.77 V,
   0.88 V with a 40 k pull-up in the chip, where the chip accepts 0.8 V. FTDI's pin table puts the 10 k on the memory's output. (DroneSAR found it,

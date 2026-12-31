@@ -50,6 +50,8 @@ resistance along the copper. How to write a check that can fail is in `writing-c
   that must catch it (a 3.3 V output on a 1.8 V pin, a crossed pair, a trigger line with no pull-down, an LDO with no
   headroom, an enable pulled up to 12 V). Re-run it whenever a rule changes: a rule relaxed to stop false alarms must
   still catch its fault. (CostasLink-FMC, 2026-11-25)
+  The same for a rule of layout: a track under a shield's wall stopped being a fault when tracks in the wall's gaps were allowed. Planted again, it
+  lay in a gap. (a private radio project, 2026-12-30)
 - **A split-supply part's ranges are across two pins.** A TLV3801 or OPA2388 on +2.5 and -2.5 V has 2.5 V on its
   positive pin, under its 2.7 V minimum, and 5 V across it, inside. The model's supply rule takes a definition's
   "relative_to" pin; without it every such part is a false error or, worse, a waived one. (CostasLink-FMC, 2026-11-25)

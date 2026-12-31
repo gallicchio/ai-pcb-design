@@ -62,6 +62,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
 - **A PCB coupler or other copper-only element is a net-tie part**, not a label: a symbol with the
   line's two pins and the coupled line's two, a footprint whose own copper joins each pair
   (`net_tie_pad_groups`), `in_bom` off. Then ERC, the netlist walk and the board all know it.
+  Custom pads that touch, in one footprint with `(net_tie_pad_groups "1, 2")`, pass KiCad's shorting check with parity on; no separate net-tie part is
+  needed. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **The pour runs straight over copper drawn inside a net-tie footprint, and the DRC says nothing.** An `fp_poly` has
   no net, so the filler does not keep away from it, and a net tie is exempt from the check that would complain. Two
   printed quarter-wave stubs were shorted to ground that way 0.4 mm from their lines, 4.4 dB at 9.4 GHz, past the DRC
@@ -115,3 +117,5 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   laminate show traces and printed antennas. (a private radio project, 2026-12-30; seen in the pictures)
 - **A grey band at a picture's lower edge can be an orthographic camera that stands below the floor.** It happens when the camera looks down only a
   little. Move it back until every line of sight starts above the floor. (Blender 5.0.1; a private radio project, 2026-12-30)
+- **After an import in headless Blender call `view_layer.update()` before reading a place:** until then every world matrix is still the identity. (a
+  private radio project, 2026-12-30)

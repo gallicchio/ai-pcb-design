@@ -74,6 +74,9 @@ The copper a board needs before any router runs: layers, planes and pours, the e
 - **One line width can serve two board makers, so that the maker is chosen after the layout.** 0.35 mm with 0.30 mm to the ground beside it gave
   50.5 and 48.4 ohm on two makers' standard four-layer stacks, whose dielectric constants are 3.6 and 4.4. Solve the line on each stack, and hold
   the design rules to the stricter of the two. (a private radio project, 2026-12-30; computed)
+  The same holds for the edge and the thickness: copper 0.3 mm from the edge met one maker's 0.2 mm and not another's 0.381 (15 mil), and 0.8 mm is
+  not a standard thickness everywhere (one European pool offers 1.0, 1.55 and 2.4). Read the second maker's page before the long solves. (a private
+  radio project, 2026-12-30)
 
 ## Pours and plane nets
 

@@ -25,6 +25,8 @@ Quirks of tools that are neither KiCad nor a simulator: fetching from the web, P
   Eyeballing a rendered chart put the same curve's ends 5 % apart on two tries. (PID motor board, 2026-10-24/26)
   Cross the raw line pieces with rays; do not stitch loops together first. Read so, a load-pull chart's markers came back within 0.07 ohm. (a private
   radio project, 2026-12-30)
+  A paper's measured curve is often line data too: an S11 of 173 points came out of a 2013 paper in ten minutes, exact to the line's width, calibrated
+  by two axis ticks. (a private radio project, 2026-12-30)
 - **Inkscape 1.x** hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus. Run it with
   those unset and `DBUS_SESSION_BUS_ADDRESS=/dev/null`.
 - **Ghostscript's PDFs differ every run** (a document ID, dates, an XMP packet). Pass `-dOmitID -dOmitInfoDate -dOmitXMP` (Ghostscript 9.55 and later), or `fit_pdf.py`'s output churns in git. motor-pid's copy of it does. (motor-pid rev A, 2026-10-29)

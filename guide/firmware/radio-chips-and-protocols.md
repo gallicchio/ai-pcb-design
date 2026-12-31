@@ -40,6 +40,11 @@ that runs the firmware's own source once for every radio.
   frequencies survived a change from LoRa to FLRC and back in a model of the chip, and the driver's author had believed the opposite. The network's
   time packet then hopped although nobody had told it to, and no radio could join. The sheet promises neither. A scenario that used both modes found
   it; the driver now switches hopping off explicitly every time. (a private radio project, 2026-12-30; found with a model of the chip)
+- **A radio chip's own noise figure may stand in no data sheet: work out its range, and carry the range.** For the LR2021 it can be inferred from the
+  tabulated sensitivities and an older chip's demodulator thresholds: 1.5 to 4.5 dB, by the setting that is taken. Two boards of one project had
+  assumed 6 and 4.5 dB. Behind an amplifier it matters little: over that whole spread the sensitivity at the antenna jack stays within 1.6 dB of the
+  data sheet's; with the amplifier bypassed the noise figure at the jack is 10 to 13 dB. So the chip's sensitivity on its evaluation board is one of
+  the first things to measure. (a private radio project, 2026-12-30; computed)
 
 ## Protocols for hopping radios
 
@@ -84,3 +89,9 @@ that runs the firmware's own source once for every radio.
   noise. That simple model may be 5 to 7 dB too pessimistic, since the chip's sheet gives 65 to 79 dB for another modulation and nothing for the one
   in use. So measure the rejection at 1, 2, 5 and 10 MHz before a range is promised beside strong neighbours. (a private radio project, 2026-12-30;
   computed and simulated)
+- **A limit on sending must first count what the network cannot do without.** With 40 ms allowed in any second there was no room for the time packet
+  and the answer to a newcomer (36 ms each). The time packet still went out and no new radio got in within 120 s, while every test with radios that
+  were already members passed. Fix the order (time packet, answer, the rest), let the rest leave room for the first two, and test the lowest value
+  that is accepted with a newcomer. The limit now never goes below 100 ms. (a private radio project, 2026-12-30; simulated)
+- **Give the pins that select a hop profile a Gray code.** Three pins that change together pass through wrong profiles for some nanoseconds; in a Gray
+  order only one pin moves. (a private radio project, 2026-12-30)

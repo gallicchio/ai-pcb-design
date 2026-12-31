@@ -105,6 +105,9 @@
   radio project, 2026-12-30; computed)
 - **Read a maker's whole product table before giving up a family.** In one family of power switches the one-to-two settles in 9 us and the one-to-four
   in 1.2 us, at the same power. A one-to-four used as a one-to-two solved the timing. (a private radio project, 2026-12-30; from the data sheets)
+- **Read the footnotes under a balun's power rating, and treat the figure as an absolute maximum.** MABA-011131 is listed as "2 W". Page 2 of its data
+  sheet makes that an absolute maximum, at +25 C only, measured at 2.4 GHz, and advises against sustained use near it. Most chip and wound baluns are
+  0.25 to 1 W; three were found for 2 W from 400 to 1300 MHz at 1:2, none with any margin. (a private radio project, 2026-12-30; from the data sheets)
 
 ## Front ends: protection, detectors and gain
 
@@ -129,6 +132,15 @@
   came from the amplifier's data. The radio chip that has to notice sits behind 9 to 19 dB of gain and reports nothing above 0 dBm, so it could never
   have seen it. The limit is now -3 dBm at the chip, -22 to -15 dBm at the jack, and the bypass comes somewhat early. (a private radio project,
   2026-12-30; from the data sheets)
+- **One pair of Schottky diodes to ground is not a clamp for 0 dBm.** At +17 dBm it let 7 to 10 dBm through. Two pairs with a 6 dB pad between them
+  held -0.2 to -2 dBm. (a private radio project, 2026-12-30; solved in time)
+- **Where one set of band lines sets two filter banks with different edges, check every channel against both banks, in both directions.** Three lines
+  went to transmit filters with tops at 415, 600, 870 and 1300 MHz and to receive filters with 470, 694, 790, 960 and 1300. Sending was right. While
+  listening, the received signal passes the transmit filter too, and 487 of 999 channels would have been cut, or 829 with the other bank's code. No
+  check of a single board sees it, since each board obeys its own table; ten lines of Python that count channels do. The cure was gates at the
+  connector that give the listening code while transmit-enable is low. (a private radio project, 2026-12-30; found in the netlist)
+- **Say what a level is measured against.** 512 rms on I and on Q is 12 dB below full scale on each axis and 9 dB below a tone that fills both. The
+  first level plan mixed the two and was 3 dB too pessimistic. (a private radio project, 2026-12-30; computed)
 
 ## Amplifiers: output match, stability and heat
 
@@ -160,6 +172,9 @@
   - One dual inverter decodes it.
   - Draw the throws on the sheet in the board's row order, using a second symbol drawing of the same part, so the sheet's
     rows match the board's.
+  - Two equal switches whose pins run in the same turning direction cannot be joined by their n lines on one layer. Either one line crosses (a 50 ohm
+    line through two vias), or one control bit is inverted (there a transistor and two resistors). Look at it while the parts are chosen. (a private
+    radio project, 2026-12-30)
 - **A filter switched between bands has to be refitted with the switch in it.** (DroneChirp-TXR, 2026-11-22)
   - The high-band ladder fitted alone lost 5.1 dB in band once two PE4259s and 2-3 mm of line sat in the cascade.
   - Refitting nine values brought it back to 3.2 dB.

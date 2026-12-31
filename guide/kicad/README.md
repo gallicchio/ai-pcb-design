@@ -35,8 +35,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 21 | 12 KB (~3k tokens) | 2026-12-30 |
-| [kicad.md](kicad.md) | KiCad 10 | 67 | 38 KB (~9k tokens) | 2026-12-30 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 22 | 13 KB (~3k tokens) | 2026-12-30 |
+| [kicad.md](kicad.md) | KiCad 10 | 69 | 39 KB (~10k tokens) | 2026-12-30 |
 | [other-software.md](other-software.md) | Other software | 10 | 5 KB (~1k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -65,20 +65,21 @@ the evidence and how to check it.
 - Render from a copy and `${KIPRJMOD}` points at the copy's folder
 - A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing
 
-**[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (5 rules, newest 2026-12-30)
+**[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (6 rules, newest 2026-12-30)
 
 - In Blender a KiCad GLB lies x right and y up as on the board, in metres; do not trust its origin
 - Plan the picture in Python and let Blender only render it
 - Let the script refuse a picture
 - Make the solder mask half transparent for a view from a distance
 - A grey band at a picture's lower edge can be an orthographic camera that stands below the floor
+- After an import in headless Blender call `view_layer.update()` before reading a place
 
 ### [KiCad 10](kicad.md)
 
-**[Running KiCad and its Python](kicad.md#running-kicad-and-its-python)** (6 rules, newest 2026-12-25)
+**[Running KiCad and its Python](kicad.md#running-kicad-and-its-python)** (6 rules, newest 2026-12-30)
 
 - KiCad's Python has no numpy
-- Running KiCad: On the owner's workstation the AppImage is `~/.local/bin/kicad-10.0.6-x86_64.AppImage` (`kicad-cli` is a subcommand)
+- Running KiCad: On the owner's workstation the AppImage is the newest `~/.local/bin/kicad-10*.AppImage` (`kicad-cli` is a subcommand)
 - Two KiCad AppImages started together in one `TMPDIR` mount over each other, and one waits forever
 - The GUI under Wayland
 - Let an explicit tool path win, and check the version of one found on PATH
@@ -116,7 +117,7 @@ the evidence and how to check it.
 - Same-net vias whose pads touch keep their pads on every layer
 - KiCad removes a pour's islands only on a fill made after the connectivity knows the zone's fill
 
-**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (20 rules, newest 2026-12-26)
+**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (22 rules, newest 2026-12-30)
 
 - KiCad renames copper that touches another net's, and then its DRC finds no short
 - A ground-piece search must not walk through a zone object
@@ -138,6 +139,8 @@ the evidence and how to check it.
 - Run KiCad's own rule check on the parts alone, before any track
 - Schematic parity reports every unconnected pin of a part drawn in units
 - "Copper sliver" has no position in the JSON, and two pours of one net that touch make one at each end of the seam
+- A design-rule check cannot see an open port: "unconnected" is a statement about pads
+- Two boards that slot together need the short-circuit check across the gap as well
 
 **[Schematic, symbols and ERC](kicad.md#schematic-symbols-and-erc)** (12 rules, newest 2026-12-01)
 

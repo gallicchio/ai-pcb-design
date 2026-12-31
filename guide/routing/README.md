@@ -40,8 +40,8 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 37 | 24 KB (~6k tokens) | 2026-12-26 |
-| [planned-copper.md](planned-copper.md) | Planned copper | 60 | 32 KB (~8k tokens) | 2026-12-29 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 68 | 44 KB (~11k tokens) | 2026-12-25 |
+| [planned-copper.md](planned-copper.md) | Planned copper | 62 | 33 KB (~8k tokens) | 2026-12-30 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 69 | 44 KB (~11k tokens) | 2026-12-30 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 45 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -99,7 +99,7 @@ the evidence and how to check it.
 
 ### [Planned copper](planned-copper.md)
 
-**[Planned copper and the router](planned-copper.md#planned-copper-and-the-router)** (16 rules, newest 2026-12-09)
+**[Planned copper and the router](planned-copper.md#planned-copper-and-the-router)** (16 rules, newest 2026-12-30)
 
 - A load switch's ON pin sits between VIN and VBIAS
 - Plan the copper: On GPiBridge the maze router was left only the ground vias: every other connection, down to each decoupling capacitor's 1 mm stub,
@@ -135,7 +135,7 @@ the evidence and how to check it.
 - A fly-by pair past chips whose P and N pins lie side by side needs a second layer
 - Run the design-rule check on the planned copper alone, before the router
 
-**[Supply trunks and supply-pin vias](planned-copper.md#supply-trunks-and-supply-pin-vias)** (10 rules, newest 2026-12-24)
+**[Supply trunks and supply-pin vias](planned-copper.md#supply-trunks-and-supply-pin-vias)** (12 rules, newest 2026-12-30)
 
 - A grounded pin too narrow for a via gets a stub and a via of its own in the plan: the fill is no connection once other nets' pours surround the chip
 - Measure what the rails cost the router
@@ -147,6 +147,8 @@ the evidence and how to check it.
 - A trunk's fan-out vias take the places other nets leave crowded pins by
 - Lay a BGA's small analogue supplies by plan; the maze router cannot start from a via that already stands in a ball
 - The ground vias on a grid come after the routes, and so do the ground vias beside a fast pair's change of layer
+- Leave the capacitors of a supply pin a window of n x 0.30 + 0.15 mm for n escape tracks
+- Lay a wide supply track by hand, locked, before the router runs
 
 **[Keep-apart halos for sensitive nets](planned-copper.md#keep-apart-halos-for-sensitive-nets)** (7 rules, newest 2026-12-10)
 
@@ -158,7 +160,7 @@ the evidence and how to check it.
 - ...and it must cover the sensitive net's pads, in the router and in the check
 - Give the sensitive net its place before anything that must keep off it is planned, and class the aggressors by what they do
 
-**[Joins that KiCad recognises](planned-copper.md#joins-that-kicad-recognises)** (13 rules, newest 2026-12-29)
+**[Joins that KiCad recognises](planned-copper.md#joins-that-kicad-recognises)** (13 rules, newest 2026-12-30)
 
 - A planned via and its join must stand or fall together
 - Search for a ground pad's path to ground, not only for a via spot beside it
@@ -176,7 +178,7 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (19 rules, newest 2026-12-25)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (20 rules, newest 2026-12-30)
 
 - Use KiCadRoutingTools for what the plan leaves, before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse
@@ -197,6 +199,7 @@ the evidence and how to check it.
 - Finish a walled-in net with a one-net router on the routed board, and ask which layer refuses a via
 - A one-net router's goal via is taken as standing: test it before laying it
 - In a hand repair, route first the nets walled in at their pins, and the net with the big pocket last
+- A router puts vias into pads unless told not to, and may then close a pad in
 
 **[Closure campaigns](router-and-closure.md#closure-campaigns)** (29 rules, newest 2026-12-24)
 

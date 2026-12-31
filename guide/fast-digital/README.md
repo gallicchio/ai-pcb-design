@@ -20,13 +20,14 @@ Rules a reader of this topic needs that are filed under another one.
 - Power integrity: keep the supply's impedance below Z_target = ΔV allowed / ΔI step from DC up to the edge rate: the regulator at low frequency, bul: [power/power.md](../power/power.md#decoupling-and-rail-impedance)
 - Model a coupled pair by its coupled impedance, not as two single lines: [simulation/field-solves.md](../simulation/field-solves.md#what-the-solver-gets-wrong)
 - A transceiver (SERDES) buys throughput and timing resolution, not latency: [rf/latency-links.md](../rf/latency-links.md#latency-links-and-decision-thresholds)
+- Work out a line's resting voltage with the pulls that no drawing shows: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#resting-levels-of-control-lines)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 58 | 28 KB (~7k tokens) | 2026-12-30 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 58 | 29 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 

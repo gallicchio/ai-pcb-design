@@ -18,6 +18,8 @@
 - **Read the list of exceptions as a list of suspects, and fail on an entry that nothing needs.** Three faults of one board stood in a check's exemptions, each with a reason that had once been true: thermistors "at
   the power amplifier" that stood at the converter 40 mm away, a pull-up on the wrong supply, arrays drawn as single parts. And 9 of 27 entries of its distance check excused nothing; one of those numbers had since gone
   to another part. For a part whose place is its purpose, check the distance to what it serves. (CostasLink-FMC `tools/pin_distance.py`, 2026-12-29)
+  A build step accepts known warnings only by name and number: exactly one for each footprint not yet drawn, so that a 24th warning fails the build.
+  (a private radio project, 2026-12-30)
 - **Prove every release gate can fail, and tie the proof to the checker's own md5** (DroneChirp-TXR RC2.1, 2026-12-01).
   - For each gate, copy the repository to scratch and run the gate twice: unbroken, where it must pass, and with one
     fault of its kind planted, where it must fail with a line that names that fault. Examples: a track segment deleted,
@@ -74,6 +76,8 @@
 - **A check that passes because of what ran before it proves nothing** (GPiBridge `bare`): "a setting
   survives a reboot" passed only because the capture before it had started core 1. Put each check
   where it depends on nothing earlier in the step, or run it first.
+  So did "it has joined", asked of a radio by a number that it still held from before: always true, and a wrong limit passed. A planted fault that
+  nobody saw showed it. (a private radio project, 2026-12-30; simulated)
 - **When a check skips a fault class because a later step mends it, prove that on the finished board** (same board,
   2026-12-16). (DroneChirp-TXR RC3)
   - The planned-board DRC check skipped co-located holes because the router's tidy merged duplicate vias.
@@ -124,6 +128,8 @@
   when the tool found a failure, and the summary of the gates must be read from exit statuses, not from the eye.
   See also "A release script that prints each gate's last lines hides every line before them", which asks the same
   of each gate's last line. (CostasLink-FMC, 2026-11-27)
+  A file that holds only functions says so when it is started: run by mistake as a check, one did nothing and returned 0. (a private radio project,
+  2026-12-30)
 - **Turn each of the last board's bench findings into a gate on the routed copper, not a line in the notes**
   (CostasLink-FMC rev B, 2026-12-02). Rev A's list of changes said a reference clock 0.14 mm from a drive-ladder net
   put sidebands on the carrier. Rev B's notes counted that row as applied. The routed board still ran its reference
@@ -226,6 +232,9 @@
   between walks. The same board handed the firmware one perfect current reading per tick. With readings a tick old, or a few samples long, the
   firmware called good coils shorted and never used them again. The compiled program on an emulated chip showed both; the host's tests now check the wait itself, and mix each
   reading with the one before. (HappyBFieldDay, 2026-12-24; simulated and emulated, not measured)
+  Start the whole core as well, and let it wait: every bench had loaded the time first, so none saw that a sequencer followed slots, numbered from
+  zero, before any time had been loaded. The bench that lets the core wait for the frame line showed it at once. (Verilator 5.053; a private radio
+  project, 2026-12-30; simulated)
 
 - **Judge each land of a pad number by itself.** A socket's four shell legs, an edge jack's legs on two faces and an exposed pad cut into windows are one number each. A mask test that took the
   sum of the lands' openings passed a leg that was covered, because its brothers were open. Take the worst land, ask both faces, and plant one covered leg of several. (BenchRF, 2026-12-26; true of BenchPower's
@@ -237,6 +246,9 @@
   a bad one. Say what an empty rest means before asking its distance. (DroneSAR-D, `tools/plotted.py`, 2026-12-26)
 - **Judge the file that is sent with a reader that shares nothing with its writer.** The head's placement file was checked by the functions that had written it. The second board's judge, which lays the assembler's drawings on the plotted pads,
   found nothing wrong in it and saw all 948 planted turns and shifts, cathodes included: a sister board's tool is a second opinion that already exists. (DroneSAR, 2026-12-26)
+  Prove that reader with planted faults, and look into its first red result too. One for gerbers honoured "clear" polarity for filled regions and not
+  for flashes, so mask openings cut out of the silkscreen were read as ink: 4 false findings. It now finds twelve planted faults (a cut line, a
+  bridge, a 0.2 mm neck, a missing via) and nothing on the board itself. (KiCad 10.0.7, `--subtract-soldermask`; a private radio project, 2026-12-30)
 - **Walk the gates again when the design is thought finished, and on the plotted files.** Eight reviews had come and been answered, and the last ones said to order BenchRF. The walk through `gates.md` found
   no fiducial (one review had named it and was answered with the fab's rails), loose pour under the title block, 5 V bare under the USB shell, 3.3 V 0.2 mm from the wall of all seven screw holes, and shell legs that nobody was asked to solder; a sister
   board's session found the lights' moisture level. None was a fault of the circuit, and none is what a reader of schematics looks for. (BenchRF, 2026-12-26)
@@ -262,11 +274,32 @@
   (CostasLink-FMC, 2026-12-28; shapely 2)
 - **Take each cure out once, and watch its test turn red.** Of seven cures after a review six did. The seventh guards a moment that no scenario
   produces; it is now written down as untested. (a private radio project, 2026-12-30; simulated)
+  And it must turn red for the reason that you give. A bring-up test "without the frame line" could not fail in its first version; with a frame line
+  that drifts, the difference is 900 clocks after three frames. (a private radio project, 2026-12-30; simulated)
+- **A planted fault that survives is a finding: learn why before you change the fault or the check.**
+  - **The check may be blind.** A line left out of a stamped block was not reported. Planted on another net the test passed, and that hid that 46 of
+    the block's 56 connection points were checked by nothing. A reviewer found it by reading the result file against the script's date.
+  - **The fault may sit where it does nothing.** A changed default of a parameter had no effect, because the parent overrides it. (Verilator 5.053)
+  - **The change may break no rule.** A guard counter one clock shorter passed its proof, because the design waits one clock more than the rule asks;
+    two clocks shorter was noticed. (SBY 0.70)
+  (a private radio project, 2026-12-30)
 - **Give the test of a rule a way to break the rule.** A limit on transmit time, 500 ms in any second, was never reached by normal traffic (47 % of
   it), so its test would have passed without the rule. It got a second user. With the rule taken out it now fails at 684 ms. (a private radio project,
   2026-12-30; simulated)
 - **A sweep that never fails shows nothing: go on until it breaks.** A radio's reach was swept to 50 km and everything arrived; the limit showed only
   at 67.5 km. (a private radio project, 2026-12-30; simulated)
+- **A result file names what it was made from, and a build refuses one that is not of today's inputs.** Hashes of the layout and the scripts stand in
+  its first line, PASS or FAIL in its last. A build that stops at a failed step leaves the later steps' old result files standing, and they look
+  current. (See also [a report kept in git](gates.md#gates-added-on-dronechirp).) (a private radio project, 2026-12-30)
+- **A sentence about a check is copied from its output at that moment, and each sentence "the bench does X" is looked up in the bench.** Not from
+  memory of an earlier run, and not in expectation of the next. One hand-off said that a bench resets the core and finds the old table gone; every
+  bench loaded the table once, after power-up, and a core that kept its table through a reset would have passed them all. Reading the bench for this
+  one sentence showed it, and the test and a planted fault were added. (a private radio project, 2026-12-30)
+- **A check prints the limits that it used and the worst value that it measured, beside "nothing found".** When a reviewer asked for it, two limits
+  that had been made wide turned out to be needed at five places only, and went back to their old value everywhere else. (a private radio project,
+  2026-12-30)
+- **A check that looks for a sentence falls silent when the sentence is rewritten.** As soon as the numbers exist (there, the places of a connector's
+  pins), check the numbers, and let the check say "so it is" when it finds them right. (a private radio project, 2026-12-30)
 
 ## Gate inputs and frames
 

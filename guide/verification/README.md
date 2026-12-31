@@ -34,6 +34,8 @@ Rules a reader of this topic needs that are filed under another one.
 - Measure how far every passive stands from the pin it serves, on every build, and gate on it: [placement/placement.md](../placement/placement.md#passives-at-their-pins)
 - Play every state of the control lines on the netlist, from the processor's pin to what it switches: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
 - Compare the drawn circuit with the circuit that was simulated: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
+- Do not exempt reset from a safety property: [firmware/host-tests.md](../firmware/host-tests.md#proofs-and-exact-comparisons-for-gateware)
+- A design-rule check cannot see an open port: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -41,8 +43,8 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
-| [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-25 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 58 | 38 KB (~9k tokens) | 2026-12-30 |
+| [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 63 | 42 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -137,7 +139,7 @@ the evidence and how to check it.
 - What the second witness found
 - Check every copper pad on the PCB for a net,
 
-**[Electrical rules on a circuit model](pin-audit-and-circuit-rules.md#electrical-rules-on-a-circuit-model)** (13 rules, newest 2026-12-25)
+**[Electrical rules on a circuit model](pin-audit-and-circuit-rules.md#electrical-rules-on-a-circuit-model)** (13 rules, newest 2026-12-30)
 
 - A pin held only by resistors is a level nobody drives, so somebody must compute it
 - A rule that fails correct circuits will be switched off, so make it right
@@ -161,7 +163,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (53 rules, newest 2026-12-30)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (58 rules, newest 2026-12-30)
 
 - When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean
@@ -214,8 +216,13 @@ the evidence and how to check it.
 - A reader and its test made by one hand share that hand's misunderstanding: take the pattern from the source once, and count losses against what was asked for
 - Profile a slow gate before splitting it, and hold the fast one to the old one's text
 - Take each cure out once, and watch its test turn red
+- A planted fault that survives is a finding: learn why before you change the fault or the check
 - Give the test of a rule a way to break the rule
 - A sweep that never fails shows nothing: go on until it breaks
+- A result file names what it was made from, and a build refuses one that is not of today's inputs
+- A sentence about a check is copied from its output at that moment, and each sentence "the bench does X" is looked up in the bench
+- A check prints the limits that it used and the worst value that it measured, beside "nothing found"
+- A check that looks for a sentence falls silent when the sentence is rewritten
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-29)
 

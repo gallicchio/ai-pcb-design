@@ -174,6 +174,8 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   day). Each one-net route takes the cheapest via place, and that may be the only one another net has. Three nets
   needed three tries in three orders. Before each route, scan for places blocked by a single item, and look for
   what can move: a layer-change via, a slow line's short run, a fan-out stub. (CostasLink-FMC D+2, 2026-12-16)
+- **A router puts vias into pads unless told not to, and may then close a pad in.** Lay each pad's way out by hand where parts stand close, and give
+  the router keep-outs round finished blocks. (a private radio project, 2026-12-30)
 
 ## Closure campaigns
 

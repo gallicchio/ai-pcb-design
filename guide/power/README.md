@@ -21,7 +21,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
-- A heated zone's cover has to seal: [mechanical/mechanical.md](../mechanical/mechanical.md#housings-and-collision-checks)
+- A heated zone's cover has to seal: [mechanical/housings-and-printed-parts.md](../mechanical/housings-and-printed-parts.md#housings-and-collision-checks)
 - 2 oz outer copper: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits)
 - PCB coils as net-tie footprints: [kicad/footprints-and-3d-models.md](../kicad/footprints-and-3d-models.md#footprints-net-ties-and-3d-models)
 - Linear regulators: dissipation is (Vin max - Vout) x I max, at the highest ambient inside the enclosure: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#resistors-inductors-and-semiconductors)
@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 19 | 12 KB (~3k tokens) | 2026-12-30 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 21 | 13 KB (~3k tokens) | 2026-12-30 |
 | [power.md](power.md) | Power, current and heat | 75 | 47 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -115,7 +115,7 @@ the evidence and how to check it.
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (12 rules, newest 2026-12-30)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (14 rules, newest 2026-12-30)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
 - A current monitor that switches an outlet off must read for longer than a board's start lasts
@@ -129,6 +129,8 @@ the evidence and how to check it.
 - A trip level has to part two cases: hold it against both, by the detector's whole spread
 - An electronic fuse's RTN pin is not ground
 - Ask what a supply's "current limit" does: hold the current, or cut off
+- A monitor's full scale must lie beyond the limit that it watches
+- Of several thermometers near a plate, none of them on it, the coolest is the closest upper bound,
 
 **[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (7 rules, newest 2026-12-30)
 

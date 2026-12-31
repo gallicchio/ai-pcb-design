@@ -58,6 +58,10 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
 - **Ask what a supply's "current limit" does: hold the current, or cut off.** The load behaves differently. With the first, one amplifier board would
   stutter at about 200 Hz as its rail sags; with the second it loses a packet. The answer stood in the other board's notes. (a private radio project,
   2026-12-30; read)
+- **A monitor's full scale must lie beyond the limit that it watches.** A divider put full scale at 55.0 V on a converter's output, and the trip point
+  was 55.0 V: the fault could not be seen. A planted fault that was not reported showed it. (a private radio project, 2026-12-30; simulated)
+- **Of several thermometers near a plate, none of them on it, the coolest is the closest upper bound,** as long as each is warmed by its own board.
+  Better is one sensor at a screw, far from the heat. (a private radio project, 2026-12-30)
 
 ## Fail-safe enables and cut-offs
 

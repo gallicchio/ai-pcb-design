@@ -22,7 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 83 | 46 KB (~11k tokens) | 2026-12-30 |
+| [placement.md](placement.md) | Placement | 85 | 46 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -31,7 +31,7 @@ the evidence and how to check it.
 
 ### [Placement](placement.md)
 
-**[Floorplan and orientation](placement.md#floorplan-and-orientation)** (18 rules, newest 2026-12-30)
+**[Floorplan and orientation](placement.md#floorplan-and-orientation)** (19 rules, newest 2026-12-30)
 
 - Floorplan first: Decide where the connectors and blocks go
 - Orientation: Placement follows the schematic: a horizontal series resistor is horizontal on the board, along the trace; a vertical shunt is ver
@@ -51,6 +51,7 @@ the evidence and how to check it.
 - Add up the parts' courtyards zone by zone before the outline is fixed
 - A floorplan check must know what goes on outside the blocks
 - Measure a promised distance, do not only draw it
+- Choose the size of a shield's frame from a packing estimate before placing
 
 **[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-25)
 
@@ -69,7 +70,7 @@ the evidence and how to check it.
 - Put a grown board's new circuits in the new area
 - The smallest decoupling capacitor goes within 1 mm of the pin it serves
 
-**[Courtyards and clearances](placement.md#courtyards-and-clearances)** (10 rules, newest 2026-12-09)
+**[Courtyards and clearances](placement.md#courtyards-and-clearances)** (11 rules, newest 2026-12-30)
 
 - Room to assemble: parts packed tighter than the assembler's spacing rules cannot be placed, inspected or reworked (JLCPCB publishes its own)
 - Pin-header footprints anchor on pin 1
@@ -81,6 +82,7 @@ the evidence and how to check it.
 - A pad 0.3 mm from two straight edges is nearer than 0.3 mm to the rounded corner between them
 - Raspberry Pi's 0402 footprints draw their courtyard inside their own pads,
 - An LTCC filter's suggested land pattern is wider than its body, and drilled
+- A shield frame's footprint needs a courtyard shaped as a ring
 
 **[Placing for routability](placement.md#placing-for-routability)** (10 rules, newest 2026-11-27)
 

@@ -6,10 +6,11 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
 
 - **KiCad's Python has no numpy.** Code that runs inside it (a generator's placement, a fix-up) must be plain Python.
   Filter obstacles to a window first and a grid search stays fast.
-- **Running KiCad.** On the owner's workstation the AppImage is `~/.local/bin/kicad-10.0.6-x86_64.AppImage`
+- **Running KiCad.** On the owner's workstation the AppImage is the newest `~/.local/bin/kicad-10*.AppImage`
   (`kicad-cli` is a subcommand). An extracted copy is at `~/.local/kicad10/AppDir`. Run
   its Python as `AppDir/AppRun python3.11 script.py`: calling `usr/bin/python3.11`
-  directly with `LD_LIBRARY_PATH` set segfaults on `import pcbnew` (10.0.6).
+  directly with `LD_LIBRARY_PATH` set segfaults on `import pcbnew` (10.0.6). A script looks for the newest file or takes the path from one variable:
+  this page went on naming 10.0.6 when only 10.0.7 was there. (a private radio project, 2026-12-30)
 - **Two KiCad AppImages started together in one `TMPDIR` mount over each other, and one waits forever.** The mount's name is the same every time
   (`.mount_kicadremp...`), so a script that reads the program's output never sees its end. Use the unpacked copy's `usr/bin/kicad-cli` in scripts, or give each
   run its own `TMPDIR`. (KiCad 10.0.7, a private radar receiver board, 2026-12-23)
@@ -90,6 +91,8 @@ Version-bound facts about KiCad (10.0.x unless a rule says otherwise): files, pc
     the last fill from the saved file, in a process of its own: loaded again in the same process, the same file was filled otherwise (9 of 82 fills).
     `board.Save()` also writes the `.kicad_pro` again with all of KiCad's defaults: put your own back. A check that fills a copy and compares areas finds all this.
     (ECP5-white-rabbit, 2026-12-24)
+    `kicad-cli pcb drc --refill-zones --save-board` fills by the rules in `.kicad_dru`; a pour made by script had ignored the gap set there beside 50 ohm lines.
+    (KiCad 10.0.7; a private radio project, 2026-12-30)
   - **The board's one "hole clearance" serves vias and bare holes alike, and the bare ones want more:** JLCPCB asks 0.2 mm from a hole without plating to
     copper. With vias at 0.17 the pours came to 0.170 mm of ten such holes, DRC clean. Cure: a rule with
     `(constraint hole_clearance (min 0.2mm))` and `(condition "A.Pad_Type == 'NPTH, mechanical'")`. (ECP5-white-rabbit, 2026-12-24)
@@ -221,9 +224,11 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
 - **KiCad renames copper that touches another net's, and then its DRC finds no short.** A track laid by hand crossed a 5 V via on an inner layer.
   `BuildConnectivity()` (a zone fill calls it too) gave the via the track's net, the fill after it drew the 5 V pours back from the via, and all that DRC
   said was "via dangling", a warning. So the saved file had no short either: it had lost a 5 V via, one of fifteen there, and would have lost a sole
-  link as quietly. **No check of the finished file can see it.** In a script that lays copper, keep every track and via with the net it was laid for and
+  link as quietly. **No check of the finished file alone can see it.** In a script that lays copper, keep every track and via with the net it was laid for and
   compare just before saving. Which of the two nets wins varies from run to run, so a planted fault may come back as either.
   (BenchPower `gen/board.py` `renamed`, `planted_short`, 2026-12-23)
+  The same comparison on the finished file, every track and via against the net that it was laid for, must count 0 renamed; on another board it
+  covered 1,694 tracks. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **A ground-piece search must not walk through a zone object** (DroneChirp-TXR RC3, 2026-12-09). KiCad's
   `GetConnectedItems(pad)` returns the pad's whole cluster, with each fill island counted separately. But
   `GetConnectedItems(zone)` returns every item touching any of that zone's islands. A flood fill that expanded from the
@@ -327,6 +332,13 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
 - **"Copper sliver" has no position in the JSON, and two pours of one net that touch make one at each end of the
   seam.** Look for vertices under 20 degrees in the filled polygons, and allow a counted number, not the kind.
   (ECP5-white-rabbit, KiCad 10, 2026-12-24)
+- **A design-rule check cannot see an open port: "unconnected" is a statement about pads.** A net with a single pad on a stamped block can lose all
+  its copper unseen, and "dangling" has to be ignored at a port. 46 of one block's 56 connection points were checked by nothing. Walk from the port's
+  published point over the net's own copper to its pads, and take the points from the interface file, not from the layout's own list. (KiCad 10.0.7; a
+  private radio project, 2026-12-30)
+- **Two boards that slot together need the short-circuit check across the gap as well.** Each was clean by itself while a strip of one passed through
+  the ground copper of the other. It was found because each board carries, as real pads, the lands on which the other board's strips are soldered: the
+  check then sees the other board. (KiCad 10.0.7; a private radio project, 2026-12-30)
 
 ## Schematic, symbols and ERC
 

@@ -122,6 +122,8 @@ Latched parts behind I2C expanders moved on 2026-12-25 from `guide/firmware/firm
 The checks, pin walks and resting levels of the schematic moved on 2026-12-29 from `guide/schematic/drawing-and-netlist.md` to `guide/schematic/checks-and-resting-levels.md`, for the same reason.
 Latency links and decision thresholds moved on 2026-12-30 from `guide/rf/parts-filters-and-links.md` to `guide/rf/latency-links.md`, for the same reason.
 Pin audit against the distributor, electrical rules on a circuit model and the rail resistance tool moved on 2026-12-30 from `guide/verification/writing-checks.md` to `guide/verification/pin-audit-and-circuit-rules.md`, for the same reason.
+Host tests of firmware and gateware moved on 2026-12-30 from `guide/firmware/firmware-and-gateware.md` to `guide/firmware/host-tests.md`, for the same reason.
+Housings and collision checks, bending modes under a printed cover, outdoor corrosion and wind loads, and printed parts moved on 2026-12-30 from `guide/mechanical/mechanical.md` to `guide/mechanical/housings-and-printed-parts.md`, for the same reason.
 Footprints, net ties and 3D models moved on 2026-12-30 from `guide/kicad/kicad.md` to `guide/kicad/footprints-and-3d-models.md`, for the same reason.
 
 - Power integrity after layout (DroneChirp, 2026-11-26) → `guide/power/power.md` (12), `guide/placement/placement.md` (1), `guide/simulation/circuit-and-system.md` (1)

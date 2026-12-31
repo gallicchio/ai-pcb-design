@@ -12,6 +12,7 @@
   wizard ties off, one register bit each: all eleven took one build of ten minutes and a run of two (RabbitEars on two Brain-1s, 2026-12-30).
 - **Read the gateware with every tool that will build it, each time it changes.** Verilator, Icarus and Yosys all took `wire a, b = x;`; Vivado refuses it, and for a night two of three hosts could not have been
   built. `xvlog` alone reads the whole core in a second (RabbitEars, 2026-12-30).
+  Verilator 5.053 also took a register that was used before its declaration, which Icarus Verilog 14 refused. (a private radio project, 2026-12-30)
 - **The 7-series transceiver wizard gives each lane its own word-clock buffer even when all lanes share one reference.** Two buffers of one frequency are two clocks, and logic that serves both lanes from the first
   has no timed path to the second. Timing was met and nothing warned. Point every lane's user clocks at the first lane's buffer after generating the core, and let the build script fail when more
   than one buffer drives the transceivers' user-clock pins. (gtwizard 3.6, Vivado 2024.1; RabbitEars, 2026-12-24)
@@ -19,6 +20,10 @@
   made it a second's work. (xsim 2024.1; RabbitEars, 2026-12-24)
 - **Vivado builds a processor with an empty memory when it cannot open the `$readmemh` file, and only a critical warning says so.** Timing was met and a bitstream came out. Give the hex files' full path or lay them beside
   the sources Vivado reads, stop the build on any critical warning, and count in the routed checkpoint how many of the memory's blocks have a non-zero `INIT_00`. (Vivado 2024.1; ECP5-white-rabbit, 2026-12-25)
+- **Read Vivado's utilisation report after each change to a memory: it may take the block RAM's output register into a multiplier and build the memory
+  from LUTs.** The only sign is the warning `Synth 8-6849 Infeasible attribute ram_style`: 384 LUTs in place of half a block RAM. A register for the
+  memory and another for the multiplier were not enough; only a separate module with the true dual-port template was accepted. (Vivado 2022.1; a
+  private radio project, 2026-12-30)
 - **Simulating a 7-series transceiver from LiteX in xsim: four traps** (Vivado 2024.1; ECP5-white-rabbit, 2026-12-25; `gateware/peer/test_phy.py` there gets round all of them):
   - LiteX writes combinational blocks that pass through their reset values with blocking assignments; xsim takes that for edges, and two blocks can wake each other for ever at one instant of simulated time. Write each signal as
     its own `always_comb` for the simulation.
@@ -75,6 +80,8 @@
     clock when a block is built by itself, and never let an arithmetic compare feed a clock enable in the same cycle.
 - **Read a generated constraint file against each pin's job.** A rule that pulls every bidirectional pin up is wrong
   for a USB device's D+ and D- (a host's 15 k pull-downs then sit against it) and for a hot-plug input. (ECP5-2ADC-2DAC bring-up plan, 2026-11-15)
+- **Compare the FPGA's constraint file with the other board's harness table by a script, not by eye.** On the first run they differed in most places,
+  and one FPGA output was wired to an output. (a private radio project, 2026-12-30)
 - **Generate FPGA constraints for differential inputs from the pin plan.** Declare the P ball as LVDS, and give the N
   ball no port. One LPF declared an input's N side as a 3.3 V output that would have driven against a buffer's output. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **Give an input-only bit of an `inout` port its own `BB` cell with T = 1.** In a vector with one driven bit, yosys tied the others to constant 0, both with `assign d[2:0] = 3'bzzz` and with nothing

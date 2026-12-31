@@ -39,6 +39,12 @@ What gateware and its programs showed on real boards and in links between two of
 - **A pin that must go to its safe level needs a way there that uses no clock that can stop.** The disable pin of a radio module rose in good order after a watchdog, an
   unplugged module or the PC's switch, every step on the lane's own clock; with that clock stopped in a slot the module would have sent for ever. A second
   path on another oscillator's clock now raises it when the first clock stands still for 1 us or has not obeyed for 16 us. Test it by stopping the clock. (the same, 2026-12-24)
+  Met again with an amplifier's enable: with the radio's clock stopped in the middle of a burst, a guard on another clock lowered the pin after 10 us;
+  without the guard it never fell. A permission from another board gates the output pins directly for the same reason, and the sequencer hears of it
+  afterwards through its synchronizer, which keeps the order when the permission comes back. (SBY 0.70, a gate planted behind the synchronizer was
+  noticed; a private radio project, 2026-12-30; proved and simulated)
+- **A server that commands a transmitter needs a dead man's rule, at the module and not at the controller:** if the one who asked is silent for 2 s,
+  sending stops. (a private radio project, 2026-12-30)
 - **Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs.** A tool looked at an I2C expander to see whether a board was
   "just switched on"; after a new bitstream through JTAG the expander was still set, so the delay lines stayed at zero with nothing said. Leave a mark in a register that a
   loaded bitstream clears (LiteX has `ctrl_scratch`), and look at both. (the same, 2026-12-24)
@@ -54,6 +60,8 @@ What gateware and its programs showed on real boards and in links between two of
   end of a range that moves by itself; ours now starts over from the middle after a second at the stop. Raise the gain after lock. (the same, `gateware/g5/loop_model.py` gives the measured -288 ppm, 2026-12-25)
 - **A setting that the shell confirms is not in use until its effect is seen.** "Setting calibration parameter t24p to 7100" was printed, and the stamps went on with the built-in 2389 ps: CERN's firmware reads the
   stored value only at its start. The round trip was 3.3 ns short, and that number, 8000 - (7100 - 2389), gave it away. Read back the value that the working code uses, or measure a known shift. (the same, 2026-12-25)
+  An output line, too, is read back at the pin, and the status goes by the line and not by what was written: one that does not follow is a fault that
+  nobody else will report. (a private radio project, 2026-12-30; simulated)
 
 ## Lines that two boards or two programs share
 
@@ -70,11 +78,20 @@ What gateware and its programs showed on real boards and in links between two of
   - Two radios, programmed by two agents, both meant to send in the same two slots. Both simulations were green and neither had the other
     radio in it. Tracing one time in the existing simulator, the rise of the enable, took minutes and turned an argument into a number: 5443 of 6621
     packets (82 %) came after the other radio had claimed the slot.
+  - **Simulate the other board's answer as well.** A core raised its transmit-enable at the slot's start and looked at the shared "busy" line 100 us
+    later. The hub's board answers every granted enable by pulling that line low, so the radio would have waited for itself for ever. Both sides
+    agreed with the interface's text and the core's bench was green. Reading the other board's netlist line by line found it; one line of the bench
+    now plays that board.
+  - **One pin with two meanings needs both benches.** The same pin is "busy" on one kind of unit and "yours" on another. The core pulled it low in
+    both, and the second unit's bench had modelled the first one's wire.
   (a private radio project, 2026-12-30; simulated)
 - **Look, then act, must be one step.** A program read the shared "somebody sends" line while it prepared a packet, up to a millisecond before it
   raised its own enable, and did not look again. Search for every read of a shared line, and work out how old the reading is when it is used. In a
   scenario made to clash, a second look directly before the enable let 650 packets give way; without it two transmitters were on at once 650 times. (a
   private radio project, 2026-12-30; found in review, simulated)
+  A lock-out is such a look: a transmitter that plans one slot ahead (5 ms) and asks "locked out?" only while it plans sends one more burst after the
+  fault. Ask again at the moment of action. Random fault times, compared with a model to the clock, found it. (Verilator 5.053; a private radio
+  project, 2026-12-30; simulated)
 - **When two owners take turns on a set of lines, make one line say who has them, and let the other owner drive only while it says so.** A command
   alone can be lost. The owner that lends makes its own pins inputs first, before anything else is computed. A planted fault, an owner that keeps
   driving, was found 2152 times in one simulated minute; on a bench nobody would have found it until something got warm. (a private radio project,
@@ -82,3 +99,7 @@ What gateware and its programs showed on real boards and in links between two of
 - **Read a fault line before enabling as well as after: low before means "not ready", low after means "fault", and only the second is counted.** An
   unpowered neighbour and a broken one pull it low alike. One amplifier board did so for 6 ms after power-on, for 5 ms after a cleared fault, and as
   long as it had no supply. (a private radio project, 2026-12-30; simulated)
+  A counter of faults otherwise counts one fault twice, because the next slot starts within those 5 ms: "not ready" needs an event of its own. The
+  bench holds the line low for random times, the longest a quarter longer than a slot. (a private radio project, 2026-12-30; simulated)
+- **A shared open-drain line cannot be read while you pull it, nor for some microseconds after,** because it rises through a resistor. Give the reader
+  a dead time (4 us there), and the two units a rule for who goes first. (a private radio project, 2026-12-30; simulated)

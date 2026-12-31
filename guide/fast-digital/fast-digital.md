@@ -299,6 +299,8 @@ Compact models (series L, then shunt C on the far side):
   FPGA's pull-up (2.2 k here), and after it, for when the translator is disabled. (CostasLink-FMC, 2026-11-25)
   **Put the pull-up's worst current into the model's rule,** not only into a note: DS925 gives up to 0.12 mA at 1.8 V on UltraScale+, DS187 0.22 mA on a Zynq-7000. The next revision had 10 k at seven such lines,
   and the rule passed them, because it took a pin without a driver for no current at all. (rev C, 2026-12-29)
+  A line that two boards take turns on cannot pass a push-pull shifter by being "let go": that takes shifters with an output enable, and a line that
+  carries it. It showed only when the voltages of both boards stood side by side. (a private radio project, 2026-12-30)
 - **A logic chain between an unconfigured FPGA and a jack needs its own off state.** A flip-flop on a running 250 MHz clock retimed the FPGA's LVDS. Before
   configuration its two inputs sit at one bias voltage, so it would clock noise out of a jack meant for a Pockels cell. DONE now enables the buffer behind it.
   Then read what "disabled" means: this buffer (LMK00105) lets its output float, so the next input needs a pull-down, and it swallows the first two pulses after

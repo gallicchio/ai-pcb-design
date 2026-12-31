@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A long part between diagonal jacks stands at 45 degrees: [teaching/teaching-boards.md](../teaching/teaching-boards.md#lab-module-tiles)
 - "In stock" is not "free to order": [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#jlcpcb-stock-and-search)
 - KiCad's solder-mask bridge check finds only openings that overlap: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
-- Aluminium bolted to a pad outdoors wants a tin finish: [mechanical/mechanical.md](../mechanical/mechanical.md#outdoor-corrosion-and-wind-loads)
+- Aluminium bolted to a pad outdoors wants a tin finish: [mechanical/housings-and-printed-parts.md](../mechanical/housings-and-printed-parts.md#outdoor-corrosion-and-wind-loads)
 
 <!-- index:begin -->
 ## Files in this topic

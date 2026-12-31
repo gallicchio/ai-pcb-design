@@ -31,12 +31,51 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 58 | 47 KB (~12k tokens) | 2026-12-30 |
+| [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 24 | 15 KB (~4k tokens) | 2026-12-29 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 34 KB (~8k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
+
+### [Housings, covers and printed parts](housings-and-printed-parts.md)
+
+**[Housings and collision checks](housings-and-printed-parts.md#housings-and-collision-checks)** (13 rules, newest 2026-12-29)
+
+- Enclosures: Design for a real one and check it against its drawing
+- Check every cover against the placement with a script
+- A heated zone's cover has to seal
+- Rebuild a cover's STLs after every .scad change, before any check reads them
+- Include a plugged-in cable's overmold in a housing's collision check
+- A connector's flange hole may be the bore of a hollow rivet: cut the maker's 3D model through it before you write a drill size
+- A milled shell fits at the shop's default tolerance except for a few named sizes, and those are marked on the drawing
+- Test the path in by computer, with the parts on the board, not only the finished fit
+- A sliding part's stop is two flat faces, never the end of a slot
+- Look up the washer, not only the screw head, before calling a mounting hole safe
+- Before anything is printed, build the whole assembly as solids and test every pair for a clash, cables included; draw the pictures from the same solids
+- A sheet-metal cage has round inner corners
+- Derive a motion sensor's axes by script from the board file and the mechanics, never by looking at a drawing
+
+**[Bending modes under a printed cover](housings-and-printed-parts.md#bending-modes-under-a-printed-cover)** (5 rules, newest 2026-12-25)
+
+- Estimate it with the cover on, and model how the cover reaches the frame, not only its mass
+- Don't count on printed ledges gripping the board's edge
+- A pod hung from its connector end needs a stiff far-end bracket
+- The tool: a Kirchhoff plate with the parts as point masses and the cover's walls as beams read from its STLs (DroneChirp's `mech/modes.py`),
+- A flat plate that carries a payload under a multirotor rings at the propellers' rate if it is 3 mm thick; make it thicker, not of a better material
+
+**[Outdoor corrosion and wind loads](housings-and-printed-parts.md#outdoor-corrosion-and-wind-loads)** (2 rules, newest 2026-12-15)
+
+- Aluminium bolted to a pad outdoors wants a tin finish
+- Wind on a flat antenna: two cases
+
+**[Printed parts](housings-and-printed-parts.md#printed-parts)** (4 rules, newest 2026-12-24)
+
+- Print a shallow bowl standing on its edge
+- Weigh the mesh and give its numbers back to the simulation
+- Split a printed shell away from its widest circle,
+- OpenSCAD 2021 takes minutes over 3D differences of finely curved bodies and seconds over flat ones
 
 ### [Mechanical: connectors, cables, enclosures and the outline](mechanical.md)
 
@@ -72,7 +111,7 @@ the evidence and how to check it.
 - An edge jack is tightened with two wrenches, and the board's papers say so
 - A jack used in service is an SMA even when it is not an antenna
 
-**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (11 rules, newest 2026-12-30)
+**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (15 rules, newest 2026-12-30)
 
 - Between upright connectors, draw what plugs in, not the connectors
 - Cables: Leave room for fat plugs beside each other: USB next to HDMI next to RJ45 (ECP5 P14)
@@ -85,40 +124,8 @@ the evidence and how to check it.
 - Where a send and a receive cable join two boards, see that the pair stands in the same order on both
 - A board that lies on a metal plate needs pockets in it under through-hole pins and notches under end-launch jacks
 - Choose the edge that a plug sits at from the whole box, every copy of the board included
-
-**[Housings and collision checks](mechanical.md#housings-and-collision-checks)** (13 rules, newest 2026-12-29)
-
-- Enclosures: Design for a real one and check it against its drawing
-- Check every cover against the placement with a script
-- A heated zone's cover has to seal
-- Rebuild a cover's STLs after every .scad change, before any check reads them
-- Include a plugged-in cable's overmold in a housing's collision check
-- A connector's flange hole may be the bore of a hollow rivet: cut the maker's 3D model through it before you write a drill size
-- A milled shell fits at the shop's default tolerance except for a few named sizes, and those are marked on the drawing
-- Test the path in by computer, with the parts on the board, not only the finished fit
-- A sliding part's stop is two flat faces, never the end of a slot
-- Look up the washer, not only the screw head, before calling a mounting hole safe
-- Before anything is printed, build the whole assembly as solids and test every pair for a clash, cables included; draw the pictures from the same solids
-- A sheet-metal cage has round inner corners
-- Derive a motion sensor's axes by script from the board file and the mechanics, never by looking at a drawing
-
-**[Bending modes under a printed cover](mechanical.md#bending-modes-under-a-printed-cover)** (5 rules, newest 2026-12-25)
-
-- Estimate it with the cover on, and model how the cover reaches the frame, not only its mass
-- Don't count on printed ledges gripping the board's edge
-- A pod hung from its connector end needs a stiff far-end bracket
-- The tool: a Kirchhoff plate with the parts as point masses and the cover's walls as beams read from its STLs (DroneChirp's `mech/modes.py`),
-- A flat plate that carries a payload under a multirotor rings at the propellers' rate if it is 3 mm thick; make it thicker, not of a better material
-
-**[Outdoor corrosion and wind loads](mechanical.md#outdoor-corrosion-and-wind-loads)** (2 rules, newest 2026-12-15)
-
-- Aluminium bolted to a pad outdoors wants a tin finish
-- Wind on a flat antenna: two cases
-
-**[Printed parts](mechanical.md#printed-parts)** (4 rules, newest 2026-12-24)
-
-- Print a shallow bowl standing on its edge
-- Weigh the mesh and give its numbers back to the simulation
-- Split a printed shell away from its widest circle,
-- OpenSCAD 2021 takes minutes over 3D differences of finely curved bodies and seconds over flat ones
+- A slot that opens at the board's edge is not standard everywhere: read each maker's page before it carries a design
+- When a slot gets wider, check what was to be soldered across it
+- A distance carries its two end points in its name
+- Count the box's height into the cables before ordering them
 <!-- index:end -->

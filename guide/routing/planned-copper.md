@@ -12,6 +12,8 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   coordinates computed from the pads. The router's versions wandered (VBUS through
   three layers, a UART line along the board edge); the planned ones look like a person
   drew them and are no more work to write than the fixes they replaced.
+  Ten parallel lines between two chips, too, were quicker planned than routed: one table of via places and one function. (a private radio project,
+  2026-12-30)
 - **Freeze a trial route only in the state it will be laid in, rails included** (DroneChirp-TXR RC3, 2026-12-02).
   Stubborn nets were each routed alone on the planned board, before the supplies were routed, and frozen as planned
   rows; two coupled clock pairs were planned as lanes the same way. Every row then laid with "0 refused", yet four
@@ -196,6 +198,10 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
 - **The ground vias on a grid come after the routes, and so do the ground vias beside a fast pair's change of layer.**
   Placed with the planned copper, the grid shorted ten kept tracks, because the router's board had been without them.
   After the routes both are a search for a free spot. (ECP5-white-rabbit, 2026-12-24)
+- **Leave the capacitors of a supply pin a window of n x 0.30 + 0.15 mm for n escape tracks** of 0.15 mm with 0.15 mm of space. Placed by eye, the
+  window came out 0.05 mm short. (a private radio project, 2026-12-30)
+- **Lay a wide supply track by hand, locked, before the router runs.** Afterwards the router's vias stand in the pour, and a neck of 0.2 mm carries
+  the ampere. To find a neck, open the copper's shape: shrink it by w/2, grow it by w/2, and compare the pieces. (a private radio project, 2026-12-30)
 
 ## Keep-apart halos for sensitive nets
 
@@ -303,6 +309,8 @@ Copper the generator lays by plan before the router runs: pairs, supply trunks, 
   the library's own 0402 the gap was too narrow, KiCad filled the pour in two pieces, and the router joined them with
   0.15 mm tracks and two vias: no unconnected item, and the regulator's worst layout. For every copied pour check that
   its fill alone, without tracks and vias, joins the pads it is for. (BenchPower, layout review, 2026-12-23)
+  And read the drills of every footprint, by a script: stock footprints with `_ThermalVias` and makers' land drawings carry holes of 0.20 to 0.25 mm,
+  below the 0.30 mm of a standard offer. (a private radio project, 2026-12-30)
 - **Copied regulator copper on a two-layer board says nothing about the inner layers of yours.** The RP2350's data sheet (6.3.8.1, figure 27)
   asks for the next layer to be cut away under the VREG_LX node on four layers or more. Raspberry Pi's minimal board has two, so
   every board made from its copper lacks the cutout, and no check says so. A rule area on that layer, the node's outline and 0.1 mm,
