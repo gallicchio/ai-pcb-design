@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 23 | 14 KB (~4k tokens) | 2026-12-30 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 23 | 15 KB (~4k tokens) | 2026-12-30 |
 | [kicad.md](kicad.md) | KiCad 10 | 71 | 41 KB (~10k tokens) | 2026-12-30 |
 | [other-software.md](other-software.md) | Other software | 11 | 5 KB (~1k tokens) | 2026-12-30 |
 

@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 20 KB (~5k tokens) | 2026-12-30 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 21 KB (~5k tokens) | 2026-12-30 |
 | [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading

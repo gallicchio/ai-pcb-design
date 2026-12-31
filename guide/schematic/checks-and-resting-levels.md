@@ -32,6 +32,12 @@
     pad now ends on the other one. (BenchPower, layout review, 2026-12-23)
   - **No floating inputs:** unused logic inputs, op-amp sections (wired as grounded
     followers) and ADC channels go to a defined level.
+  - **Every amplifier and comparator input needs a direct-current path** (a resistor, a coil or a chip's output) to a
+    defined voltage. An AC-coupled input without one drifts to a rail. AMOD-A's x100 microphone amplifier had only its
+    coupling capacitor on the + input in rev A; ERC, the pin audit and the signal walks all passed it, because the net
+    is connected and leads to the right pin. Search the netlist for it, name the exceptions (a hold capacitor, a sensor
+    that plugs in), and prove the search by removing a bias resistor. (AMOD-and-RFMOD, 2026-12-30; its
+    `scripts/check_pins.py`, `floating()`)
   - **Values.** "10" typed for "10k" is a classic. Assert each design equation against
     the values the netlist really carries (gain, cut-off, divider ratio, LED current,
     time constant), as the Lorenz board's 147 assertions re-derive its equations.
