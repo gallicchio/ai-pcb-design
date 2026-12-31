@@ -38,11 +38,11 @@ Rules a reader of this topic needs that are filed under another one.
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
 | [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 53 | 37 KB (~9k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 31 | 21 KB (~5k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 34 | 22 KB (~6k tokens) | 2026-12-31 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 28 | 15 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 54 | 33 KB (~8k tokens) | 2026-12-31 |
-| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 24 | 16 KB (~4k tokens) | 2026-12-31 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 58 | 38 KB (~9k tokens) | 2026-12-31 |
+| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 17 KB (~4k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -240,7 +240,7 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (24 rules, newest 2026-12-31)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (27 rules, newest 2026-12-31)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
@@ -261,7 +261,10 @@ the evidence and how to check it.
 - A server that commands a transmitter needs a dead man's rule, at the module and not at the controller
 - Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
 - A chip on the board can lose its settings while the processor lives: count its failures in a row, take the lines to safe, and start it again from its reset pin
+- Ask a chip for its state before the command that changes it, and run a new watch against healthy chips
+- Count what a program drops by its kind
 - A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row
+- Check that the console's text comes out where the plug is
 - A new watch over a running system can be the fault: give its sensor time for a first whole reading
 - Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time
 - Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
@@ -346,7 +349,7 @@ the evidence and how to check it.
 
 ### [Stored state, power cuts, locks and limits in a program](stored-state-and-limits.md)
 
-**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (13 rules, newest 2026-12-31)
+**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (14 rules, newest 2026-12-31)
 
 - Test a power cut by cutting the power, not by stopping the program
 - Cut the power inside every write, and between the two halves of every change that takes two steps
@@ -355,6 +358,7 @@ the evidence and how to check it.
 - Whatever you hand out is stored before the other side can use it
 - While a new limit is being stored, the old one still holds: keep the limit that is asked for apart from the limit that is stored
 - Whatever may never be used twice needs a memory of what was used, and that memory outlives the list of present users
+- A device that comes back repeats its last order: treat the repetition as the same order
 - A retry must not destroy what it falls back on: before it erases, it knows where the last good copy lies
 - Ask what a device forgets without power before you load anything into it
 - A setting written to a chip's working registers and not to its stored configuration is gone at the chip's next reload: look up when that is
@@ -386,7 +390,7 @@ the evidence and how to check it.
 - Repeat a command that got no answer once, then give up loudly
 - A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (23 rules, newest 2026-12-31)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (26 rules, newest 2026-12-31)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
@@ -395,6 +399,9 @@ the evidence and how to check it.
 - A limit on heat is one sum over one sliding window: "half of the time, and no burst longer than X" lets a train of short bursts through
 - Build a limit on the most that the format allows, not on the usual value: "the longest packet" is computed from the largest payload
 - Beside a limit, say what it limits and what enforces it: a part, a program, or nobody
+- What a part may do and what it gets are two numbers: publish the second
+- When two rules guard one thing, say what each of them protects, and let the stricter one count
+- Judge a reading by the range that its author calls healthy, not by the limit at which the protection acts
 - Know which side of an error is the dangerous one, and send every unknown to the other
 - "Not measured" needs a value of its own, and the reader must keep it
 - Do not note "done" before the called function has said that it worked
@@ -414,7 +421,7 @@ the evidence and how to check it.
 
 ### [Time, load and chance in tests](time-load-and-chance.md)
 
-**[Tests in simulated time](time-load-and-chance.md#tests-in-simulated-time)** (24 rules, newest 2026-12-31)
+**[Tests in simulated time](time-load-and-chance.md#tests-in-simulated-time)** (26 rules, newest 2026-12-31)
 
 - Start a block at every phase of every counter that runs on between its runs
 - A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
@@ -422,6 +429,8 @@ the evidence and how to check it.
 - Let time pass in the simulator while the PC computes and while a command travels
 - Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on
 - A few random runs show the middle and not the tail: do not print the span of five as the range
+- Equal quantiles are a finding, not a result: something in the test is not random
+- A limit for one random run cannot be both safe and sharp: put a second one on the mean of several
 - A test draws its random numbers from one seed, prints it, and can be given one
 - When a check fails now and then, work out how often before you blame the load
 - To show that a call never waits, take its quickest time, not its slowest

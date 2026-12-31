@@ -47,13 +47,14 @@ Rules a reader of this topic needs that are filed under another one.
 - A limit on heat is one sum over one sliding window, built on the longest packet that the format allows: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 - When a figure stands above an absolute maximum, decide: [reviews/design-reviews.md](../reviews/design-reviews.md#acting-on-review-findings)
 - Beside a limit, say what it limits and what enforces it: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
+- What a part may do and what it gets are two numbers: publish the second: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 33 | 20 KB (~5k tokens) | 2026-12-31 |
+| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 34 | 21 KB (~5k tokens) | 2026-12-31 |
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 32 | 23 KB (~6k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
 | [launches-and-taps.md](launches-and-taps.md) | RF connector launches, and pads and taps on a line | 26 | 19 KB (~5k tokens) | 2026-12-30 |
@@ -67,7 +68,7 @@ the evidence and how to check it.
 
 ### [Power amplifiers and lumped filters](amplifiers-and-filters.md)
 
-**[Amplifiers: output match, stability and heat](amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)** (10 rules, newest 2026-12-31)
+**[Amplifiers: output match, stability and heat](amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)** (11 rules, newest 2026-12-31)
 
 - Design the output match and the filters behind it together, for the least heat at the power that is used,
 - The choke that feeds a drain is a part of the match: put its value into the search
@@ -78,6 +79,7 @@ the evidence and how to check it.
 - Compute the heat path under a power transistor before choosing the stack-up
 - A chip load's 20 W is a promise about its lower face, not about the board
 - Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says
+- An output that levels off does not mean that the stress does: plot both against the drive
 - Say of each limit whether it binds the average or the peak
 
 **[Lumped filter design and layout](amplifiers-and-filters.md#lumped-filter-design-and-layout)** (23 rules, newest 2026-12-31)

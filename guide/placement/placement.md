@@ -68,6 +68,8 @@ Placement by a script, with its anchors and keep-outs, is in [`placers-and-keep-
   the picture. (a private radio project, 2026-12-30)
 - **Measure a promised distance, do not only draw it.** The text gave an isolation gap as 5 mm; on two sides it was 2. One line of
   script measures it to every block. (a private radio project, 2026-12-30)
+  **Check the promise and not a neighbour of it.** A page promised 4.0 mm of free board round a screw, and the check asked for the washer's 3.5. One
+  land stood at 3.83. (a private radio project, 2026-12-31; measured on the board file)
 - **Choose the size of a shield's frame from a packing estimate before placing:** about 45 mm2 for each filter of five to seven 0402 and 0603 parts
   with its via fence, more than twice the parts' courtyards. (a private radio project, 2026-12-30)
 

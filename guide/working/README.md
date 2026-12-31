@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [with-the-owner.md](with-the-owner.md) | Working with the owner | 59 | 44 KB (~11k tokens) | 2026-12-31 |
+| [with-the-owner.md](with-the-owner.md) | Working with the owner | 60 | 46 KB (~12k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -25,13 +25,14 @@ the evidence and how to check it.
 
 ### [Working with the owner](with-the-owner.md)
 
-**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (11 rules, newest 2026-12-31)
+**[Log, questions and decisions](with-the-owner.md#log-questions-and-decisions)** (12 rules, newest 2026-12-31)
 
 - Log everything: Each prompt goes verbatim, with minor typos fixed, into the project's `CLAUDE_CODE_CHAT.md`, followed by your response
 - Questions: Ask in the chat and in a temporary `QUESTIONS.md`; he answers in `ANSWERS.md`
 - "Go all night": Keep going, log progress in the chat as you go, and write findings down before a session or the power could die (GPSDO r28)
 - Be opinionated: Recommend, with the trade-off stated; do not survey options you will not pursue (GPSDO P14)
 - A figure from an agent's hand-back goes to the owner as "by its author's account" until a second pair of eyes has read it
+- Work a remedy out before you recommend it, or call it a guess
 - Every request is a lesson
 - A one-line instruction ("wait until 14:00", "keep going") changes what happens next
 - When a project starts from earlier work in the same session,

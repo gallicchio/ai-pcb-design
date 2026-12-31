@@ -93,6 +93,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   - **The brief for a cure asks for three things:** a table of the findings with what became of each, every value that moved in a file which another
     program reads, old and new, and the order of commits that follows. One moved value, an amplifier's pad 31.6 K above its thermometer and no longer
     28.1, was compiled into a program's heat limit. (a private radio project, 2026-12-31)
+    Let a script write that table of moved values. It showed that a new fault line stood in the circuit and on the page and not in the pin file that
+    the control program reads, and that the file still held a time of 6 ms which the page had corrected to 70 to 121. A check now holds every
+    connected pin of the controller against that file. (a private radio project, 2026-12-31; computed)
   - **Ask for a second fresh reader after the cures, for pictures and pages too.** Of 71 points on one board's pictures 64 were cured in one round.
     The next reader found 16 more, half of them in the new titles, and one caption that no longer fitted its redrawn picture. The heaviest, a limit
     line 2 dB off, had been there all the time. (a private radio project, 2026-12-31)
@@ -106,6 +109,9 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 - **After curing a fault, make again everything that was made with it, from a search and not from memory.** The list of what had been published on one
   fault said "no figure", and one figure showed it for a day more. To tell a wrong picture from an old one, the logic of that day was taken out of the
   repository and run again: it gave the old picture to the pixel. (a private radio project, 2026-12-31; simulated)
+  **Then search every page for the words that say that the cure has not come yet.** A board's cures were staged with its own page, the front page and
+  the index, and two sentences on another page still said "in work". No check can know. Search for "in work", "not yet in" and "is curing" beside the
+  piece's name before the gate starts, as you search for its old figures. (a private radio project, 2026-12-31)
 - **After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote of the ratings.** Ask of each whether the board does it, with the pin's net and
   the part's value in hand. The blocks had been drawn from the same sheets and reviewed three times; this pass still found a converter whose coil gave less ripple than its control needs, a supply that rose in 46 ms where the chip behind it allows 20, 100 nF
   where 1 uF is "required", a negative rail that nothing held at ground at switch-off, and a power switch whose sheet asks for a diode wherever its output sees a coil. (CostasLink-FMC, 2026-12-29)

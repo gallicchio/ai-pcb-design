@@ -104,6 +104,12 @@
     transmitters on at once when they are stuck, not all of them from rest: one has to break during a burst. Prove first that the model can say yes: a
     reviewer's reported "never sends" until a resistor and a diode that carry a signal had been added to it. (a private radio project, 2026-12-31; a
     model made from the netlist, in review)
+- **A resistor put into a line takes it out of every check that walks nets: after a cure compare what each check looked at, not only its verdict.** A
+  cure put 1 kohm between a controller and two electronic fuses. The check of undriven lines asked which chip sits on the same net, found none, and
+  passed: the two lines that switch the 50 V were looked at no longer. Its count had gone from 159 inputs to 158 while the board grew, and that was
+  seen only when a table on the page found no row for them. Let the walk pass one series resistor. It then found an older weakness of the same kind:
+  with the controller not started, its hidden pull-up of 37 kohm put 0.72 V on three inputs that read low up to 0.80 V. With 4.7 kohm to ground in
+  place of 10 it is 0.39 V. (a private radio project, 2026-12-31; computed)
 - **List every I2C address by bus with a script.** Two parts of different makers may share one default: 0x48 is a common one. (a private radio project, 2026-12-30)
 - **Give each pin of a level shifter the direction that it is strapped to.** Typed "bidirectional", it makes KiCad's electrical rules report errors that are none and
   miss a line with two real drivers. (KiCad 10.0.7; a private radio project, 2026-12-30)
@@ -189,6 +195,9 @@
   - **More of them, from the sheets.** A Compute Module 5 pin has 35 to 98 k down or 37 to 86 k up until a program sets it; the shutdown pin of a
     TPS1663 pushes out 10 uA, the enable pin of a TPS62933F 1.4 uA. They add up: on a line that three processors share, 36 k is 12. (a private radio
     project, 2026-12-30; read)
+  - **A pin can be a strap while its chip starts.** A GNSS receiver's time-pulse output is its safe-boot pin as well: held low at power-up it
+    starts the emergency program, and a buffer behind it may leak 25 uA. No tool asks this; read what the sheet says of each pin in reset, and give
+    the first start a step for it. (a private radio project, 2026-12-31; read)
 - **Before a pull resistor is made stronger, look at everything the line drives and at whoever drives it.** 2.2 k on a line behind 330 ohm costs 0.5 V
   of its high level: no matter for a logic gate that wants 2.0 V, too much for a 2N7002 whose threshold may be 2.5 V. For 1 k to ground the
   processor's pins were set to more than their 4 mA drive, and a level shifter there has to be of the push-pull kind: one that finds its direction by

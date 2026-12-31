@@ -409,6 +409,8 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   (`OPA2189xDGK` → `OPA2196xDGK` → …); flattening one level yields a symbol with no pins. Resolve
   the chain recursively, and rename every `NAME_u_s` sub-symbol whatever its prefix.
 - **ERC's JSON positions are in 100 mm units** (`"x": 2.9972` is 299.72 mm).
+- **A netlist leaves the list `(pins)` out for a part without pins.** A mounting hole without a land is one, and a shared reader of netlists stopped
+  there. Read "or empty", and test each reader with such a part. (KiCad 10.0.7; a private radio project, 2026-12-31)
 - **KiCad's ERC takes a pin named VSS for a ground pin** (ground_pin_not_ground). A negative supply pin needs another
   name in the symbol (VNEG), with the data sheet's name kept in its description. (DroneChirp-TXR, 2026-11-22)
 - **`kicad-cli` reads a project's own library tables only if a `.kicad_pro` file is beside the schematic.** Without

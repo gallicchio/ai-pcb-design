@@ -19,6 +19,10 @@
   to another part. For a part whose place is its purpose, check the distance to what it serves. (CostasLink-FMC `tools/pin_distance.py`, 2026-12-29)
   A build step accepts known warnings only by name and number: exactly one for each footprint not yet drawn, so that a 24th warning fails the build.
   (a private radio project, 2026-12-30)
+  **Bind an exception to the sentence that needs it, not to the paragraph.** A checker of pages lets a page name a file that does not exist if the
+  words "not written" stand near. A table's row had named a file without its folder for a day, and passed because the same row said of something else
+  that it was "not written". When that thing was written and the words went, the fault appeared where nobody had touched anything. (a private radio
+  project, 2026-12-31)
 - **Compare two descriptions of one thing in both directions.** Every hole of a board's outline file was on the board, and the board had one hole
   more: a box made from that file would have lacked the ninth screw. Plant one hole missing on either side. (a private radio project, 2026-12-30)
 - **A check must not take its frame from where the generator took its own.** Strips under a cage's walls were laid from the middle of one row of the connector's contacts; the check used the same row, and called
@@ -104,6 +108,11 @@
 - **When a check is loosened for one kind of object, loosen it for that kind only.** A limit on how much of a pad must be open in the mask went from
   50 to 40 % for all 1,250 pads, because 13 heat lands needed it. Split, the limit for the others could go up to 90 %. (a private radio project,
   2026-12-31; found by a second reader)
+  **A check that knows one way of making a thing must be taught the second.** Holes in heat lands were covered by strips of mask, and the check of the
+  plotted files, which counted holes in open lands, called every cured land a fault. It asks for both now: no opening within 0.085 mm of a hole's
+  wall, and at least 40 % of the land open. It also called a jack's two shield tabs an open net. The jack's metal case joins them, so that net is
+  named in the check and in the maker's notes, or the bare board fails its electrical test. (a private radio project, 2026-12-31; checked on the
+  plotted files)
 - **A release script that prints each gate's last lines hides every line before them.** The rail-resistance tool
   printed "UNREACHED" for 27 supply pins, four whole rails among them, and only the last rail's line fell in the
   eight lines the release run showed. A gate reports its own verdict on its last line and exits non-zero; the

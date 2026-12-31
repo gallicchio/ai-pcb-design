@@ -53,6 +53,13 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   40 runs, became 17.5 s and 244 s with 200, so forty had not even shown the middle. The test's own time limit came from the same five runs, and it
   failed in 6 of 100. When a random test fails after a change, run the old and the new program with 100 seeds each before you touch the program or the
   limit. (a private radio project, 2026-12-31; simulated)
+- **Equal quantiles are a finding, not a result: something in the test is not random.** "Half by 3.5 s, 95 % by 3.5 s, the slowest 3.5 s" was a
+  radio's time to join its network, in 200 runs. All 200 had been switched on at the same moment of a beat of 1.28 s, and at the most favourable one.
+  Over 32 moments of that beat it took 3.5 to 4.7 s, and 4.1 in the mean. Draw the start at random too, or say on which moment a figure rests. (a
+  private radio project, 2026-12-31; simulated)
+- **A limit for one random run cannot be both safe and sharp: put a second one on the mean of several.** Single runs of a simulated network delivered
+  71 to 100 %, so their limit was 60 %, and a program that loses every third message passed in 4 of 5. The mean of five runs lies between 94 and 100
+  %, and a limit of 90 % there finds it at once, for no more computing. (a private radio project, 2026-12-31; simulated)
 - **A test draws its random numbers from one seed, prints it, and can be given one.** A test took its keys from the operating system. In one run of
   sixteen a key held a zero byte, the link's framing wrote it differently, and a search missed it. The run that had failed in a gate could not be
   repeated, passed twice afterwards, and read like a fault of the busy machine. Give the daily check a fixed seed, and run a hundred others after a
@@ -63,6 +70,8 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   **A fixed seed makes a test repeatable, not right.** One that the daily check always ran with seed 1 failed with 9 of 28 others. In two of its three
   weak places the test was wrong and not the program: it compared with permissions that had ended meanwhile, and it looked after a fixed 4 s for an
   event that came 0.1 s later. (a private radio project, 2026-12-31; simulated, by a third reader)
+  The third place, followed to its end by the program's author, was the test's fault as well. Run a handful of seeds each time, and some dozens on the
+  day on which the test is written. (a private radio project, 2026-12-31; simulated)
 - **When a check fails now and then, work out how often before you blame the load.** One failure in some fifteen runs fits a zero in a random key of
   16 bytes: 1 - (255/256)^16 = 6.1 %. With the key chosen to have a zero the test failed 6 times of 6, without one 0 of 6, and twelve copies at once
   on one core changed nothing. Both experiments together took ten minutes; a longer time limit would have cured nothing. (a private radio project,

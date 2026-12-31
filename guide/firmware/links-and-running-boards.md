@@ -46,6 +46,9 @@ What gateware and its programs showed on real boards and in links between two of
   tried, 0.125 ms apart: the amplifier on and no signal. Whatever is armed goes out, and nothing new begins. Some 150 random moments had missed it,
   and [every moment in small steps](time-load-and-chance.md#tests-in-simulated-time) showed it in seconds. (a private radio project, 2026-12-31;
   simulated)
+  **Find out what a cut in the middle costs before you make one.** Taking an amplifier's permission away during a packet harmed nothing on the board.
+  The radio took it for a bad antenna and sent more weakly for a minute. When the reason can wait, the cut waits for the end of the packet now. (a
+  private radio project, 2026-12-31; simulated)
 - **A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point.** The White Rabbit core's calibration strobes come 96 and
   88 ns after the frame's start delimiter, through its synchronisers; the notes had said "when the frame leaves". (ECP5-white-rabbit, 2026-12-24)
 
@@ -83,10 +86,21 @@ What gateware and its programs showed on real boards and in links between two of
   the settings in that time without a word, nobody noticed: in 8 of 8 runs it was never a member again, where a good one joins after 30 to 97 s. Ask
   such a part for its state now and then; at the end of each search, in a trial, that found it after 9.3 s. (a private radio project, 2026-12-31;
   simulated by a third reader)
+  The program asks so at the end of each search now. (a private radio project, 2026-12-31; simulated)
+- **Ask a chip for its state before the command that changes it, and run a new watch against healthy chips.** A cure asked "is it still receiving?"
+  just after the interrupt flags had been read and cleared. The chip was busy with that command, and healthy chips were restarted 22 to 25 times in a
+  run of 15 minutes. Asked one line earlier: none. The cure had come with a review whose own test passed. What found it was a new limit in every
+  scenario: nothing may be restarted when no fault was put in. (a private radio project, 2026-12-31; simulated, the chip's stand-in made from the data
+  sheet)
+- **Count what a program drops by its kind.** "Not carried: 312" added up two kinds of message, and tells nobody that every one of the more important
+  kind is missing. (a private radio project, 2026-12-31; found while writing the page)
 - **A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row.** The flag "erase button
   pressed" was set and never cleared. After an erase every new key was erased again in the next turn, together with the reply, until the power had
   been off; the erase by command had no such fault, and it was the one that was tested. (a private radio project, 2026-12-31; shown in an independent
   review)
+- **Check that the console's text comes out where the plug is.** A Compute Module 5 sends its console to a debug port by default. Without one line in
+  its start-up file the plug on the carrier board stays silent, and the first step of the bring-up fails on a good board. (a private radio project,
+  2026-12-31; read)
 - **A new watch over a running system can be the fault: give its sensor time for a first whole reading.** Firmware that switched a radio off when its receive clock read wrong looked at a counter with a
   reading every 84 ms, so for up to 126 ms after the start it judged a partial count. It also kept a bad reading from before the radio was last switched off. Wait longer than the sensor's worst first
   reading, clear the count of bad readings whenever the thing watched is off, and run every start, stop and restart again after adding the watch: one scenario of twenty showed it, the last to finish.

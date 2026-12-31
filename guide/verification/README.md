@@ -45,8 +45,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
 | [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
-| [planted-faults.md](planted-faults.md) | Planted faults | 13 | 14 KB (~3k tokens) | 2026-12-31 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 59 | 42 KB (~11k tokens) | 2026-12-31 |
+| [planted-faults.md](planted-faults.md) | Planted faults | 15 | 15 KB (~4k tokens) | 2026-12-31 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 59 | 43 KB (~11k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -165,9 +165,10 @@ the evidence and how to check it.
 
 ### [Planted faults](planted-faults.md)
 
-**[Faults planted on purpose](planted-faults.md#faults-planted-on-purpose)** (13 rules, newest 2026-12-31)
+**[Faults planted on purpose](planted-faults.md#faults-planted-on-purpose)** (15 rules, newest 2026-12-31)
 
 - A planted fault counts as found only if the unplanted run is clean
+- Run a new check on the old board first: it must find the known fault with the known number
 - Let a planted fault name every check that may rightly see it, and say why in a comment
 - Prove every release gate can fail, and tie the proof to the checker's own md5
 - Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
@@ -175,6 +176,7 @@ the evidence and how to check it.
 - Plant faults in the circuit model itself and count what its own check sees: what the model takes on trust, it cannot find wrong
 - Mutation-test the checkers: Plant faults: swap a P/N pair through a termination, put a SAW or multi-pin part in a path, route a path through a DNP part
 - Take each cure out once, and watch its test turn red
+- After a round of cures plant all the faults again, not only the new ones
 - A planted fault that survives is a finding: learn why before you change the fault or the check
 - Give the test of a rule a way to break the rule
 - Make each forbidden value the only thing wrong with its test case

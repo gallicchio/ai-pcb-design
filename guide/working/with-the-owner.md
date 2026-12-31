@@ -32,6 +32,10 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   **A reader's report is read before it is passed on.** Check a sample of it against the files before one of its sentences goes into a page or into
   the next author's brief. Of four faults that one reader of a project's pages named all held, but one of them, 300 against 350 us, was two true
   statements, and the page now gives the sharper one. (a private radio project, 2026-12-31)
+- **Work a remedy out before you recommend it, or call it a guess.** Asked whether a link's error correction was enough, the agent named a code over
+  whole packets. Twenty lines of arithmetic, minutes later, showed two things that the sentence had not: where half of the packets are lost no code of
+  that cost helps, and a block of eight packets makes a command wait 320 ms. The advice had to be corrected in the same conversation. Put a remedy to
+  the owner with its table and with what it costs in time. (a private radio project, 2026-12-31; computed)
 - **Every request is a lesson.** When Jason asks for something on one board it goes into
   this guide at once, as a rule with its reason, so he never asks for it again on the
   next board (ECP5 P26: "Put this requirement and lessons on how to do it in
@@ -97,6 +101,10 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   names over its tick labels and passed the check.
   Look again after every change of words: a longer label leaves the figure, covers a trace or meets its neighbour. Longer names put in the old places
   made 205 faults in seven pictures. (a private radio project, 2026-12-31; counted by the pictures' own script)
+  **Let the script refuse a name that lies on a line.** matplotlib gives both in pixels: `text.get_window_extent()`, and the line's points through
+  `get_transform()`; mind steps and arrows. Such a test named faults in 8 of 13 pictures at their first drawing. Names that reached out of their panel
+  it did not know until somebody had looked. For boxes and arrows some 15 lines ask the same: each text in its box, no line through a text; and let
+  the legend say which end of an arrow waits. (a private radio project, 2026-12-31)
 - **Write the page the collaborators need while you wait on them** (same day). The order waited on collaborators
   for the detector inputs and trigger outputs, with nothing sent to them. One page fixes that: each circuit as
   fitted, with numbers from the data sheets; the part swaps that change it without a new layout (bridging a
@@ -147,6 +155,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   2026-12-31)
 - **Design a picture for the width at which it is shown, and look at a copy of that size before you accept it.** A sheet 2400 pixels wide on a page
   900 wide is scaled by 3/8: a name needs 50 pixels to be read there at 19, small print 30 for 11. (a private radio project, 2026-12-31)
+  A picture too tall for the page is not read either. Cut out the two frames that carry the thought and print them again, found by their numbers and
+  not by millimetres. (a private radio project, 2026-12-31)
 
 ## Revisions, git and licences
 
@@ -215,6 +225,7 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   showed it. Now a finding is written with a hyphen and a bit as "bit 1". A plain word can collide as well: "cell" was a circuit, the area of a
   network and a part of a battery on one page, and a reader who knew nothing of the project put that first among 79 findings. (a private radio
   project, 2026-12-31)
+  Where letters already name boards and rows, number the steps of a plan with digits only. (a private radio project, 2026-12-31)
 
 ## README as a showcase
 
@@ -306,6 +317,12 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   - **The summary on the first screen is the part that no generator wrote.** When a parts list changed, the price in a front page's tables followed,
     and the four typed lines above them kept the old one. A script now refuses a number on the first screen that no row of the page's tables holds. It
     found a second one at once: 0.3 where the row has 0.32. (a private radio project, 2026-12-31)
+    The same for prices: a check now wants every price outside the generated tables to be one of the tool's own sums, and it first plants a stale
+    price and looks whether that is found. Leave counts of parts out of the set that it compares with. A board has 425 pieces, so "US$ 425" would have
+    passed. (a private radio project, 2026-12-31)
+  - **A summary of a list goes stale first: let it link and not count.** A page that summed up the test lists still counted five measurements, named a
+    step after which a board may be connected that is not the one on the board's page, and said "on every channel" where 86 of 125 is right. (a
+    private radio project, 2026-12-31; read)
 - **A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell.** A Molex USB-A body reached 1.2 mm
   further back than the Connfly part and hid the print "5V 2A" in every picture, though on the board it stands clear. Hold print against the maker's
   drawing, and cut the stand-in to it. (BenchPower, `tools/render3d/scene.py`, 2026-12-29)

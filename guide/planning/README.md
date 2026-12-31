@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 54 | 34 KB (~9k tokens) | 2026-12-31 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 54 | 35 KB (~9k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -57,7 +57,7 @@ the evidence and how to check it.
 - Write the firmware against a simulated board before the schematic is drawn: it reviews the circuit
 - Give an option a place of its own
 
-**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (12 rules, newest 2026-12-30)
+**[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (12 rules, newest 2026-12-31)
 
 - Read the data sheet of every chosen part before designing its block, and expect it to change the choice
 - A part remembered is a part not read

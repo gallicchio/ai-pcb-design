@@ -29,6 +29,10 @@
     is up to 4.0 mm), as printed.
   - **Measure engraved text's strokes**, not its height. DejaVu Sans Bold at 2.6 mm has
     0.42 mm horizontal bars, under MJF's 0.5 mm guideline for engraved detail.
+- **A soft heat pad is a spring: work out its force, and give the board a rest under the part.** A pad of 25 x 25 mm squeezed by a fifth pushes with
+  43 N (a 6.2 W/mK type, from its maker's table). The first drawing of a heat strap squeezed its pads by a third, some 220 N on a board of 1.6 mm,
+  which bends it. Its foot stood on washers: these set the gap, and break the heat's path. Whole metal sheets with paste set the gap and carry the
+  heat. Drawing the strap to scale showed both faults. (a private radio project, 2026-12-31; computed from the data sheet)
 - **Check every cover against the placement with a script:** each part's height, and each connector's mating plug. (DroneChirp, 2026-11-26)
   - **Let the script measure the heights; never type in "the tallest part".** EGGdyCurrents' check compared the cover with the USB socket's 3.26 mm and passed for five days, while two JST SH sockets (BM03B-SRSS-TB, 4.25 mm)
     stood through its 3.4 mm of air. Its `tools/parts_height.py` exports the board's parts as glTF and gives each one's height in 5 s; a part without a model fails. (2026-12-29, found by a reader who compared the files)

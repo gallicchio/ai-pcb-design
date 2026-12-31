@@ -19,6 +19,7 @@ Requirements, architecture and budgets settled before any part is placed.
   although a line may sit low. The plan's remedy was to leave out a chip, which also takes the time pulse from every radio of the board. An unfitted
   place for one resistor costs nothing, and a cut track on the first board costs a day. (a private radio project, 2026-12-31; found by a second
   reader)
+  The place is on the board now, empty: 10 kohm from that line to 3.3 V. (a private radio project, 2026-12-31; as drawn)
 
 ## Writing a plan
 
@@ -179,6 +180,9 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
 - **Check every page number you cite against the page.** Of about forty in one project's notes three were wrong, two of them
   written from memory. Turn the data sheet into text, one file a page (`pdftotext -f N -l N`), and search it for the figure:
   a minute for all of them. (a private radio project, 2026-12-30)
+  **Check it again when a new sentence leans on it.** A bridge's rating stood in a parts list for two days as "80 V", with the page of a block
+  diagram. The sheet says 100 V, two pages on. It came out when "the parts behind it bear 100 V" was held against each sheet. (a private radio
+  project, 2026-12-31; read)
 - **Ask of each function of a chip whether it still works on the backup supply.** A real-time clock's event input can be dead
   while the clock runs from its coin cell. To remember an event while the main supply is gone, put a flip-flop on the cell
   (0.9 uA). (a private radio project, 2026-12-30; from the data sheets, not built)

@@ -67,6 +67,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
     that keeps two spirals apart.
 - **Across an isolation barrier, measure what a part's land leaves.** KiCad's 1812 land leaves 2.7 mm between its pads; one with short pads leaves
   3.2. (KiCad 10.0.7; a private radio project, 2026-12-30)
+  **And see that both lands reach their copper.** One such capacitor stood so that a land missed its pour by 0.65 mm. The netlist was right, and no
+  check can see it before the zones are poured: look at the picture. (a private radio project, 2026-12-31; as drawn)
 - **A stock 3D model's axes are the stock footprint's.**  A footprint drawn in another frame
   (CostasLink's underside socket: rows along -x, the even row at -y) shows KiCad's socket
   model turned 90 degrees.  Give the model a `rotate` in the footprint (gen/footprints.MODEL_ROT)
@@ -141,6 +143,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   with its checks, answered for all pictures in 4 s. One render at the end is enough. (a private radio project, 2026-12-31)
   In KiCad's own render the places of the board's four corners do the same for a flat view: every part's position becomes a pixel, and a name stays
   right when its part moves. (KiCad 10.0.7; a private radio project, 2026-12-31)
+  For its view in perspective a pinhole camera does it: 11 numbers, fitted once from the screw holes. A check that the holes' gold rings lie where
+  they are expected says when the camera has moved. (a private radio project, 2026-12-31; KiCad 10.0.7)
 - **KiCad's shadows can be taken out of a finished render.** `kicad-cli pcb render --quality high` with a transparent background draws the shadow as
   black with an alpha below 255, and in a flat view it looks like a second plate. The board stands at 255. Set every pixel that is both dark and not
   solid to nothing; no picture has to be rendered again. Where a script takes the opaque area for the board, see that the shadow does not count.
@@ -152,6 +156,9 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   renders none. On the first run with a board's real 3D model a capacitor hid the place that a name points at, and one chip was drawn twice, by the
   model and as the scene's own block. After a model is put in for the first time, render every picture in which the board stands, and look at each. (a
   private radio project, 2026-12-30)
+  **Names written again on an old render are held against the old list of hidden targets.** A name that was added since stands on no such list, so
+  nothing asks whether its target can be seen. Let the script stop at a name that the render did not know. (a private radio project, 2026-12-31; read
+  in the script)
 - **Make the solder mask half transparent for a view from a distance.** KiCad exports one that hides the copper. An alpha of about 0.6 and a darker
   laminate show traces and printed antennas. (a private radio project, 2026-12-30; seen in the pictures)
   Polished copper on a board that stands upright mirrors the horizon and turns as dark as the mask over it. More light makes it worse, because the

@@ -32,7 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 53 | 39 KB (~10k tokens) | 2026-12-31 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 53 | 41 KB (~10k tokens) | 2026-12-31 |
 | [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 34 | 21 KB (~5k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading

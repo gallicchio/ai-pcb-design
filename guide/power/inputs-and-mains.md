@@ -122,6 +122,9 @@ What stands between a plug and the first rail: fuses, reverse polarity, surges, 
   section, the text for the box's label and a drawing told the reader to earth the shield at the box, and none of them said "leave it open at the far
   end". Copper was left under the shield's tabs as well: [the rule on metal shells](../mechanical/mechanical.md#connector-drawings-and-footprints).
   (a private radio project, 2026-12-31; found by a second reader)
+  The page, the label and the drawing carry one sentence now: earthed at the one end, open at the other. The jack's shield is a side of its own, and
+  inside the jack it may stand half a millimetre from the pins of the jack's own lamps, so read its drawing again after such a cure. (a private radio
+  project, 2026-12-31; read, as drawn)
 - **"Surge protected" needs a place: a diode chosen from a data sheet's indoor example is not enough for a cable that hangs outdoors.** A board fed by
   Power over Ethernet had one SMAJ58A, as in its controller's sheet. The same sheet calls that diode fit for "general indoor applications" and asks
   for additional protection against outdoor transients (TPS2373, page 33). It also stood 10.6 and 13.0 mm from the bridges, which lie ahead of it.

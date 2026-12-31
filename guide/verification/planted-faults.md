@@ -16,6 +16,12 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   A second check of the same project still took any failed criterion for proof. A reviewer had to run all its 17 planted scenarios without their fault
   to show that each is found for its own reason. Write the expected criterion into the scenario. (a private radio project, 2026-12-31; shown in an
   independent review)
+  Give each plant the words that its finding must hold. A 50 V via planted 0.19 mm from a track was "found" because it also touched the pour round it;
+  the rule under test could have been missing. (a private radio project, 2026-12-31)
+- **Run a new check on the old board first: it must find the known fault with the known number.** A check written after the cure has never seen the
+  illness. Those written for two reviews of one board were run on the uncured copper before the cured: one gave the reader's distances, 1.64, 1.92 and
+  3.36 mm, to the hundredth, another the reader's 1.62 mm² and more places than the reader had named. On the cured board they find nothing. (a private
+  radio project, 2026-12-31; measured on board files)
 - **Let a planted fault name every check that may rightly see it, and say why in a comment.** One was seen by "frames reach their unit" until another
   author's unfinished work changed what address 0 means; then "the other unit gets none of them" saw it, and the runner reported the fault as not seen.
   (a private radio project, 2026-12-30)
@@ -81,6 +87,10 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   private radio project, 2026-12-30)
   A third reader did it 31 times to one program, in minutes each: 25 cures made their test fail. Of the other six, two were the halves of a double
   guard, two were seen by another test or another build than the one named, and two by none. (a private radio project, 2026-12-31; simulated)
+- **After a round of cures plant all the faults again, not only the new ones.** Seven of a hundred were no longer seen: a second guard stood in front
+  of the first by then, or the words of a message had changed. **When the other side cures its fault, look at your own guard against it.** A cap
+  behind another program's rounding was no longer reached, so a fault planted in the cap passed. The test now makes the other side wrong on purpose.
+  (a private radio project, 2026-12-31; simulated)
 - **A planted fault that survives is a finding: learn why before you change the fault or the check.**
   - **The check may be blind.** A line left out of a stamped block was not reported. Planted on another net the test passed, and that hid that 46 of
     the block's 56 connection points were checked by nothing. A reviewer found it by reading the result file against the script's date.
@@ -105,6 +115,10 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   **A rule that the present data cannot break is untested, too.** "The mean never above the top level" could not fail with that day's table, because
   the peaks bind first. Tables made up for the test, lowered in their owner's way but further, try it. (a private radio project, 2026-12-31;
   simulated)
+  One such table, with means below the real one's lowest entry, showed at once that the program would have driven the amplifier with that entry there.
+  (a private radio project, 2026-12-31; simulated)
+  **List the rules with the function that keeps each and the test that breaks it.** Written for a page, such a table showed a rule that the program
+  had kept all along and that no test named: taking it out changed nothing. (a private radio project, 2026-12-31)
 - **Make each forbidden value the only thing wrong with its test case.** The case "mode 9 does not exist" was also too long for its symbols, so a
   receiver that believed mode 9 refused it all the same and passed. Planting that fault showed it, and showed as well that nobody had ever sent a
   wrong checksum. (a private radio project, 2026-12-30; simulated)

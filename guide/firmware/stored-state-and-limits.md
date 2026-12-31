@@ -22,6 +22,8 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   cut in between, two hidden faults showed at once. Every test that pulls the power "right after" a command then becomes another test: one that had
   passed for days lost its settings from then on, as a real board would have done all along. Give the interface a way to ask "is everything stored?",
   and let tests and tools wait for the answer. (a private radio project, 2026-12-31; simulated)
+  **The last line of a tool is the permission to pull the cable.** A radio answers "yes" before its memory is written, so the set-up tool asks until
+  all is stored, and says so last. (a private radio project, 2026-12-31; simulated)
 - **List everything that survives a restart and everything that begins again at 0, and look for whatever joins the two.** A radio kept its key over a
   power cut, and its report counter did not: two different reports under one key and one nonce. The simulator remembers and compares every encryption
   of every run, and the fault showed the first time that a test cut the power of a radio that was already a member and had something to report. The
@@ -44,6 +46,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   - **Whoever restarts a sender must know which numbers were used up.** A program that starts again within the same tenth of a second may encrypt a
     second packet for a time slot that the one before it had sealed already. Leave the first slots after a start out. (a private radio project,
     2026-12-31; found by reading, then planted and seen)
+  **"Another one follows" must be stored, too.** A second change of a network's secret, ordered while the first was still under way, stood only in the
+  program's memory. After a restart in between, a member that had been removed would have kept a valid secret. (a private radio project, 2026-12-31;
+  found by reading another program's cures, then simulated)
 - **While a new limit is being stored, the old one still holds: keep the limit that is asked for apart from the limit that is stored.** A radio may
   send up to [a stored mark that lies ahead of the time](radio-chips-and-protocols.md#protocols-for-hopping-radios). To move the mark its program
   overwrote the variable and waited for the memory. In between it had no valid mark, although the old one was good for 5 s more. (a private radio
@@ -55,10 +60,19 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   reviewer proposes: go on behind the highest number that a member holds, which gave no such pair in 16 runs; or, better, one bit for each of the 254
   numbers, 32 bytes in the stored entry, which taking a member off does not clear. (a private radio project, 2026-12-31; simulated, found by a third
   reader)
+  **Cured with one bit for each number; the cure needed all steps on paper and not the one at which the fault was seen.** Noted when the key changes,
+  the bits miss a member that is removed after the announcement: whoever has been told of a key has it, long before it is in force. And the old bits
+  may go only after the new key is stored. Ask at each step (announce, first member told, change, stored) "and if somebody is removed, or the power
+  fails, here?" Each answer is a test now, and each fails without its cure, with 485 to 631 pairs. (a private radio project, 2026-12-31; simulated)
+- **A device that comes back repeats its last order: treat the repetition as the same order.** After a restart a controller announced the same new key
+  again. The first version of the program then cleared its note of who had heard it the first time, and those members were out of reach by then. (a
+  private radio project, 2026-12-31; simulated)
 - **A retry must not destroy what it falls back on: before it erases, it knows where the last good copy lies.** A log in flash went on to the next
   sector and erased it whenever no page took the entry. With every page refusing, the last good entry was still there after 15 turns and was gone
   after 16, which take about a second. Keep the sector of the newest entry that was read back as good, and never erase it before another one is. (a
   private radio project, 2026-12-31; simulated with the memory's model, the second is an estimate; found by a third reader)
+  The cured log never erases that sector, and waits 1 s after a write that failed. Without the wait it made 44,040 erasures in 44 s: at that pace half
+  an hour uses up the 100,000 that each of its 16 sectors is good for. (a private radio project, 2026-12-31; simulated, the half hour is a sum)
 - **Ask what a device forgets without power before you load anything into it.** A table that was loaded at set-up was gone after the first power cut.
   Write down for each thing that is loaded whether the device keeps it, and who loads it again if not. (a private radio project, 2026-12-30; read in
   the other program's source)
@@ -117,6 +131,8 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   the log first, and that returned at once for as long as the log's entry was not stored. With a worn memory it never was: 100,000 turns after the
   command the keys were still there, and after a power cut the radio used them again. The comment beside the lines said "an erasure does not wait". (a
   private radio project, 2026-12-31; simulated, found by a third reader)
+  Cured: the routine looks for a wanted erasure before anything that can fail. (a private radio project, 2026-12-31; simulated with a memory that
+  takes no entries)
 
 ## One program that runs several units
 
@@ -161,6 +177,7 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   wish sets the value and not a limit. (a private radio project, 2026-12-30; found by a test)
   Another program that reads such a table rounded to the nearest half decibel again: 33 of 67 steps were driven above their entry, by up to 0.23 dB.
   (a private radio project, 2026-12-31; computed by a third reader)
+  Cured there by rounding to the nearest inside the range and down at its top. (a private radio project, 2026-12-31; simulated)
 - **"Lowest" is not "harmless": work out what the lowest setting still gives and takes.** One amplifier at its lowest still gave almost 1 W on some
   channels and took a third of the supply power of full output; a page had called it weak. (a private radio project, 2026-12-30; computed)
 - **A rate limiter whose bucket is smaller than one packet lets nothing through, for ever.** Test it at its smallest setting. (a private radio
@@ -187,6 +204,24 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   back there, and they pass the limit for 2 to 7 % of the time. Three authors had read the same field, and each took it for something else: the
   envelope, the mean plus a habit, a level that the hardware keeps. Where a driver needs a number that depends on the owner's model of the part, the
   owner computes it into the table, and every driver refuses a table without it. (a private radio project, 2026-12-31; computed)
+  **Ask the owner of the part for the figure that you need; do not work it out from its neighbour.** By the owner's model 33 of the 125 steps want a
+  lower mean than those two programs took, by 0.1 to 3.6 dB. That two authors agree says that they read alike, not that it is so. The table now has a
+  column for the highest mean of a signal with peaks, for each of three back-offs, found at the level that the signal passes for 0.1 % of the time
+  (8.4 dB above its mean). A program with another back-off finds no value and stops. A step of the table's build makes the real signal with the other
+  team's transmitter model and compares, so a change over there stops this build. Write "steady carrier" or "mean of a signal with peaks" into the
+  row, the field's name and the bar's label. (a private radio project, 2026-12-31; computed)
+- **What a part may do and what it gets are two numbers: publish the second.** An amplifier's table allowed one mode 32.0 dBm at 600 MHz. The program
+  sends 28.4 there, because it has one back-off for a whole burst and not one for each channel. A range computed from the allowed level would have
+  come out half as long again as the true one. Follow a level through every program down to the register before it goes into a link budget. (a private
+  radio project, 2026-12-31; computed)
+- **When two rules guard one thing, say what each of them protects, and let the stricter one count.** An amplifier's own table limits the time of
+  sending by the plate's temperature and protects the transistor, within seconds. The control program's steps bring the plate back to 60 °C, within
+  minutes. With the steps alone a plate that warmed fast could send for 250 ms of a second where the table allows 150 or 100. The program reads the
+  table from the amplifier's file now, and the stricter holds. (a private radio project, 2026-12-31; simulated)
+- **Judge a reading by the range that its author calls healthy, not by the limit at which the protection acts.** Between the two lies the broken board
+  that still works. Ask as well what one moment can show. A program that does not know when the radio sends sees idle current and full current in
+  turn: the least of twenty looks at uneven moments is the idle one, and a detector counts only while the current shows a burst. (a private radio
+  project, 2026-12-31; simulated)
 - **Know which side of an error is the dangerous one, and send every unknown to the other.** A correction that is taken off a thermometer's reading makes
   the plate look cooler than it is. So its author publishes the least value, a rule for a whole band is not taken from its hottest channel, and power
   that nobody counted counts as none and is never guessed. (a private radio project, 2026-12-30; computed)
@@ -199,6 +234,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   when the chip's status read 0. The program took both for "go on". With a simulated chip that has lost its supply and answers zeros, the amplifier
   stayed on without a signal for 33 ms, and for 206 in the slowest mode, where the limit is 1. With a value of its own for "could not ask" it was 0.5
   ms. (a private radio project, 2026-12-31; simulated by a third reader; that a real dead chip reads 0 is an assumption)
+  **Refuse the word of all zeros and the word of all ones before you look at a field.** With zeros refused that amplifier's time without a signal is
+  0.54 ms, in the slowest mode too. How the real chip reads without supply is a measurement for the bench. (a private radio project, 2026-12-31;
+  simulated)
 - **Do not note "done" before the called function has said that it worked.** A function that returns nothing cannot say so. New keys were noted as
   stored although the chip that holds their lock had not answered; after a power cut the old ones were there. And a driver noted a new output level
   although the radio chip had refused the command: it sent stronger than the program believed. (a private radio project, 2026-12-31; shown in an

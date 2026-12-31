@@ -365,6 +365,8 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   is not in the path. On the board that it was drawn for that is a test jack; on the board that took the block over it is the network jack. Two more
   sheets spoke of a connector, of audio lines and of a page that the second board does not have. (a private radio project, 2026-12-31; found by a
   second reader)
+  The cure leaves the shared page as it is. The board that uses the block has a table of phrases with what each must say there, and its build stops
+  when a phrase is no longer in the shared page. (a private radio project, 2026-12-31; as drawn)
 - **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
   For a transistor that is turned and mirrored, compute where its pins land with KiCad's own transform; do not try orientations by eye. (a private
   radio project, 2026-12-30)

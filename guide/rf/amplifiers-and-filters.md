@@ -45,9 +45,17 @@ The output match of an amplifier, its stability and its heat, and filters made o
   angle, once with a source that does not give way and once with the amplifier's swing limited by its supply (then the worst capacitor sees 240 of its
   250 V). Take each channel over its whole width, with the filter that it really uses: on one that lies across the edge of two bands the middle gave
   130 V and the worst edge 137. (a private radio project, 2026-12-31; nodal solver)
+  **Halve the step of that angle until nothing moves, separately for each picture of the source.** With a 50 ohm source 48 angles came within 0.1 V of
+  what 720 angles give. With the transistor as a current source the peaks are some two degrees wide: 36 angles missed up to 0.4 dB, and the top level
+  fell at six frequencies. A curve that should be smooth and looks like a staircase is the sign. (a private radio project, 2026-12-31; computed)
+- **An output that levels off does not mean that the stress does: plot both against the drive.** Into 50 ohm 2 dB more drive gave 0.4 dB more output.
+  Behind an open jack the same 2 dB put 16 V on top of 141, because the transistor's current goes on growing. State such a limit for the drive: near
+  the amplifier's end 0.1 dB of output are half a decibel of drive. (a private radio project, 2026-12-31; the board's own model)
 - **Say of each limit whether it binds the average or the peak.** Heat binds the average, a breakdown voltage the peak. One number for both would have
   held a signal with 8 dB of peaks down by 8 dB on the 30 channels that only heat limits, for nothing. Publish two columns. (a private radio project,
   2026-12-31; computed, after a question from the author of the program that sends)
+  A peak's shortness is no excuse where the limit is a breakdown voltage; read whether the sheet gives a time. One GaN switch's sheet gives its peak
+  power for 10 us at 1 %, and its voltage for no time at all (TS8541L, pages 5 and 30). (a private radio project, 2026-12-31; read)
 
 ## Lumped filter design and layout
 

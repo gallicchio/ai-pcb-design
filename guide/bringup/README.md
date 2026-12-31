@@ -25,6 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Ask of every protection what it reads when its own supply is gone, and trip every threshold once on every board: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - A slow-start capacitor between a high-side switch's output and its gate turns the switch on when a live plug goes in: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - After a stop, ask what still flows, and measure it: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
+- Check that the console's text comes out where the plug is: [firmware/links-and-running-boards.md](../firmware/links-and-running-boards.md#links-clocks-and-boards-that-run)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -32,7 +33,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 26 KB (~6k tokens) | 2026-12-31 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 48 | 45 KB (~11k tokens) | 2026-12-31 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 51 | 47 KB (~12k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -123,7 +124,7 @@ the evidence and how to check it.
 - Tap the node nothing else reaches
 - A power limit that belongs to one board is a register with a key, and safe after every reset
 
-**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (15 rules, newest 2026-12-31)
+**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (18 rules, newest 2026-12-31)
 
 - Before the step that joins two boards of one kind, ask what must differ between them
 - A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one
@@ -140,6 +141,9 @@ the evidence and how to check it.
 - A test between two boards must first prove that the cables cross
 - Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist
 - A path that is too fast for the bench can time itself
+- Merge the test lists of a system's boards into one plan while the boards are being drawn
+- Every "expect" has a number, or the words "no figure, write it down"
+- A safety rule stands in the step and not only on the front page
 
 **[The table of tests](design-for-bringup.md#the-table-of-tests)** (8 rules, newest 2026-12-29)
 

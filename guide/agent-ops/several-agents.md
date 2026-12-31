@@ -65,6 +65,8 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   plate is above 60 °C. The program that reads the plate lowers its sending by steps up to 68 °C, chosen from that board's earlier figures. Neither
   author had the other's rule before them. Name the files, and ask for a table under which the other piece's steps must lie, so that a check can
   compare the two. (a private radio project, 2026-12-31)
+  Cured: that program reads the other's table, and [the stricter of the two rules
+  counts](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program). (a private radio project, 2026-12-31; simulated)
 - **A brief for a figure names the interpreter that the build draws with.** One agent drew with the system's plotting library, where a heading fitted.
   The board's build draws with a newer one, whose letters are a little wider, and stopped with "text leaves the figure". The check was right: the
   picture in the repository would have been one that the build cannot make. Leave a few per cent of room in every line of text as well. (a private
@@ -229,6 +231,9 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   a name, and all tests of the decoder's own project passed. The program that had asked for the cure catches that error on purpose and counts it: six
   of its criteria failed. Catching the error one level higher helped the other users and changed nothing for that one. It was found by running that
   program's whole check, some 20 minutes, before the hand-over. (Python 3.14; a private radio project, 2026-12-31)
+  **When a neighbour's table changes, list your own published rows before and after, all of them.** One of six moved; the five others are bound by the
+  supply and not by that table. The list tells the other pages which sentence to change, and which not. (a private radio project, 2026-12-31;
+  computed)
 - **Pieces that are tested together are committed together.** Three hand-backs came within an hour: a board with a new table, a library with a
   function that reads it, and a program that calls the function. Each author's check passed on a copy of its own. The first alone would have put a
   state into the main branch in which the third one's check fails. Stage everything that has arrived, run the whole check on the index, and let its

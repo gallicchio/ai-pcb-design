@@ -38,8 +38,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 30 | 19 KB (~5k tokens) | 2026-12-31 |
-| [kicad.md](kicad.md) | KiCad 10 | 74 | 44 KB (~11k tokens) | 2026-12-30 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 30 | 20 KB (~5k tokens) | 2026-12-31 |
+| [kicad.md](kicad.md) | KiCad 10 | 75 | 44 KB (~11k tokens) | 2026-12-31 |
 | [other-software.md](other-software.md) | Other software | 12 | 6 KB (~1k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -158,7 +158,7 @@ the evidence and how to check it.
 - KiCad 10.0.7's rules check does not measure a round hole against a slot
 - A via of a net can stand 0.05 mm beside the pour of the same net, and KiCad says nothing
 
-**[Schematic, symbols and ERC](kicad.md#schematic-symbols-and-erc)** (12 rules, newest 2026-12-01)
+**[Schematic, symbols and ERC](kicad.md#schematic-symbols-and-erc)** (13 rules, newest 2026-12-31)
 
 - KiCad symbol coordinates have y up
 - Schematic quirks: A field's justification is mirrored when the symbol's rotation plus the field's angle is 180
@@ -167,6 +167,7 @@ the evidence and how to check it.
 - kisch mirrored the field justification both ways for a mirrored symbol
 - `extends` chains: A KiCad 10 stock symbol may extend a parent that extends another (`OPA2189xDGK` → `OPA2196xDGK` → …); flattening one level yields
 - ERC's JSON positions are in 100 mm units
+- A netlist leaves the list `(pins)` out for a part without pins
 - KiCad's ERC takes a pin named VSS for a ground pin
 - `kicad-cli` reads a project's own library tables only if a `.kicad_pro` file is beside the schematic
 - Two power outputs on one net is an ERC error; a rail behind a ferrite or an inductor is "not driven"

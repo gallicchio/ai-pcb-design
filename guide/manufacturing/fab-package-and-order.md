@@ -193,6 +193,11 @@ What the fab can make, paste, panels, hand-soldered parts, the BOM and its cost.
     board. On the far face there is no chip, and a 50 V via stands 0.19 mm from a 3.3 V track there.
   - **After a cure for distance, measure the places that it was not meant to change.** Beside a chip's low-voltage pin the 50 V pours came from 0.25
     to 0.15 mm, because the new rule allows it.
+  - **Both are cured as drawn: split such a rule by face and by kind (pin, track, via, pour).** The 50 V keep 0.5 mm on the outer faces and 1.0 mm at
+    hand-soldered pins. Closer is allowed only at named chips, and only on the face where these stand. A pour keeps 0.25 mm from their pins: pin to
+    pin has to be close, pour to pin has not. The split found 27 places, and all were moved. In KiCad 10.0.7 the exception has `(layer "F.Cu")` and
+    `A.memberOfFootprint('U1')`; beside `A.intersectsCourtyard('U1')` it needs `A.Type != 'Zone'`, or a whole pour counts as inside the courtyard. (a
+    private radio project, 2026-12-31; checked on the board file, nothing built)
 
 ## BOM and cost
 

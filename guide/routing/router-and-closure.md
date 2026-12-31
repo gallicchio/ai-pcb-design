@@ -132,6 +132,10 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
     and at low prices after eight rounds without progress, closed it; with everything laid anew 150 rounds did not.
   - **Run three first orders side by side.** With one conflict left of 374 lines a run can circle for 200 rounds; another order seldom sticks at the
     same place.
+  - **Keep the best answer and go back to it.** Three runs of 200 rounds came down to 2 to 6 conflicts and went up to 200 again, because ever wider
+    rings of lines were lifted from whatever state the program was in. Now it returns to the best state after ten rounds without a gain, lifts a ring
+    of 0.8 to 10 mm round the conflicts that are left, and lays those lines in a new random order. Three of six runs were clean within 4 minutes,
+    after some 50 minutes of the old way without one. (a private radio project, 2026-12-31)
 - **Paste-only windows aren't copper.** A footprint's exposed pad often carries paste apertures as separate pads with
   no copper layer. A free-space search that counted them as copper found no room for a single ground via in the pod's
   switch EPs, and also blocked return-via spots nearby. Filter pads by their copper layers before treating them as
@@ -210,6 +214,12 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   Let the router print, for every line that it cannot join, the pad and the place, and run one round first to read that list. Five nets had "no way
   out" from the first round on. All five were pads walled in by the design's own copper (a supply via beside a fine-pitch pin, a row of ground vias in
   the only gap), which no number of rounds can solve. (a private radio project, 2026-12-30)
+  **A cure can close the only way out.** A heat land widened from 2.75 to 3.4 mm left 0.42 mm between land and pins of an HTSSOP-20, where two lines
+  had left: no room for a track. The land may be narrower than the library draws it, as long as it holds the part's own metal and the mask's edge. The
+  router now looks for each line alone in its first round and stops with the pad's name. (a private radio project, 2026-12-31; as drawn)
+- **After a small change let the router keep every line that is still allowed, and lift only what the change touches.** Started anew it laid 200 lines
+  differently for a dozen that had to move, and a comparison of the board before and after would have been worthless. With the old lines as its start
+  319 of 371 nets could stay at first, and 274 stayed to the end. (a private radio project, 2026-12-31; counted on the board files)
 
 ## Closure campaigns
 

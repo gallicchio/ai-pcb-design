@@ -32,8 +32,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 24 | 16 KB (~4k tokens) | 2026-12-31 |
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 37 KB (~9k tokens) | 2026-12-31 |
+| [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 25 | 17 KB (~4k tokens) | 2026-12-31 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 39 | 39 KB (~10k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -42,9 +42,10 @@ the evidence and how to check it.
 
 ### [Housings, covers and printed parts](housings-and-printed-parts.md)
 
-**[Housings and collision checks](housings-and-printed-parts.md#housings-and-collision-checks)** (13 rules, newest 2026-12-31)
+**[Housings and collision checks](housings-and-printed-parts.md#housings-and-collision-checks)** (14 rules, newest 2026-12-31)
 
 - Enclosures: Design for a real one and check it against its drawing
+- A soft heat pad is a spring: work out its force, and give the board a rest under the part
 - Check every cover against the placement with a script
 - A heated zone's cover has to seal
 - Rebuild a cover's STLs after every .scad change, before any check reads them
@@ -112,7 +113,7 @@ the evidence and how to check it.
 - An edge jack is tightened with two wrenches, and the board's papers say so
 - A jack used in service is an SMA even when it is not an antenna
 
-**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (15 rules, newest 2026-12-31)
+**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (16 rules, newest 2026-12-31)
 
 - Between upright connectors, draw what plugs in, not the connectors
 - Cables: Leave room for fat plugs beside each other: USB next to HDMI next to RJ45 (ECP5 P14)
@@ -121,6 +122,7 @@ the evidence and how to check it.
 - 3D models: Every part has one; missing ones were noticed every time (Lorenz P2, ECP5 P2, Icepi P39)
 - A board that grows past its host is fine
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces
+- A board's mass can be bounded from its 3D model before anything is bought
 - Between two edge jacks that face each other, leave twice the jack's reach, twice the plug's length and twice the cable's bend: about 60 mm between the boards' edges fo...
 - Where a send and a receive cable join two boards, see that the pair stands in the same order on both
 - A board that lies on a metal plate needs pockets in it under through-hole pins and notches under end-launch jacks

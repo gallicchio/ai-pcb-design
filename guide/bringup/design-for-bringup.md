@@ -221,6 +221,8 @@
     jack the amplifier sends another power, by a sum some -2.5 to +3.5 dB, so a good board could fail the step. Take the known load as the reference,
     and the mean of several channels, because at full reflection the coupler's own error is over 1 dB either way. (a private radio project,
     2026-12-31; inferred, with an assumed reflection at the amplifier's output; found by a third reader)
+  - **Say it at the head of the list: the power goes only as far as the protection already seen to act.** Then nobody swaps two steps to save time. (a
+    private radio project, 2026-12-31)
 - **A test of a protection must fail when the protection is missing: ask what else would light the same lamp.** A step was to show that a diode takes
   an alarm to an amplifier's enable. With the diode's joint open, the alarm still stops the converter, the voltage sags, and a second monitor lights
   the same lamp 10 ms later. The eye cannot tell; an oscilloscope on both lines can. The same step could also fail on a good board, because it crossed
@@ -229,6 +231,7 @@
   **Ask of every test which faults it cannot see.** A first step shows with an ohmmeter that a jack's shield touches nothing. Two of the four lands
   that reach under that shield go to ground only through a capacitor, so a touch there reads "open" as well. Name the pins to measure against, one by
   one. (a private radio project, 2026-12-31; found by a second reader)
+  The step names those pins now. (a private radio project, 2026-12-31; read)
 - **Say exactly what to buy and what plugs where** (GPiBridge `BRINGUP.md`). Name the
   probe and its cables, give each stage's connections and what the agent does then, and
   start with a partner both ends of which are scriptable: a Prologix in device mode for a
@@ -277,6 +280,19 @@
 - **A path that is too fast for the bench can time itself.** Lead its output back to its input, invert once on the way, and count: half the period is once round. Leave out one
   part at a time (one comparator, one output pair) and the late one shows. Put the counter and the inverting table into the first bitstream; it costs a cable. A threshold off the middle moves the two
   edges opposite ways, and their mean stays. (CostasLink-FMC, 2026-12-29: 12 ns, the method's own error 2 to 3 ps; simulated only)
+- **Merge the test lists of a system's boards into one plan while the boards are being drawn.** Six lists by six authors were each complete for their
+  own board. As one plan of 92 steps they showed that several steps need a bench program that nobody had been asked to write: the production program
+  cannot switch an amplifier on without a signal, on purpose, and its console has no command for it. (a private radio project, 2026-12-31; found while
+  writing, nothing built)
+  **Let somebody do it who wrote none of the lists,** ask for every disagreement with both places and line numbers, and forbid any choice between
+  them. In an afternoon that agent found what no review of a single piece had: three steps that let an antenna radiate outside a chamber, against the
+  project's first rule, and a pull-up of 4.7 kohm on one page that is 2.2 kohm on the board. (a private radio project, 2026-12-31; read)
+- **Every "expect" has a number, or the words "no figure, write it down".** Of 92 steps about one in five had no limit for a part of what it measures,
+  and such a measurement cannot fail. The computed value is no limit either: say how far a good board may be off, tolerances included. Name the kind
+  of instrument too: one list asked a plain network analyser for a noise figure. (a private radio project, 2026-12-31; read)
+- **A safety rule stands in the step and not only on the front page.** "In cables or in a shielded chamber" was a project's rule, and single steps on
+  three pages said "toward open space", "or on a frequency you may use", or nothing. A step is read alone, by somebody with a cable in the hand. (a
+  private radio project, 2026-12-31; read)
 
 ## The table of tests
 

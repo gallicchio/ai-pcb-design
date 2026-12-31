@@ -32,6 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 - A device whose sending you cannot measure is limited by its enable line, and a part's alarm as delivered protects nothing: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 - A protection that waits for a sensor's next regular reading is as slow as that sensor: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
+- A soft heat pad is a spring: work out its force, and give the board a rest under the part: [mechanical/housings-and-printed-parts.md](../mechanical/housings-and-printed-parts.md#housings-and-collision-checks)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -40,7 +41,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 30 | 27 KB (~7k tokens) | 2026-12-31 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 30 | 28 KB (~7k tokens) | 2026-12-31 |
 | [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 25 KB (~6k tokens) | 2026-12-31 |
 | [power.md](power.md) | Power, current and heat | 46 | 29 KB (~7k tokens) | 2026-12-31 |
 

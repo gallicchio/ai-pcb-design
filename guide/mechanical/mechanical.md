@@ -82,6 +82,12 @@
     flat rear tabs still lay over 1.6 mm² of ground copper with only lacquer between, and over the edges of four pins' lands, which have none. Lay the
     areas that the maker's drawing keeps clear over the finished copper and measure what is left, lands included. (a private radio project,
     2026-12-31; measured on the board file by a second reader; that a tab touches is inferred)
+    **The cure as drawn, and a check that asks it of the part and not of the place.** The maker's areas stand in the board's script as areas without
+    copper, tracks and vias, 0.3 mm larger all round. Run on the old board first, the check gave the reader's 1.62 mm², and then the same fault at a
+    second jack of that type: four tracks, where two readers had not looked. Where the maker's own drawing leaves no room, say so: the
+    holes of four pins stand at the edge of the area. Their lands got the least ring that makers take, a strip of polyimide tape goes under the
+    shield, and a step with an ohmmeter names these pins. A footprint written from a list of pads has no such areas by itself (KiCad 10.0.7). (a
+    private radio project, 2026-12-31; checked on the board file, nothing built)
 - **Metal under a connector can be live, so look at photographs of its underside.** An upright DC jack (XKB DC-012-5A-2.0) stands on the rivet of its centre pin and on that pin's flat
   foot, a strip 3.5 mm wide and 0.4 mm proud of the plastic, at the 12 V input. The layout had ground pour, a ground via and a signal under it, with mask alone between them and every
   plug pushed in pressing on it. The maker's drawing shows the foot only as an unlabelled step in the side view; the distributors' photographs of the back show it at a glance. Every gate
@@ -333,6 +339,15 @@
   been checked for bare lands only, and three tracks under the solder mask passed 3.35 mm from the centres of M3 screws, whose usual washer reaches
   3.5. Check tracks and holes too, on both faces, and write the spacers and the largest washer into the parts list and the assembly text. (a private
   radio project, 2026-12-31; distances measured on the board files in two reviews, the hardware's sizes from general knowledge)
+  **Let the check run over every hole of the board, and call a hole that its table does not know a fault.** The table names the metal that sits on
+  each hole, with its size and part number. KiCad's rules check had been at zero over that controller module, because the holes stand inside a
+  footprint and no rule knew what is screwed there. In the cured layout the check finds nothing. (a private radio project, 2026-12-31; KiCad 10.0.7,
+  checked on the board file)
+- **A board's mass can be bounded from its 3D model before anything is bought.** `kicad-cli pcb export stats` (KiCad 10.0.7) gives the area and the
+  outer copper without the holes. The exported GLB names every part's body, and the volume of its triangles times a density gives a mass between two
+  limits. Take the limits for small parts from those whose sheets state a mass (here 1.8 to 5.1 g/cm³), treat bodies that are drawn as plain blocks by
+  themselves, and say how many parts have no figure: 97 of 1028 pieces had one. That board came to 109 g bare and 220 to 280 g with its parts. (a
+  private radio project, 2026-12-31; computed)
 - **Between two edge jacks that face each other, leave twice the jack's reach, twice the plug's length and twice the cable's bend: about 60 mm between
   the boards' edges for straight SMA plugs.** It looks generous and is not: 38.6 mm from mouth to mouth left 18.6 mm after two plugs of 10 mm
   (assumed), a bend of 9.3 mm where the cable asks for 8. A jack that points at a wall with a jack in it needs as much: 33.1 mm to the wall left 3.1

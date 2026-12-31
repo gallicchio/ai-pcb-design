@@ -185,6 +185,8 @@
   cross, and draw the crossing by hand.
 - **After every routed build, list each clock net's length and vias against the last
   revision.** DRC passes a 300 mm clock; the comparison does not. (GPSDO rev B, 2026-10-09)
+  Compare every net, not only the clocks. After some lines had made room for others one I2C line was 428 mm long, 219 before. Its rise time was still
+  allowed (0.25 of 0.3 us), but that sum had to be made. (a private radio project, 2026-12-31; computed)
 - **And every RF net's length against the shortest path through its pads** (CostasLink rev A
   bring-up, 2026-10-29).
   - What happened: LO TX MON's tap, C231 to the U.FL J204, 12.3 mm apart, was routed 115.6 mm round

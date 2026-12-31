@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 23 KB (~6k tokens) | 2026-12-31 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 25 | 24 KB (~6k tokens) | 2026-12-31 |
 | [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 40 KB (~10k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -46,11 +46,12 @@ the evidence and how to check it.
 - ERC passes a sheet from which parts are missing
 - Check that every footprint named exists, at the time the sheet is drawn
 
-**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (12 rules, newest 2026-12-31)
+**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (13 rules, newest 2026-12-31)
 
 - Pins: Check every pin of every generated symbol against the datasheet's pin figure
 - Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock
 - Play every state of the control lines on the netlist, from the processor's pin to what it switches
+- A resistor put into a line takes it out of every check that walks nets: after a cure compare what each check looked at, not only its verdict
 - List every I2C address by bus with a script
 - Give each pin of a level shifter the direction that it is strapped to
 - A filter drawn by hand is checked by its nets, not its picture

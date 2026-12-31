@@ -79,6 +79,10 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   **Leave the comments out of a checksum over source files.** Otherwise a better word in a comment asks for a new synthesis, and the comment stays
   wrong. Before the change, show that the old rule still gives the stored sum on the old files, and that the new one gives a single sum for both
   versions. (a private radio project, 2026-12-31)
+  **Of a neighbour's script count only what an import runs.** A board's build calls two functions of another board's script. That script's author
+  changed words in its own figure three times in an hour, and each time this build's record was out of date for all 25 steps. What stands under its
+  `__main__` guard is left out now; a changed number above it still shows. And touch no script while the build runs: a word changed after its step
+  makes 35 minutes of build stale. (a private radio project, 2026-12-31)
 - **A stage that reads another stage's output must make it if it is missing**: the sim ran
   before the schematic and read `out/*.net`, which is not committed, so a fresh clone fell
   back to the committed results with a misleading message. (PID motor board)
@@ -133,6 +137,9 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   source, everything was rebuilt, every check passed, and the board still had the paste: the library was written by a step that nobody had run. A comparison that said "nothing
   gone, nothing new" showed it. Let the board build write its own library first. And look at the paste layer of every part that is soldered later by hand: domes of
   solder keep an edge jack off the board. (RabbitEars, 2026-12-24.)
+  **To show that a redrawn picture has the old data, compare what is drawn and not how it looks.** In place of the function that writes the file put
+  one that collects the coordinates of all lines, areas and bars, run the old and the new program, and compare the lists. It takes twenty lines, and
+  names each helper line that was added. (a private radio project, 2026-12-31)
 - **A file the generators read is made by the build, not by a tool somebody ran once.** Two cases in one change of one
   resistor. The placement read a table of footprint sizes written by a separate tool; the first 0603 resistor on the board
   was not in it and the build stopped with a KeyError three steps later. And the table of JLCPCB codes for passives was
@@ -235,6 +242,11 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   passed against the old table. The check of everything together failed in three lines that looked like rounding, while on nine frequencies a signal's
   peaks would have been driven up to 1.8 dB too hard. When a table's meaning changes, add the field, let every reader take the value from it and
   refuse a table without it, and commit the table together with its readers. (a private radio project, 2026-12-31; computed)
+  **Words for a reader are not a key for a program either.** A cost file named a bought radio module by its kind, and the tool that adds up a system
+  knew it by those words, so as not to add it again from its own list. The author then rewrote the line for readers, and the module was counted twice.
+  Every check passed; an old figure left in a sentence gave it away. Give the kind a field of its own, refuse a sum in which a module's price stands
+  under a name that the tool does not know, and look at a sum that grows by exactly the price of one part. (a private radio project, 2026-12-31;
+  computed)
 - **Keep the old board's block beside the new one** (`power` and `power_rc21`) and make each reader choose its board
   explicitly. Otherwise rerunning the budget silently changes the old board's gates: here a waived rail on the old
   board became a pass because the new board's DNP part drew nothing. (DroneChirp-TXR, 2026-12-09)

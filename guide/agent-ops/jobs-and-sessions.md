@@ -238,6 +238,10 @@ Rules for several agents that share a computer, a tree or a design are in [`seve
   log `$x`. A table should still check its inputs (no traceback, output newer than the run) and not trust the log.
 - **Never `source` a Python file in bash.**  Its first line, `import atexit, glob, os`, runs ImageMagick's `import`,
   which waits for a mouse click to grab the screen: the shell hangs until it is killed. (AMOD and RF-MOD, 2026-10-28)
+- **Text for a file goes through the shell only inside a quoted here-document.** After `cat >> file <<EOF` the shell runs whatever stands between
+  backquotes in the text. A log entry named two files in that way, and the shell tried to run both. Neither could be executed, so the names were only
+  missing from the entry, and nothing stopped. Write `<<'EOF'`, bring in a value such as the time by another way, and read the entry once it is
+  written. (a private radio project, 2026-12-31)
 - **A script named like a standard-library module replaces that module for every script run from its folder.**
   Python puts the folder of the script it is running first on its search path. An `array.py` beside the antenna solvers
   was imported in place of Python's own `array` by something inside the solver's imports, and its report printed in

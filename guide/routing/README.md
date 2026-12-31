@@ -42,7 +42,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 39 | 26 KB (~7k tokens) | 2026-12-31 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 62 | 34 KB (~9k tokens) | 2026-12-30 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 51 | 38 KB (~10k tokens) | 2026-12-30 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 52 | 39 KB (~10k tokens) | 2026-12-31 |
 | [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 47 KB (~12k tokens) | 2026-12-30 |
 | [trials-and-diagnosis.md](trials-and-diagnosis.md) | Trials, reworks and diagnosis | 20 | 11 KB (~3k tokens) | 2026-12-30 |
 
@@ -83,7 +83,7 @@ the evidence and how to check it.
 - Try a step that comes after the router on an unrouted copy first
 - After a small change to a finished board, compare the two order packages from the Gerbers, net by net
 
-**[Net length and detour checks](cleanup-and-checks.md#net-length-and-detour-checks)** (4 rules, newest 2026-11-26)
+**[Net length and detour checks](cleanup-and-checks.md#net-length-and-detour-checks)** (4 rules, newest 2026-12-31)
 
 - Never fence a block on both routing layers
 - After every routed build, list each clock net's length and vias against the last revision
@@ -182,7 +182,7 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (22 rules, newest 2026-12-30)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (23 rules, newest 2026-12-31)
 
 - Use KiCadRoutingTools for what the plan leaves, before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse
@@ -206,6 +206,7 @@ the evidence and how to check it.
 - In a hand repair, route first the nets walled in at their pins, and the net with the big pocket last
 - A router puts vias into pads unless told not to, and may then close a pad in
 - When a router says only "no route", look at the pin and not at the log
+- After a small change let the router keep every line that is still allowed, and lift only what the change touches
 
 **[Closure campaigns](router-and-closure.md#closure-campaigns)** (29 rules, newest 2026-12-24)
 

@@ -82,6 +82,8 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   sum agrees. The step that was added for the fuse itself asked that it opens "between 1.22 and 1.38 A". That holds at 50 V. An earlier step allows
   48.4 to 51.6 V, which makes 1.18 to 1.43 A, and a good board could fail again. Judge volts times amperes, 61 to 69 W. After taking a mistake out of
   one step, look for the same mistake in the step that you add. (a private radio project, 2026-12-31; computed, found by that reader)
+  The step asks for 61 to 69 W now. Ask of every step of a first power-up whether a good board can fail it, with the tolerances: of eleven steps on
+  that page three could. (a private radio project, 2026-12-31; computed)
 - **A monitor's full scale must lie beyond the limit that it watches.** A divider put full scale at 55.0 V on a converter's output, and the trip point
   was 55.0 V: the fault could not be seen. A planted fault that was not reported showed it. (a private radio project, 2026-12-30; simulated)
   The two had shared one divider; give the converter one of its own. (a private radio project, 2026-12-30)
@@ -153,6 +155,12 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   **But a second path that nobody watches is one path after a few years.** Compare the two while they work. If the switch is open and a supply is
   still good for more than a second, report a fault and refuse to send. The program there only wrote a note, and the two poles share one cable. (a
   private radio project, 2026-12-31; read by the same reader)
+  **The two ways are compared now.** The board's pin file has a rule that they must agree within a second of a change, and the control program takes a
+  contradiction for a fault; it was simulated with either way dead. The first power-up and a yearly look try each way alone, because a dead second way
+  shows at no other time. (a private radio project, 2026-12-31; simulated)
+  **When a switch begins to do more, look for whoever believes that it does what it did.** This one cuts the supply too by now, so a chip behind it
+  forgets its setting. A program that only gave its permission back when the switch closed would have sent with an attenuator in its start-up state.
+  It sets those chips up again now. (a private radio project, 2026-12-31; simulated with openings of 0 to 3 s)
 - **Compute a protection in the very fault that it is there for, not in normal use.** A thermometer's alarm was given a second way to stop an
   amplifier whose supply switch had shorted. In normal use the amplifier's pad stands 32 K above the thermometer. In that fault more heat flows and it
   is 44 K, so at the alarm's 80 °C the pad has 124 °C and the transistor's junction 187, 8 K over its limit: the alarm prevents a fire and does not
@@ -189,6 +197,8 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   **Give the voltage for the pulse that will come.** An SMLJ58A holds 93.6 V at 32 A in a slow pulse (10/1000 us) and 121.7 V at 160 A in a fast one
   (8/20 us). The page had the first figure alone, and what stands behind the diode bears 100 V, which it passes at some 90 to 100 A of the fast pulse,
   by a straight line between the sheet's figures. (a private radio project, 2026-12-31; read, the crossing estimated; found by a second reader)
+  Both figures stand on the page now, with what an outdoor cable needs besides. That is said and not cured: no part was added. (a private radio
+  project, 2026-12-31; read)
 - **A surge diode ahead of an input that is protected against reverse polarity must conduct both ways.** A one-way diode there is a short across
   the reversed battery, before the protection sees anything: take the bidirectional type (SMBJ28CA, not SMBJ28A). (a private radio project, 2026-12-30)
 - **A slow-start capacitor from drain to gate slows the switch-off as well.** With the gate's resistor alone, switching off took milliseconds; one
