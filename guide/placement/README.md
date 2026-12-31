@@ -53,7 +53,7 @@ the evidence and how to check it.
 - Measure a promised distance, do not only draw it
 - Choose the size of a shield's frame from a packing estimate before placing
 
-**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-25)
+**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-30)
 
 - Decoupling at the pins: straight to a ground via, on the back if that is closer (ECP5 P9, Icepi P28)
 - Place an amplifier's feedback, gain and shunt resistors at its pins, by hand, and check the pair order first

@@ -228,7 +228,7 @@
 - **A footprint copied from another board is an unchecked footprint, however often it was copied.** A copy carries the fault, and looks like a second witness for it. Three so far: a Pmod
   socket mirrored end to end, a barrel jack's outline 2.35 mm out, an oscillator's pads turned by 90 degrees.
   - Compare it with the part's own drawing in the new board (`tools/lands/check_lands.py`), and ask first whether the board it came from was ever built.
-  - Fault found: tell the board it came from, and look for other copies the same day ([build-system](../build-system/generators-and-build.md#sibling-boards-and-revisions)).
+  - Fault found: tell the board it came from, and look for other copies the same day ([build-system](../build-system/siblings-and-documents.md#sibling-boards-and-revisions)).
     (ECP5-2ADC-2DAC, 2026-11-16; BenchPower, 2026-12-23; CostasLink-FMC, 2026-12-26)
 - **A check that prints a miss and passes is no check.** The same board's `footprint_check.py` had printed "worst pad-centre miss
   0.222 mm" against JLCPCB's drawing in every release. Now over 0.15 mm fails, unless one line says why, with the largest miss it answers for.

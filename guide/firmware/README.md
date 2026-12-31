@@ -33,12 +33,12 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 29 | 15 KB (~4k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 47 | 32 KB (~8k tokens) | 2026-12-30 |
-| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 64 | 39 KB (~10k tokens) | 2026-12-30 |
+| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 70 | 43 KB (~11k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 23 | 14 KB (~4k tokens) | 2026-12-30 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 22 | 10 KB (~3k tokens) | 2026-12-30 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 20 | 8 KB (~2k tokens) | 2026-12-30 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 24 | 10 KB (~2k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -142,7 +142,7 @@ the evidence and how to check it.
 
 ### [Testing firmware and gateware on a PC](host-tests.md)
 
-**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (62 rules, newest 2026-12-30)
+**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (67 rules, newest 2026-12-30)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Start a block at every phase of every counter that runs on between its runs
@@ -162,6 +162,8 @@ the evidence and how to check it.
 - A task with arguments that several `always` blocks call on the same edge must be `task automatic`
 - Test the pin layer against the datasheets on a PC
 - Check the protocol with somebody else's decoder
+- Test two implementations of one standard against each other also where no printed example goes, first of all where an encoding changes its length
+- Give a library each of your own messages with every single bit wrong once, before you build on it
 - When a netlist puts a new output on a pin that was unused, grep the init code for that pin
 - Set the speed of every pin that carries a clock or an edge: an STM32's reset value is the slowest
 - When a netlist moves a load to the other side of a fuse or a switch, search the firmware for every use of that rail's reading
@@ -206,11 +208,15 @@ the evidence and how to check it.
 - Count what became of every order, and let the bench add the counts up
 - Cap the log of a bench
 - A part's memory works line by line: test it with the same line twice
+- Test the participant that does nothing
+- Test a reader with its author's own writer, not with bytes made by yourself
+- A model of a register bank that accepts everything tests nothing: give it the logic's own rules
 
-**[Proofs and exact comparisons for gateware](host-tests.md#proofs-and-exact-comparisons-for-gateware)** (2 rules, newest 2026-12-30)
+**[Proofs and exact comparisons for gateware](host-tests.md#proofs-and-exact-comparisons-for-gateware)** (3 rules, newest 2026-12-30)
 
 - Do not exempt reset from a safety property
 - Compare pins to the clock and words inside the core to the bit, not "about then" and not at the output alone
+- Hold your quick model against the real logic with your own program's writes
 
 ### [Latched parts behind I2C expanders](latched-parts.md)
 
@@ -352,7 +358,7 @@ the evidence and how to check it.
 - An operation that wears a part must have a price for whoever asks for it
 - A button that erases needs a time, and the time needs a test with a line that rises late
 
-**[One program that runs several units](stored-state-and-limits.md#one-program-that-runs-several-units)** (6 rules, newest 2026-12-30)
+**[One program that runs several units](stored-state-and-limits.md#one-program-that-runs-several-units)** (7 rules, newest 2026-12-30)
 
 - Take all decisions about a group before you change its first member
 - One bad entry in a list must not stop the loading of the others
@@ -360,10 +366,14 @@ the evidence and how to check it.
 - Forget what a unit had counted before you restarted it
 - A cause that clears itself needs a latch of its own, and the latch is armed only after the event is over
 - Repeat a command that got no answer once, then give up loudly
+- A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (3 rules, newest 2026-12-30)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (6 rules, newest 2026-12-30)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
 - A rate limiter whose bucket is smaller than one packet lets nothing through, for ever
+- Know which side of an error is the dangerous one, and send every unknown to the other
+- "Not measured" needs a value of its own, and the reader must keep it
+- Test a limit with a load that would exceed it, and show in the same test that without the limit it does
 <!-- index:end -->

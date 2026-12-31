@@ -45,6 +45,8 @@ What gateware and its programs showed on real boards and in links between two of
   noticed; a private radio project, 2026-12-30; proved and simulated)
 - **A server that commands a transmitter needs a dead man's rule, at the module and not at the controller:** if the one who asked is silent for 2 s,
   sending stops. (a private radio project, 2026-12-30)
+  When the link is gone, ask what the other end does now, not what it was told last: it goes on for as long as its own watch allows, and until then nobody
+  may count it as silent. (a private radio project, 2026-12-30; simulated)
 - **Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs.** A tool looked at an I2C expander to see whether a board was
   "just switched on"; after a new bitstream through JTAG the expander was still set, so the delay lines stayed at zero with nothing said. Leave a mark in a register that a
   loaded bitstream clears (LiteX has `ctrl_scratch`), and look at both. (the same, 2026-12-24)

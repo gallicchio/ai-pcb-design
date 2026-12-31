@@ -113,6 +113,8 @@
   - a switcher is a cell placed by hand: input capacitor on VIN and GND, bootstrap capacitor at its two pins, the
     inductor at SW, the output capacitors' grounds back toward the chip's.
   The same measurement belongs on a hand-laid board.
+  Start from the supply pins, not from the capacitors: that finds the one that is missing. The nearest to a current-limited switch stood 14.6 mm away, since
+  it belonged to another chip; the switch's sheet asks for its own "for all applications". (a private radio project, 2026-12-30)
 - **The critical cell by hand, the same for each channel.** Its passives too: the generic "stand outside the fan-out
   band" rule left the amplifiers' feedback and series resistors 4 to 8 mm from their pins. Give the cell's parts
   explicit places from the chip's centre (`floorplan.ARM_CELLS`), and give a block of parts that all stand at one pin

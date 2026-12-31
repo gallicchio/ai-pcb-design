@@ -201,6 +201,9 @@ The copper a board needs before any router runs: layers, planes and pours, the e
   clearance the web between two antipads is under the zone's minimum width, so the fill drops it, and a ground pad inside
   the field is cut off. Give the ground planes a minimum width of 0.13 mm, and leave a lane without vias to each ground
   pad in the field. Look at a plot of the plane: DRC shows only the stranded pad. (BenchPower, 2026-12-23)
+  A row does the same: 0.6 mm vias with 0.2 mm of clearance, 1.0 mm apart, are one slot, and slots of 15 to 19 mm lay under one block's ports. No 50 ohm line
+  and no USB pair may cross one. Space vias by the opening plus the least web (1.15 mm there), and list the openings' lengths by script. (a private
+  radio project, 2026-12-30)
 - **After routing, join every piece of the ground pour that no via or plated pad reaches,** by a search for a free place in
   each piece of the filled board, then fill again (`join_islands` in BenchPower's `gen/board.py`, 2026-12-23).
 - **After routing, count the pieces of each supply pour, and keep the router off the supply layers.** On a six-layer

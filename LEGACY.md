@@ -124,6 +124,10 @@ Latency links and decision thresholds moved on 2026-12-30 from `guide/rf/parts-f
 Pin audit against the distributor, electrical rules on a circuit model and the rail resistance tool moved on 2026-12-30 from `guide/verification/writing-checks.md` to `guide/verification/pin-audit-and-circuit-rules.md`, for the same reason.
 Host tests of firmware and gateware moved on 2026-12-30 from `guide/firmware/firmware-and-gateware.md` to `guide/firmware/host-tests.md`, for the same reason.
 Housings and collision checks, bending modes under a printed cover, outdoor corrosion and wind loads, and printed parts moved on 2026-12-30 from `guide/mechanical/mechanical.md` to `guide/mechanical/housings-and-printed-parts.md`, for the same reason.
+RF connector launches, and pads and taps on a line, moved on 2026-12-30 from `guide/rf/lines-launches-and-layout.md` to `guide/rf/launches-and-taps.md`, for the same reason.
+Sibling boards and revisions, scripted edits and renames, and generated documents moved on 2026-12-30 from `guide/build-system/generators-and-build.md` to `guide/build-system/siblings-and-documents.md`, for the same reason.
+Power integrity and DC drop models, and thermal models, moved on 2026-12-30 from `guide/simulation/circuit-and-system.md` to `guide/simulation/power-and-thermal-models.md`, for the same reason.
+The whole-chain S-parameter cascade, and part files and extraction traps, moved on 2026-12-30 from `guide/simulation/field-solves.md` to `guide/simulation/cascades-and-part-files.md`, for the same reason.
 Footprints, net ties and 3D models moved on 2026-12-30 from `guide/kicad/kicad.md` to `guide/kicad/footprints-and-3d-models.md`, for the same reason.
 
 - Power integrity after layout (DroneChirp, 2026-11-26) → `guide/power/power.md` (12), `guide/placement/placement.md` (1), `guide/simulation/circuit-and-system.md` (1)

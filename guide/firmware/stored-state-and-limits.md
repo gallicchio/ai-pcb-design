@@ -22,8 +22,13 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
 - **Ask what a device forgets without power before you load anything into it.** A table that was loaded at set-up was gone after the first power cut.
   Write down for each thing that is loaded whether the device keeps it, and who loads it again if not. (a private radio project, 2026-12-30; read in
   the other program's source)
+  **Before a program is given a duty of safety, ask what is left of that duty after the power switch.** A command that limits the sending time existed, its
+  range fitted and its tests passed; its limit would have been gone at the first power-off, unnoticed, because "not stored" stood in one cell of a table.
+  Now a test switches the unit off and on and compares. (a private radio project, 2026-12-30; simulated)
 - **"Not there" can mean "not yet".** Wait for a part that has just started before you offer to set it up for good. (a private radio project,
   2026-12-30; read in the other program's source)
+  A tool that had only been tried on units that had been on for a while met this as soon as it was used right after switching on: it did not know the unit.
+  A new way of using an old tool needs a test of its own. (a private radio project, 2026-12-30; simulated)
 - **Do not store what a control loop changes.** Levels that arrive while a unit is being set up are kept in flash; levels that arrive while it runs
   are only in force. A loop that lowers the level with the temperature would otherwise write the flash every few seconds, and wait for it. (a private
   radio project, 2026-12-30)
@@ -62,10 +67,13 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   2026-12-30; simulated)
 - **A cause that clears itself needs a latch of its own, and the latch is armed only after the event is over.** Without one, let the program say "a
   guess" or "not known", and never name the last thing it saw. An input port that keeps the first change of a line until it is read keeps the wrong
-  one if it is read too early: when the event is over, read it once more. Write the simulated latch from its data sheet, not from what you expect of
+  one if it is read too early: when the event is over, read it once more, and until it is quiet, since a port of the TCAL6408 kind
+  catches both edges. Write the simulated latch from its data sheet, not from what you expect of
   it; that is how this was found. (a private radio project, 2026-12-30; simulated)
 - **Repeat a command that got no answer once, then give up loudly.** With 2 % of all transfers on an I2C bus damaged, 6 of 60 exchanges failed; with
   one repetition none did. (a private radio project, 2026-12-30; simulated)
+- **A number with a special meaning ("0 = everybody") must be out of reach of names and lookups.** A unit that an operator names "all" would have become
+  one. (a private radio project, 2026-12-30; found by reading)
 
 ## Limits and budgets in a program
 
@@ -77,3 +85,10 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   channels and took a third of the supply power of full output; a page had called it weak. (a private radio project, 2026-12-30; computed)
 - **A rate limiter whose bucket is smaller than one packet lets nothing through, for ever.** Test it at its smallest setting. (a private radio
   project, 2026-12-30; found by a test)
+- **Know which side of an error is the dangerous one, and send every unknown to the other.** A correction that is taken off a thermometer's reading makes
+  the plate look cooler than it is. So its author publishes the least value, a rule for a whole band is not taken from its hottest channel, and power
+  that nobody counted counts as none and is never guessed. (a private radio project, 2026-12-30; computed)
+- **"Not measured" needs a value of its own, and the reader must keep it.** A correction that was missing was read as 0 dB, and a board measured in part
+  passed for a measured one. (a private radio project, 2026-12-30; found while writing a test)
+- **Test a limit with a load that would exceed it, and show in the same test that without the limit it does.** The first load in one test made a unit send
+  for 28 ms of a second, and a limit of 100 ms looked kept. (a private radio project, 2026-12-30; simulated)

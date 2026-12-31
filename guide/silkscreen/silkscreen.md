@@ -178,6 +178,8 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
   elsewhere ("top row = GND") does not undo what the names' position says. (ECP5-2ADC-2DAC board A, 2026-11-16)
 - **Plan the pin names beside the plugs before routing.** Six names in 0.8 mm letters need 2.0 to 2.7 mm between the pins and the next part; twice
   parts had to move by 1 to 2 mm for them. (a private radio project, 2026-12-30)
+  Look at a picture after every part that is moved for a word: six parts moved by 1.2 mm stood on the USB pair afterwards, and the rules check would have said
+  so hours later. (a private radio project, 2026-12-30)
 
 ## Jumper and test-point labels
 
@@ -355,7 +357,9 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   mm; thirty labels written at 0.75 all came back as `text_height` errors. (PID motor board, 2026-10-24/26)
 - **The silk needs 0.15 mm from everything, and a tile's frame line is 0.6 mm wide.** Right-justify
   names at the frame's inner edge minus 0.25; keep 0.5 mm above and 0.7 mm below an 0.8 mm text
-  line; a tented via under a label is fine, an exposed pad is not. (AMOD-P and AMOD-A, 2026-10-25)
+  line; a tented via under a label is no fault, an exposed pad is. (AMOD-P and AMOD-A, 2026-10-25)
+  But small letters over a tented hole can print broken, and rules that look at pads and mask openings pass them. One line in the plot check, the distance
+  from each hole to the ink, lists them: move the word where there is room. (a private radio project, 2026-12-30; found in the plots, not seen on a printed board)
 - **Place free text by search, not by coordinates.**  A raster of each tile at 0.1 mm (bytearray rows; `find(1, i0,
   i1)` tests a box in C) marked with every pad, courtyard, footprint silk item, drawn wire (with its half-width) and
   placed text, plus 0.22 mm; KiCad's own box for each text (`PCB_TEXT.GetBoundingBox()`); candidates sorted by
@@ -378,7 +382,8 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
 
 - **The user's instructions go on the back** where the back is bare: how to cable the
   alternatives (one antenna or two), which 5 V source is which, the jumpers' defaults
-  (CostasLink Prompt 35).  Silk over tented vias and tracks is fine; never over pads.
+  (CostasLink Prompt 35).  Silk over tented vias and tracks is allowed; never over pads, and small letters keep off holes where
+  there is room ("The silk needs 0.15 mm from everything").
 - **The back silkscreen is the students' manual.**  Jason (2026-10-25): "Students will *not* read
   the documentation in the README.md, but they might read this silkscreen."  Use the back's
   room: one item per line (each switch position its own line, a second column for the
@@ -387,6 +392,7 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   terms ("fader (motorized potentiometer)").  Skip what the front shows. (PID motor board)
 - **After a review of the circuit, read the printed manual again, line by line.** A review found that an input with its 50 ohm off is still 560 ohm, and corrected the program and the guide. The back of the
   board went on saying "high impedance by software"; a look at the final render caught it, after the order files were made. (ECP5-white-rabbit, 2026-12-26)
+  So too after a simulation has disproved some advice. (a private radio project, 2026-12-30)
 - **The back of a board of building blocks is its manual.**  Jason (AMOD-and-RFMOD Prompt 18): "When someone is
   screwing things into the board, it's far easier to read the silkscreen in front of them than it is to look up stuff on
   github and try to make sure they are looking at the correct list for the correct board."  Under each tile, on the

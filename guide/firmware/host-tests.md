@@ -127,6 +127,24 @@
   and have sigrok-cli's decoder read it back (GPiBridge `firmware/test/sigrok_check.py`).
   An engine and a simulator written by the same author share their misunderstandings; an
   independent decoder does not.
+  Two copies of one program cannot test how you read a standard. Of six planted misreadings two units with the same wrong program agreed in 20 of 20
+  exchanges with each; a partner that somebody else wrote noticed all six at once. A standard's worked examples find such things too, as far as they reach.
+  (a private radio project, 2026-12-30; simulated)
+- **Test two implementations of one standard against each other also where no printed example goes, first of all where an encoding changes its length.**
+  Two programs for one key exchange agreed in 2,000 of 2,000 runs, and gave different keys for every key number from 24 up: there a number takes two
+  bytes in the standard's encoding, and one program always wrote one. The printed examples use only 0 and 1. A sweep over 256 numbers, seven lengths and
+  six contexts took seconds. (a private radio project, 2026-12-30)
+  - **When the two differ, compute the value a third time from the standard's text before you say who is right.** Ten lines of Python settled it, and
+    trying "what if the first byte were missing" gave the other program's value exactly, which named the cause without reading its source.
+- **Give a library each of your own messages with every single bit wrong once, before you build on it.** One described as formally verified refused all that
+  it should, but in about 280 of 1,888 cases by a panic, which ends the program, where an error was due. On a processor without an operating system that
+  is a restart. (a private radio project, 2026-12-30)
+  - **Before you call it a finding and tell the authors, read their issue list and their newest source.** Of three things that such a test found in one
+    open-source library, two were already its authors': one reported and cured in source two months earlier (the published package was older), one an
+    open issue for three years with a maintainer's note on it. What was left was small, and a change to the neighbouring field of the same function
+    was open: one comment there, with the line, the standard's paragraph and a check of 25 lines that uses only their package, and no new report.
+    Maintainers are flooded with machine-written reports; a duplicate costs them more than the finding is worth. The owner sends it, after running
+    the check himself. (a private radio project, 2026-12-30)
 - **When a netlist puts a new output on a pin that was unused, grep the init code for that pin**
   (DroneChirp-ECP5 rp14, 2026-12-01). The heater arm line moved onto PA1, and the table of
   outputs gained it, but hw_init() went on to set "the unconnected PA0/PA1" back to analog after
@@ -301,6 +319,14 @@
 - **A part's memory works line by line: test it with the same line twice.** Two faults in a row, on different lines, let the step that arms an input
   port again be left out with every check still green. The planted fault that stayed unseen showed it. "Chance" was the first guess, and three seeds
   with the same result refuted it. (a private radio project, 2026-12-30; simulated)
+- **Test the participant that does nothing.** Every simulated unit of a network had something to send, because that makes a test interesting. The one that
+  only listened got 13 % of the traffic, for the system learned of it only when it spoke. Put one silent member into every scenario. (a private radio project, 2026-12-30;
+  simulated)
+- **Test a reader with its author's own writer, not with bytes made by yourself.** One board's program packed a memory and another's read it. Compared over
+  all channels, two steps at the edges of bands showed where the two disagreed; the example in the file has one channel and could not. (a private radio project, 2026-12-30)
+- **A model of a register bank that accepts everything tests nothing: give it the logic's own rules.** The first test of an FPGA's set-up wrote a table and
+  read it back. A model with the logic's rules refused the second set-up at once: a core that runs with a wrong clock takes a new configuration for "too
+  late", for ever. Halt a unit before you set it up again. (Verilator; a private radio project, 2026-12-30; found by a test)
 
 ## Proofs and exact comparisons for gateware
 
@@ -311,3 +337,6 @@
   gave three small errors in the model and the core that a tolerance of one microsecond would have hidden. A transform that rounded down in place of
   to the nearest gave the same rounded output samples in 60 bursts, so that planted fault survived until the transform's own words were compared.
   (Icarus Verilog 14, Verilator 5.053; a private radio project, 2026-12-30; simulated)
+- **Hold your quick model against the real logic with your own program's writes.** Recording the writes with their times and playing them into the simulated
+  FPGA took a hundred lines, and found two places where the model counted at another time. Compare the answer to every read, not only the end.
+  (a private radio project, 2026-12-30; simulated)

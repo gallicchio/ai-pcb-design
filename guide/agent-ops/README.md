@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 51 | 36 KB (~9k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 58 | 40 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -35,7 +35,7 @@ the evidence and how to check it.
 
 ### [Background jobs, long campaigns and several agents](jobs-and-sessions.md)
 
-**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (7 rules, newest 2026-12-30)
+**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (8 rules, newest 2026-12-30)
 
 - Never stop a process by a name or a pattern: no `pkill`, no `killall`, no `kill $(pgrep ...)`, no `pgrep ... | xargs kill`. Stop only what you started, by the handle y...
 - Your own background processes: never find them by a pattern your command contains
@@ -44,6 +44,7 @@ the evidence and how to check it.
 - `cd dir && cmd & echo $! > pid` backgrounds the whole list
 - A watcher that waits for a job to end must say how it ended
 - To keep a queue from starting more, leave it a file to look for; do not freeze or stop its shell
+- A sub-agent's turn can end while its own long run is still going, and then nothing wakes it
 
 **[Long campaign jobs](jobs-and-sessions.md#long-campaign-jobs)** (5 rules, newest 2026-12-09)
 
@@ -53,7 +54,7 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (26 rules, newest 2026-12-30)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (29 rules, newest 2026-12-30)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -64,8 +65,10 @@ the evidence and how to check it.
 - Pin every maths library's thread count, not just OpenMP's
 - Keep every spec decision in one shared spec file
 - Two authors must not compute the same figure in two ways: one owner publishes it in a file, and the other reads the file and tests its own arithmetic against it
+- Test a chain of figures from one end to the other, from the authors' own files, with an upper and a lower bound
 - For every line between two boards, write what each code means in every state, and check all states
 - "The controller does it" needs a file name
+- A signal between two boards is written as connector and pin, on each board's own page; never as a sentence that says where it "comes from"
 - To compare boards, read their netlists with a small reader of your own, and look twice at a file that somebody is changing
 - A hand-off to an agent that will start a board names every file from the home directory, and says which computer it was written on
 - With several agents editing shared files, a parity gate is green for under a minute at a time
@@ -76,28 +79,32 @@ the evidence and how to check it.
 - `git add -A` takes another session's files into your commit, under your message: commit by path, and read `git show --stat` after each commit
 - A page generated in a working tree that several authors share is written from what git holds, not from what lies there
 - A tool that writes into a shared working tree names the files that it may write; it never infers them, not from their times and not from their folders
+- A tool that writes files stops on `--help` and on any word that it does not know
 - Never move, rename or hide another author's file to try something: try it in a copy
 - Before committing a sub-agent's hand-back, sort its files by size and ask of the largest whether they are the project's own work
 - A check whose output passes through a pipe no longer stops the commit behind `&&`
 - KiCad's lock file holds the host's and the user's name
 - Strip a generator that you copy into a private project of its credit lines, and search for names before the first commit
 
-**[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (8 rules, newest 2026-12-30)
+**[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (10 rules, newest 2026-12-30)
 
 - No tool writes over a shared default input
 - A scratch mirror built from symlinks writes into the repo it mirrors
 - The boards' parent directory is a symlink
 - Scratch space: An agent's scratchpad directory can vanish between sessions
+- When a check fails with a write error, look at the disk before the code
+- Check a commit from an export of it, not in the working tree, and do not let git find the repository around the export
 - Absolute paths in every shell command
 - Keep frozen release folders in git, and never let a scratch tree symlink the real build folder
 - Apply a patch to a scratch tree only where the tree is its own git root
 - Before you edit a file in someone's working copy, check whether it already has changes that are not committed
 
-**[Shell traps](jobs-and-sessions.md#shell-traps)** (5 rules, newest 2026-12-30)
+**[Shell traps](jobs-and-sessions.md#shell-traps)** (6 rules, newest 2026-12-30)
 
 - Don't pipe a launcher that starts a background job
 - Never rewrite a shell script in place while a job runs it
 - Log a command's exit status before any other expansion in the same line
 - Never `source` a Python file in bash
 - A script named like a standard-library module replaces that module for every script run from its folder
+- Two scopes that `systemd-run` starts in one moment can get one name, and the second job does not start
 <!-- index:end -->

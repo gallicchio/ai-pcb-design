@@ -8,12 +8,18 @@
   planted upside down, outside the board's copper: "20 planted, 20 found" was wrong until the false alarms were gone. Run both, the clean one first. (BenchPower, `tools/plotted.py`, 2026-12-26; again on a private radio project, 2026-12-30)
   Where the board still has findings, compare the planted run's list with the unplanted one's, or an old finding makes every plant look found. (a
   private radio project, 2026-12-30)
+- **Let a planted fault name every check that may rightly see it, and say why in a comment.** One was seen by "frames reach their unit" until another
+  author's unfinished work changed what address 0 means; then "the other unit gets none of them" saw it, and the runner reported the fault as not seen.
+  (a private radio project, 2026-12-30)
 - **Exempt by size or by role, never by reference letter** (ECP5-white-rabbit, 2026-12-24). The check that every pad
   carrying amperes hangs on its pour skipped references that start with R or C, to leave out feedback dividers. The
   5 V converter's 3.2 A shunt is an R: its pad stood outside the pour (the pour's own part list had left resistors out
   for the same reason) and was joined by 4 mm of 0.3 mm router track, through three clean runs. The check now counts a
   resistor's pad over 0.9 mm as in the current's way. Two tables that exempt the same thing for the same reason pass
   the same fault together.
+- **A check that picks its objects by a size prints how many it took: the ones that matter may lie just outside.** A tenting check took "plated holes under
+  0.32 mm" for vias; the 36 heat holes under an amplifier are 0.33 mm. It then said that the maker's notes named a part "without open holes", and the wrong
+  cure was to delete the name from the notes. When a check and a statement disagree, count the objects before you change either. (a private radio project, 2026-12-30)
 
 - **Read the list of exceptions as a list of suspects, and fail on an entry that nothing needs.** Three faults of one board stood in a check's exemptions, each with a reason that had once been true: thermistors "at
   the power amplifier" that stood at the converter 40 mm away, a pull-up on the wrong supply, arrays drawn as single parts. And 9 of 27 entries of its distance check excused nothing; one of those numbers had since gone
@@ -152,6 +158,8 @@
   were empty, their temperatures NaN, and `NaN > limit` is false, so the gate passed them for days. Corrected, the
   PA's lead was 93 C at 2 m/s against its 85 C rating. Take every size from the board file, never a constant;
   reject non-finite results and any part outside the model; list what was modeled and what was not. (CostasLink-FMC design review round 1, 2026-12-16)
+  Python's `min()` over a list that holds a NaN depends on the order of the list: a curve got a curl at its end that looked like physics. (a private radio
+  project, 2026-12-30; seen in the figure)
 - **A count the notes promise must be counted again on the routed board, by the release gate.** The notes said
   the PA's paddle got nine vias on 12-08. A later route ran a 0.5 mm supply track on In4 through the paddle, and
   the via tool, which only adds vias where every layer is clear, kept two. Nothing failed. Check the routed board
@@ -168,6 +176,9 @@
   nothing: it globbed *.gbr where KiCad wrote Protel extensions, and a missing board height put its samples 55 mm off
   the board. Every check should print what it measured (files read, points sampled) and fail on zero. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
   A before/after comparison too: on DroneChirp RC3 a repair step's skew check read zero pairs in a test tree, took that as "no change", and did the wrong repair.
+  A check that is called without its files is the same fault. A gate ran a freshness check without naming any: "0 result files are of today's files and
+  pass", exit 0, for hours. No argument now means the two files that it exists for. Its author found it when asked which files the gate needs. (a private
+  radio project, 2026-12-30)
 - **Net names come in two forms,** plain (`CLK_Q2P`) and hierarchical (`/clock/CLK_Q2P`). Twice in one night, a
   comparison between the two silently matched nothing: a crosstalk check returned an empty result, and an EM model
   left its main line unconnected. Normalise net names in one helper, and make every lookup fail loudly on zero
@@ -276,12 +287,19 @@
   produces; it is now written down as untested. (a private radio project, 2026-12-30; simulated)
   And it must turn red for the reason that you give. A bring-up test "without the frame line" could not fail in its first version; with a frame line
   that drifts, the difference is 900 clocks after three frames. (a private radio project, 2026-12-30; simulated)
+  Plant the old rule as well as the new one: a program's band edges were said to be wrong at two frequencies, and the comparison found a third. (125 steps; a
+  private radio project, 2026-12-30)
 - **A planted fault that survives is a finding: learn why before you change the fault or the check.**
   - **The check may be blind.** A line left out of a stamped block was not reported. Planted on another net the test passed, and that hid that 46 of
     the block's 56 connection points were checked by nothing. A reviewer found it by reading the result file against the script's date.
   - **The fault may sit where it does nothing.** A changed default of a parameter had no effect, because the parent overrides it. (Verilator 5.053)
   - **The change may break no rule.** A guard counter one clock shorter passed its proof, because the design waits one clock more than the rule asks;
     two clocks shorter was noticed. (SBY 0.70)
+  - **It may be too weak.** Three of eight vias missing left 0.03 A in each, and a cut in a pour was bridged by a capacitor's land. Work out by hand that
+    the planted fault breaks the rule.
+  - **It may miss its moment.** One came 1.5 ms into a slot whose burst was over after 0.7 ms, so "three faults in a row" were none. Comparing the counters
+    showed it.
+  - **Two guards for one rule hide each other.** Taking either out changed nothing, so neither was tested. Keep the one that asks the part itself.
   (a private radio project, 2026-12-30)
 - **Give the test of a rule a way to break the rule.** A limit on transmit time, 500 ms in any second, was never reached by normal traffic (47 % of
   it), so its test would have passed without the rule. It got a second user. With the rule taken out it now fails at 684 ms. (a private radio project,
@@ -300,6 +318,8 @@
   2026-12-30)
 - **A check that looks for a sentence falls silent when the sentence is rewritten.** As soon as the numbers exist (there, the places of a connector's
   pins), check the numbers, and let the check say "so it is" when it finds them right. (a private radio project, 2026-12-30)
+- **A new test's first differences are usually the test's own.** Of the first 13 errors that one reported, all 13 were wrong offsets and wrong expectations
+  in the test. Look there first, and do not touch the program under test until the cause has a name. (a private radio project, 2026-12-30)
 
 ## Gate inputs and frames
 

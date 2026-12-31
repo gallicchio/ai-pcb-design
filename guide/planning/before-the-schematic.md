@@ -130,6 +130,8 @@ Requirements, architecture and budgets settled before any part is placed.
   things while they were still a paragraph in the plan: the comparator that ends a pulse could not guarantee one 50 ms dot at the worst corner; one
   decoder for the rows made a second limiter unnecessary; each active-low gate needed its own pull-up, since an RP2350's pins wake with a pull-down;
   the PWM's rate had to miss a multiple of the converter's; and the moving piece needed a smoother foot. (HappyBFieldDay, 2026-12-24; simulated)
+- **Give an option a place of its own.** A 16 W part in the place of a 0.1 W part would have changed every board; a second footprint on the same line, not
+  fitted, changes none. Let a script refuse half of the option. (a private radio project, 2026-12-30; netlist check)
 
 ## Reading every data sheet
 
@@ -228,6 +230,8 @@ converter, two eFuses, an LDO and a gain block), and three more needed a rail or
   print what share of the squared sum the assumed ones carry (85 % here). (DroneChirp-ECP5, audit of 2026-12-28; a model)
 - **State a shortfall in the unit that the user feels.** "12 W short" says little; "0 to 2.8 dB less transmit power, by
   channel" can be decided on. (a private radio project, 2026-12-30)
+  Heat likewise: "101 K above the air without a pause" sounds like a failure; "59 % of the time in air of 25 C, 34 % at 50 C, always on a metal plate"
+  tells the user what to do. (a private radio project, 2026-12-30; computed on the layout's copper)
 
 **A price marked "unverified" is a decision waiting to happen** (DroneChirp-TXR, 2026-11-24)
 

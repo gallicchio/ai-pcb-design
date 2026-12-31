@@ -24,9 +24,9 @@ Rules a reader of this topic needs that are filed under another one.
 - What the op-amp's own round-1 review found: [reviews/design-reviews.md](../reviews/design-reviews.md#outside-review-rounds)
 - Check footprints at 1:1: [mechanical/mechanical.md](../mechanical/mechanical.md#connector-drawings-and-footprints)
 - A pour can fill in pieces that every connectivity check calls whole: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
-- A PDN model that finds each pad's ground via by distance hides island ground pads: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#power-integrity-and-dc-drop-models)
+- A PDN model that finds each pad's ground via by distance hides island ground pads: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#power-integrity-and-dc-drop-models)
 - A router can leave two vias of one net with their holes overlapping: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#tidy-passes-after-routing)
-- Check the RF launches in the plotted gerbers, not in the board's settings: [rf/lines-launches-and-layout.md](../rf/lines-launches-and-layout.md#rf-connector-launches)
+- Check the RF launches in the plotted gerbers, not in the board's settings: [rf/launches-and-taps.md](../rf/launches-and-taps.md#rf-connector-launches)
 - Trace every path by hand before an order: [reviews/design-reviews.md](../reviews/design-reviews.md#authors-own-review)
 - Working each block's expected numbers out of its netlist is a design review; do it before the order: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#the-table-of-tests)
 - A pad and a via of the same net are invisible to DRC, and solder still drains into the via: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#fine-pitch-fan-out)
@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
 | [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 63 | 42 KB (~10k tokens) | 2026-12-30 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 66 | 44 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -53,7 +53,7 @@ the evidence and how to check it.
 
 ### [The gates every build runs](gates.md)
 
-**[Checks no board ships without](gates.md#checks-no-board-ships-without)** (8 rules, newest 2026-12-26)
+**[Checks no board ships without](gates.md#checks-no-board-ships-without)** (8 rules, newest 2026-12-30)
 
 - Every power pin of every IC, by voltage
 - Every pair's polarity, connector to chip
@@ -163,11 +163,13 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (58 rules, newest 2026-12-30)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (61 rules, newest 2026-12-30)
 
 - When a check leaves out "the part's own nets", ask those separately
 - A planted fault counts as found only if the unplanted run is clean
+- Let a planted fault name every check that may rightly see it, and say why in a comment
 - Exempt by size or by role, never by reference letter
+- A check that picks its objects by a size prints how many it took: the ones that matter may lie just outside
 - Read the list of exceptions as a list of suspects, and fail on an entry that nothing needs
 - Prove every release gate can fail, and tie the proof to the checker's own md5
 - Plant a wrong value as well as a wrong wire: a check that compares two descriptions of the circuit cannot see what only a data sheet knows
@@ -223,6 +225,7 @@ the evidence and how to check it.
 - A sentence about a check is copied from its output at that moment, and each sentence "the bench does X" is looked up in the bench
 - A check prints the limits that it used and the worst value that it measured, beside "nothing found"
 - A check that looks for a sentence falls silent when the sentence is rewritten
+- A new test's first differences are usually the test's own
 
 **[Gate inputs and frames](writing-checks.md#gate-inputs-and-frames)** (5 rules, newest 2026-12-29)
 

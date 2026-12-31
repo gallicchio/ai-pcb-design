@@ -39,7 +39,8 @@ reviewers to redo them from the data sheets (ECP5-2ADC-2DAC, 2026-11-16):
    (`footprint_check.py`). A part without one (sent in, hand-fitted, a code they have no drawing of) gets its own terminals from the maker's outline drawing instead.
    The build fails on a footprint that has had neither, and names it: `tools/lands/check_lands.py`. Two boards carried an oscillator whose pads were turned by 90 degrees, its two
    control pads under 59 % of their contacts. Fifteen releases of the first had printed "? cannot fetch footprint" for that part and passed; DRC and the pin audit
-   cannot see it, for the numbers, centres and nets were all right, and its earlier reviews had not. Run it on the footprint when it is drawn or copied, and on the board in every release.
+   cannot see it, for the numbers, centres and nets were all right, and its earlier reviews had not. Name, pitch and pin count can agree as well: a library LQFN-12 of 2 x 2 mm has
+   4, 2, 4 and 2 pins on its sides and the part had 3 on each. Lay the feet of the maker's package drawing over the lands and ask for overlap, pin by pin (a private radio project, 2026-12-30). Run it on the footprint when it is drawn or copied, and on the board in every release.
    (ECP5-white-rabbit and CostasLink-FMC, 2026-12-26; found by a reader, before an order)
 
 **Parts that are not fitted are checked both ways.** Jason (2026-11-16): "The checker script should not completely

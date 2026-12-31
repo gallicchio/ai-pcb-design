@@ -1,0 +1,63 @@
+# Power integrity, DC drop and thermal models
+
+Models of the supplies' copper and of the heat, and what to hold them against before believing them.
+
+## Power integrity and DC drop models
+
+- **A PDN model that finds each pad's ground via by distance hides island ground pads** (DroneChirp-TXR RC3,
+  2026-12-11). A 100 pF decoupler's GND pad sat inside a heater drain pour with no way to ground, so it was an
+  island that decoupled nothing. The PDN tool took the nearest ground via by distance, not by connectivity, so it
+  modelled the pad as 0.18 nH from ground on every board.
+  - Gate ground connectivity on its own: KiCad's nets in pieces, GND included, must be 0.
+  - Never let a PDN curve stand in for that gate.
+- **Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net.** Four joint
+  bugs made loads look unjoined (DroneChirp, 2026-11-26):
+  - overlapping track ends;
+  - tees at an end shared by two stubs;
+  - a pad touched by a passing track, tested against its inscribed circle rather than its polygon;
+  - a track's end cap lying over a second pad.
+
+## Thermal models
+
+- **Take a thermal model's copper from the routed board, not from fixed tables.** The ECP5's model gave the cold slot's
+  bridges fixed copper fractions (lines and In1 only). The zone's GND pours had spilled onto the bridges on F and B
+  (about 60 % on the centre bridge), and as routed the timing drift rose from 3.49 to 4.41 ps against a 4.6 ps gate.
+  On the pod the fills covered 50-85 % of F, In2 and B on every bridge. As laid, its drift was 10.43 ps, 2.3 times
+  the gate; its first release candidate had been accepted at 4.00 ps on the tables. (DroneChirp-TXR, 2026-11-22)
+  - Put no-fill rule areas on F and B over every thermal bridge, keeping the tracks.
+  - Keep crossing signals on the layers next to the plane that stays whole across the bridge.
+  - Extract each bridge's per-layer copper fraction from the board before judging thermal.
+- **Take every part that crosses a thermal model's insulated boundary from the placement, not from memory.** A heated zone's plate model had
+  the four jacks at the board's end and not the two antenna jacks that stand inside the zone with their plugs in the wind. An audit with its
+  own model, built from the placement file, found them: each an estimated 0.028 W/K at 10 m/s. With them the zone needed 9.9 W of the 9 W it
+  has, and the timing drift went from 3.5 ps to 4.4-5.8 ps against a 4.6 ps limit. A foam sleeve on each plug cures it, with no copper.
+  (DroneChirp-ECP5, audit of 2026-12-28; computed, the loss an estimate)
+  - A check that would have caught it: list every footprint inside the zone's outline that reaches the cover's wall or the open air, and fail
+    if the model has no loss for one.
+  - The same audit found that the cover's side walls and the sun on a dark roof were in no case of the model. Write the list of what the model
+    leaves out where its results are quoted.
+- **Compute a heat plate at its drawn shape before a design leans on it.** A plate against a radar head's bare back, guessed at 0.30 W/K, gave its amplifier 128 C. Drawn (2 mm aluminium, a 1 mm pad, what the
+  connector and the jacks leave free, one wing in the air) it is 0.13 W/K and 148 C, against a limit of 170, and a part at the top of its data sheet's current passes the limit again. Solve plate, pad and board as sheets on
+  one grid (2 s). It also said what helps: air through the gap 10 degrees, fins 8, a bigger wing 1 or 2. (DroneSAR, 2026-12-24, `sim/plate.py`; computed, not measured)
+  Where the path rests on grease, ask of each hot part what presses it on the metal, and how far away that screw is. (a private radio project, 2026-12-30; from the drawing)
+- **Hold a thermal model to the maker's figure for the maker's own board before believing it for yours.** Model TI's evaluation board with the same code and compare
+  its junction-to-air resistance with the data sheet's (29 against 30 K/W); two errors of the first version, heat fed into signal pads and
+  a loss remembered instead of read, showed at once (BenchPower `sim/thermal.py`, 2026-12-23).
+- **Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies.**
+  A linear 1 W amplifier (QPA9501) was modelled at one estimated current. Its efficiency curve gives 0.35 A with nothing sent,
+  0.50 A at 100 mW and 0.66 A at 250 mW: 1.75, 2.3 and 2.8 W of heat, so the plan's "back it off for the sake of heat" was
+  wrong. The model had also blown air on both faces of a board that flies with another board 11 mm under it: 156 C became
+  186 C with air on the top face only, against a limit of 170, and a part at the top of its current range did the same by
+  itself. With the amplifier asleep the board still made 5 W and settled at 83 C in still air. Cases a model prints, each
+  with the limit it must meet: every power setting, the maker's worst current, each face with and without air, the hot part
+  off and all else on. (DroneSAR-C `sim/thermal.py`, review of 2026-12-24; a model, nothing built)
+  **An efficiency read near full power must not be carried down.** One amplifier's current went with its output to the power 0.7 near the top and with the
+  square root lower down; at 6 dB less, the supply power had been put 5 to 8 % too low. Let the script refuse a law that beats an ideal class B stage
+  there. And take each part's heat from the same circuit solution that gave its loss, or two pages contradict each other. (a private radio project, 2026-12-30; from the
+  maker's measured curve)
+- **A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip.** A thermometer
+  beside a 25 W transistor read 12 to 15 K less than the part's pad and 139 K less than its channel: a trip at 95 C would have let the channel reach 236 C
+  of 225. On another board the sensor warmed by three quarters of what the amplifier's pad does. Make the check from the trip's upper tolerance and that
+  solution, and plant the old resistor in it. (a private radio project, 2026-12-30; conduction solve, 0.5 mm cells)
+- **One heat solution with the source at the thermometer answers for every hot part.** The rise at a thermometer from watts at a place equals the rise at
+  that place from the same watts at the thermometer. (a private radio project, 2026-12-30; computed)

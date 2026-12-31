@@ -9,9 +9,9 @@ The rules of this topic that have cost a board, an order or a week when missed.
 - [All paths are relative](generators-and-build.md#reproducible-one-command-build)
 - [One place for every parameter and every computed passive](generators-and-build.md#one-source-of-truth-per-fact)
 - [Number the probe points by name, never by the order they were drawn](generators-and-build.md#one-source-of-truth-per-fact)
-- [Never replace a string you have not proved non-empty](generators-and-build.md#scripted-edits-and-renames)
-- [A fix found on one board goes to every board that copies the part, the same day](generators-and-build.md#sibling-boards-and-revisions)
-- [Add a check script to both boards' release gates](generators-and-build.md#sibling-boards-and-revisions)
+- [Never replace a string you have not proved non-empty](siblings-and-documents.md#scripted-edits-and-renames)
+- [A fix found on one board goes to every board that copies the part, the same day](siblings-and-documents.md#sibling-boards-and-revisions)
+- [Add a check script to both boards' release gates](siblings-and-documents.md#sibling-boards-and-revisions)
 
 ## Rules filed elsewhere
 
@@ -32,7 +32,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 81 | 48 KB (~12k tokens) | 2026-12-30 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 49 | 30 KB (~8k tokens) | 2026-12-30 |
+| [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 33 | 19 KB (~5k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -58,12 +59,13 @@ the evidence and how to check it.
 - After a change in a generator, compare the output with the last commit, form by form, without the identities
 - A file the generators read is made by the build, not by a tool somebody ran once
 
-**[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (9 rules, newest 2026-12-09)
+**[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (10 rules, newest 2026-12-30)
 
 - One source of truth per fact
 - One place for every parameter and every computed passive
 - Number the probe points by name, never by the order they were drawn
 - One budget file has many readers
+- A result that rests on another board's number, its page and its tests read that board's file; none of them keeps a copy
 - Keep the old board's block beside the new one
 - Loads declared outside the PCB follow the budget too
 - A simulation run "just to check" can overwrite the output the documents cite
@@ -107,7 +109,9 @@ the evidence and how to check it.
 - A clean-up that runs only under a one-off flag must run at every build
 - A committed generated file must come out the same on every run
 
-**[Sibling boards and revisions](generators-and-build.md#sibling-boards-and-revisions)** (17 rules, newest 2026-12-26)
+### [Sibling boards, scripted edits and generated documents](siblings-and-documents.md)
+
+**[Sibling boards and revisions](siblings-and-documents.md#sibling-boards-and-revisions)** (17 rules, newest 2026-12-26)
 
 - A second board from the same pipeline
 - When one board's script reuses another's, assert which folder each shared module came from
@@ -127,7 +131,7 @@ the evidence and how to check it.
 - Where code must differ only in numbers,
 - Make every shared step say which board it tested
 
-**[Scripted edits and renames](generators-and-build.md#scripted-edits-and-renames)** (5 rules, newest 2026-11-21)
+**[Scripted edits and renames](siblings-and-documents.md#scripted-edits-and-renames)** (5 rules, newest 2026-11-21)
 
 - Never replace a string you have not proved non-empty
 - Rename with a tokenizer, not a regular expression
@@ -135,7 +139,7 @@ the evidence and how to check it.
 - Rename the file with its references
 - After a scripted edit of a generator, list its definitions
 
-**[Generated documents](generators-and-build.md#generated-documents)** (11 rules, newest 2026-12-30)
+**[Generated documents](siblings-and-documents.md#generated-documents)** (11 rules, newest 2026-12-30)
 
 - Generated documents: From the source of truth, generate: - the pinout (ASCII art), a bring-up handbook and the end-user guide (GPSDO P29); - PDFs and P
 - Look at the output

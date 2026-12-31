@@ -7,8 +7,8 @@ Read when any signal on the board is above about 100 MHz, or a millimetre of cop
 The rules of this topic that have cost a board, an order or a week when missed.
 
 - [Ground, not a supply plane, under every RF chain](lines-launches-and-layout.md#ground-supplies-and-isolation)
-- [The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice](lines-launches-and-layout.md#rf-connector-launches)
-- [Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA](lines-launches-and-layout.md#rf-connector-launches)
+- [The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice](launches-and-taps.md#rf-connector-launches)
+- [Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA](launches-and-taps.md#rf-connector-launches)
 - [A part in a matching network sits on the pin's own pad, or on the line at the pin, never on a branch](lines-launches-and-layout.md#laying-out-the-rf-chain)
 - [A 6 mm stitching grid lets plane pairs ring at 11 GHz](lines-launches-and-layout.md#ground-supplies-and-isolation)
 - [Never leave an RF filter's shunt arms to the autorouter](parts-filters-and-links.md#lumped-filter-design-and-layout)
@@ -17,7 +17,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
-- Two jacks side by side couple whatever is routed (-47 dB at 6 GHz at 14 mm), and a cascade of windows with one jack each does not show it; find the way it goes with barriers in the model: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
+- Two jacks side by side couple whatever is routed (-47 dB at 6 GHz at 14 mm), and a cascade of windows with one jack each does not show it; find the way it goes with barriers in the model: [simulation/cascades-and-part-files.md](../simulation/cascades-and-part-files.md#whole-chain-s-parameter-cascade)
 - An LCSC category or title is not a drawing: read the drawing and the frequency rating before choosing an RF connector: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#connectors-and-parts-worth-knowing)
 - A control whose idle must be safe rests where an absent host leaves it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
 - And every RF net's length against the shortest path through its pads: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#net-length-and-detour-checks)
@@ -31,26 +31,28 @@ Rules a reader of this topic needs that are filed under another one.
 - A no-fill rule area empties every zone under it, the protected net's own included: [kicad/kicad.md](../kicad/kicad.md#zone-fills-and-rule-areas)
 - Do it for every path that carries a frequency where a millimetre matters: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
 - The as-laid simulation's own lessons: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
-- The 50 Ω copper is laid first and never moved, so check it before the routing finishes: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
+- The 50 Ω copper is laid first and never moved, so check it before the routing finishes: [simulation/cascades-and-part-files.md](../simulation/cascades-and-part-files.md#whole-chain-s-parameter-cascade)
 - A termination node carries the signal; route it as part of the RF chain: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#edge-rates-lines-and-impedance)
 - Every check rev A had asked whether things were connected and correctly sized; none asked what they did together: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
 - A buck converter's suffix letter can decide whether it belongs near a receiver: [power/converters.md](../power/converters.md#regulators-near-a-receiver)
 - JLCPCB's 8-layer stack-ups can be read: search before calling something unavailable: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#stack-up-ground-and-layout-basics)
-- The as-laid chain's shortfall, localised by sections: [simulation/field-solves.md](../simulation/field-solves.md#whole-chain-s-parameter-cascade)
+- The as-laid chain's shortfall, localised by sections: [simulation/cascades-and-part-files.md](../simulation/cascades-and-part-files.md#whole-chain-s-parameter-cascade)
 - A simulation fed a measurement by hand goes stale at the next route: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
 - Before choosing how far a radio hops, ask how many calibrations the chip stores and when it may calibrate: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)
 - Hopping inside a packet makes long packets weaker, and the other rules for protocols of hopping radios: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#protocols-for-hopping-radios)
 - Compare the drawn circuit with the circuit that was simulated: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
+- A trip level on reflected power has to part a poor antenna from an open jack, by the detector's whole spread: [power/fuses-and-limits.md](../power/fuses-and-limits.md#limits-beside-limits)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 26 | 19 KB (~5k tokens) | 2026-12-30 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 31 | 23 KB (~6k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
-| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, launches, ground and layout | 72 | 48 KB (~12k tokens) | 2026-12-30 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 74 | 41 KB (~10k tokens) | 2026-12-30 |
+| [launches-and-taps.md](launches-and-taps.md) | RF connector launches, and pads and taps on a line | 26 | 19 KB (~5k tokens) | 2026-12-30 |
+| [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, ground and layout | 49 | 32 KB (~8k tokens) | 2026-12-30 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 76 | 42 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -59,7 +61,7 @@ the evidence and how to check it.
 
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (26 rules, newest 2026-12-30)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (31 rules, newest 2026-12-30)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it
@@ -68,6 +70,7 @@ the evidence and how to check it.
 - For a transmitter that is not a certified module, find the rule that authorizes the transmission before choosing the band, and read the rule's own text
 - Buy the dish: Below 24 GHz a bought reflector beats a home-designed patch array on gain, bandwidth, effort and risk
 - Solve an antenna with the plate, screws and cables that will hold it
+- Solve a dipole with its cable run the way it will really run: a balun stops the current that comes through the jack, not the current that the cable picks up from the air
 - Keep everything but air 1.5 mm off an antenna's feed lines: plastic is part of a line it touches
 - Leave the solder mask off a patch that sits on a thin board over air, or put it into the model
 - Before trusting an antenna's simulated frequency, solve it on three meshes, and solve a built and measured antenna of the same kind the same way
@@ -84,9 +87,13 @@ the evidence and how to check it.
 - Look up two makers' largest board before choosing a printed antenna's size, and bend the longest element back at its tips if it is a little too wide
 - Never tune a printed antenna on VSWR alone: print efficiency or gain beside it
 - Tune a matching network for the power delivered, not for VSWR, and check the circuit once against a full field solve
+- Before trying other matching parts on a solved impedance, make the circuit reproduce the solve that has the real parts
 - A fast stand-in for the field solver has to carry the material's loss before it can rank designs
 - Look at the centre of the reflection curve before its peaks
 - When a wideband antenna has narrow spikes, split its far field by symmetry before tuning anything
+- Two crossed linear antennas with one radio on each port are not polarization diversity
+- Behind a 90 degree hybrid, what two antennas reflect goes to the other port, and what they couple into each other goes back to the sender
+- Ask in the first hour which way the partners' antennas stand, and write the plain arrangement down before a clever one
 
 ### [Low-latency links, detectors and time transfer](latency-links.md)
 
@@ -121,7 +128,41 @@ the evidence and how to check it.
 - Let a pulse detector's threshold follow the pulse's own peak
 - A log detector's output may fall only as fast as its load pulls it
 
-### [RF lines, launches, ground and layout](lines-launches-and-layout.md)
+### [RF connector launches, and pads and taps on a line](launches-and-taps.md)
+
+**[RF connector launches](launches-and-taps.md#rf-connector-launches)** (15 rules, newest 2026-12-30)
+
+- Every jack gets launch voids in every plane under its pads, receive inputs included
+- Judge a jack in the band its signal uses
+- Match the jack with copper before adding a part
+- The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice
+- Check the RF launches in the plotted gerbers, not in the board's settings
+- A new stack or a new connector means the launch study is run again, not copied
+- A vertical SMA on the same face as its line has its grounded base on the line: solder the pin on the far face and come back through a via
+- Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA
+- An end launch's land is the maker's; the launch under it is yours to solve
+- Calibration standards on a board: the SHORT gets no launch void
+- A floating jack needs its legs on their own net and a void on every layer
+- An end launch's taper lies beyond the voids, over the first plane, and is a capacitance: make it short
+- Leave a strip of the first inner ground across an end launch's void, right at the board's edge
+- Orient a receive chain so its input sits nearest the jack
+- Count the vendor's stabilization network in the noise budget
+
+**[Pads and taps on a line](launches-and-taps.md#pads-and-taps-on-a-line)** (11 rules, newest 2026-12-30)
+
+- A test-point MMCX hangs on a resistive pick-off whose pad sits on the line
+- On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line
+- The parts behind a jack need the relief too, the ESD diode's pad included, and In2 can be the floor
+- Never lay a matching part's hot pad over ground copper, and solve the match with its real copper
+- Keep the ground pour out of the gap between the two lands of every part that carries much power at radio frequency
+- Lay the joint between a tap and its RF line as fixed copper, and fail the build on thin track on an RF net
+- Judge each element in the band its signal uses
+- A tap's pad on its line beats any branch
+- A resistive pick-off costs more than it looks
+- A tap's pad goes directly on its line,
+- A tap line ending at a reflective switch is an open stub when not selected
+
+### [RF lines, ground and layout](lines-launches-and-layout.md)
 
 **[Reference layouts and RF lines](lines-launches-and-layout.md#reference-layouts-and-rf-lines)** (13 rules, newest 2026-12-30)
 
@@ -160,37 +201,7 @@ the evidence and how to check it.
 - Ground vias between two parallel lines are worth 7 dB, not a total cure
 - No supply plane runs from one RF launch to the next: make that layer ground along the edge
 
-**[RF connector launches](lines-launches-and-layout.md#rf-connector-launches)** (15 rules, newest 2026-12-30)
-
-- Every jack gets launch voids in every plane under its pads, receive inputs included
-- Judge a jack in the band its signal uses
-- Match the jack with copper before adding a part
-- The stock SMA footprint is wrong for a launch above a GHz, and it has bitten twice
-- Check the RF launches in the plotted gerbers, not in the board's settings
-- A new stack or a new connector means the launch study is run again, not copied
-- A vertical SMA on the same face as its line has its grounded base on the line: solder the pin on the far face and come back through a via
-- Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA
-- An end launch's land is the maker's; the launch under it is yours to solve
-- Calibration standards on a board: the SHORT gets no launch void
-- A floating jack needs its legs on their own net and a void on every layer
-- An end launch's taper lies beyond the voids, over the first plane, and is a capacitance: make it short
-- Leave a strip of the first inner ground across an end launch's void, right at the board's edge
-- Orient a receive chain so its input sits nearest the jack
-- Count the vendor's stabilization network in the noise budget
-
-**[Pads and taps on a line](lines-launches-and-layout.md#pads-and-taps-on-a-line)** (9 rules, newest 2026-12-24)
-
-- A test-point MMCX hangs on a resistive pick-off whose pad sits on the line
-- On a thin top dielectric, relieve the plane under every passive pad on a 50 Ω line
-- The parts behind a jack need the relief too, the ESD diode's pad included, and In2 can be the floor
-- Lay the joint between a tap and its RF line as fixed copper, and fail the build on thin track on an RF net
-- Judge each element in the band its signal uses
-- A tap's pad on its line beats any branch
-- A resistive pick-off costs more than it looks
-- A tap's pad goes directly on its line,
-- A tap line ending at a reflective switch is an open stub when not selected
-
-**[Laying out the RF chain](lines-launches-and-layout.md#laying-out-the-rf-chain)** (17 rules, newest 2026-12-29)
+**[Laying out the RF chain](lines-launches-and-layout.md#laying-out-the-rf-chain)** (18 rules, newest 2026-12-30)
 
 - Put the long run on the baseband side, not the RF side
 - A 50 Ω line needs a neck into a 0.5 mm pitch pin
@@ -209,6 +220,7 @@ the evidence and how to check it.
 - At microwave frequencies, "next to the pin" is a distance with a phase
 - Supply networks are RF circuits too
 - CostasLink's RF gates on boards of internally matched blocks
+- Lay out first, then take the lines' lengths into the level plan
 
 ### [RF parts, filters and synthesizers](parts-filters-and-links.md)
 
@@ -251,7 +263,7 @@ the evidence and how to check it.
 - Where one set of band lines sets two filter banks with different edges, check every channel against both banks, in both directions
 - Say what a level is measured against
 
-**[Amplifiers: output match, stability and heat](parts-filters-and-links.md#amplifiers-output-match-stability-and-heat)** (6 rules, newest 2026-12-30)
+**[Amplifiers: output match, stability and heat](parts-filters-and-links.md#amplifiers-output-match-stability-and-heat)** (8 rules, newest 2026-12-30)
 
 - Design the output match and the filters behind it together, for the least heat at the power that is used,
 - A maker's load-pull figures may be simulated: compare them with its measured boards, and derate
@@ -259,6 +271,8 @@ the evidence and how to check it.
 - Judge stability at the transistor, with its networks attached, and from 10 MHz
 - A zener diode that guards a gate goes behind the RF resistor, not at the gate
 - Compute the heat path under a power transistor before choosing the stack-up
+- A chip load's 20 W is a promise about its lower face, not about the board
+- Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says
 
 **[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (18 rules, newest 2026-12-30)
 

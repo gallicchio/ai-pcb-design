@@ -123,6 +123,9 @@ vendors' PCB guides (AMD/Xilinx UG583, Lattice's ECP5 notes).
 - **Crosstalk:** long parallel runs at least 3 widths apart, centre to centre; keep
   aggressor-victim parallel lengths short; stripline for long buses (its far-end
   crosstalk is nearly zero).
+  In a flat cable, resistors at the driving end do more than a ground wire. 14 wires at 1.27 mm, 150 mm long, edges of 1.5 ns, four lines rising together: a
+  neighbour at rest is pushed by 1.18 V with three ground wires and by 1.26 V with two; with 330 ohm in series in each driving line, by 0.30 V in both cases.
+  (a private radio project, 2026-12-30; coupled-line computation)
 - **Fibre weave:** at 5-10 Gb/s and up, one line of a pair over glass and the other
   over resin skews the pair. Route at about 10° to the weave, or ask for spread glass
   (1067/1078/2116 rather than 7628 or 106).

@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 - KiCad gives new items random UUIDs, so a script that picks among items by UUID (e.g. the first DRC marker's item) is not repeatable: a rerun of the same step on the sa...: [build-system/generators-and-build.md](../build-system/generators-and-build.md#determinism)
 - Trace every "Unused primitive" warning to its primitive: [simulation/field-solves.md](../simulation/field-solves.md#running-a-believable-3d-solve)
 - 2 oz copper changes the rules: [power/power.md](../power/power.md#current-in-copper-vias-and-connectors)
-- A new footprint goes into a folder of its own, not into the previous revision's: [build-system/generators-and-build.md](../build-system/generators-and-build.md#sibling-boards-and-revisions)
+- A new footprint goes into a folder of its own, not into the previous revision's: [build-system/siblings-and-documents.md](../build-system/siblings-and-documents.md#sibling-boards-and-revisions)
 - A vendored router has inputs that are not in its signature: [routing/planned-copper.md](../routing/planned-copper.md#planned-copper-and-the-router)
 - A placer's model of the back must be KiCad's: [placement/placement.md](../placement/placement.md#reversed-parts-on-the-back)
 - An island with a pad and no via passes the net check and fails DRC as zone against zone: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#tidy-passes-after-routing)
@@ -35,8 +35,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 22 | 13 KB (~3k tokens) | 2026-12-30 |
-| [kicad.md](kicad.md) | KiCad 10 | 69 | 39 KB (~10k tokens) | 2026-12-30 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 23 | 13 KB (~3k tokens) | 2026-12-30 |
+| [kicad.md](kicad.md) | KiCad 10 | 71 | 41 KB (~10k tokens) | 2026-12-30 |
 | [other-software.md](other-software.md) | Other software | 10 | 5 KB (~1k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -46,7 +46,7 @@ the evidence and how to check it.
 
 ### [KiCad's footprints and 3D models, and pictures made with Blender](footprints-and-3d-models.md)
 
-**[Footprints, net ties and 3D models](footprints-and-3d-models.md#footprints-net-ties-and-3d-models)** (16 rules, newest 2026-12-30)
+**[Footprints, net ties and 3D models](footprints-and-3d-models.md#footprints-net-ties-and-3d-models)** (17 rules, newest 2026-12-30)
 
 - Renders of parts with no 3D model
 - For a README's pictures let KiCad export the scene and Blender light it
@@ -64,6 +64,7 @@ the evidence and how to check it.
 - Number an exposed pad as the footprint does
 - Render from a copy and `${KIPRJMOD}` points at the copy's folder
 - A 3D model for a part the library lacks: start from the nearest library model and change it to the drawing
+- A thin stray line in a render: render again at another size before looking for copper
 
 **[Pictures of a system of several boards](footprints-and-3d-models.md#pictures-of-a-system-of-several-boards)** (6 rules, newest 2026-12-30)
 
@@ -117,7 +118,7 @@ the evidence and how to check it.
 - Same-net vias whose pads touch keep their pads on every layer
 - KiCad removes a pour's islands only on a fill made after the connectivity knows the zone's fill
 
-**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (22 rules, newest 2026-12-30)
+**[DRC, connectivity and net classes](kicad.md#drc-connectivity-and-net-classes)** (24 rules, newest 2026-12-30)
 
 - KiCad renames copper that touches another net's, and then its DRC finds no short
 - A ground-piece search must not walk through a zone object
@@ -141,6 +142,8 @@ the evidence and how to check it.
 - "Copper sliver" has no position in the JSON, and two pours of one net that touch make one at each end of the seam
 - A design-rule check cannot see an open port: "unconnected" is a statement about pads
 - Two boards that slot together need the short-circuit check across the gap as well
+- KiCad 10.0.7's rules check does not measure a round hole against a slot
+- A via of a net can stand 0.05 mm beside the pour of the same net, and KiCad says nothing
 
 **[Schematic, symbols and ERC](kicad.md#schematic-symbols-and-erc)** (12 rules, newest 2026-12-01)
 
@@ -157,7 +160,7 @@ the evidence and how to check it.
 - KiCad snaps a field's anchor to the 1.27 mm grid
 - ERC's "power pin not driven" is a list of the nets made through something KiCad cannot see a source in
 
-**[Text, fonts and barcodes](kicad.md#text-fonts-and-barcodes)** (6 rules, newest 2026-12-23)
+**[Text, fonts and barcodes](kicad.md#text-fonts-and-barcodes)** (6 rules, newest 2026-12-30)
 
 - KiCad's stroke font is about as wide as it is tall
 - The schematic's own characters

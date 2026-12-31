@@ -161,6 +161,13 @@
   - A copper slug in a plated slot: 0.94. The slot has round ends and must be longer than the hot pad: 1.4 to 1.8 C/W became 0.92. Cut the slug's stem
     to the measured thickness of the boards that arrive, and ask the fab about plating a slot of that size (3.8 x 5.6 mm) first.
   (a private radio project, 2026-12-30; conduction solves, not built)
+- **A chip load's 20 W is a promise about its lower face, not about the board.** The data sheet's 20 W hold up to 100 C at the mounting face. On 18 vias
+  through 1.6 mm that face passes the limit at a few watts; on a copper slug it holds 16 W. Solve the heat path before believing the number in the part's
+  name. (a private radio project, 2026-12-30; conduction solve)
+- **Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says.** Many do not. What can be computed:
+  how much the losses in between hide (2 dB each way turn a VSWR of 2.8 into 1.9), whether the supply power alone stays inside the heat limit, and
+  whether the reflected-power trip parts the worst antenna from an open jack with room for its own spread ([fuses and
+  limits](../power/fuses-and-limits.md#limits-beside-limits)). (a private radio project, 2026-12-30; computed)
 
 ## Lumped filter design and layout
 
@@ -175,6 +182,7 @@
   - Two equal switches whose pins run in the same turning direction cannot be joined by their n lines on one layer. Either one line crosses (a 50 ohm
     line through two vias), or one control bit is inverted (there a transistor and two resistors). Look at it while the parts are chosen. (a private
     radio project, 2026-12-30)
+  - Then walk through all codes on the netlist: both switches must name the same filter for each. (a private radio project, 2026-12-30; netlist check)
 - **A filter switched between bands has to be refitted with the switch in it.** (DroneChirp-TXR, 2026-11-22)
   - The high-band ladder fitted alone lost 5.1 dB in band once two PE4259s and 2-3 mm of line sat in the cascade.
   - Refitting nine values brought it back to 3.2 dB.
@@ -230,6 +238,8 @@
   asked for sweeps on that throw, the logic sent eight before the change and none after. For each state of each
   switch ask what it connects and what that may dissipate, the unused states too.
   (DroneSAR-C, 2026-12-24; found by a walk of every path, simulated, nothing built)
+  **Ask the same of every receive input: what does it bear in the state it is really in when the other unit sends,** states that nobody uses included. One
+  path ended in a 0.1 W resistor in one state and in a limiter in the other, 10 dB apart. (a private radio project, 2026-12-30; found by walking the states on the netlist)
 - **Above 2 GHz a resistor to ground is not a load: build a dummy load as a ladder of small ones, and solve it on its own
   copper.** Every resistor to ground carries about 1 nH in its body and its via, 38 ohm at 5.8 GHz, and its land is a
   capacitor. Two of 100 ohm in 0805 side by side, 1.3 mm from a transmit switch, returned **3 dB** at 5.8 GHz (9 ohm,

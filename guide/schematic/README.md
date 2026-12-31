@@ -23,13 +23,14 @@ Rules a reader of this topic needs that are filed under another one.
 - Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - A generated symbol can be incomplete, and every existing check passes: [verification/writing-checks.md](../verification/writing-checks.md#gate-inputs-and-frames)
 - For every line between two boards, write what each code means in every state, and check all states: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
+- A signal between two boards is written as connector and pin, on each board's own page: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 19 KB (~5k tokens) | 2026-12-30 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 20 KB (~5k tokens) | 2026-12-30 |
 | [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading

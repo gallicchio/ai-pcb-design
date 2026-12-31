@@ -41,8 +41,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cleanup-and-checks.md](cleanup-and-checks.md) | Tidy passes and checks on routed copper | 37 | 24 KB (~6k tokens) | 2026-12-26 |
 | [planned-copper.md](planned-copper.md) | Planned copper | 62 | 33 KB (~8k tokens) | 2026-12-30 |
-| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 69 | 44 KB (~11k tokens) | 2026-12-30 |
-| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 45 KB (~11k tokens) | 2026-12-30 |
+| [router-and-closure.md](router-and-closure.md) | The maze router and closure campaigns | 70 | 45 KB (~11k tokens) | 2026-12-30 |
+| [stackup-pours-and-fanout.md](stackup-pours-and-fanout.md) | Stack-up, pours, fan-out and tracks | 69 | 46 KB (~11k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -178,7 +178,7 @@ the evidence and how to check it.
 
 ### [The maze router and closure campaigns](router-and-closure.md)
 
-**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (20 rules, newest 2026-12-30)
+**[Maze router and rip-up](router-and-closure.md#maze-router-and-rip-up)** (21 rules, newest 2026-12-30)
 
 - Use KiCadRoutingTools for what the plan leaves, before writing or extending a router of our own
 - Router: The Java autorouter (Freerouting) made things worse
@@ -200,6 +200,7 @@ the evidence and how to check it.
 - A one-net router's goal via is taken as standing: test it before laying it
 - In a hand repair, route first the nets walled in at their pins, and the net with the big pocket last
 - A router puts vias into pads unless told not to, and may then close a pad in
+- When a router says only "no route", look at the pin and not at the log
 
 **[Closure campaigns](router-and-closure.md#closure-campaigns)** (29 rules, newest 2026-12-24)
 
@@ -233,7 +234,7 @@ the evidence and how to check it.
 - Two more layers can beat a placement rework
 - On a crowded board, let the open router lay the filtered supply branches last, then lift and relay only the nets still open, and let KiCad decide which run to keep
 
-**[Trials, reworks and diagnosis](router-and-closure.md#trials-reworks-and-diagnosis)** (20 rules, newest 2026-12-15)
+**[Trials, reworks and diagnosis](router-and-closure.md#trials-reworks-and-diagnosis)** (20 rules, newest 2026-12-30)
 
 - Record the router's obstacle grid whenever a search fails
 - Test each wall fix alone, against the planned copper, with only the walled nets routed
@@ -273,7 +274,7 @@ the evidence and how to check it.
 - JLCPCB's stack-ups for any layer count and thickness can be read from the public query behind its impedance page
 - One line width can serve two board makers, so that the maker is chosen after the layout
 
-**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (21 rules, newest 2026-12-26)
+**[Pours and plane nets](stackup-pours-and-fanout.md#pours-and-plane-nets)** (21 rules, newest 2026-12-30)
 
 - A pour's membership test must use its outline, not its bounding box
 - Never route ground, or a rail with a plane or pour, "whole" as a net

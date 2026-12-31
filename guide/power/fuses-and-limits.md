@@ -31,7 +31,9 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
 - **A limit in firmware beside a limit in a chip: compare the firmware's number with the chip's least, not its typical.** A monitor was to
   switch everything off at 11 A on a rail whose converter (TPS56A37) limits at 10 A in the valley at the least, 10.9 A of output with the
   ripple: on such a part the converter hiccups first and nothing says why. And a ceiling of 5.4 V for a port whose comparator opens at 5.52 V
-  at the least lay inside the comparator's hysteresis (it closes again only under 5.02 to 5.37 V), 10 mV under the trip with the converter's
+  at the least lay inside the comparator's hysteresis (it closes again only under 5.02 to 5.37 V): a port switched on there after the
+  supply came down from a higher voltage can stay dead, with no error, until the supply dips. (BenchPower, second review, 2026-12-24;
+  from the data sheets, not measured. The rule's ending was lost when it was first filed and was restored from that review on 2026-12-30.)
 - **A series resistor "that burns instead of the track" is a heater: work out its watts at the full supply.** 100 ohm in a battery's pin to a second board had 6.8 W to take on a short at 26 V, in an 0603, beside
   a live connector. The other board had 100 ohm of its own for surges, so this one only cost voltage. A resettable fuse of the same size (50 mA held, 60 V, 0805) opens and comes back. (DroneSAR-D, 2026-12-25)
 - **An over-voltage comparator lets go lower than it trips: hold the release against the highest NORMAL voltage, also after a trip while the switch was off.** The TPS25947x trips at 1.20 V and
@@ -53,6 +55,12 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   met only one of them; 23 dBm meets both. (a private radio project, 2026-12-30; computed)
   Where the spread is wider than the gap (a logarithmic detector's limits made +-10 dB), choose the threshold resistor on each board at its first
   test, and say so on the drawing. (a private radio project, 2026-12-30; computed)
+  **Hold it against the solved match of every antenna that may be fitted, held and worn, before either is frozen.** A trip set at 23 dBm for an antenna of
+  VSWR 2.4 is passed by a healthy hand-held one at 27 dBm: 25.1 dBm come back at the band's lower edge (VSWR 9.4), and worn on the body it trips an
+  ordinary board on 386 of 1,319 channels. The gap between the two cases was 6.5 dB and the spread +-3.9 dB, so the worst board's trip lay 1.5 dB below
+  what a good antenna returns. A higher threshold is no cure, since at the other end of the spread an open jack no longer trips. What helps is a level
+  table for each antenna, and one measurement of each board's own trip. Put trip and return into one table, channel by channel, by a script that reads
+  both files. (a private radio project, 2026-12-30; computed)
 - **An electronic fuse's RTN pin is not ground.** On the TPS26600 every setting resistor and the pad under the chip go to RTN. Join RTN to the
   board's ground, and the protection against a reversed supply is lost. (a private radio project, 2026-12-30; from the data sheet)
 - **Ask what a supply's "current limit" does: hold the current, or cut off.** The load behaves differently. With the first, one amplifier board would
@@ -60,6 +68,7 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   2026-12-30; read)
 - **A monitor's full scale must lie beyond the limit that it watches.** A divider put full scale at 55.0 V on a converter's output, and the trip point
   was 55.0 V: the fault could not be seen. A planted fault that was not reported showed it. (a private radio project, 2026-12-30; simulated)
+  The two had shared one divider; give the converter one of its own. (a private radio project, 2026-12-30)
 - **Of several thermometers near a plate, none of them on it, the coolest is the closest upper bound,** as long as each is warmed by its own board.
   Better is one sensor at a screw, far from the heat. (a private radio project, 2026-12-30)
 
@@ -106,3 +115,6 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   the reversed battery, before the protection sees anything: take the bidirectional type (SMBJ28CA, not SMBJ28A). (a private radio project, 2026-12-30)
 - **A slow-start capacitor from drain to gate slows the switch-off as well.** With the gate's resistor alone, switching off took milliseconds; one
   transistor and one diode made it 60 us. (a private radio project, 2026-12-30; simulated)
+- **A latch whose set and clear are both active has both outputs high, and that can be used:** a fault shows although the latch is held cleared. It is in
+  the function table of a 1G74; its footnote says that the state does not last once either input goes inactive, so decide which of
+  the two goes first. (a private radio project, 2026-12-30; from the data sheet)

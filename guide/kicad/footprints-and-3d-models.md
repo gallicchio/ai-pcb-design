@@ -37,6 +37,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
     jacks stood 4.25 mm too far out and the fibre cages under the board. Move each model by its own bounding box, then look whether every jack covers its holes.
   - It answered a dozen requests and refused the next with 403: fetch once and do not press on. The models are not ours to publish: keep them out of git.
   - 3D exports run at the same time need an output folder each: `kicad-cli` writes one `$tempfile$` beside `-o` (seen, 10.0.7), whatever `TMPDIR` says, and two spoil each other, with an error or without.
+    Another project met the file in the folder where the export was started, so give each export an empty working folder as well. Leave copper out where
+    the picture allows: a 56 x 140 mm board is 50 MB with tracks and pads, 10 with parts, mask and print, 5 with parts alone. (a private radio project, 2026-12-30)
   - For Blender without a denoiser: `pip install oidn` in an environment of its own cleans the finished picture, and 44 samples are enough.
     Or render with EEVEE, which needs none: without a screen, on an integrated graphics chip, 2000 x 1400 at 96 samples came out clean. Its first
     start compiles shaders, some 15 s. (Blender 5.0.1 as Debian packs it; a private radio project, 2026-12-30)
@@ -101,6 +103,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   B-spline was 0.3 mm loose. Write a coloured `.wrl` for the footprint and a `.step` of the same name for KiCad's
   STEP export. Models converted from EasyEDA stay out of a public repository; KiCad's are CC-BY-SA 4.0, so a
   derived model carries that licence and says where it came from. (CostasLink-FMC, 2026-12-10)
+- **A thin stray line in a render: render again at another size before looking for copper.** KiCad 10.0.7's "high" quality drew a short line at one place on
+  both faces at 1000 x 2400 pixels and none at 1400 x 3000; the gerbers had nothing there. (a private radio project, 2026-12-30)
 
 ## Pictures of a system of several boards
 

@@ -158,6 +158,10 @@
   - Pull-ups that make a bare module easy to look at can undo the resting levels of the board it is plugged into. List every pull inside the FPGA
     beside the resistor it works against, for every board that takes the module; no simulation knows of them.
   (a private radio project, 2026-12-30; computed over all tolerances, not measured)
+  - **Every pull on a line, at both ends, in every state.** One board pulled an open-drain fault line up with 10 k; the FPGA at the other end pulls it down on
+    purpose, so that a missing cable reads as a fault. A 7-series pad's pull-down takes 68 to 330 uA at 3.3 V (DS187 v1.21, page 4), like 10 to 48 k, so the
+    line could stand at 0 to 2.6 V, "fault" for ever. 2.2 k holds 2.35 V or more. Each author had checked one end; the logic's author found it by putting
+    the two numbers side by side. The old value is now a planted fault. (a private radio project, 2026-12-30; computed)
 - **Before a pull resistor is made stronger, look at everything the line drives and at whoever drives it.** 2.2 k on a line behind 330 ohm costs 0.5 V
   of its high level: no matter for a logic gate that wants 2.0 V, too much for a 2N7002 whose threshold may be 2.5 V. For 1 k to ground the
   processor's pins were set to more than their 4 mA drive, and a level shifter there has to be of the push-pull kind: one that finds its direction by

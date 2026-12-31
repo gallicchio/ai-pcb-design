@@ -43,6 +43,9 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   - **Look at the widths it laid.** Even with `--escalation board` it laid three nets 0.10 mm wide on a 0.15 mm class. Take such nets out of the stage and lay them yourself.
   - **A switching pour is a wall for vias too.** A push router set one via of a slow line into a buck's switch node and cut it in two; DRC shows that only as a zone not
     connected to itself. (Both DroneSAR-D, 2026-12-25)
+  - **Lock nothing between two runs; give it one run with an order of precedence.** With a first run's tracks locked, the second could not reach 13 to 19 nets
+    between closely set gates. One run over all 115 slow nets, the boxed-in ones named to go first and free to take up its own tracks, joined 319 of 319
+    pads in 18 minutes, where nets put back one at a time left a pin open in 3 of 6 cases. (a private radio project, 2026-12-30; from its log)
 - **Router.**
   - The Java autorouter (Freerouting) made things worse.
   - A simple maze router plus hand-planned routes worked (GPSDO). River-routing buses
@@ -174,8 +177,13 @@ Routing what the plan left, and getting a board from "nearly routed" to DRC 0.
   day). Each one-net route takes the cheapest via place, and that may be the only one another net has. Three nets
   needed three tries in three orders. Before each route, scan for places blocked by a single item, and look for
   what can move: a layer-change via, a slow line's short run, a fan-out stub. (CostasLink-FMC D+2, 2026-12-16)
+  A net with 104 pins that came last missed two: take up the net that walls the pin in, lay the walled-in one first, or draw its first millimetres by hand.
+  (a private radio project, 2026-12-30)
 - **A router puts vias into pads unless told not to, and may then close a pad in.** Lay each pad's way out by hand where parts stand close, and give
   the router keep-outs round finished blocks. (a private radio project, 2026-12-30)
+- **When a router says only "no route", look at the pin and not at the log.** Once a signal's via stood where the metal plate touches the board; twice a pin was
+  walled in by a neighbour's hand-drawn track. Let the script that plans copper refuse signal vias on such areas, and draw the ways out of one corner
+  together. It took an afternoon. (a private radio project, 2026-12-30)
 
 ## Closure campaigns
 
@@ -455,3 +463,4 @@ at a time, with a tool for each link"), and five of them were faults that had no
   vias. And each resume re-added trimmed copies of planned stubs until the copies were recognised as copies.
   ("Make a long route resumable before the second one" gives a changed placement a full route; this is for a
   resume made anyway.) (CostasLink-FMC, 2026-11-27)
+  The same after a change of a footprint or of planned copper: route the nets round it again before looking for other causes. (a private radio project, 2026-12-30)

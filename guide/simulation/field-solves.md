@@ -1,6 +1,7 @@
-# 3D field solves and S-parameter cascades
+# 3D field solves
 
-openEMS and the cascade of solved pieces with part files.
+openEMS: a run that can be believed, its ports, its mesh, and what the solver gets wrong. Joining solved pieces with part
+files is in [cascades-and-part-files.md](cascades-and-part-files.md).
 
 ## Running a believable 3D solve
 
@@ -56,17 +57,23 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   file's name or a key beside it. (a private antenna project, 2026-12-25)
 - **A shape's drawing function must give the mesh both its ends.** One for polygons passed on the near end only, so an enclosure's far edge lay between mesh lines and was not there: the gain was off by up to
   0.8 dB in a model that looked right. What found it: the mirrored case, which must give the mirrored answer. Solve one such pair in every antenna model. (a private antenna project, 2026-12-25)
-- **On a shared computer, solve small windows of the board, two threads each, side by side.** The whole 53 x 11 mm board on ten threads crawled beside other
+- **On a shared computer, solve small windows of the board side by side, one or two threads each.** The whole 53 x 11 mm board on ten threads crawled beside other
   work. Six windows, one to a match, took 40 s to 3 minutes a port and did about three times the work. Keep the whole board for the question that needs it: what leaks from
   one end to the other. And keep mesh lines a sixth of a step from each copper edge, not midway: midway falsifies a line's impedance by several ohm.
   (RabbitEars, 2026-12-24.)
   Before adding solves side by side, compare the total rate, not the count of cores: one openEMS solve on 4 threads ran at 75 to 133 million cells/s
   alone, five together at 28 to 39 each, 140 to 190 in all (32 cores, others' jobs running too, so the ratio is rough). (openEMS 0.37; a private radio
   project, 2026-12-30; measured)
+  The solver waits for memory, not for arithmetic: one thread reached 13 million cells/s on one case, two 21, three 26 to 32, and three runs of one thread
+  beside each other 38 together. (openEMS 0.37; a private radio project, 2026-12-30; measured)
 - **Run the board's design-rule check on the shared geometry before the first long field solve.** Generator and solver drew from one geometry file.
   The first DRC found the feed line's bend overlapping a ground land of the edge connector by 0.4 mm; the solver had been running on the same short
   for 5 minutes and said nothing. A test in the geometry file itself, the distance between copper of different nets, now stops both. (KiCad 10.0.7,
   openEMS 0.37; a private radio project, 2026-12-30)
+- **Fix the place of the jack, or whatever else the solve hangs on, before the long solves, or ask for it.** A jack moved by 14 mm after four hours of
+  solving. The coarse mesh, once checked against the middle one, was enough to show what the move does. (a private radio project, 2026-12-30)
+- **Read a worst case from the whole solved curve, not from the round frequencies.** At whole hundreds of MHz the worst VSWR read 2.44; the curve had 2.63
+  at 375 MHz. (a private radio project, 2026-12-30; simulated)
 
 ## A stable FDTD recipe
 
@@ -114,6 +121,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   The other way round is as bad: a port at 0.23055 mm beside a line rounded to 0.2306 lay on no line, and openEMS 0.37 integrated its current round an
   empty loop: voltage normal, current 1e-19, no warning. Let the script assert that both faces of a lumped port lie on mesh lines to 1e-9 mm (a
   tolerance of 0.2 um had let this pass), and look at the port's current after the first minute. (a private radio project, 2026-12-30)
+- **openEMS 0.37 writes its frequency-domain dumps to HDF5 as complex arrays `FieldData/FD/f0...`, axes in metres, order component-x-y-z.** Older scripts
+  look for `f0_real` and for millimetres. A script that averages absorbed power asserts the unit, because a wrong one still gives a number. (a private radio project, 2026-12-30)
 
 ## Ports in a field solve
 
@@ -131,8 +140,14 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   50 ohm.** A coarse mesh made a 50 ohm line 53 to 55 ohm, and that mismatch hid part of the launch in front of it: 22.5 dB
   of return loss was reported where a solve against a true 50 ohm gave 17, and the board was routed on the better figure. The
   model's coax is not 50 ohm either (48.3 here): the same solve read 33 dB in its own reference and 28 in 50 ohm. (BenchRF, 2026-12-23)
+  A thin line on a coarse mesh looks wider than it is: 0.39 mm on cells of 0.13 mm read 39.6 ohm where the cross-section says 53.0; 2.0 mm on 0.2 mm cells
+  49.8 against 50.8. Run a piece of line of known impedance first, for every width. (openEMS; a private radio project, 2026-12-30; simulated)
 - **Check every result for passivity** (no |S| over 1, no gain) **and reciprocity** (S21 = S12 within about 1e-3)
   before anyone uses it. (DroneChirp, 2026-11-26)
+  On a solve of many ports S(a,b) differed from S(b,a) by 0.39, and the largest singular value was 1.43: a passive board gave power. Copper had bridged
+  ports. Straight lines of known impedance gave 0.0003 to 0.008. (openEMS; a private radio project, 2026-12-30)
+- **Take S as B times the inverse of A over all runs, not as reflected over incident for one run at a time.** Then no port need be perfect. A check that
+  stopped at "not 50 ohm within 3" had stopped a good run after seven ports. (openEMS; a private radio project, 2026-12-30)
 - **Lines extruded side by side out of the model window become a semi-infinite coupled pair.** Their backward
   crosstalk saturates at Kb = (Ze-Zo)/2(Ze+Zo): -19 dB for a 0.35 mm differential pair (physical, since the board's
   pair runs on) and -58 dB for two lines 2.5 mm apart (an artifact, since on the board one turns away). (DroneChirp, 2026-11-26)
@@ -163,6 +178,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   (BenchPower `Window(trim=...)`, 2026-12-23).
 - **Copper that nothing holds keeps a little charge for ever, so an energy criterion never ends the run.** Stop by time, and write the tail at the driven port
   into the result (BenchPower, 2026-12-23).
+  Such a run is not unfinished: with the energy at -29 dB for good, the wanted result changed by 1.2 and 0.4 % between 50, 70 and 100 % of the time. Make
+  that comparison before running on. (openEMS; a private radio project, 2026-12-30)
 - **Cut a window where the line is plain: not through an opening in the plane, and with every layer that joins its nets.** Two "faults" were the window's own. A cut
   through the opening under a resistor made the port's line 70 ohm, and a switch's pad seemed to reflect -15 dB at 1 GHz; cut 0.2 mm further on it was -39. A
   window without the third layer left a pull-up supply in two pieces, and the synthesizer's pin seemed 7 dB mismatched. Look at the port's own impedance and
@@ -174,6 +191,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   made, that each port's box holds a mesh line along both of its sides; and one pass over all stored solves, 159 passive ports, that prints
   those which do not read -50. One was absent. (Ports that hear less than -50 dB read other values and are sound: there the current is
   the stray field's.) (DroneSAR-C, 2026-12-28)
+  Bridged ports read 0, 25, 38 and 72 ohm; a good one 50 - 4j, the 0.07 pF of the gap that it lies in. Judge each port in the runs where it gets a signal,
+  and ask at the end that every port was judged: one that is 60 dB down read 56 ohm and stopped a good run. (openEMS; a private radio project, 2026-12-30)
 - **Count the vias that no mesh line meets, after meshing, and stop on the first.** A barrel of 0.25 mm between two lines 0.3 to 0.5 mm apart is not in the solve, and
   openEMS says nothing. Windows with 0.15 mm steps had lost none of 323; coarser ones had lost 137 of 722 round three shield cans and 162 of 281 in a strip across the board. What it did hung on the
   question. Four test lines on a coupon seemed to lose 0.3 dB at 9 and 10 GHz, as the ground beside each fence, without its outer row of vias, was a duct open from 8 GHz (a quarter wave across);
@@ -206,6 +225,9 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
 - **Solve every corner before writing a tolerance or a correction rule down.** An antenna's probe was to be cut to the measured depth of its guide. Six of the eight corners (depth, slot, cut) gave -12 dB
   or better and the rule was written up; the seventh gave -9, as bad as no rule. Following 0.6 of the depth error gave -13 in all eight. The corners already solved showed it: thin guides
   preferred the longer cut, thick ones the shorter. (a private radar antenna, 2026-12-24; simulated, nothing built)
+- **Test the solver's lumped parts in a two-plate cell before trusting a match.** openEMS 0.37 gave a 1.5 pF part as 1.52 pF at 300 MHz and 1.73 pF at 900
+  (the cell's own capacitance and current path), a series coil of 15 nH as 17.2 to 17.5 nH, and a 100 ohm resistor within 1 %. The shift is of the size
+  of one step in a series of standard values. (a private radio project, 2026-12-30; simulated)
 
 ## What the solver gets wrong
 
@@ -234,6 +256,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   the box turned the top face, where a patch sends nearly everything, inside out. The patterns computed from it were wrong
   too, and looked plausible. Given in metres: 10.6 dBi and 89 %. A negative power or an efficiency over 100 % is a fault of
   the model, never something to take the absolute value of. (DroneSAR, `antenna/sim/element.py`, 2026-12-24)
+  **With a body beside the antenna the fault hides better: every result stays plausible.** A free antenna in the middle of the box (centre 0) shows nothing. With a
+  block of tissue beside it the worst direction read -21 to -25 dBi where -14 to -17 was right at 500 and 700 MHz, and no figure looked impossible. Test every far field by two ways to the
+  radiated power, through the faces of the recording box and by adding the pattern up over the sphere: 0.40 against 0.59 with the wrong centre, 0.6301 against 0.6303 with the
+  right one. (openEMS 0.37; a private radio project, 2026-12-30; simulated)
 - **The absorbing layer is inside the box: count the air from its inner face.** `PML_8` takes the outer eight cells of the
   mesh. A model with "22 mm of air to the boundary" and coarse cells of 2.1 mm had 5 mm of air between its boards and the
   absorber, a tenth of a wavelength, and the absorber took reactive energy: the ports reflected only -1.1 to -1.5 dB far from
@@ -265,6 +291,12 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   **In a finite-difference solver written for a line's cross-section, put a grid line on every edge of a conductor.** With an even grid the same 50 ohm line came out at 47 ohm. This holds for a solver
   whose metal ends on a grid line; for openEMS this page asks for lines a little to each side of an edge ("On a shared computer", "Move the structure"). Hold a solver
   of your own against a formula first: a bare microstrip came within 0.5 % of Hammerstad and Jensen. (a private radio project, 2026-12-30)
+- **Put a mesh line on every face of a lossy block, let the script refuse otherwise, and print the power that the solve does not find.** A cell that a
+  block's face cuts keeps a field close to air's and is counted with the block's conductivity: radiated power plus heat came to 1.54 of what went in at
+  300 MHz and 1.10 at 600. With lines on the faces a dipole beside a block closed to 0.96 to 0.98 above 450 MHz, and 1.12 at 300. No single result had
+  looked wrong; adding up the power showed it. In a later model wave and heat came to 0.83 to 0.96 and the board's own loss to 0.01 to 0.07; the
+  remaining 4 to 15 % is the most that the absorbed-power figure can miss, and stands beside it. Without it a reader takes three digits at their word.
+  (openEMS 0.37; a private radio project, 2026-12-30; simulated)
 - **An efficiency from the far field is noise wherever the port accepts under a few percent of the power: print the
   accepted fraction beside it.** Efficiency is radiated power over accepted power, and far from resonance both are small.
   A lossless strip dipole in air (150 mm; it resonated at 926 MHz with 72 ohm and 2.1 dBi, as theory says) read 0.50 at
@@ -272,94 +304,10 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   from 600 MHz up (7.7 % and more). That was at an end criterion of -50 dB; -40 dB was worse. Keep such a lossless anchor
   in the same script as the real antenna (its efficiency must read 1), run to -50 dB, and do not quote an efficiency
   where the anchor's is off. (a private antenna study, openEMS 0.37, 2026-12-30; simulated)
+  Below resonance quote the realised gain, which does not contain the error: where the reactance is ten times the resistance, 0.6 degrees between the
+  recorded voltage and current change the accepted power by about 10 %. The known dipole read 0.99 to 1.01 where it accepted more than 5 %, and 0.52 to
+  2.0 elsewhere. (openEMS 0.37; a private radio project, 2026-12-30; simulated)
 - **When a model is laid into the solver by swapping axes, check its handedness.** (u, w, v) to (x, y, z) is a mirror image, (w, u, v) is not. One
   board of a crossed pair was solved mirrored and the other not, and the layouts then have to be mirror images too. A reflection changes neither gain
   nor match, so no result shows it. The test is the cross product of the three axes, on both sides of the interface. (openEMS 0.37; a private radio
   project, 2026-12-30)
-
-## Whole-chain S-parameter cascade
-
-- **A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation.**
-  BenchRF's chain of 82 windows held one jack each and gave 48 dB between the worst two routes at 6 GHz. Two edge-launch SMA jacks 14 mm apart,
-  solved together and driven at one coax, gave -47 dB out of the other's coax at 6 GHz, -60 dB at 3 GHz and -70 dB at 1 GHz, whatever is routed. Add it to the
-  chain as amplitudes in the worst phase, and call that row an upper bound. Two such solves differ by up to 2 dB at one frequency, 60 dB down: say so. (BenchRF, 2026-12-24, simulated)
-- **Find a leak's way with barriers in the model before you name its cure.** Block all the air above the board half way between the two parts, then all the air round it, then
-  cut the board through as well; each run says what the rest carries. On BenchRF twelve what-if ground vias had changed nothing, and the agent wrote "it goes through the air, no
-  copper cures it". A day later the barriers showed the reverse at 6 GHz: with all the air blocked the leak fell by 2 dB only, because a 3.3 V plane carried it
-  ([the plane's rule](../rf/lines-launches-and-layout.md#ground-supplies-and-isolation)). At 1 GHz it was the air (16 dB less). So ask at each frequency, and at each pair:
-  between two jacks on the board's other edge it was the air at 6 GHz too. One failed cure rules out that cure, not the path. (BenchRF, 2026-12-25, simulated)
-- **A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11.** A solve fed from
-  the coax gives S11 and S21; for a reciprocal, nearly lossless 2-port, S22 = −S11*·S21/S21*. Taking S22 = S11 put
-  the coax plane's phase on the line's side, and the launch's reflection met the LNA's at the wrong angle: 1.85 dB of
-  error in the receive chain's gain. (CostasLink-FMC, 2026-11-26)
-- **Clip the solved region out of the extraction.** A segment extractor does not see a zone of the signal net (the
-  launch's taper) and would see the pad as a 1.2 pF plate; cut the net's copper at the block's port plane. (CostasLink-FMC, 2026-11-26)
-- **Join a solved block where the solve's port was, and prove it with the block's delay.** The jack's block came from a solve whose
-  port stood 8.4 mm from the board's edge; the chain took over at the end of the drawn launch, 4.8 mm in. So 3.6 mm of line was
-  in the solve and in the extraction both, for a month, and moved the as-laid gains by 0.1 to 0.2 dB. The block's group delay
-  gives it away in one line: 69 to 72 ps where the launch alone is about 50. Write the port's distance beside the file, and let
-  the script that joins compare the two. (CostasLink-FMC, 2026-12-28; found by solving a plain line both ways)
-- **De-embed a vendor amplifier file's test-board shunts when the board has its own.** Mini-Circuits' PMA3 files were
-  measured on the test board with the reference circuit fitted ("no port extension"): its shunt parts at the pins are
-  inside the file. Take them off (Y at each port minus the shunt's admittance, from the maker's measured part file, a
-  measured stand-in where that is missing), or the board's own 0.3 pF counts twice: a 2 dB swing in the chain's
-  comparison. (CostasLink-FMC, 2026-11-26)
-- **Gate a whole chain on absolute gain, not on a difference of ripples.** A reference with lines between its stages
-  ripples ±2 dB as the stages' small mismatches beat, at phases that move with every millimetre, and so does the
-  board; two ripples compared give either sign. The gate that works: the as-laid gain no more than 1 dB below the
-  makers' circuit at the pins less the path's own line loss (0.034 dB/mm at 5.8 GHz for 0.30 / 0.25 mm CPWG on
-  0.21 mm of 7628), across the band. Report flatness beside it: a chain flatter than its amplifiers (it misses their
-  gain peak by a mild mismatch) is not a fault where there is gain to spare. (CostasLink-FMC, 2026-11-26)
-- **An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance.** BenchPower's
-  USB eyes had 5 pF at every chip and said "all parts at their worst". The isolator's sheet gives 19 pF at 240 MHz (14 at
-  6), the switch's has a maximum beside its typical, and the standard lets a hub have 10. With those, a port with 20 mV
-  to spare was 4 mV short. Judge each link by its own template (at a plug, or at a receiver, which needs half), and
-  write "usual" and "all at their limit" as two results. (Found by Kimi, 2026-12-23)
-- **A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts** (an amplifier's 0.3 pF
-  output match reads as 8 dB return loss between two 50 Ω ports). Use it to find copper faults (a 30 mm detour at
-  67 Ω, a pad), and the cascade with the measured files to judge the chain. (CostasLink-FMC, 2026-11-26)
-- **Ask each stretch between two devices for its own match, beside the chain's gain.** The gate on a whole chain asks for gain, and gain hides a reflection: about 10 % of the power turned back at each
-  antenna jack cost 0.5 dB, and so passed for a month. That wave goes up the antenna's cable, and the antenna returns a little of it: a copy of every message, 16 dB down with a 14 dB antenna and short cables.
-  The check by sections had existed since rev A, was in no gate, and read -300 dB on three sections after a change of the layout: a track that ended on another track's side counted as open. **A reading that no board can give is a
-  fault of the check: chase it.** The cure moved no copper. The DC block and the amplifier's shunt coil are the match's two free values (100 → 1.5 pF, 18 → 2.7 nH: 11 → 22 dB of return loss). (CostasLink-FMC, 2026-12-29, simulated)
-- **Calibrate the solver on the maker's own evaluation board before you let it move a power stage's match.** A stage that wants 2 to 5 Ω sees 0.2 nH as a shift of 5 to 8 % in frequency, and a
-  lumped port at its pin adds about that much. A solve of a board as laid put a 3.0 GHz match (TQP7M9103, SOT-89) at 2.7 GHz and 10 dB of gain at the band's end, against 15 dB from the line
-  model that had placed the parts. The data sheet has the maker's stack-up, line, land pattern, part distances and measured results for two bands: drawn from it and solved with the same ports (half a
-  million cells, 23 s a port), both came out 0.2 GHz low too. One number, 0.2 to 0.26 nH taken off at the input pin, brought both to within 1.3 dB of the measured gain, and with it the board's
-  match was at 2.93 GHz: one capacitor from 0.6 to 0.5 pF, no copper moved (a private radar receiver board, 2026-12-24).
-- **The 50 Ω copper is laid first and never moved, so check it before the routing finishes.** Pour the planned copper's
-  ground fills into a copy (`rf_board.py`) and run the cascade: a placement change is checked in five minutes, not
-  after a three-hour routing. It found the demodulator 25 mm from its chain's end, the lines into fine-pitch pins
-  falling back to 0.15 mm, the RF detector placed on the line, and the 45 mm interstage line. (CostasLink-FMC, 2026-11-26)
-- **The as-laid chain's shortfall, localised by sections.** Terminating one section at a time in 50 ohm (jack to
-  first LNA; PA to jack) and leaving out one shunt part at a time found in ten minutes what two days of whole-chain
-  numbers had not: the PA's output shunt capacitor, copied from the maker's test board, costs 0.4 to 1.0 dB on a
-  board whose own pad and line are already that capacitance. A maker's matching part is for the maker's board;
-  make it a place and let the as-laid model say whether to fit it. (CostasLink-FMC, 2026-11-27)
-
-## Part files and extraction traps
-
-- **An amplifier's S-parameter file may already hold the parts of its application circuit.** The maker measures the part on
-  its test board, with the trim capacitors and bias coils fitted (the header or a footnote names the board). Joining it
-  to a solve of your layout with those same parts in counts them twice: 0.7 dB too low here. Leave the trims out of the
-  solve you cascade, keep them in the one you judge alone. (a private radar receiver board, 2026-12-23)
-- **Compare copper, not hashes, after a rebuild.** A refill starts its polygons at another corner, so a hash of the
-  coordinates calls every window new. Carry a solved window over when the symmetric difference of the copper is nil on
-  every layer and the vias are the same: 21 of 25 windows were. (a private radar receiver board, 2026-12-23)
-- **Use the makers' measured passive files, and look at them before using them.** Murata's (SimSurfing: series-through,
-  fixture removed, 50 MHz-20 GHz) showed: the LQW15AN 39 nH self-resonates at 5.0 GHz and the 27 nH at 5.6 (kilohms
-  in band: good chokes); the LQW18AN 33 nH and the LQG15HS 18 nH are capacitive throughout 5-6.5 GHz; a GJM 1.5 pF
-  block's series resonance is 7.45 GHz, not the 5.8 GHz guessed from 0.5 nH. Coilcraft's site answers scripts with a
-  browser check: ask for its zips by hand (docs/TO_FETCH.md). (CostasLink-FMC, 2026-11-26)
-- **Coilcraft's files end just above each part's self-resonance; its SPICE note says how to go on.** The 0402CS and
-  0603CS S-parameter files and the lumped models in Document 158-1 stop at an "upper limit" (0402CS-39N 5.2 GHz,
-  0603CS-33N 3.7 GHz), below a 5.8 GHz band. The model, Z = R2 + [(R1 + 1/jωC) ∥ (k√f + jωL)] (R1 is the capacitor
-  branch's loss, not a shunt), reproduces the files to the digit, so it can carry the part above the limit: say
-  "extrapolated" beside any result that leans on it. (CostasLink-FMC: at 5.8 GHz the makers' 0603CS-33N is 472 Ω
-  capacitive, this board's Murata LQW18AN33N 481 Ω.) (CostasLink-FMC, 2026-11-26)
-- **Never fill a missing part file with a self-resonance from memory.** Mine had the 0402CS-39N at 2.4 GHz and the
-  0603CS-33N at 2.35; Coilcraft's data put them at 4.58 and 3.08. A part with no maker's data is a fetch-list item,
-  not a guess. (CostasLink-FMC, 2026-11-26)
-- **Two extraction traps.** A line that stops 0.1 mm short of a neck touches it through their round ends, and KiCad
-  calls that joined; an extractor that joins only coincident ends calls it open (every section −300 dB). And a
-  value parser that reads "1p5" as 1e-125 and "0p3" as 0: the letter is the decimal point. (CostasLink-FMC, 2026-11-26)

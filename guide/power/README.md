@@ -25,10 +25,11 @@ Rules a reader of this topic needs that are filed under another one.
 - 2 oz outer copper: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits)
 - PCB coils as net-tie footprints: [kicad/footprints-and-3d-models.md](../kicad/footprints-and-3d-models.md#footprints-net-ties-and-3d-models)
 - Linear regulators: dissipation is (Vin max - Vout) x I max, at the highest ambient inside the enclosure: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#resistors-inductors-and-semiconductors)
-- Take a thermal model's copper from the routed board, not from fixed tables: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#thermal-models)
+- Take a thermal model's copper from the routed board, not from fixed tables: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 - A switcher's small input capacitor gets its own gate, against VIN and GND both: [placement/placement.md](../placement/placement.md#passives-at-their-pins)
 - A current path the model does not carry is a path no gate checks: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
 - Compute the heat path under a power transistor before choosing the stack-up: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#amplifiers-output-match-stability-and-heat)
+- A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -37,7 +38,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 21 | 13 KB (~3k tokens) | 2026-12-30 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 22 | 14 KB (~4k tokens) | 2026-12-30 |
 | [power.md](power.md) | Power, current and heat | 75 | 47 KB (~12k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -132,7 +133,7 @@ the evidence and how to check it.
 - A monitor's full scale must lie beyond the limit that it watches
 - Of several thermometers near a plate, none of them on it, the coolest is the closest upper bound,
 
-**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (7 rules, newest 2026-12-30)
+**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (8 rules, newest 2026-12-30)
 
 - Every line that turns power on needs a resistor that holds it off with its driver blank
 - List what a heater's over-temperature cut-off actually stops, failure by failure
@@ -141,6 +142,7 @@ the evidence and how to check it.
 - A TVS diode's stand-off voltage is not what it lets through
 - A surge diode ahead of an input that is protected against reverse polarity must conduct both ways
 - A slow-start capacitor from drain to gate slows the switch-off as well
+- A latch whose set and clear are both active has both outputs high, and that can be used
 
 ### [Power, current and heat](power.md)
 

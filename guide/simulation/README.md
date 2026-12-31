@@ -7,8 +7,8 @@ Read before simulating anything, and before believing a simulation.
 The rules of this topic that have cost a board, an order or a week when missed.
 
 - [Do it for every path that carries a frequency where a millimetre matters](circuit-and-system.md#simulate-the-circuit-the-copper-makes)
-- [Never fill a missing part file with a self-resonance from memory](field-solves.md#part-files-and-extraction-traps)
-- [Take a thermal model's copper from the routed board, not from fixed tables](circuit-and-system.md#thermal-models)
+- [Never fill a missing part file with a self-resonance from memory](cascades-and-part-files.md#part-files-and-extraction-traps)
+- [Take a thermal model's copper from the routed board, not from fixed tables](power-and-thermal-models.md#thermal-models)
 
 ## Rules filed elsewhere
 
@@ -23,13 +23,43 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 108 | 47 KB (~12k tokens) | 2026-12-30 |
-| [field-solves.md](field-solves.md) | 3D field solves and S-parameter cascades | 78 | 42 KB (~10k tokens) | 2026-12-30 |
+| [cascades-and-part-files.md](cascades-and-part-files.md) | S-parameter cascades, part files and extraction | 20 | 11 KB (~3k tokens) | 2026-12-30 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 43 KB (~11k tokens) | 2026-12-30 |
+| [field-solves.md](field-solves.md) | 3D field solves | 65 | 36 KB (~9k tokens) | 2026-12-30 |
+| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 9 | 6 KB (~2k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
+
+### [S-parameter cascades, part files and extraction](cascades-and-part-files.md)
+
+**[Whole-chain S-parameter cascade](cascades-and-part-files.md#whole-chain-s-parameter-cascade)** (13 rules, newest 2026-12-29)
+
+- A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation
+- Find a leak's way with barriers in the model before you name its cure
+- A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
+- Clip the solved region out of the extraction
+- Join a solved block where the solve's port was, and prove it with the block's delay
+- De-embed a vendor amplifier file's test-board shunts when the board has its own
+- Gate a whole chain on absolute gain, not on a difference of ripples
+- An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance
+- A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts
+- Ask each stretch between two devices for its own match, beside the chain's gain
+- Calibrate the solver on the maker's own evaluation board before you let it move a power stage's match
+- The 50 Ω copper is laid first and never moved, so check it before the routing finishes
+- The as-laid chain's shortfall, localised by sections
+
+**[Part files and extraction traps](cascades-and-part-files.md#part-files-and-extraction-traps)** (7 rules, newest 2026-12-30)
+
+- An amplifier's S-parameter file may already hold the parts of its application circuit
+- Compare copper, not hashes, after a rebuild
+- Use the makers' measured passive files, and look at them before using them
+- Coilcraft's files end just above each part's self-resonance; its SPICE note says how to go on
+- Never fill a missing part file with a self-resonance from memory
+- Two extraction traps: A line that stops 0.1 mm short of a neck touches it through their round ends, and KiCad calls that joined; an extractor that joins
+- A maker's S-parameter file beyond the part's rated band is one sample, not a guarantee
 
 ### [Circuit and system simulation](circuit-and-system.md)
 
@@ -83,7 +113,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (26 rules, newest 2026-12-30)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (27 rules, newest 2026-12-30)
 
 - Put the bench in the setting the firmware uses, and tune no constant on another
 - A bench that reads a clocked model at the very clock edge races it
@@ -111,6 +141,7 @@ the evidence and how to check it.
 - A signal-to-noise ratio has a bandwidth: write it beside the number, and use that bandwidth wherever the number is used
 - A model's operating point is read from the firmware's constants, never copied beside them
 - An option that can only help must never score worse than its absence: plot both, to the ends of the range
+- Before a page quotes a simulated number, run the simulation twice, and find out why the two differ
 
 **[The whole board, run by its real gateware and firmware](circuit-and-system.md#the-whole-board-run-by-its-real-gateware-and-firmware)** (20 rules, newest 2026-12-30)
 
@@ -135,19 +166,6 @@ the evidence and how to check it.
 - Take a coil's sign from the solved field, never from a typed constant
 - Start a contact simulation resting on the surface
 
-**[Power integrity and DC drop models](circuit-and-system.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)
-
-- A PDN model that finds each pad's ground via by distance hides island ground pads
-- Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net
-
-**[Thermal models](circuit-and-system.md#thermal-models)** (5 rules, newest 2026-12-28)
-
-- Take a thermal model's copper from the routed board, not from fixed tables
-- Take every part that crosses a thermal model's insulated boundary from the placement, not from memory
-- Compute a heat plate at its drawn shape before a design leans on it
-- Hold a thermal model to the maker's figure for the maker's own board before believing it for yours
-- Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies
-
 **[Second-opinion SI/PI checker: kisi (not yet tried)](circuit-and-system.md#second-opinion-sipi-checker-kisi-not-yet-tried)** (11 rules, newest 2026-12-01)
 
 - every track's impedance against a target taken from the net class name (50Z, 90Z_Diff), with a 2D field solver
@@ -162,9 +180,9 @@ the evidence and how to check it.
 - Power: dc.py's IR drop, the pdn and cavity checks, the thermal plate model
 - A tool to try as a second witness: kisi
 
-### [3D field solves and S-parameter cascades](field-solves.md)
+### [3D field solves](field-solves.md)
 
-**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (16 rules, newest 2026-12-30)
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (18 rules, newest 2026-12-30)
 
 - Check in the first minutes that the port is driven
 - Trace every "Unused primitive" warning to its primitive
@@ -180,10 +198,12 @@ the evidence and how to check it.
 - A window's edge must not cut a part, a pad or a side arm
 - Give a result its model's fingerprint, never only a name
 - A shape's drawing function must give the mesh both its ends
-- On a shared computer, solve small windows of the board, two threads each, side by side
+- On a shared computer, solve small windows of the board side by side, one or two threads each
 - Run the board's design-rule check on the shared geometry before the first long field solve
+- Fix the place of the jack, or whatever else the solve hangs on, before the long solves, or ask for it
+- Read a worst case from the whole solved curve, not from the round frequencies
 
-**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (8 rules, newest 2026-12-30)
+**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (9 rules, newest 2026-12-30)
 
 - The recipe that decayed monotonically to -90 dB
 - openEMS late-time growth, the usual causes
@@ -193,8 +213,9 @@ the evidence and how to check it.
 - A file named `ABORT` in the run's folder ends an openEMS solve cleanly, results and all
 - Two mesh lines a millimetre apart cost a factor of 3-16 in run time
 - Print the smallest mesh step before the run, and end ports ON existing lines
+- openEMS 0.37 writes its frequency-domain dumps to HDF5 as complex arrays `FieldData/FD/f0...`, axes in metres, order component-x-y-z
 
-**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (21 rules, newest 2026-12-29)
+**[Ports in a field solve](field-solves.md#ports-in-a-field-solve)** (23 rules, newest 2026-12-30)
 
 - Keep a port's plane off the absorbing boundary
 - Keep it off every pad
@@ -202,6 +223,7 @@ the evidence and how to check it.
 - Terminate each undriven port in its own impedance,
 - Read the impedance of the model's own line before believing a small reflection, and state every S-parameter in 50 ohm
 - Check every result for passivity
+- Take S as B times the inverse of A over all runs, not as reflected over incident for one run at a time
 - Lines extruded side by side out of the model window become a semi-infinite coupled pair
 - Put a capacitor's port above the board, where the capacitor is, not between its pads in the copper's own layer
 - End a port where the pour begins, and balance the power at low frequency
@@ -217,8 +239,9 @@ the evidence and how to check it.
 - Balance the power of every solved section: a lumped port takes in whatever copper lies in its box
 - A lumped port has a reflection of its own: solve it alone, and read the waves on the line
 - Solve every corner before writing a tolerance or a correction rule down
+- Test the solver's lumped parts in a two-plate cell before trusting a match
 
-**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (14 rules, newest 2026-12-30)
+**[What the solver gets wrong](field-solves.md#what-the-solver-gets-wrong)** (15 rules, newest 2026-12-30)
 
 - Model a coupled pair by its coupled impedance, not as two single lines
 - A constant-conductivity dielectric has the right loss at one frequency only
@@ -232,31 +255,24 @@ the evidence and how to check it.
 - Move the structure a fraction of a cell before tuning to a percent: the mesh may be what moves the answer
 - Print the largest step between neighbouring cells, and look where a line's edge is
 - Print every copper edge that has no mesh line of its own
+- Put a mesh line on every face of a lossy block, let the script refuse otherwise, and print the power that the solve does not find
 - An efficiency from the far field is noise wherever the port accepts under a few percent of the power: print the accepted fraction beside it
 - When a model is laid into the solver by swapping axes, check its handedness
 
-**[Whole-chain S-parameter cascade](field-solves.md#whole-chain-s-parameter-cascade)** (13 rules, newest 2026-12-29)
+### [Power integrity, DC drop and thermal models](power-and-thermal-models.md)
 
-- A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation
-- Find a leak's way with barriers in the model before you name its cure
-- A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
-- Clip the solved region out of the extraction
-- Join a solved block where the solve's port was, and prove it with the block's delay
-- De-embed a vendor amplifier file's test-board shunts when the board has its own
-- Gate a whole chain on absolute gain, not on a difference of ripples
-- An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance
-- A section-by-section check with 50 Ω ports misreads sections built round non-50 Ω parts
-- Ask each stretch between two devices for its own match, beside the chain's gain
-- Calibrate the solver on the maker's own evaluation board before you let it move a power stage's match
-- The 50 Ω copper is laid first and never moved, so check it before the routing finishes
-- The as-laid chain's shortfall, localised by sections
+**[Power integrity and DC drop models](power-and-thermal-models.md#power-integrity-and-dc-drop-models)** (2 rules, newest 2026-12-11)
 
-**[Part files and extraction traps](field-solves.md#part-files-and-extraction-traps)** (6 rules, newest 2026-12-23)
+- A PDN model that finds each pad's ground via by distance hides island ground pads
+- Before trusting a DC model's drops, check that its copper islands match KiCad's for every rail net
 
-- An amplifier's S-parameter file may already hold the parts of its application circuit
-- Compare copper, not hashes, after a rebuild
-- Use the makers' measured passive files, and look at them before using them
-- Coilcraft's files end just above each part's self-resonance; its SPICE note says how to go on
-- Never fill a missing part file with a self-resonance from memory
-- Two extraction traps: A line that stops 0.1 mm short of a neck touches it through their round ends, and KiCad calls that joined; an extractor that joins
+**[Thermal models](power-and-thermal-models.md#thermal-models)** (7 rules, newest 2026-12-30)
+
+- Take a thermal model's copper from the routed board, not from fixed tables
+- Take every part that crosses a thermal model's insulated boundary from the placement, not from memory
+- Compute a heat plate at its drawn shape before a design leans on it
+- Hold a thermal model to the maker's figure for the maker's own board before believing it for yours
+- Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies
+- A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip
+- One heat solution with the source at the thermometer answers for every hot part
 <!-- index:end -->

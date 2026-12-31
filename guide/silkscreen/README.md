@@ -14,7 +14,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
-- Look at the output: [build-system/generators-and-build.md](../build-system/generators-and-build.md#generated-documents)
+- Look at the output: [build-system/siblings-and-documents.md](../build-system/siblings-and-documents.md#generated-documents)
 - Copper follows the drawn wire: [teaching/teaching-boards.md](../teaching/teaching-boards.md#silkscreen-as-the-schematic)
 - Put the orientation on the silkscreen: [mechanical/mechanical.md](../mechanical/mechanical.md#dual-row-and-right-angle-headers)
 - Text strokes are clamped to a quarter of the character width: [kicad/kicad.md](../kicad/kicad.md#text-fonts-and-barcodes)
@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 68 | 36 KB (~9k tokens) | 2026-12-30 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 68 | 37 KB (~9k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 

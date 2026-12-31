@@ -7,27 +7,27 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 <!-- index:begin -->
 | topic | read it when | files | rules | size | newest lesson |
 |---|---|---|---|---|---|
-| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 51 | 36 KB | 2026-12-30 |
+| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 58 | 40 KB | 2026-12-30 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 28 | 15 KB | 2026-12-30 |
 | [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 90 | 65 KB | 2026-12-30 |
-| [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 1 | 81 | 48 KB | 2026-12-30 |
+| [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 2 | 82 | 49 KB | 2026-12-30 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 58 | 29 KB | 2026-12-30 |
-| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 8 | 255 | 143 KB | 2026-12-30 |
-| [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `footprints-and-3d-models.md` is for footprints, 3D models and pictures made with Blender; `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 3 | 101 | 57 KB | 2026-12-30 |
+| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 8 | 265 | 149 KB | 2026-12-30 |
+| [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `footprints-and-3d-models.md` is for footprints, 3D models and pictures made with Blender; `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 3 | 104 | 59 KB | 2026-12-30 |
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 71 | 86 KB | 2026-12-29 |
-| [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 2 | 62 | 48 KB | 2026-12-30 |
+| [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 2 | 62 | 49 KB | 2026-12-30 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 2 | 82 | 56 KB | 2026-12-30 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 85 | 46 KB | 2026-12-30 |
-| [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 53 | 33 KB | 2026-12-30 |
-| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 4 | 142 | 88 KB | 2026-12-30 |
+| [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 54 | 33 KB | 2026-12-30 |
+| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 4 | 143 | 90 KB | 2026-12-30 |
 | [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 28 | 48 KB | 2026-12-29 |
-| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 4 | 200 | 122 KB | 2026-12-30 |
-| [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 237 | 146 KB | 2026-12-30 |
-| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 2 | 79 | 58 KB | 2026-12-30 |
-| [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 68 | 36 KB | 2026-12-30 |
-| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 2 | 186 | 89 KB | 2026-12-30 |
+| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 5 | 210 | 130 KB | 2026-12-30 |
+| [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 238 | 148 KB | 2026-12-30 |
+| [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 2 | 79 | 59 KB | 2026-12-30 |
+| [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 68 | 37 KB | 2026-12-30 |
+| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 4 | 196 | 97 KB | 2026-12-30 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 8 KB | 2026-12-22 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 43 | 25 KB | 2026-12-29 |
-| [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail; `pin-audit-and-circuit-rules.md` holds pin audits, the rules on a circuit model and the rail resistance tool. | 3 | 145 | 82 KB | 2026-12-30 |
-| [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 48 | 31 KB | 2026-12-30 |
+| [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail; `pin-audit-and-circuit-rules.md` holds pin audits, the rules on a circuit model and the rail resistance tool. | 3 | 148 | 85 KB | 2026-12-30 |
+| [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 49 | 32 KB | 2026-12-30 |
 <!-- index:end -->

@@ -262,6 +262,8 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
   0.03 and 0.06 mm webs of fill -- harmless, but it took a script to say so). The fill's
   own `min_thickness` does not remove such webs: the deflate-inflate pass re-merges two
   lobes whose cores were separate.
+  Counting the openings of the fill after two erosions, 0.074 and 0.076 mm for a rule of 0.15, finds a neck that the rule check reports only sometimes: the
+  count changes. (shapely; a private radio project, 2026-12-30)
 - **DRC findings that a script's own checks miss:**
   - `connection_width`: a track that ends exactly on a pad's corner (end the track at
     least half its width inside the pad); and two same-net vias whose pads touch on a
@@ -271,6 +273,8 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
     loose one.
   - A track that ends inside a via's pad but outside its drill does not connect it
     on a layer whose unused pads are removed: end tracks at the via's centre.
+  - A track that crosses a pad off its middle joins nothing for KiCad, though the copper touches: it must end in the pad. A script that joins straight
+    pieces into one keeps the points at pads and vias; 7 open links after one routing were partly this. (a private radio project, 2026-12-30)
 - **DRC rule trap.** A custom `silk_clearance` rule on text makes KiCad 10 report every
   designator against Fab text and courtyards as `silk_overlap`.
 - **KiCad netclass patterns match the whole net name, as a wildcard, or as a regex only when written `^...$`.** The
@@ -339,6 +343,12 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
 - **Two boards that slot together need the short-circuit check across the gap as well.** Each was clean by itself while a strip of one passed through
   the ground copper of the other. It was found because each board carries, as real pads, the lands on which the other board's strips are soldered: the
   check then sees the other board. (KiCad 10.0.7; a private radio project, 2026-12-30)
+- **KiCad 10.0.7's rules check does not measure a round hole against a slot.** A ground via's hole stood 0.01 to 0.02 mm from the slots of a USB-C socket's
+  shell, and the check was clean; the script that places vias had taken the slot for a round hole of its narrow side. Read the maker's files back without
+  KiCad and list the distance between every two holes, slots included. (a private radio project, 2026-12-30)
+- **A via of a net can stand 0.05 mm beside the pour of the same net, and KiCad says nothing.** A capacitor and its vias moved by 1 mm and the 5 V pour on
+  the inner layer did not. One net has no clearance to itself, and it was still whole by another way. Report every gap in the plotted layers under the
+  smallest space, same net or not. (KiCad 10.0.7; a private radio project, 2026-12-30)
 
 ## Schematic, symbols and ERC
 
@@ -428,3 +438,5 @@ the finished board (RC2.1) to its place changed no copper, but it touched every 
 - **KiCad's text bounding box includes the font cell**, about 0.3-0.4 mm above the
   capitals. A containment check on KiCad's boxes needs that much tolerance, or a heading
   standing on its own box's edge reads as "in" the box.
+  Measure the letters where words stand close: pin names 1.25 mm apart seemed to collide by their boxes, and a script threw them out. (KiCad 10.0.7; a
+  private radio project, 2026-12-30)

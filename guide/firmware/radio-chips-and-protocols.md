@@ -45,6 +45,9 @@ that runs the firmware's own source once for every radio.
   assumed 6 and 4.5 dB. Behind an amplifier it matters little: over that whole spread the sensitivity at the antenna jack stays within 1.6 dB of the
   data sheet's; with the amplifier bypassed the noise figure at the jack is 10 to 13 dB. So the chip's sensitivity on its evaluation board is one of
   the first things to measure. (a private radio project, 2026-12-30; computed)
+  An inferred figure stays marked as inferred, with both ends, wherever it is used. One stood in a script as "4.5 dB" beside figures from data sheets, and
+  three pages then said that the front end "buys 1 to 2 dB". With both ends (1.5 to 4 dB) carried through, the gain was nothing within 1.8 dB either way.
+  (a private radio project, 2026-12-30; computed)
 
 ## Protocols for hopping radios
 

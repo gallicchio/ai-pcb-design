@@ -17,7 +17,7 @@ Rules a reader of this topic needs that are filed under another one.
 - What the outside reviewers then found on the op-amp: [reviews/design-reviews.md](../reviews/design-reviews.md#outside-review-rounds)
 - The back silkscreen is the students' manual: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#back-side-as-a-manual)
 - Put the fuse ahead of everything a student can reach: [power/power.md](../power/power.md#input-protection-and-mains)
-- Give each tile its own picture in its handbook entry: [build-system/generators-and-build.md](../build-system/generators-and-build.md#generated-documents)
+- Give each tile its own picture in its handbook entry: [build-system/siblings-and-documents.md](../build-system/siblings-and-documents.md#generated-documents)
 - Before spending cells on a splitter, look for the output the chip already has: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#synthesizers-and-lo-outputs)
 - The back of a board of building blocks is its manual: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#back-side-as-a-manual)
 - Give a family of boards one letter each, and name a tile by its letter and a number, in lower case: [working/with-the-owner.md](../working/with-the-owner.md#naming-boards-and-tiles)

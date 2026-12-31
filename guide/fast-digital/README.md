@@ -52,7 +52,7 @@ the evidence and how to check it.
 - A node that several drivers join is a line, and its source impedance is theirs in parallel
 - An assumed driver edge can invent a shortfall: get the maker's IBIS model before acting on an edge rate
 
-**[Return paths, pairs and buses](fast-digital.md#return-paths-pairs-and-buses)** (8 rules, newest 2026-11-25)
+**[Return paths, pairs and buses](fast-digital.md#return-paths-pairs-and-buses)** (8 rules, newest 2026-12-30)
 
 - The return current runs in the plane directly under the trace
 - Differential pairs: routed together at constant spacing, on one layer where possible

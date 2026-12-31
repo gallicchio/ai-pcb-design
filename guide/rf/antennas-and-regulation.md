@@ -37,6 +37,11 @@
 - **Solve an antenna with the plate, screws and cables that will hold it.** A bare 2 mm FR-4 plate, 120 mm wide, behind a slot antenna at
   9.4 GHz left the match alone (under -20 dB) and took 3 dB from the gain in the worst direction: a sheet that lies along the field leads the wave away. Strips no
   wider than the antenna itself cost nothing. Look at the least gain in any direction, not at the match. (a private radar receiver board, 2026-12-25)
+- **Solve a dipole with its cable run the way it will really run: a balun stops the current that comes through the jack, not the current that the
+  cable picks up from the air.** With the cable straight out, the balun of a 300 mm dipole looked perfect: no cable at all gave the same gain to 0.1
+  dB. The same cable turned upright beside the antenna took up to 4.3 dB from the weakest direction, and moving it from 60 to 200 mm away only moved
+  the dip from 600 to 450 MHz. Three ferrite beads on the upright part, 200 ohm each in the model, brought it under 0.8 dB. (openEMS 0.37; a private radio
+  project, 2026-12-30; simulated)
 - **Keep everything but air 1.5 mm off an antenna's feed lines: plastic is part of a line it touches.** A printed arm (PETG, permittivity taken as 2.8) lay on a 50 ohm
   microstrip on the back of a patch panel. The wave under it is 9 % slower and the line 8 % lower in impedance; 0.2 mm of air halves that, 1.5 mm brings it under 1 %.
   Solved whole, the upper pair of patches fed 9 to 14 degrees late and the beam leaned 2 to 3 degrees, by an amount that hung on where the screws held the arm to a few tenths
@@ -120,16 +125,21 @@
   budget takes the least. (a private antenna study, openEMS 0.37, 2026-12-30; simulated, not measured)
 - **For an antenna worn on the body, solve it beside a block of tissue, and move the antenna as well as the block.** A
   book figure for body loss says nothing about where to wear the radio. A 140 x 40 mm blade on a 60 x 30 x 140 mm metal
-  case, 20 mm in front of a 300 x 200 x 500 mm block (relative permittivity 42, 0.9 S/m), from 400 to 900 MHz:
+  case, 20 mm in front of a 300 x 200 x 500 mm block (relative permittivity 42, 0.9 S/m), at 500, 700 and 900 MHz:
   - alone: about +2 dBi mean round the horizon;
-  - blade beside the block: -5.4 to -1.9 dBi mean, -21 to -25 dBi in the worst direction (through the block), 4 to 8 dB
-    of the power lost in the block;
-  - blade above the block's top edge: -3.2 to +0.8 dBi mean, -12 to -18 dBi worst.
+  - blade beside the block: -4.2, -1.7 and -2.7 dBi mean round the horizon, -13.9, -16.7 and -34.5 dBi in the worst
+    direction (through the block);
+  - blade above the block's top edge: -1.1, +0.3 and +0.6 dBi mean, -4.8, -4.6 and -3.7 dBi worst.
 
-  So wearing it high is worth 2 to 5 dB in the mean and about 8 dB in the worst direction. Cells of 3.5 mm in the
-  tissue (a tenth of the wavelength inside it at 1300 MHz) and of 2.5 mm agreed within 0.04 dB. A block is kinder than
-  a person, with no arm, hand or head: keep the literature's loss for the budget and use the solve for the difference
+  So wearing it high is worth 2 to 3 dB in the mean and 9 to 31 dB in the worst direction. A block is kinder than a
+  person, with no arm, hand or head: keep the literature's loss for the budget and use the solve for the difference
   between positions. (a private antenna study, openEMS 0.37, 2026-12-30; simulated, not measured)
+  Corrected on 2026-12-30: this rule first gave -21 to -25 dBi beside the block and -12 to -18 dBi above it for the worst
+  direction. The far-field step had been given its centre in millimetres where it wants metres
+  ([field solves](../simulation/field-solves.md#what-the-solver-gets-wrong)).
+  **Do not tell a user where to hold a radio from the current at one frequency.** On 300 mm of blade and radio the current is largest beside the plug at
+  400 MHz; at 900 MHz the case carries a second maximum 75 mm further down, inside the hand. Solve the hand in two places instead. (a private radio project, 2026-12-30;
+  simulated)
 - **Look up two makers' largest board before choosing a printed antenna's size, and bend the longest element back at its tips if it is a little too
   wide.** Standard limits on the makers' pages: OSH Park 406 x 559 mm, Eurocircuits 580 x 425 mm but only 8.75 dm2 without an inquiry, JLCPCB 670 x
   600 mm, DigiKey's board service 254 x 254 mm. A 440 mm dipole with its last 21 mm bent back at each end fits into 406 mm, and a wire model gives it
@@ -137,11 +147,20 @@
 - **Never tune a printed antenna on VSWR alone: print efficiency or gain beside it.** A log-periodic array on FR-4, too short for its lowest
   frequency, showed VSWR 2.1 there, with 25 % efficiency and -10 dBi: the laminate's loss was the match. A lossless model of the same array showed
   VSWR 138. (openEMS 0.37 and NEC2; a private radio project, 2026-12-30; simulated)
+  A bench test has the same blind spot: with a cable beside a dipole that took 4.3 dB from one direction, the VSWR changed by 0.26 at most. A plan that
+  watches only the analyzer while the cable is moved passes it. (a private radio project, 2026-12-30; simulated)
 - **Tune a matching network for the power delivered, not for VSWR, and check the circuit once against a full field solve.** Lines chosen for the best
   VSWR on 0.8 mm FR-4 gave 3.2 in the field solve against 2.65 in the circuit, with 6 to 16 % of the power turned to heat (41 % at the lowest
   frequency). Five small corrections fitted to that one solve (line 4.6 mm longer, open stub 3.5 mm shorter, 1.3 nH, 0.03 pF, 0.02 pF) brought the
   circuit's error in the reflection from 0.175 to 0.042, and the next choice was made with them. (openEMS 0.37; a private radio project, 2026-12-30;
   simulated)
+  A circuit that tunes a feed line sees the feed line's loss only. One promised at most 1.3 dB from 300 MHz up, and the field solve gave 3.1 dB at 300,
+  because the radiating strips heat too. Write beside a predicted loss what it leaves out. (a private radio project, 2026-12-30; simulated)
+- **Before trying other matching parts on a solved impedance, make the circuit reproduce the solve that has the real parts.** The solver's port sat 12
+  mm of 50 ohm line below the coil. With the parts added at the port, the circuit said VSWR 7.7 where the full solve had 2.6, and that a coil alone was
+  as good as coil and capacitor. With 14 mm of line between them it met the solve to 0.018 in reflection from 300 to 1300 MHz (0.25 without the line),
+  and the coil alone came out at 3.9 against 2.4. A line of 1/13 wavelength is not short for this purpose. Let the script refuse to go on when the two
+  disagree. (a private radio project, 2026-12-30; simulated)
 - **A fast stand-in for the field solver has to carry the material's loss before it can rank designs.** NEC2 wires with a complex inductive load for
   the slab and a shunt conductance on the feed line went from "useless below 350 MHz" to within 0.4 of the field solve's VSWR over an octave. One
   evaluation takes 0.3 s against 20 to 60 minutes. (PyNEC; a private radio project, 2026-12-30; simulated)
@@ -153,3 +172,16 @@
   by a cable along one strip, that part held 25 to 43 % of the power at the spikes and 1 to 3 % between them. The cure was a dummy cable on the other
   strip, not another size of anything. A wire model with an ideal feed line cannot show such a mode: it promised VSWR 1.7 where the field solve gave
   5.4. (openEMS 0.37, NEC2; a private radio project, 2026-12-30; simulated)
+- **Two crossed linear antennas with one radio on each port are not polarization diversity.** Each radio has one slanted antenna: 3 dB lost toward an
+  upright or a level antenna on every link, and the link itself when the other antenna leans 45 degrees the wrong way. The 3 dB had been missing from
+  every range for a day. Ask of every link in a budget which polarization each end has, and what happens when one end leans. Ways out: the better of two
+  ports chosen for each radio (never more than 3 dB), or a 90 degree hybrid (circular, a steady 3.5 dB with a real part). (a private radio project, 2026-12-30; computed)
+- **Behind a 90 degree hybrid, what two antennas reflect goes to the other port, and what they couple into each other goes back to the sender.** The
+  port that listens gets half the sum of the two reflections, whatever the coupling (matrices, 500 random pairs). So the sender's reflected-power trip
+  no longer sees a missing antenna, and the listener gets the power: of 16 W, 3.5 W with one antenna open and 10.5 W with both cables off, where its
+  limiter bore 1.2 W. Three boards had to be prepared before the part could be fitted; the first note had said "no change to any board". (a private radio project, 2026-12-30;
+  computed)
+- **Ask in the first hour which way the partners' antennas stand, and write the plain arrangement down before a clever one.** Two antenna boards were
+  crossed at 45 degrees to serve upright and level antennas alike. It cost 3 dB on every link; a hybrid to cure it was studied, parts were priced and
+  two boards prepared for it. Then somebody asked how the other antennas stand: all upright. Two upright boards, one above the other, give the 3 dB
+  back and need no part. (a private radio project, 2026-12-30)

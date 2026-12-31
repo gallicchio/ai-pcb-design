@@ -43,6 +43,8 @@
   Each board thickness has its own part number with the same look: Cinch's 142-0701-881 is for 0.79 mm. (a private radio project, 2026-12-30)
   Choose the board's thickness and the jack together: that version's slot is 0.94 mm, and at the assembler's parts store every one looked up had no
   stock. (a private radio project, 2026-12-30; from the drawing and a stock query)
+  0.8 mm is a standard thickness at two makers, but their dielectrics differ (0.711 mm at 4.27 against about 0.73 mm at 4.5): solve the 50 ohm line for
+  both. (a private radio project, 2026-12-30)
 - **Read the maker's drawing of every connector, whatever library its land pattern came from.** Rev B's vertical
   USB-C (HRO TYPE-C-31-D-06) was drawn from JLCPCB's land pattern with four surface pads for its shell legs. HRO's
   drawing shows through-hole legs, 0.95 mm long, in plated slots: the connector would have stood on its legs with its

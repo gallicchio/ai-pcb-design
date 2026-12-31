@@ -94,6 +94,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   fitted, with numbers from the data sheets; the part swaps that change it without a new layout (bridging a
   divider, high impedance, AC coupling, 47 ohm source termination for an input that does not terminate the cable);
   and the questions whose answers decide the order. Writing it found three stale lines in the plan. (CostasLink-FMC, 2026-12-10)
+- **In a figure, mark the choice that the text states.** A grey band stood at the largest usable level, and the text named the middle of the range. A fresh
+  reader saw it at once; two authors' looks had not. (a private radio project, 2026-12-30)
 
 ## Revisions, git and licences
 
@@ -273,6 +275,9 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   boards cost twenty times its parts at the one public price that was read. Print beside every sum what is not in it;
   "nothing known to be missing" was the tool's first wording and was wrong within a minute. (a private radio project,
   2026-12-30)
+  Ask for each field in a form that the tool can add up. Six boards published the price of their bare board: three as a pair of numbers, three as null with
+  the price in a sentence, because the specification had asked for a range from two makers and only one price could be read. Say what to write then: the same
+  number twice, and a note. (a private radio project, 2026-12-30)
 - **Give each piece of work one file of numbers, and let one tool write the page of numbers from all of them.** Each author keeps a JSON file: key,
   value or low and high, unit, conditions, a status from a fixed list (measured, simulated, computed, data sheet, decided, assumed, price), the source
   file, the page. The tool refuses a row whose source or page does not exist, and its self-test plants 15 kinds of fault and must see each. The first
@@ -286,6 +291,8 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   before the commit.** A page on why each choice was made had a dozen statements or more corrected in this way. One compared the design with two chips
   whose data sheets nobody had read. One explained a board's size by a guess, when the documented reason was the largest board that makers offer. One
   wrote "30 km across" for "30 km from the hub". (a private radio project, 2026-12-30)
+  Test the reasons, not only the design. One row was to say "wide, therefore wide-band"; a second solve at a quarter of the width showed that width helped
+  only at the band's edges. One extra coarse run a reason is cheap. (a private radio project, 2026-12-30; simulated)
 - **In a page on use, mark every step designed, simulated or not built, and look each claim up again before the
   commit.** Seven claims of about 40 in a first draft did not match the boards' pages: where a key is stored, a fuse's
   cut-off, the power classes, two row numbers, a section number, a boot note. (a private radio project, 2026-12-30)

@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 53 | 33 KB (~8k tokens) | 2026-12-30 |
+| [before-the-schematic.md](before-the-schematic.md) | Before the schematic | 54 | 33 KB (~8k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -40,7 +40,7 @@ the evidence and how to check it.
 
 - Think five steps ahead
 
-**[Writing a plan](before-the-schematic.md#writing-a-plan)** (13 rules, newest 2026-12-25)
+**[Writing a plan](before-the-schematic.md#writing-a-plan)** (14 rules, newest 2026-12-30)
 
 - "Copy it from the other board" cites that board's schematic, not a description of it
 - Every number in a plan has its row, or it is not in the plan
@@ -55,6 +55,7 @@ the evidence and how to check it.
 - Rate each idea by the hours a person must spend at the bench to make it work, beside its cost and its odds
 - When a design follows a published one, mark every number and part class that came from it, and ask of each what the requirement alone would have chosen
 - Write the firmware against a simulated board before the schematic is drawn: it reviews the circuit
+- Give an option a place of its own
 
 **[Reading every data sheet](before-the-schematic.md#reading-every-data-sheet)** (12 rules, newest 2026-12-30)
 
