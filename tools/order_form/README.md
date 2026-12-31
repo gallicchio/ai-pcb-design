@@ -2,7 +2,7 @@
 
 `check_order_notes.py` fails a release whose `FABRICATION_NOTES.txt` does not follow JLCPCB's order form line by line, or whose
 remark does not fit the form's box. The rule is in
-[guide/manufacturing](../../guide/manufacturing/fab-package-and-order.md#order-form-options). It lives here because every board needs the same one.
+[guide/manufacturing](../../guide/manufacturing/order-form-and-release.md#order-form-options). It lives here because every board needs the same one.
 
 ```sh
 python3 check_order_notes.py mfg/release/FABRICATION_NOTES.txt    # exit 1 and a FAIL line for each fault

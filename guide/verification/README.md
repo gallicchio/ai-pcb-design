@@ -21,7 +21,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
-- What the op-amp's own round-1 review found: [reviews/design-reviews.md](../reviews/design-reviews.md#outside-review-rounds)
+- What the op-amp's own round-1 review found: [reviews/design-reviews.md](../reviews/outside-review-rounds.md#outside-review-rounds)
 - Check footprints at 1:1: [mechanical/mechanical.md](../mechanical/mechanical.md#connector-drawings-and-footprints)
 - A pour can fill in pieces that every connectivity check calls whole: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
 - A PDN model that finds each pad's ground via by distance hides island ground pads: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#power-integrity-and-dc-drop-models)

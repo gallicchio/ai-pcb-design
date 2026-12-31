@@ -258,7 +258,7 @@ refuses, what it passes, and the three lines of `settings.json` that switch it o
 The rule it serves: [agent-ops/jobs-and-sessions.md](../guide/agent-ops/jobs-and-sessions.md#background-jobs-and-pids).
 
 [`tools/impedance/`](impedance/README.md) compares the impedance table in the Gerber zip with the filled copper and the order notes. The rule it serves:
-[manufacturing/fab-package-and-order.md](../guide/manufacturing/fab-package-and-order.md#order-form-options).
+[manufacturing/fab-package-and-order.md](../guide/manufacturing/order-form-and-release.md#order-form-options).
 
 [`tools/pin_audit/`](pin_audit/README.md) is copied here because its original home is a private repository. It was
 written on 2026-11-16, after ECP5-2ADC-2DAC rev A came back with an FT2232H's supply pins on

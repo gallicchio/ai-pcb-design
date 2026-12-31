@@ -20,9 +20,9 @@ The rules of this topic that have cost a board, an order or a week when missed.
 Rules a reader of this topic needs that are filed under another one.
 
 - Power: Distribute it in pours or wide traces: [power/power.md](../power/power.md#current-in-copper-vias-and-connectors)
-- Fill zones in the file you ship: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#release-folder-and-upload-files)
+- Fill zones in the file you ship: [manufacturing/fab-package-and-order.md](../manufacturing/order-form-and-release.md#release-folder-and-upload-files)
 - A ground-piece search must not walk through a zone object: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
-- JLC06161H-7628 as JLCPCB's Layer Stackup dialog lists it: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#order-form-options)
+- JLC06161H-7628 as JLCPCB's Layer Stackup dialog lists it: [manufacturing/fab-package-and-order.md](../manufacturing/order-form-and-release.md#order-form-options)
 - What an 8-layer, impedance-controlled order costs at JLCPCB (a real quote, DroneChirp-ECP5, 2026-12-01): [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#bom-and-cost)
 - Where a via must change to an inner layer, antipad every plane layer past its joined span: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#fast-vias-stubs-and-branches)
 - Ground, not a supply plane, under every accurate analog signal: [analog/accurate-analog.md](../analog/accurate-analog.md#accurate-analog-signals)

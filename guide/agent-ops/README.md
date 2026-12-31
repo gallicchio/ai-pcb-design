@@ -13,7 +13,7 @@ The rules of this topic that have cost other sessions their work, or a day, when
 
 Rules a reader of this topic needs that are filed under another one.
 
-- How round 1 was run, with GitHub Copilot CLI: [reviews/design-reviews.md](../reviews/design-reviews.md#outside-review-rounds)
+- How round 1 was run, with GitHub Copilot CLI: [reviews/design-reviews.md](../reviews/outside-review-rounds.md#outside-review-rounds)
 - Redrawing a generated schematic with wires, the circuit unchanged: [schematic/drawing-and-netlist.md](../schematic/drawing-and-netlist.md#flow-sheets-and-wires)
 - A generated board's router is chaotic: build placement variants in parallel: [routing/router-and-closure.md](../routing/router-and-closure.md#closure-campaigns)
 - When agents build from their own copies of the generator, rebuild the release board from the repo itself before calling it reproducible: [build-system/generators-and-build.md](../build-system/generators-and-build.md#reproducible-one-command-build)

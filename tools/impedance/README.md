@@ -2,7 +2,7 @@
 
 `check_impedance_table.py` fails a release whose impedance table does not say what the board is: the width, the gap and the
 stack-up's name. The rules are in [guide/fast-digital](../../guide/fast-digital/fast-digital.md) (choosing the line) and
-[guide/manufacturing](../../guide/manufacturing/fab-package-and-order.md#order-form-options) (ordering it). It lives here because every board with
+[guide/manufacturing](../../guide/manufacturing/order-form-and-release.md#order-form-options) (ordering it). It lives here because every board with
 controlled lines needs the same one.
 
 ```sh

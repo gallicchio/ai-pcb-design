@@ -14,13 +14,13 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 58 | 29 KB | 2026-12-30 |
 | [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 8 | 266 | 150 KB | 2026-12-30 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `footprints-and-3d-models.md` is for footprints, 3D models and pictures made with Blender; `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 3 | 105 | 61 KB | 2026-12-30 |
-| [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 2 | 71 | 86 KB | 2026-12-29 |
+| [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 3 | 71 | 86 KB | 2026-12-29 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 2 | 62 | 49 KB | 2026-12-30 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 2 | 82 | 56 KB | 2026-12-30 |
 | [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 85 | 46 KB | 2026-12-30 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 54 | 33 KB | 2026-12-30 |
 | [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 4 | 143 | 90 KB | 2026-12-30 |
-| [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 1 | 28 | 48 KB | 2026-12-29 |
+| [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 2 | 28 | 48 KB | 2026-12-29 |
 | [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 5 | 210 | 130 KB | 2026-12-30 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure; then tidy passes and checks. | 4 | 238 | 148 KB | 2026-12-30 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 2 | 79 | 59 KB | 2026-12-30 |
