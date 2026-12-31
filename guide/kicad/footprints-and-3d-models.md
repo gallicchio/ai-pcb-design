@@ -71,6 +71,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   (CostasLink's underside socket: rows along -x, the even row at -y) shows KiCad's socket
   model turned 90 degrees.  Give the model a `rotate` in the footprint (gen/footprints.MODEL_ROT)
   and LOOK at `kicad-cli pcb render --side bottom`: Jason saw it in the 3D view (Prompt 35).
+  **Look at your own bodies from both ends as well.** A battery plug's mouth pointed into the board in the render; the land pattern was right and the
+  body turned round. A reader would have trusted the picture. (a private radio project, 2026-12-30; seen in a render)
 - **A PCB coupler or other copper-only element is a net-tie part**, not a label: a symbol with the
   line's two pins and the coupled line's two, a footprint whose own copper joins each pair
   (`net_tie_pad_groups`), `in_bom` off. Then ERC, the netlist walk and the board all know it.
@@ -91,6 +93,9 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
 - **KiCad's share ships no STEP file for some library footprints** (the WSON-8 DSG0008A, the HRO
   USB-C, the 1812 fuse).  The release check that every model resolves is right to fail; point
   those footprints at a stand-in body of the same name in the project's own 3dshapes. (AMOD-P and AMOD-A, 2026-10-25)
+- **KiCad's 3D export draws parts that are not fitted unless told otherwise.** `kicad-cli pcb export glb` (and `step`) put a 20 W load on the board
+  that the parts list leaves out; the option `--no-dnp` ends it. The pictures of `kicad-cli pcb render` leave such parts out by themselves, so the two
+  disagreed. (KiCad 10.0.7; a private radio project, 2026-12-31; seen in a picture)
 - **A stand-in VRML body is drawn in mm and VRML's unit is 2.54 mm:** substitute it with a scale of 1/2.54.  And
   copy a SWIG vector's numbers before the list that owns it goes away: `m.m_Scale` kept as a proxy wrote a scale of
   1486236861 into the board file. (RF-MOD and the Icepi Pmod adapter, 2026-10-25)

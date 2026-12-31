@@ -92,6 +92,9 @@
   printed "UNREACHED" for 27 supply pins, four whole rails among them, and only the last rail's line fell in the
   eight lines the release run showed. A gate reports its own verdict on its last line and exits non-zero; the
   release run shows that, not a tail. (CostasLink-FMC, 2026-11-27)
+  A gate of a quarter of an hour kept the last six lines of a failed check, and none of them named the test. The failure did not come back in five
+  repeats, so its output was gone for good. **Write a failed check's whole output to a file, and print its lines that begin with FAIL before the last
+  ones.** (a private radio project, 2026-12-31)
 - **A tool that walks copper needs every way two things can be joined, and a count of what it could not reach.**
   Found missing, one after another, in two tools that had "worked" for weeks: a via standing in a pad with no track
   between them; a pin drawn as two pads (a regulator's output and its tab: the source was on one and the copper on

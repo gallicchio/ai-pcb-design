@@ -22,6 +22,11 @@ What gateware and its programs showed on real boards and in links between two of
   ignored the earlier load, so it could not show it. (ECP5-white-rabbit `wrfull.py irig out`, 2026-12-24)
 - **"Nothing there" needs the counter that would have moved.** A decoder that never locked was reported as "no pulses at all" with a 1 pps on the jack. Read the input's own
   edge count before and after, and say the number and what it looks like. (the same)
+- **Silence is not a sign of health: show when each unit was last heard, beside the list of those that complained.** The radio with the worst fault,
+  no antenna on its most sensitive receiver, is the one whose report cannot get out. (a private radio project, 2026-12-30; simulated)
+  - **A unit that learns looks better at first than it is.** A radio without an antenna had closed a few pieces of its band after ten seconds and
+    nearly all of them after minutes. A verdict from such a count needs the time since the start beside it. (a private radio project, 2026-12-30;
+    simulated)
 - **Sweep an asynchronous command over every cycle around the event that it may meet.** A load that crossed clocks in the very cycle in which an earlier one was carried out
   put the new time on the old one's second: one cycle in 125 million, found by reading, then shown by a loop of 24 runs that fails on the old code. Take new values in only
   where no event is in hand. (ECP5-white-rabbit `gateware/g6/test_irig.py`, simulated, 2026-12-24)
@@ -36,6 +41,9 @@ What gateware and its programs showed on real boards and in links between two of
   because its generator closes the output while the fibre link is down unless a register bit is set (CERN's `PPS_UNMASK`; only one of their boards sets it). The
   gateware behind it ran on by itself, and a check "no second slipped" compared 0 with 0 and passed. Now a register counts what arrives, and the tools say NOT CHECKED.
   (the same, 2026-12-24)
+- **A protection that forbids a service to change something may forbid it to ask, too.** systemd's `ProtectClock=` also stops the harmless question to
+  the kernel how good its clock is, because both go through one call: `systemd-analyze syscall-filter @clock` lists `adjtimex`. Look the call up in
+  that list before you harden a service that reports on time. (a private radio project, 2026-12-30; read, not tried as a service)
 - **A pin that must go to its safe level needs a way there that uses no clock that can stop.** The disable pin of a radio module rose in good order after a watchdog, an
   unplugged module or the PC's switch, every step on the lane's own clock; with that clock stopped in a slot the module would have sent for ever. A second
   path on another oscillator's clock now raises it when the first clock stands still for 1 us or has not obeyed for 16 us. Test it by stopping the clock. (the same, 2026-12-24)
@@ -68,6 +76,8 @@ What gateware and its programs showed on real boards and in links between two of
   does not work; and a radio that obeyed at once wrote its clock chip only as the next second began, so a tool that ended right after its command
   would have let somebody pull the cable first. A program that says "the clock is set" reads it back some time later, which also shows whether the
   clock runs, and is tested with the power cut right after its last word. (a private radio project, 2026-12-30; read in the source, then simulated)
+  **"Holds a value" and "holds the value just given" are two questions.** A clock chip that had kept an old time answered the first with yes. Read
+  back and compare with what was written. (a private radio project, 2026-12-30; a planted fault that no test had noticed)
 
 ## Lines that two boards or two programs share
 

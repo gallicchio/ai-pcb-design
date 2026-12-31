@@ -195,6 +195,8 @@ Running the agent's own machinery on a shared workstation.
   arithmetic against it.** A control program's straight-line power budget and the carrier board's solved converter curve were 0.1 to 0.3 dB apart on a
   51 W source. The board's author now writes the rail's watts for each power class to a file, and the program reads it. (a private radio project,
   2026-12-30; computed)
+  The same for a safe distance: two pages had 2 m and 4 m for one antenna, both "computed", one of them without a reflection from the ground. It is
+  written in one place, and every test instruction points there. (a private radio project, 2026-12-30)
 - **Test a chain of figures from one end to the other, from the authors' own files, with an upper and a lower bound.** One file gave a module's power behind
   its attenuator, another the loss from in front of it. Added up, the attenuator counted twice, and an amplifier would have been driven to its limit where 4
   to 8 dB less is right. More than sixteen thousand checks passed, because the expectation used the same sum as the program. It came out only when a
@@ -314,6 +316,10 @@ Running the agent's own machinery on a shared workstation.
 - **A tool that writes files stops on `--help` and on any word that it does not know.** Three scripts read their options with `"--check" in sys.argv`. An
   author ran one with `--help` to learn its options; it ran in full and rewrote a shared page from unfinished files. Four lines at the top of `main()`
   cure it: print the description, exit 0 for help and 2 for an unknown word. (a private radio project, 2026-12-30)
+  The author of that lesson wrote it down, and six hours later a second session, which it had not reached, did the same to another board's build script:
+  a whole build began in the shared tree, outside its memory limit. **To learn what a script takes, read its `main()` or its last twenty lines; do not
+  run it.** And put the guard into every script when it is found missing in one, or, where a build record holds the script's own hash, with that
+  script's next build. (a private radio project, 2026-12-31)
 - **Never move, rename or hide another author's file to try something: try it in a copy.** To run a tool against "the committed state", a coordinating
   session moved two authors' generated files of the same name into one scratch folder with a single `mv`, its errors sent to `/dev/null`. GNU `mv`
   will not overwrite a file that it has just created, so only one had moved, and nothing said so. Moving "it" back into the second author's folder
@@ -329,6 +335,10 @@ Running the agent's own machinery on a shared workstation.
   sorted by lines showed it, after the commit and before any push; the commit was amended, the file ignored, and the
   build told to make it again from the data sheet. A fitted model of one's own may stay. (a private radio project,
   2026-12-30)
+- **Before committing a hand-back, ask which programs read the changed files, and let each reader's author run its checks against them.** A board came
+  back from its layout with every row of its table of levels new. The program that reads the table passed all its tests of behaviour, and failed
+  thirteen checks of the one test that holds the numbers typed on its page to the files. Its author, asked at once, had the answer in ten minutes, and
+  the main branch stayed green. (a private radio project, 2026-12-31)
 - **A check whose output passes through a pipe no longer stops the commit behind `&&`.**
   `check.py | tail -1 && git commit ...` committed while the check reported one problem, because `&&` saw `tail`'s exit
   status. Run the check on a line of its own and test its status, or set `pipefail`. (a private radio project,
@@ -410,6 +420,10 @@ Running the agent's own machinery on a shared workstation.
   in place. Write the new version to a temporary file and `mv` it over the old one: the running shell keeps the old inode
   (`/proc/PID/fd/255` shows it as "(deleted)"). If a file was already edited in place, first put the old bytes back into
   the same inode (compare them with `git show HEAD:...`), then install the new version by rename.
+  `dash` does the same in larger portions, so it can look safe for hours. It had read a script of 2329 bytes to its end when the file was rewritten
+  with 2709; after its last line it would have run the new file's last 380 bytes, among them the lines that start every solve again.
+  `/proc/PID/fdinfo/10` showed `pos: 2329`. Cured without stopping anything: the open file cut back to 2329 bytes, and the new version put in under
+  the same name by `mv`. (a private radio project, 2026-12-30; dash)
 - **Log a command's exit status before any other expansion in the same line.** In `echo "$(date) done exit $?"`,
   the `$(date)` runs first, so `$?` is date's status, always 0. On DroneChirp RC3 a crashed Monte Carlo step logged
   "exit 0" this way. Its table row nearly passed on half its evidence. Capture `x=$?` right after the command, then

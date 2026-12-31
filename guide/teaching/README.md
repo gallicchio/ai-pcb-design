@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 - What the outside reviewers then found on the op-amp: [reviews/design-reviews.md](../reviews/outside-review-rounds.md#outside-review-rounds)
 - The back silkscreen is the students' manual: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#back-side-as-a-manual)
-- Put the fuse ahead of everything a student can reach: [power/power.md](../power/power.md#input-protection-and-mains)
+- Put the fuse ahead of everything a student can reach: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
 - Give each tile its own picture in its handbook entry: [build-system/siblings-and-documents.md](../build-system/siblings-and-documents.md#generated-documents)
 - Before spending cells on a splitter, look for the output the chip already has: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#synthesizers-and-lo-outputs)
 - The back of a board of building blocks is its manual: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#back-side-as-a-manual)

@@ -32,7 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 51 | 34 KB (~8k tokens) | 2026-12-30 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 51 | 35 KB (~9k tokens) | 2026-12-31 |
 | [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 33 | 20 KB (~5k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -42,7 +42,7 @@ the evidence and how to check it.
 
 ### [Generators, sources of truth and the build](generators-and-build.md)
 
-**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (16 rules, newest 2026-12-30)
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (16 rules, newest 2026-12-31)
 
 - Every generator is a step of the one build command: `grep` the build script for each script in `gen/`
 - One command makes everything

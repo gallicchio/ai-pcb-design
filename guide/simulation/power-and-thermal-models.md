@@ -65,10 +65,24 @@ Models of the supplies' copper and of the heat, and what to hold them against be
   maker's measured curve)
   A converter's curve has its own end: drawn down to 0 % at no load, it means 15 W of loss for any small load. Below a tenth of the load use the
   sheet's no-load current. (a private radio project, 2026-12-30; computed)
+  **Ask how the maker defines his efficiency, and where he measured it.** Power-added efficiency is (output - drive) / supply power, so the heat is
+  (output - drive) x (1/efficiency - 1): not output x (1/efficiency - 1), and not that plus the drive. And a maker's figure held at his board's
+  connector, behind 0.1 to 0.2 dB of its own copper and coils, while the design used it at the drain with its own losses counted apart. Together 1 to
+  3 W of 28, or 6 to 18 K in the transistor. Write one function and let every script call it. (a private radio project, 2026-12-31; application notes,
+  found by asking why a search never came below 28 W)
 - **A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip.** A thermometer
   beside a 25 W transistor read 12 to 15 K less than the part's pad and 139 K less than its channel: a trip at 95 C would have let the channel reach 236 C
   of 225. On another board the sensor warmed by three quarters of what the amplifier's pad does. Make the check from the trip's upper tolerance and that
   solution, and plant the old resistor in it. (a private radio project, 2026-12-30; conduction solve, 0.5 mm cells)
+- **To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, not its height above the air.** An amplifier's
+  pad stood 94 to 132 K above still air, depending on how much heat the air was assumed to take. Its distance from a thermometer 7 mm away was 27.7 to
+  28.5 K in the same three cases, because a few millimetres of copper make it and not the air. A limit built on the distance needs neither the air's
+  temperature nor the case. On a metal plate the distance was smaller (19 K), which errs to the safe side. (a private radio project, 2026-12-31;
+  computed with four sheets of copper cells)
+- **If a thermal model gives only the settled state, give its cells a heat capacity and compute the time as well; then test the control with times ten
+  times off.** The same copper cells with 3.45 J/(cm³ K) for copper and 2.0 for laminate said that a board needs two minutes and a spot on it half a
+  second. The control that keeps the spot cool passed from 2.5 times faster to 3 times slower. That range, and not the computed value, is what the
+  bench must confirm. (a private radio project, 2026-12-31; computed)
 - **One heat solution with the source at the thermometer answers for every hot part.** The rise at a thermometer from watts at a place equals the rise at
   that place from the same watts at the thermometer. (a private radio project, 2026-12-30; computed)
 - **Solve a box's wall as a sheet, not the box as one lump.** As a lump one box stood at 60 C; the skin on a grid gave 65 to 70 C behind the

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Ground, not a supply plane, under every accurate analog signal: [analog/accurate-analog.md](../analog/accurate-analog.md#accurate-analog-signals)
 - Late power fixes must not disturb other nets' copper: [power/power.md](../power/power.md#decoupling-and-rail-impedance)
 - A fine board's DRC still uses each net's class: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
-- Never leave an RF filter's shunt arms to the autorouter: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#lumped-filter-design-and-layout)
+- Never leave an RF filter's shunt arms to the autorouter: [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#lumped-filter-design-and-layout)
 - Turn each of the last board's bench findings into a gate on the routed copper, not a line in the notes: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
 - A mounting hole's foot is a keep-out for other nets' copper on both outer faces: [mechanical/mechanical.md](../mechanical/mechanical.md#board-outline-holes-and-cable-room)
 - Match differential pairs in delay, not length, and keep both legs on one layer class: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#differential-pair-skew-and-twist)

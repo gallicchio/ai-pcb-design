@@ -252,6 +252,9 @@ What the fab can make, paste, panels, hand-soldered parts, the BOM and its cost.
   - **Count the parts on the side that has fewer.** Four LEDs were all that stood on the top of a board with two designs, and they made it a two-sided
     assembly: set-up, "Panel" and stencil all double, about $62 before duty. Solder such a handful at home, or move it. (EGGdyCurrents, 2026-12-24)
   - (HertzToHeart, 2026-12-24, Jason's screenshots of the quote)
+  - **Two boards that differ only in mirror image or in a slot cost a second smallest order.** With a price per area and a smallest order of three,
+    one design that serves both places halved the first bill, from $3,050 to $1,514. Ask early whether the two can be the same. (a private radio
+    project, 2026-12-30; computed from one maker's public price)
 - **On 4 layers a hole under 0.3 mm costs about $43 an order.** Choosing 0.25mm/(0.35/0.4mm) added $19.55, and the form then selects the 4-Wire Kelvin
   Test ($18.95) and FR4 TG155 ($4.21) by itself; 0.3mm/(0.4/0.45mm) adds nothing. Draw the vias with 0.3 mm holes from the start: changed afterwards, a 0.45 mm via keeps
   a ring of only 0.075 mm, and holes come too close. (HertzToHeart, 5 panels of 163.8 x 222 mm, 2026-12-24) Try it all the same, with the pours filled again

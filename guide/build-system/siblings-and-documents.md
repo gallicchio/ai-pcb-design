@@ -203,6 +203,9 @@ pattern tools still had a superseded filter row. Its enclosure was still the fir
   to the value. (a private radio project, 2026-12-30)
   **A table computed from another work's file is written by a script the first time.** One typed with a calculator was right, and nothing would have
   said so after the first change of its source. The script cost a quarter of an hour. (a private radio project, 2026-12-30)
+  Two band borders typed into a page were wrong on the day they were written. (a private radio project, 2026-12-30)
+  **When a number has a cautious published form and a raw one, let one function choose, and take every print from it.** A board's own sheet had the
+  raw one, 3 dB better than the published. (a private radio project, 2026-12-30)
 - **Check each connector's sentence in the documents against the model.** The notes, the README and the label said
   the 1 pps input was 50 ohm; the model had the termination unfitted (rightly: a 3.3 V source of 50 ohm would be
   1.65 V into 50 ohm, under the threshold). (CostasLink-FMC, 2026-11-26)

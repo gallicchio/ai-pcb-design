@@ -108,5 +108,9 @@ that runs the firmware's own source once for every radio.
 - **A message that must arrive once, over a way that confirms nothing, is sent several times under one number.** "Send it once" and "it must arrive"
   contradict each other there. Three copies with the same count satisfy both, because the receiver shows one. (a private radio project, 2026-12-30;
   simulated)
+- **When the end of something is repeated for safety, stop repeating it as soon as the same thing is given again.** A time slot was taken back, and
+  the word was sent several times because some may be lost. Meanwhile the slot was given anew, and the next repeat of the old word ended the new one.
+  A unit test against an independent list of the slots' owners found it, in one of 40 random runs of 388 steps each. (a private radio project,
+  2026-12-31; found by a test)
 - **Give the pins that select a hop profile a Gray code.** Three pins that change together pass through wrong profiles for some nanoseconds; in a Gray
   order only one pin moves. (a private radio project, 2026-12-30)

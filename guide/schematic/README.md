@@ -13,12 +13,12 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
-- A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive: [power/power.md](../power/power.md#input-protection-and-mains)
-- Two supplies, two blocking elements: [power/power.md](../power/power.md#input-protection-and-mains)
+- A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
+- Two supplies, two blocking elements: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
 - Straps against an FPGA that is still configuring: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
 - A control whose idle must be safe rests where an absent host leaves it: [fast-digital/fast-digital.md](../fast-digital/fast-digital.md#straps-and-safe-idle-states)
 - Every op amp's supply range and input common-mode range against the rail it is on: [analog/accurate-analog.md](../analog/accurate-analog.md#op-amps-and-stability)
-- Trace a two-supply ORing in BOTH directions, with each FET's gate written out: [power/power.md](../power/power.md#input-protection-and-mains)
+- Trace a two-supply ORing in BOTH directions, with each FET's gate written out: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
 - Let the board choose the swappable pins: river routing with late assignment: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)
 - Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - A generated symbol can be incomplete, and every existing check passes: [verification/writing-checks.md](../verification/writing-checks.md#gate-inputs-and-frames)
@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 22 KB (~5k tokens) | 2026-12-30 |
+| [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 24 | 22 KB (~6k tokens) | 2026-12-31 |
 | [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 39 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -46,7 +46,7 @@ the evidence and how to check it.
 - ERC passes a sheet from which parts are missing
 - Check that every footprint named exists, at the time the sheet is drawn
 
-**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (12 rules, newest 2026-12-30)
+**[Pin checks and netlist walks](checks-and-resting-levels.md#pin-checks-and-netlist-walks)** (12 rules, newest 2026-12-31)
 
 - Pins: Check every pin of every generated symbol against the datasheet's pin figure
 - Trace every path with a netlist walk (`trace_paths.py`): signal paths end to end, power from the input to every pin, every configuration and strap pin, every clock

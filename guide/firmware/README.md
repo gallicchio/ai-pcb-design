@@ -25,6 +25,8 @@ Rules a reader of this topic needs that are filed under another one.
 - For every line between two boards, write what each code means in every state, and check all states: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
 - An input without a resistor of its own rests where the processor's reset pull puts it, not where the program's pull-up would: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#resting-levels-of-control-lines)
 - Take each cure out once, and watch its test turn red: [verification/planted-faults.md](../verification/planted-faults.md#faults-planted-on-purpose)
+- Ask of every protection what it reads when its own supply is gone; let the program refuse readings that cannot be: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
+- To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -33,12 +35,12 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 31 | 16 KB (~4k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
-| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 72 | 45 KB (~11k tokens) | 2026-12-30 |
+| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 72 | 46 KB (~12k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 23 | 15 KB (~4k tokens) | 2026-12-30 |
-| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 24 | 12 KB (~3k tokens) | 2026-12-30 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 25 | 16 KB (~4k tokens) | 2026-12-30 |
+| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 25 | 12 KB (~3k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 31 | 14 KB (~3k tokens) | 2026-12-30 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 35 | 17 KB (~4k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -146,7 +148,7 @@ the evidence and how to check it.
 
 ### [Testing firmware and gateware on a PC](host-tests.md)
 
-**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (69 rules, newest 2026-12-30)
+**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (69 rules, newest 2026-12-31)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Start a block at every phase of every counter that runs on between its runs
@@ -255,7 +257,7 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (17 rules, newest 2026-12-30)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (19 rules, newest 2026-12-30)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
@@ -263,10 +265,12 @@ the evidence and how to check it.
 - A script that claims shared equipment must stop when the claim is refused
 - "It runs" is no proof that the last command was taken
 - "Nothing there" needs the counter that would have moved
+- Silence is not a sign of health: show when each unit was last heard, beside the list of those that complained
 - Sweep an asynchronous command over every cycle around the event that it may meet
 - A strobe "at the moment of" something has a delay: simulate it, and write the number beside the test point
 - A test partner must speak the protocol's start-up, not only its idle
 - "Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still
+- A protection that forbids a service to change something may forbid it to ask, too
 - A pin that must go to its safe level needs a way there that uses no clock that can stop
 - A server that commands a transmitter needs a dead man's rule, at the module and not at the controller
 - Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
@@ -299,7 +303,7 @@ the evidence and how to check it.
 - Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet
 - A radio chip's own noise figure may stand in no data sheet: work out its range, and carry the range
 
-**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (14 rules, newest 2026-12-30)
+**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (15 rules, newest 2026-12-31)
 
 - What a lost radio needs to follow a packet must not depend on what only that packet can tell it
 - A search weighs what it could have heard, not that it has listened, and begins at the likeliest place
@@ -314,6 +318,7 @@ the evidence and how to check it.
 - A rejection figure is for one strong signal: add up all of them
 - A limit on sending must first count what the network cannot do without
 - A message that must arrive once, over a way that confirms nothing, is sent several times under one number
+- When the end of something is repeated for safety, stop repeating it as soon as the same thing is given again
 - Give the pins that select a hop profile a Gray code
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
@@ -349,7 +354,7 @@ the evidence and how to check it.
 
 ### [Stored state, power cuts, locks and limits in a program](stored-state-and-limits.md)
 
-**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (8 rules, newest 2026-12-30)
+**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (8 rules, newest 2026-12-31)
 
 - Test a power cut by cutting the power, not by stopping the program
 - Cut the power inside every write, and between the two halves of every change that takes two steps
@@ -378,14 +383,18 @@ the evidence and how to check it.
 - Repeat a command that got no answer once, then give up loudly
 - A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (11 rules, newest 2026-12-30)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (15 rules, newest 2026-12-31)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
 - A rate limiter whose bucket is smaller than one packet lets nothing through, for ever
+- Limit an average by a small purse that fills all the time, not by a sum over a window
 - Know which side of an error is the dangerous one, and send every unknown to the other
 - "Not measured" needs a value of its own, and the reader must keep it
 - Test a limit with a load that would exceed it, and show in the same test that without the limit it does
+- A device whose sending you cannot measure is limited by the line that lets it send, not by a count kept afterwards
+- A part's alarm as delivered protects nothing that you did not check
+- Find a frozen sensor by asking whether it moves when it must, not whether it has been quiet
 - A rule that lets go "after a while without an error" counts the uses in that while, not the time
 - Let a probe that fails make the next one rarer
 - When one setting serves several uses at once, take the safest of them, and test it with a table that is not flat

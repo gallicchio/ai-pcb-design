@@ -24,6 +24,11 @@ Joining solved pieces, makers' files and extracted lines into one chain.
   in the solve and in the extraction both, for a month, and moved the as-laid gains by 0.1 to 0.2 dB. The block's group delay
   gives it away in one line: 69 to 72 ps where the launch alone is about 50. Write the port's distance beside the file, and let
   the script that joins compare the two. (CostasLink-FMC, 2026-12-28; found by solving a plain line both ways)
+- **Let every circuit solution say where its watts go, element by element, and ask whether each share can be true.** With the solved copper in, an
+  amplifier's way out lost 0.4 dB more than before, which looked like honest copper loss. The list gave the copper 6.5 % at 350 MHz, where a line of
+  that length takes 1 to 2. The cause was in the joining: a line that leaves a solved window ends in its own impedance, and 1/50 ohm had been taken
+  off that port while the mesh had made 46.3 ohm of the line. What remained, 630 ohm to ground, ate the power. Take off what the port really shows.
+  Every test of the field solution itself (reciprocity, passivity, a finer mesh) had passed. (a private radio project, 2026-12-31; nodal solution)
 - **De-embed a vendor amplifier file's test-board shunts when the board has its own.** Mini-Circuits' PMA3 files were
   measured on the test board with the reference circuit fitted ("no port extension"): its shunt parts at the pins are
   inside the file. Take them off (Y at each port minus the shunt's admittance, from the maker's measured part file, a
@@ -92,3 +97,5 @@ Joining solved pieces, makers' files and extracted lines into one chain.
   usual shops; the nearest small ones are rated 225 to 1000, 410 to 860 and 500 to 1000 MHz. In their files one still worked to 1300 MHz and two turned
   into a plain wire near 1200. Compare candidates over your whole band from the files, choose, and measure one over the whole band before any board uses
   it. (a private radio project, 2026-12-30; from makers' files)
+  The widest rating was not the best choice: the part sold for 500 to 1000 MHz was the best of three over 300 to 1300, because its middle lies higher,
+  and the widest was no better than none above 1100. (a private radio project, 2026-12-30; from makers' files)

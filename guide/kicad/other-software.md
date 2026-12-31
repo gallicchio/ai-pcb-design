@@ -36,6 +36,10 @@ Quirks of tools that are neither KiCad nor a simulator: fetching from the web, P
 - **A PNG palette of 256 colours counts by area, so thin coloured lines turn grey.** Red and purple cables became grey and brown, and copper vanished.
   Full colour with each channel rounded to steps of 3 to 6 (of 255) gives the same file size and keeps them. Switch Blender's dither off first
   (`render.dither_intensity = 0`). (Pillow, Blender 5.0.1; a private radio project, 2026-12-30)
+- **When a matplotlib figure has a title over all its plots, take the title out of the automatic layout or do not also reserve room for it.**
+  `tight_layout(rect=...)` with a `suptitle` reserves the room twice: 1.0 inch of empty band on a 7.4 inch figure.
+  `suptitle(...).set_in_layout(False)` cures it. Polar plots then need about 0.3 inch more, because their own titles stand higher than the layout
+  thinks. (a private radio project, 2026-12-30; seen in the pictures)
 
 ## FreeCAD
 

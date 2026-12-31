@@ -50,6 +50,9 @@
   - Better, and not done: a clock of the simulator's own, which moves only with the firmware's delays.
 
   (BenchRF, 2026-12-24, `firmware/test/sim_main.c`)
+  **To find a test that fails only on a busy machine, starve it on purpose:** twelve copies of each suspect at once, all pinned to one core. One suite
+  failed twelve times of twelve. Its scenario ran in simulated time, but one message in it was sent by the computer's own clock. A test in simulated
+  time takes every clock from the simulation. (a private radio project, 2026-12-31)
 - **Let time pass in the simulator while the PC computes and while a command travels.** RabbitEars' joining of two radio links
   passed 14 cases in a simulator that stood still between commands. With 0.5 ms a command and the PC's own sums counted, it
   failed every time: at 20 ppm the code ran away by 5 words a millisecond. Whatever must happen at a moment belongs in the
@@ -348,6 +351,9 @@
   `build/tb_cosim.vvp`. With four at a time one test hung until its 160 s limit; alone it took 2 s. Compile to a name with the process number and
   `os.replace` it into place. Eight boards' co-simulations then ran together. The likely cause was a half-written file, judged from the cure: the hang was
   not taken apart. (iverilog, pytest; AMOD-and-RFMOD, 2026-12-30)
+  **"Free just now" is not "mine".** Tests looked for free network ports, let them go and opened them later; a second copy of the same tests took them
+  in between. Hold a thing for as long as you need it, by a guard port or a lock. (a private radio project, 2026-12-30; found when two checks ran side
+  by side)
 
 ## Proofs and exact comparisons for gateware
 

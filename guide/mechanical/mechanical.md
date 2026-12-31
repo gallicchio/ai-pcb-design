@@ -344,5 +344,7 @@
   A side carries the place from which one looks. "Left of the middle" from one file and "on the boards' side" from another met in one formula with two
   signs. Hold the difference of two drawn lengths against the difference of the two computed ones: a constant error cancels, a wrong sign does not. (a
   private radio project, 2026-12-30)
+  **A dimension with a sign, "above" or "below", is written once, and the other file is generated from it.** The height of a copper slug's face
+  against the board stood in two files, and one said above where the other said below. (a private radio project, 2026-12-31; found in review)
 - **Count the box's height into the cables before ordering them.** Connectors in a box's lower wall, good against rain, make every cable to something
   above the box longer by the box's height. (a private radio project, 2026-12-30)

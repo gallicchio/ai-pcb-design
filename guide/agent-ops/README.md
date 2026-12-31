@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 59 | 43 KB (~11k tokens) | 2026-12-30 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 60 | 45 KB (~11k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -54,7 +54,7 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (29 rules, newest 2026-12-30)
+**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (30 rules, newest 2026-12-31)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -82,6 +82,7 @@ the evidence and how to check it.
 - A tool that writes files stops on `--help` and on any word that it does not know
 - Never move, rename or hide another author's file to try something: try it in a copy
 - Before committing a sub-agent's hand-back, sort its files by size and ask of the largest whether they are the project's own work
+- Before committing a hand-back, ask which programs read the changed files, and let each reader's author run its checks against them
 - A check whose output passes through a pipe no longer stops the commit behind `&&`
 - KiCad's lock file holds the host's and the user's name
 - Strip a generator that you copy into a private project of its credit lines, and search for names before the first commit

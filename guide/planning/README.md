@@ -19,7 +19,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Remote first: anything a jumper, a DNP option or a re-cabling would set, set it from software instead: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#design-for-test-and-remote-control)
 - A mezzanine module is designed against the carriers on the shelf, not against the standard: [standards/interface-standards.md](../standards/interface-standards.md#fmc-modules-and-their-carriers)
 - Run the parts survey before the plan names parts: [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#jlcpcb-stock-and-search)
-- An eFuse with an output clamp is "not recommended" for joining two supplies: [power/power.md](../power/power.md#input-protection-and-mains)
+- An eFuse with an output clamp is "not recommended" for joining two supplies: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
 - Work out the board's mean temperature as soon as the power budget exists: [power/power.md](../power/power.md#heated-zones-and-board-temperature)
 
 <!-- index:begin -->

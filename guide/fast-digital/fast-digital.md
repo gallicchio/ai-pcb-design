@@ -90,6 +90,10 @@ vendors' PCB guides (AMD/Xilinx UG583, Lattice's ECP5 notes).
   - It was found only because that net would not route. The parts-at-their-pins gate measures a part against a chip
     pin on its net, and the divided clock's net had three passive pads and no chip pin. **List the nets with no chip
     pin and say what each is.**
+- **One oscillator for two chips: add up both loads and the line, and hold the sum against the load on its sheet.** A 32 MHz clipped-sine oscillator
+  promises 0.8 V into 10 k and 10 pF. It fed a radio chip through 220 ohm and 10 pF and, over 21 mm of line, an inverter for the processor's clock: 9
+  to 19 pF in all. The effect is not known, so the plan has a measurement for it, with a low-capacitance probe on the first board; without that swing
+  the processor has no clock. (a private radio project, 2026-12-31; computed, in review)
 - **A node that several drivers join is a line, and its source impedance is theirs in parallel.** Four legs, each
   68.1 ohm with its 50 ohm line behind it, drive the joined node from 29.5 ohm. Laid as a 50 ohm track 24 to
   30 mm long it overshoots 14 to 20 % at the far end where the drive alone gives 10; at 35 ohm (0.30 mm between

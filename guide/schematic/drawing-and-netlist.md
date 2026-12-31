@@ -358,6 +358,9 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   The same day a second board had it, copied with the circuit; and there the FPGA's pin emptied the capacitor with nothing between. 330 ohm at that pin, and the logic's own hold and wait made longer by the new time constant. (DroneSAR-D)
   **Before weakening a divider at an input, look for a pull-up inside the pin.** An FT2232H's inputs may have 40 k to their supply. 4.7 k over 10 k from VBUS to RESET# holds it at 0.7 V with no cable; ten times the resistance would leave 1.8, and the
   chip would wake on the JTAG lines. (DroneSAR-D, 2026-12-29; computed from its table 5.3)
+  **When a number changes, read every text box of the drawing again.** After one day of changes, seven sentences on four of ten pages were out of
+  date: a delay of 2 us that had become 5, a voltage from a diode since replaced. No check reads prose; looking at each page's picture took minutes.
+  (a private radio project, 2026-12-30)
 - **A mirrored symbol has its left pins on the right.** A helper that finishes the free pins by the library's side then draws their grounds back over the pin names, and the netlist is still right. (BenchPower, 2026-12-29)
   For a transistor that is turned and mirrored, compute where its pins land with KiCad's own transform; do not try orientations by eye. (a private
   radio project, 2026-12-30)

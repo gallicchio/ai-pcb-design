@@ -190,6 +190,10 @@
   for "rising with the voltage", not the current. (ECP5-2ADC-2DAC board A, 2026-11-16)
   So set the bench supply's limit for the lowest input at which the converters start. Ones that start at 4.4 V draw 0.2 A at 5 V and 0.04 A at 48:
   with the limit at 0.15 A the board never starts and looks broken. (a private radio project, 2026-12-30; computed)
+  **The limit has to pass the start-up energy as well.** Three 22 uF capacitors charged to 11.3 V take 3.5 mJ in the converter's soft start of 4 ms:
+  0.09 to 0.14 A at 8 V, on top of 0.03 A at rest. A step that said "8 V, limited to 0.1 A" would have made a good board stutter and look dead; 0.25 A
+  is still harmless. Divide the energy of the output capacitors by the soft-start time before writing the limit into a procedure. (a private radio
+  project, 2026-12-31; computed, in review)
 - **The first USB plug-in tells a silent device from a broken one.** A device whose pull-up is up but whose lines are
   swapped still makes the host log an attach and then enumeration errors. Nothing at all in the kernel log, on any
   port, means no pull-up: no PHY supply, no clock, held in reset, or a cable with no data wires. Read the kernel log

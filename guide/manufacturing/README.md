@@ -28,6 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 - "In stock" is not "free to order": [parts/sourcing-and-choosing.md](../parts/sourcing-and-choosing.md#jlcpcb-stock-and-search)
 - KiCad's solder-mask bridge check finds only openings that overlap: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
 - Aluminium bolted to a pad outdoors wants a tin finish: [mechanical/housings-and-printed-parts.md](../mechanical/housings-and-printed-parts.md#outdoor-corrosion-and-wind-loads)
+- The dot on a part is not always at pin 1: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#polarity-and-pin-1-marks)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -35,8 +36,8 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 26 | 38 KB (~9k tokens) | 2026-12-29 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 29 | 26 KB (~6k tokens) | 2026-12-28 |
-| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 16 | 22 KB (~6k tokens) | 2026-12-25 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 29 | 26 KB (~7k tokens) | 2026-12-30 |
+| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 16 | 24 KB (~6k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -112,7 +113,7 @@ the evidence and how to check it.
 - Nothing hand-soldered, except a host socket that costs more than a few dollars to have fitted
 - Through-hole parts: have JLCPCB fit them
 
-**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-28)
+**[BOM and cost](fab-package-and-order.md#bom-and-cost)** (11 rules, newest 2026-12-30)
 
 - BOM: One line per LCSC code
 - Annotated BOM: Price per item and for N boards, stock with the time of the query, Basic/Extended/consigned, and a note for anything to look at (GPSDO P23)
@@ -128,7 +129,7 @@ the evidence and how to check it.
 
 ### [The order form, the release folder and the fab's review](order-form-and-release.md)
 
-**[Order-form options](order-form-and-release.md#order-form-options)** (9 rules, newest 2026-12-25)
+**[Order-form options](order-form-and-release.md#order-form-options)** (9 rules, newest 2026-12-31)
 
 - A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is three weeks of calendar, not four days
 - `FABRICATION_NOTES.txt` follows JLCPCB's order form line by line, and a release that does not is refused

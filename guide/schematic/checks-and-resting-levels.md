@@ -121,6 +121,11 @@
   (KiCad 10.0.7, own nodal solver; a private radio project, 2026-12-30; computed)
   On a second board the same script gave 0.00000 for eight networks and 1.4 to 1.9 for each planted swap of two coils from side by side to one after
   the other. (a private radio project, 2026-12-30; computed)
+  **This comparison proves only the networks on its list, so the list is checked too: every net of the signal's path is on it, or is named with a
+  reason, and the script fails on any other.** The comparison later passed a board that had a fault, and so did the checks behind 68 planted faults:
+  the network was on no list. The receive amplifier (PGA-103+) was drawn with the 51 ohm of its feed in series with the supply, where the simulation
+  had 51 ohm and 10 nF as a branch to ground. At the rated 97 mA the resistor would lose 4.9 V of a 5 V rail; the amplifier would have settled near
+  2.4 V and 50 mA. A reader who had never seen the board found it in a quarter of an hour. (a private radio project, 2026-12-31; found in review)
 - **A line's name is not its meaning: list every part that a control line reaches in the netlist, then read the interface's sentence again.** A line
   called "receive select" also chose the source of the transmit amplifier, and the page between two boards spoke of receiving only. So the other
   side's FPGA lowered it while it sent: the amplifier would have been on, its input joined to a silent radio, and nothing at the antenna. (a private

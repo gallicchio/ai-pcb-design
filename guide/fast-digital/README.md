@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 58 | 30 KB (~7k tokens) | 2026-12-30 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 59 | 30 KB (~8k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -36,7 +36,7 @@ the evidence and how to check it.
 
 ### [Fast digital](fast-digital.md)
 
-**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (13 rules, newest 2026-12-30)
+**[Edge rates, lines and impedance](fast-digital.md#edge-rates-lines-and-impedance)** (14 rules, newest 2026-12-31)
 
 - Check every net's edge rate against the fast-net list
 - Edges, not clocks, set the bandwidth
@@ -49,6 +49,7 @@ the evidence and how to check it.
 - A termination node carries the signal; route it as part of the RF chain
 - Read every fast net on the routed board for what hangs on it
 - A clock buffer's minimum input edge rate is a requirement to check like a voltage
+- One oscillator for two chips: add up both loads and the line, and hold the sum against the load on its sheet
 - A node that several drivers join is a line, and its source impedance is theirs in parallel
 - An assumed driver edge can invent a shortfall: get the maker's IBIS model before acting on an edge rate
 

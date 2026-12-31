@@ -35,9 +35,9 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 25 | 16 KB (~4k tokens) | 2026-12-30 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 26 | 17 KB (~4k tokens) | 2026-12-31 |
 | [kicad.md](kicad.md) | KiCad 10 | 74 | 44 KB (~11k tokens) | 2026-12-30 |
-| [other-software.md](other-software.md) | Other software | 11 | 5 KB (~1k tokens) | 2026-12-30 |
+| [other-software.md](other-software.md) | Other software | 12 | 6 KB (~1k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -46,7 +46,7 @@ the evidence and how to check it.
 
 ### [KiCad's footprints and 3D models, and pictures made with Blender](footprints-and-3d-models.md)
 
-**[Footprints, net ties and 3D models](footprints-and-3d-models.md#footprints-net-ties-and-3d-models)** (18 rules, newest 2026-12-30)
+**[Footprints, net ties and 3D models](footprints-and-3d-models.md#footprints-net-ties-and-3d-models)** (19 rules, newest 2026-12-31)
 
 - Renders of parts with no 3D model
 - For a README's pictures let KiCad export the scene and Blender light it
@@ -60,6 +60,7 @@ the evidence and how to check it.
 - The pour runs straight over copper drawn inside a net-tie footprint, and the DRC says nothing
 - Footprint items keep the library's uuids in every copy
 - KiCad's share ships no STEP file for some library footprints
+- KiCad's 3D export draws parts that are not fitted unless told otherwise
 - A stand-in VRML body is drawn in mm and VRML's unit is 2.54 mm
 - Render one tile at a time while laying it out
 - Number an exposed pad as the footprint does
@@ -182,13 +183,14 @@ the evidence and how to check it.
 - Test a changed User-Agent against every host the tool talks to, before release day
 - TDK's site refuses scripted downloads
 
-**[PDF and image tools](other-software.md#pdf-and-image-tools)** (5 rules, newest 2026-12-30)
+**[PDF and image tools](other-software.md#pdf-and-image-tools)** (6 rules, newest 2026-12-30)
 
 - Read a chart's curves from the PDF's vector paths
 - Inkscape 1.x hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus
 - Ghostscript's PDFs differ every run
 - On Ubuntu, Ghostscript may write its temporary files only in `/tmp`, `/var/tmp` and `~/tmp`
 - A PNG palette of 256 colours counts by area, so thin coloured lines turn grey
+- When a matplotlib figure has a title over all its plots, take the title out of the automatic layout or do not also reserve room for it
 
 **[FreeCAD](other-software.md#freecad)** (2 rules, newest 2026-12-29)
 

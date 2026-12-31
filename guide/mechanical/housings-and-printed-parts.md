@@ -68,6 +68,9 @@
 - **Look up the washer, not only the screw head, before calling a mounting hole safe.** An M3 hole's ground pad of 6.4 mm covers a pan
   head and a standoff of 5.5 mm across flats. A plain M3 washer is 7 mm: on DroneChirp-TXR it would lie on a 5 V net and six signals,
   with only solder mask between. Its fitting notes now forbid a washer there; the next board gets a wider pad. (2026-12-24)
+  **Do it on both sides of the board, and with the corners of a hexagon, not its flats.** A hexagonal metal spacer of 5 mm across the flats, on the
+  lower side, would have reached 0.25 mm over a coin cell's 3 V land. That land is the cell's own pole, so no resistor limits the current. A round or
+  plastic spacer there cures it. (a private radio project, 2026-12-31; computed from the board file, in review)
 - **Before anything is printed, build the whole assembly as solids and test every pair for a clash, cables included; draw the pictures from the same solids.** Every part of each
   board as a box from its own file with a height from a table, connectors and bought modules from their makers' drawings, frame and clamps as drawn, each cable swept along its real
   path with its tightest bend measured. FreeCAD without a window does 200 bodies in half a minute, at each position a hinge allows. On a drone's pod it found, one evening, two antenna panels
@@ -84,6 +87,8 @@
   - **Test every cable against every solid.** Of two arms on one mast, one above the other, the upper one's cable has to pass the lower arm and its
     clamp, and a straight line down beside the mast goes through them. A rendering hardly shows it: the cable goes in at the top and comes out below.
     (a private radio project, 2026-12-30; found by such a test)
+  - **A cable's way has one home, a list of corners: draw it, measure it and test it from there.** One script drew a cable and another measured it.
+    The picture had it through a tube, the length had it on the wrong side, and each looked right alone. (a private radio project, 2026-12-30)
 - **A sheet-metal cage has round inner corners.** A box with sharp long edges, sized to the cage's width and height, touches there first. Chamfer the long edges
   (SFP: up to R0.65, so 0.6 x 45 degrees). (RabbitEars, 2026-12-24.)
 
@@ -120,6 +125,9 @@
 - **Wind on a flat antenna: two cases.** Face-on (Cd 1.2) is the upper bound. A horizontal plate in a gust 10
   degrees off horizontal sees about half of it (low-aspect-ratio lift slope 2 pi AR / (AR + 2)). Check the
   spine's bending stress for both before choosing the section. (meteor-passive-radar, 2026-12-15)
+  **When a flat board loses the partner that braced it, do the wind sum again before anything else.** Two boards slotted together at right angles are
+  stiff; one of the same boards alone bends 74 mm at its tip in a wind of 10 m/s (cantilever, drag factor 2, 22 GPa). The electrical argument for
+  separating them had been finished long before anyone looked. (a private radio project, 2026-12-30; computed)
 
 ## Printed parts
 

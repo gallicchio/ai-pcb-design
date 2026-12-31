@@ -163,6 +163,16 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
     before choosing the covering: DroneChirp's mfg/fab_notes.py via_covering() does it.
   - KiCad's board setup can say (capping no) (filling no) while the design counts on both, and the Gerber files carry neither. Let the release fail unless the form's line and the remark
     both say it whenever a hole stands in a pad. (DroneSAR-D, 743 such holes, found by two reviewers, 2026-12-25)
+  - **This rule stood here, and two boards laid out by two authors both reached a review with open holes under paste.** One had 36 holes of 0.33 mm
+    under a 2.9 W amplifier, every one under a window of the stencil: the holes take 4.9 mm³ of solder, and 1.0 mm³ of paste was printed there, half
+    of it metal. A rule that only a reader applies is not applied: let the release lay the paste layer over the drill file, and fail on a hole under
+    paste that no remark orders filled. (a private radio project, 2026-12-31; found in review of the files, nothing built)
+  - **Read the notes on the maker's land drawing too, not only its dimensions.** "Plugged with epoxy from top side" (Mini-Circuits' drawing 98-PL522)
+    and "avoid paste over the holes" (the TS8541L switch's sheet) are in no footprint file. Hold each such note against the text that goes to the
+    board maker. (a private radio project, 2026-12-31; read)
+  - **Then ask at every hole in a pad what the mask file does, and whether the notes say the same.** One board's notes said "open on layer 4 or
+    filled"; its lower mask had no opening there. That keeps the solder in, but a hole closed at one end traps gas and flux. (a private radio project,
+    2026-12-31; found in review)
 - **A part that overhangs the outline needs a panel request in the order** (DroneChirp-TXR RC2.1: six SMAs 4.6-6.2 mm
   past three edges of a T; "Edge Rails: Added by JLCPCB" alone would have let a rail or a tab land on a jack). (DroneChirp-TXR RC2.1, 2026-12-01)
   - Put the rails on the pair of opposite edges that needs the smaller routed gap. The gap is the overhang plus 1 mm

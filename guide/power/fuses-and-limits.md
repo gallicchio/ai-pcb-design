@@ -61,11 +61,18 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   what a good antenna returns. A higher threshold is no cure, since at the other end of the spread an open jack no longer trips. What helps is a level
   table for each antenna, and one measurement of each board's own trip. Put trip and return into one table, channel by channel, by a script that reads
   both files. (a private radio project, 2026-12-30; computed)
+  **A temperature trip needs the same window, and heat closes it.** The trip must stay above what the thermometer reads in the hardest allowed use,
+  and below what it reads when the hottest place reaches its limit. With 25.4 W of heat in one amplifier the window was 18 K wide, with 27.6 W 5 K,
+  and at 28.5 W it was gone: the tolerance of the trip decided how much heat the amplifier may have, before the amplifier's own limit did. Compute
+  both ends again after every change of heat. (a private radio project, 2026-12-31; computed from the board's heat solution and the parts' tolerances)
 - **An electronic fuse's RTN pin is not ground.** On the TPS26600 every setting resistor and the pad under the chip go to RTN. Join RTN to the
   board's ground, and the protection against a reversed supply is lost. (a private radio project, 2026-12-30; from the data sheet)
 - **Ask what a supply's "current limit" does: hold the current, or cut off.** The load behaves differently. With the first, one amplifier board would
   stutter at about 200 Hz as its rail sags; with the second it loses a packet. The answer stood in the other board's notes. (a private radio project,
   2026-12-30; read)
+  **Whatever it does, the limit does not hold back the supply's own output capacitor.** 100 to 2200 uF charged to the full voltage stand behind the
+  plug and give tens of amperes for the first 100 us. So every bring-up procedure says "connect first, then switch on". (a private radio project,
+  2026-12-31; simulated)
 - **A monitor's full scale must lie beyond the limit that it watches.** A divider put full scale at 55.0 V on a converter's output, and the trip point
   was 55.0 V: the fault could not be seen. A planted fault that was not reported showed it. (a private radio project, 2026-12-30; simulated)
   The two had shared one divider; give the converter one of its own. (a private radio project, 2026-12-30)
@@ -84,6 +91,20 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
     bootloader's pin table (ST's AN2606) before giving any of its pins a power-enabling job.
   - **Arm power from a pin the firmware must raise:** feed the interlock's pull-up from an MCU pin with a pull-down,
     so blank, reset or bootloader all mean off.
+  - **Look at the output of the last gate too, not only at the inputs of the first.** Every control line of an amplifier's supply switch had a
+    computed resting level, but the line from the last gate to the transistor had none. Logic with "Ioff" (SN74LVC2G08) lets go of its output when its
+    chip has no supply, or a bad joint; the transistor's gate then floats. 10 k to ground beside the transistor is the cure. (a private radio project,
+    2026-12-31; found in review)
+- **Ask of every protection what it reads when its own supply is gone: a dead one often says "all is well".** Two boards had it, each found by a
+  reader who had no part in the design. (a private radio project, 2026-12-31; read in the netlists)
+  - Logarithmic detectors for reflected power ran from one rail and the comparator behind them from another. Without their supply the detectors give 0
+    V, which reads as "no reflected power".
+  - Comparators with open-drain outputs (TLV9024) had pull-ups to another rail. Without supply, or with one bad joint at the supply pin, they let go
+    and every line reads "good", the line that reports a missing negative rail among them. An open thermistor reads as cold, and a dead current
+    monitor as no current.
+  - **Cures, best first:** let "good" be the state that needs a working chip to pull up; bring the detector's supply into the permit; let the program
+    refuse readings that cannot be (no forward power while sending, a thermistor at the end of its scale); and trip every threshold once on every
+    board before it is trusted.
 - **List what a heater's over-temperature cut-off actually stops, failure by failure.** It acts through the zone's
   sensors and the heaters' gates, so it can miss the failures that matter (DroneChirp, 2026-12-01; plate model):
   - **A pass device stuck at half supply:** the zone's sensors never reached the trip level for two of four groups on
@@ -94,6 +115,12 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
     heater feed, opened by the arm line the over-temperature alert pulls, ends it.
   - **Count that switch's on-resistance in the low-corner heater budget:** on the pod each 25 mohm cost about 0.4 C
     of the set point's cold-end window.
+- **Count the switches between a fault and the harm: many sensors that act through one transistor are one protection when that transistor shorts.** An
+  amplifier board had sensors for heat, reflected power and supplies, all acting through one supply switch, while the converter behind it could not be
+  switched off. With that switch shorted the amplifier idles at 4 W, some 150 K above the air, and the thermometer sees it and can do nothing. The
+  cure is a second barrier: the same permit also holds the converter's enable. **To find such lines, build the truth table from the netlist and play
+  every state with each line held at 0 and at 1** (256 states on one board, 2048 on another), and list which protections each stuck line defeats. Test
+  the worst of them at bring-up. (a private radio project, 2026-12-31; computed, in review)
 - **Trace every path from a switched rail back to its own enable.** An interlock's diode and 10k from the switched 3.3 V rail
   to the enable line made 1.5 V against the line's 10k pull-down, and the regulators need under 0.4 V to switch off: once
   on, the rail kept itself on when the FPGA let go. Size the pull-down against everything that can pull up (1k here), and
@@ -115,6 +142,16 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   the reversed battery, before the protection sees anything: take the bidirectional type (SMBJ28CA, not SMBJ28A). (a private radio project, 2026-12-30)
 - **A slow-start capacitor from drain to gate slows the switch-off as well.** With the gate's resistor alone, switching off took milliseconds; one
   transistor and one diode made it 60 us. (a private radio project, 2026-12-30; simulated)
+- **A slow-start capacitor between a high-side switch's output and its gate turns the switch ON when the input jumps.** The output stands at 0 V, so
+  the capacitor holds the gate back while the source rises: many volts from gate to source, until the pull-up has charged it. With 22 nF and 100 k on
+  a 50 V input, plugged live into a bench supply with 100 to 2200 uF at its output, the switch was on for 80 to 200 us, the output reached 13 to 23 V
+  and the switch carried a peak of 21 to 28 A, all before the control circuit had its supply. Behind it stood a GaN transistor that must never see
+  drain voltage before its negative gate voltage. The board's own simulation had missed it because its source was limited to 6 A.
+  - **Simulate the supply arriving in a microsecond from a charged capacitor through 0.1 to 0.3 ohm,** not only from a current-limited source.
+  - About 33 k in series with the capacitor kept the switch off in the same model (at most 0.1 A); work out the slow start again with it. A capacitor
+    from gate to source helped less: with 100 nF still 4.5 to 7 A.
+  - Write "connect first, then switch on" into the procedure as well. (a private radio project, 2026-12-31; simulated with a square-law model, in
+    review)
 - **A latch whose set and clear are both active has both outputs high, and that can be used:** a fault shows although the latch is held cleared. It is in
   the function table of a 1G74; its footnote says that the state does not last once either input goes inactive, so decide which of
   the two goes first. (a private radio project, 2026-12-30; from the data sheet)

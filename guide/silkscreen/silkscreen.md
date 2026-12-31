@@ -129,6 +129,8 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
 - **Writing a limit on the board checks the circuit behind it.** REF IN's "+7 to +13 dBm" was false at the
   worst-case Schmitt thresholds with the input biased at half the rail: it needed +8.1 dBm. A 12k/10k divider fixed
   it, a value change on the routed board. (CostasLink-FMC, 2026-11-26)
+  **A printed rating is a result like any other: name the sum it comes from, and check the print when the sum changes.** A board said 20 W, typed
+  before its heat was computed; the sum gave 16. (a private radio project, 2026-12-30; computed)
 - **A printed limit must hold in every state the board can enter by itself, not only in the one it is used in.** BenchRF's jacks were to say
   "+30 dBm", the through rating of its switches. A fault, a reset, a new setting or a pulled USB cable turns every switch off, and the same signal
   then ends in the chip's own 50 ohm (absolute maximum +22 dBm) or in a 1/16 W 0402 load. The board said +18 dBm, and +30 stands in the manual
@@ -204,6 +206,9 @@ Gallicchio", date, URL, top to bottom; short of room, drop from the bottom of th
 
 - **A label that finds no room for its arrow, with another connector as near, stops the build.** "IN4 -2..+5V" stood nearer to a 5 V output's jack than to IN4, and the placer had dropped the arrow in silence. A shorter
   label under its own jack was the cure. (CostasLink-FMC `gen/jack_labels.py`, 2026-12-29)
+  **And a word that finds no room must not wander.** A script moved a plug's name to the nearest free place, below a test pad, whose name it then
+  seemed to be. Give each word a farthest distance, try narrower letters before a new place, and let the build say when nothing fits. (a private radio
+  project, 2026-12-30; seen in a render)
 - **Test a label's place against the board's outline, not against its bounding box.** CostasLink-FMC rev C is a T: three designators were printed in the air beside its tongue, because the
   placer asked only whether they lay inside the box round the whole board. Deflate the outline polygon by 0.3 mm and ask it for the text's corners and the middles of its sides. A gate then reads
   every visible text of the finished board the same way (`gen/pin_marks.py` on_board, `tools/marks_check.py`). (2026-12-26, found in a review; KiCad's DRC said nothing)
@@ -291,6 +296,10 @@ Jason read the five boards' renders and could not tell what most tiles did or wh
   **and** the library prints nothing. A second dot next to the library's triangle is one
   more dot to confuse with JLCPCB's purple one (Lorenz P5, Icepi jlcbuild). Oscillators
   and crystals with only an "L" for a cue need a big dot (GPSDO P35).
+- **The dot on a part is not always at pin 1: compare the printed mark with the place of the dot on the maker's drawing, not only the pin numbers.**
+  On a limiter (RLM-33+) pin 1 is at the upper left and the index dot at the lower left, beside pin 6. The board's triangle stood at pin 1, which is
+  right, and a person who looks for the dot there finds no position that fits and may turn the part by half a turn: input and output exchanged. Say it
+  in the assembly notes, and print a dot where the part has its own. (a private radio project, 2026-12-31; read, in review)
 - **Where a generator drops a footprint's mark for lack of room, it tries a dot for every part left with none, not only for those it dropped
   one from.** DroneSAR-C's replaced a filled mark that lay over a neighbour's pad and searched 1 mm round pin 1. Nine parts in the densest RF
   corners went out with no mark: a 1 x 1 mm switch, two amplifiers, two baluns, an RF switch, three diodes. Some footprints never had one; a
@@ -411,6 +420,9 @@ audit that answered it (`CostasLink-FMC/gen/pin_marks.py`, `tools/silk_marks.py`
   left of its anchor on the board, so it reads left-aligned from the back.  Take each line's box from a `PCB_TEXT` with
   the same settings, not from a character count: 0.8 mm text runs 0.65 (lower case) to 0.79 (digits) mm a character.
   At 0.8 mm, lines 1.5 mm apart: 1.4 mm collided once a line had parentheses. (AMOD and RF-MOD boards' back panels, 2026-10-28)
+- **Look at a board in the attitude in which it will hang, not as it was drawn.** The word "UP" stood beside a correct arrow; turned into place, the
+  word was upside down on one face and right on the other. A text on the back face takes the same angle as the one on the front to read the same way
+  once the board is turned. (KiCad 10.0.7; a private radio project, 2026-12-30; seen in a render turned by 90 degrees)
 - **Budget a line's length by the free space, not by the tile.**  On a 20 mm cell with jacks at two opposite corners
   the free space is about 10 mm wide: 13 characters at 0.8 mm.  Longer lines forced a panel into scattered pieces or
   into no room at all; shortening them ("IN < -20 dBm", "+22 dBm BURNS") placed every panel.  A QR code and its caption

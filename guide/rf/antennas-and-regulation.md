@@ -97,6 +97,9 @@
   - **Then solve the pair again with what stands round it.** Tubes, printed plastic, three boards, a heat plate and four leads took 6 of those 57 dB, the aircraft's rails and legs 1 more, no one part more than 2: a leak
     that far down is a sum of small waves, and each new surface adds one. What helped was the largest of them, over the sheet's front edge: 35 mm of sheet in front of the panels for 20 gave 5 dB back in every case,
     for 0.2 dB of gain. A figure for two bare panels had stood on six pages for three days. (DroneSAR, `antenna/sim/tol_solve.py`, 2026-12-28; solved, not measured)
+- **Put flat dipole arrays that must not hear each other end to end along their dipoles, not side by side.** With 200 mm between the ends of two
+  arrays 406 mm wide the coupling is -27 dB at worst, at 300 MHz, and -42 dB typically. What sets the gap is the loss of gain at the lowest frequency,
+  not the coupling. (a private radio project, 2026-12-30; wire model)
 - **Make a patch antenna's air gap out of a short spacer and shims.** Over 3 mm of air at 5.8 GHz, 0.1 mm more gap moves both polarizations down by about 30 MHz, on the finished
   panel and undoably; a bought spacer's own +-0.1 mm is a fifth of a 275 MHz band. Start 0.5 mm short with 0.5 mm of shims, so that both ways are open. (DroneSAR, 2026-12-25; solved, not measured)
 - **Give a patch antenna's feed a path to ground at DC, and print on the board that it is there.** Slot-fed patches leave the line floating, and dry wind or a rotor can charge it. A thin line a quarter wave

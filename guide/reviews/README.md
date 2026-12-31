@@ -15,13 +15,14 @@ Rules a reader of this topic needs that are filed under another one.
 
 - Do it for every path that carries a frequency where a millimetre matters: [simulation/circuit-and-system.md](../simulation/circuit-and-system.md#simulate-the-circuit-the-copper-makes)
 - A bias tee's RF bypass belongs at the RF choke's cold end, judged with its mounting inductance; a capacitor at a power choke's cold end can make things worse: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#matching-rf-parts-and-test-ports)
+- Ask of every protection what it reads when its own supply is gone, and count the switches between a fault and the harm: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 22 | 14 KB (~4k tokens) | 2026-12-29 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 22 | 15 KB (~4k tokens) | 2026-12-31 |
 | [outside-review-rounds.md](outside-review-rounds.md) | Outside review rounds | 6 | 34 KB (~8k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading
@@ -31,7 +32,7 @@ the evidence and how to check it.
 
 ### [Design reviews](design-reviews.md)
 
-**[Author's own review](design-reviews.md#authors-own-review)** (8 rules, newest 2026-12-26)
+**[Author's own review](design-reviews.md#authors-own-review)** (8 rules, newest 2026-12-31)
 
 - Read the last revision's bring-up log against every new block
 - Self-critical review: End with the most likely causes of a dead-on-arrival board and what mitigates each (Lorenz P3: "If I got these back and told you t

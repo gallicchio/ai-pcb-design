@@ -31,8 +31,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 24 | 15 KB (~4k tokens) | 2026-12-30 |
-| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 35 KB (~9k tokens) | 2026-12-30 |
+| [housings-and-printed-parts.md](housings-and-printed-parts.md) | Housings, covers and printed parts | 24 | 16 KB (~4k tokens) | 2026-12-31 |
+| [mechanical.md](mechanical.md) | Mechanical: connectors, cables, enclosures and the outline | 38 | 35 KB (~9k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -41,7 +41,7 @@ the evidence and how to check it.
 
 ### [Housings, covers and printed parts](housings-and-printed-parts.md)
 
-**[Housings and collision checks](housings-and-printed-parts.md#housings-and-collision-checks)** (13 rules, newest 2026-12-30)
+**[Housings and collision checks](housings-and-printed-parts.md#housings-and-collision-checks)** (13 rules, newest 2026-12-31)
 
 - Enclosures: Design for a real one and check it against its drawing
 - Check every cover against the placement with a script
@@ -65,7 +65,7 @@ the evidence and how to check it.
 - The tool: a Kirchhoff plate with the parts as point masses and the cover's walls as beams read from its STLs (DroneChirp's `mech/modes.py`),
 - A flat plate that carries a payload under a multirotor rings at the propellers' rate if it is 3 mm thick; make it thicker, not of a better material
 
-**[Outdoor corrosion and wind loads](housings-and-printed-parts.md#outdoor-corrosion-and-wind-loads)** (2 rules, newest 2026-12-15)
+**[Outdoor corrosion and wind loads](housings-and-printed-parts.md#outdoor-corrosion-and-wind-loads)** (2 rules, newest 2026-12-30)
 
 - Aluminium bolted to a pad outdoors wants a tin finish
 - Wind on a flat antenna: two cases
@@ -111,7 +111,7 @@ the evidence and how to check it.
 - An edge jack is tightened with two wrenches, and the board's papers say so
 - A jack used in service is an SMA even when it is not an antenna
 
-**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (15 rules, newest 2026-12-30)
+**[Board outline, holes and cable room](mechanical.md#board-outline-holes-and-cable-room)** (15 rules, newest 2026-12-31)
 
 - Between upright connectors, draw what plugs in, not the connectors
 - Cables: Leave room for fat plugs beside each other: USB next to HDMI next to RJ45 (ECP5 P14)

@@ -20,16 +20,18 @@ Rules a reader of this topic needs that are filed under another one.
 - Header pins: Every pin is labelled next to itself: the top row's labels above it, the bottom row's below: [silkscreen/silkscreen.md](../silkscreen/silkscreen.md#header-pin-labels)
 - Leave rework room on rev A: [rf/lines-launches-and-layout.md](../rf/lines-launches-and-layout.md#laying-out-the-rf-chain)
 - Inverting one arm of a quadrature receiver is a mirror, not a rotation: re-derive every loop sign after it: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#synthesizers-and-lo-outputs)
-- Budget the bench input from the supply's terminals to the rail, at full load: [power/power.md](../power/power.md#input-protection-and-mains)
+- Budget the bench input from the supply's terminals to the rail, at full load: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
 - Test pads belong beside their sources: [placement/placement.md](../placement/placement.md#placing-for-routability)
+- Ask of every protection what it reads when its own supply is gone, and trip every threshold once on every board: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
+- A slow-start capacitor between a high-side switch's output and its gate turns the switch on when a live plug goes in: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 25 KB (~6k tokens) | 2026-12-30 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 45 | 41 KB (~10k tokens) | 2026-12-30 |
+| [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 26 KB (~6k tokens) | 2026-12-31 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 46 | 42 KB (~11k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -60,7 +62,7 @@ the evidence and how to check it.
 - A rule that ends a probe walk early must not fire on the first odd reading
 - A photo cannot show whether a header has a shunt on it
 
-**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (25 rules, newest 2026-12-30)
+**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (25 rules, newest 2026-12-31)
 
 - A motor's ohmmeter reading is high
 - Before calling a dip the chain's response, check that it follows a knob in the path
@@ -120,13 +122,14 @@ the evidence and how to check it.
 - Tap the node nothing else reaches
 - A power limit that belongs to one board is a register with a key, and safe after every reset
 
-**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (12 rules, newest 2026-12-29)
+**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (13 rules, newest 2026-12-31)
 
 - Before the step that joins two boards of one kind, ask what must differ between them
 - A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one
 - A picture beside every place a bring-up step names
 - Read the DNP flag before saying what is fitted
 - Bring-up order in a `HANDBOOK.md`: current-limited bench supply first, then each rail, then the programmer, then the first firmware, then the int
+- Calibrate a protection before the first step that relies on it
 - Say exactly what to buy and what plugs where
 - A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk
 - List what a power cycle takes away, and give the software one command that puts it back with the cables in

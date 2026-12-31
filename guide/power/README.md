@@ -6,15 +6,15 @@ Read on every board, since every board has rails; closely when it carries ampere
 
 The rules of this topic that have cost a board, an order or a week when missed.
 
-- [Put the fuse ahead of everything a student can reach](power.md#input-protection-and-mains)
-- [Mains stays off the board](power.md#input-protection-and-mains)
+- [Put the fuse ahead of everything a student can reach](inputs-and-mains.md#input-protection-and-mains)
+- [Mains stays off the board](inputs-and-mains.md#input-protection-and-mains)
 - [Budget a rail in the board's worst state, not its working one](power.md#rail-current-budgets)
 - [Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,](power.md#decoupling-and-rail-impedance)
 - [Every line that turns power on needs a resistor that holds it off with its driver blank](fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - [List what a heater's over-temperature cut-off actually stops, failure by failure](fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - [A DAC's internal reference at a gain of two needs a supply of twice the reference](power.md#rail-current-budgets)
 - [An I2C expander with two supplies has an order](power.md#rail-current-budgets)
-- [Gate a part's supply and you must also gate whatever drives its inputs](power.md#input-protection-and-mains)
+- [Gate a part's supply and you must also gate whatever drives its inputs](inputs-and-mains.md#input-protection-and-mains)
 - [A net that carries a rail's current is a power net, whatever it's called](power.md#current-in-copper-vias-and-connectors)
 
 ## Rules filed elsewhere
@@ -28,8 +28,9 @@ Rules a reader of this topic needs that are filed under another one.
 - Take a thermal model's copper from the routed board, not from fixed tables: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 - A switcher's small input capacitor gets its own gate, against VIN and GND both: [placement/placement.md](../placement/placement.md#passives-at-their-pins)
 - A current path the model does not carry is a path no gate checks: [verification/writing-checks.md](../verification/writing-checks.md#checks-that-can-fail)
-- Compute the heat path under a power transistor before choosing the stack-up: [rf/parts-filters-and-links.md](../rf/parts-filters-and-links.md#amplifiers-output-match-stability-and-heat)
+- Compute the heat path under a power transistor before choosing the stack-up: [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)
 - A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
+- A device whose sending you cannot measure is limited by its enable line, and a part's alarm as delivered protects nothing: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -38,8 +39,9 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 22 | 14 KB (~4k tokens) | 2026-12-30 |
-| [power.md](power.md) | Power, current and heat | 75 | 48 KB (~12k tokens) | 2026-12-30 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 25 | 19 KB (~5k tokens) | 2026-12-31 |
+| [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 30 | 21 KB (~5k tokens) | 2026-12-31 |
+| [power.md](power.md) | Power, current and heat | 46 | 28 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -116,7 +118,7 @@ the evidence and how to check it.
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (14 rules, newest 2026-12-30)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (14 rules, newest 2026-12-31)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
 - A current monitor that switches an outlet off must read for longer than a board's start lasts
@@ -133,16 +135,54 @@ the evidence and how to check it.
 - A monitor's full scale must lie beyond the limit that it watches
 - Of several thermometers near a plate, none of them on it, the coolest is the closest upper bound,
 
-**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (8 rules, newest 2026-12-30)
+**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (11 rules, newest 2026-12-31)
 
 - Every line that turns power on needs a resistor that holds it off with its driver blank
+- Ask of every protection what it reads when its own supply is gone: a dead one often says "all is well"
 - List what a heater's over-temperature cut-off actually stops, failure by failure
+- Count the switches between a fault and the harm: many sensors that act through one transistor are one protection when that transistor shorts
 - Trace every path from a switched rail back to its own enable
 - Pull-ups that hang on a power-good load it: work out its level with every branch pulled low
 - A TVS diode's stand-off voltage is not what it lets through
 - A surge diode ahead of an input that is protected against reverse polarity must conduct both ways
 - A slow-start capacitor from drain to gate slows the switch-off as well
+- A slow-start capacitor between a high-side switch's output and its gate turns the switch ON when the input jumps
 - A latch whose set and clear are both active has both outputs high, and that can be used
+
+### [Supply inputs, joined supplies and mains](inputs-and-mains.md)
+
+**[Input protection and mains](inputs-and-mains.md#input-protection-and-mains)** (30 rules, newest 2026-12-31)
+
+- A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
+- Two supplies, two blocking elements
+- Trace a two-supply ORing in BOTH directions, with each FET's gate written out
+- Put the fuse ahead of everything a student can reach
+- A PTC opens only above its trip current, and its own resistance is in the circuit
+- Split rails with series reverse-supply diodes want a clamp from each rail to ground
+- A series diode's resistance at a few milliamps couples load current into anything referenced to that rail
+- Hot-plugging a supply on a cable rings
+- A regulator with a large output capacitor needs a way out when its input is shorted
+- Protect the input: reverse polarity: a P-MOSFET with its gate pulled to ground through a resistor and clamped by a zener, or an ideal-diode controlle
+- An input switch that slows the inrush works its MOSFET in the linear region: check the switch-on current against the safe-operating-area diagram's DC line, at the high...
+- Mains stays off the board
+- Budget the bench input from the supply's terminals to the rail, at full load
+- An eFuse with an output clamp is "not recommended" for joining two supplies
+- Joining two supplies: use the eFuse maker's own figure, then read the footnotes around it
+- A supply selector is fast or slow by how one pin is tied: look up the mode that your wiring selects, then compute the dip
+- A protective clamp sets the highest input, not just the output
+- Set a current limiter for faults, and measure the current for everything else
+- Gate a part's supply and you must also gate whatever drives its inputs
+- An interlock on a depletion-mode stage must wait for the gate, not only for the negative rail
+- And at switch-off the gate's supplies must outlive the drain
+- To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down
+- On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are
+- Buffer a cable to a separately powered board with a hot-swap I2C buffer
+- When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while both are attached
+- Drop a supply for LEDs with a silicon diode, not a Schottky, when the drop is there to protect them
+- A second source on a buck's output can stop the buck from starting
+- A USB device with its own supply must know whether the host's port is on
+- Work out what a P-FET on the USB path does at plug-in
+- A supply pin that draws milliamps should take the battery as it is; do not name it by a voltage the other board must make
 
 ### [Power, current and heat](power.md)
 
@@ -176,7 +216,7 @@ the evidence and how to check it.
 - A rail with a window at a connector is set above its nominal, and the step is simulated before the inductor is chosen
 - An output that is fed through a coil is a supply pin: check its voltage at the pin
 
-**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (9 rules, newest 2026-12-24)
+**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (9 rules, newest 2026-12-31)
 
 - Power integrity: keep the supply's impedance below Z_target = ΔV allowed / ΔI step from DC up to the edge rate: the regulator at low frequency, bul
 - Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,
@@ -206,36 +246,4 @@ the evidence and how to check it.
 - The hot day is bounded by the zone's own heat
 - Don't switch heat sources inside a regulated zone
 - Before moving a timing part out of a zone, find which clock path it sits in
-
-**[Input protection and mains](power.md#input-protection-and-mains)** (29 rules, newest 2026-12-30)
-
-- A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
-- Two supplies, two blocking elements
-- Trace a two-supply ORing in BOTH directions, with each FET's gate written out
-- Put the fuse ahead of everything a student can reach
-- A PTC opens only above its trip current, and its own resistance is in the circuit
-- Split rails with series reverse-supply diodes want a clamp from each rail to ground
-- A series diode's resistance at a few milliamps couples load current into anything referenced to that rail
-- Hot-plugging a supply on a cable rings
-- A regulator with a large output capacitor needs a way out when its input is shorted
-- Protect the input: reverse polarity: a P-MOSFET with its gate pulled to ground through a resistor and clamped by a zener, or an ideal-diode controlle
-- An input switch that slows the inrush works its MOSFET in the linear region: check the switch-on current against the safe-operating-area diagram's DC line, at the high...
-- Mains stays off the board
-- Budget the bench input from the supply's terminals to the rail, at full load
-- An eFuse with an output clamp is "not recommended" for joining two supplies
-- Joining two supplies: use the eFuse maker's own figure, then read the footnotes around it
-- A protective clamp sets the highest input, not just the output
-- Set a current limiter for faults, and measure the current for everything else
-- Gate a part's supply and you must also gate whatever drives its inputs
-- An interlock on a depletion-mode stage must wait for the gate, not only for the negative rail
-- And at switch-off the gate's supplies must outlive the drain
-- To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down
-- On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are
-- Buffer a cable to a separately powered board with a hot-swap I2C buffer
-- When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while both are attached
-- Drop a supply for LEDs with a silicon diode, not a Schottky, when the drop is there to protect them
-- A second source on a buck's output can stop the buck from starting
-- A USB device with its own supply must know whether the host's port is on
-- Work out what a P-FET on the USB path does at plug-in
-- A supply pin that draws milliamps should take the battery as it is; do not name it by a voltage the other board must make
 <!-- index:end -->

@@ -202,6 +202,13 @@
 - **Bring-up order** in a `HANDBOOK.md`: current-limited bench supply first, then each
   rail, then the programmer, then the first firmware, then the interfaces (ECP5 §4, GPSDO
   P39).
+  **Connect first, then switch the supply on**, at every step that joins a supply to a board. The supply's current limit does not hold back its own
+  output capacitor, and [a live plug can turn an input switch on](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs) before the board's
+  control circuit has its supply. (a private radio project, 2026-12-31; simulated)
+- **Calibrate a protection before the first step that relies on it.** A bring-up plan sent an amplifier's first 16 W in step 9 and calibrated the
+  reflected-power trip in step 10. Until then the trip could stand anywhere within ±10 dB, on some boards above anything the amplifier can send, where
+  a loose connector never trips it. Calibrate at low power, into a load and then into an open jack, and send full power after that. For each step ask
+  which protection it counts on, and which earlier step has seen that one trip. (a private radio project, 2026-12-31; found in review)
 - **Say exactly what to buy and what plugs where** (GPiBridge `BRINGUP.md`). Name the
   probe and its cables, give each stage's connections and what the agent does then, and
   start with a partner both ends of which are scriptable: a Prologix in device mode for a

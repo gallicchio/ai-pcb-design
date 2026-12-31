@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 68 | 38 KB (~9k tokens) | 2026-12-30 |
+| [silkscreen.md](silkscreen.md) | Silkscreen and board text | 70 | 39 KB (~10k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -52,7 +52,7 @@ the evidence and how to check it.
 - Ports named for the student
 - A tap's name says what it carries, and sits tight against the jack
 
-**[RF connector labels](silkscreen.md#rf-connector-labels)** (6 rules, newest 2026-12-24)
+**[RF connector labels](silkscreen.md#rf-connector-labels)** (6 rules, newest 2026-12-30)
 
 - "Cosmetic silk screen issues are fine on this tight board
 - Derive each limit from the parts (DC blocks, bias tees, the first active part's absolute maximum, attenuator ratings)
@@ -74,7 +74,7 @@ the evidence and how to check it.
 - Jumpers: Say what each does, right beside it, on every copy: a legend's "1-2 = 50R" asks the reader to find pin 1, which a fitted shunt hid
 - Test points: Labelled at the pad with the rail or the expected reading ("3V3", "In 10 MHz 0.7-8 Vpp")
 
-**[Labels beside what they name](silkscreen.md#labels-beside-what-they-name)** (9 rules, newest 2026-12-29)
+**[Labels beside what they name](silkscreen.md#labels-beside-what-they-name)** (9 rules, newest 2026-12-30)
 
 - A label that finds no room for its arrow, with another connector as near, stops the build
 - Test a label's place against the board's outline, not against its bounding box
@@ -93,11 +93,12 @@ the evidence and how to check it.
 - Never print a document's section numbers on copper
 - A jack's name says whose port it is
 
-**[Polarity and pin-1 marks](silkscreen.md#polarity-and-pin-1-marks)** (9 rules, newest 2026-12-28)
+**[Polarity and pin-1 marks](silkscreen.md#polarity-and-pin-1-marks)** (10 rules, newest 2026-12-31)
 
 - Never drop a library's silkscreen by a crude test
 - A mark that somebody will solder by gets a gate on the finished board, not in the library
 - Pin-1 marks: Add one only where the pad pattern is symmetric under a half turn and the library prints nothing
+- The dot on a part is not always at pin 1: compare the printed mark with the place of the dot on the maker's drawing, not only the pin numbers
 - Where a generator drops a footprint's mark for lack of room, it tries a dot for every part left with none, not only for those it dropped one from
 - Ask which parts can go on turned round, from the pads
 - Measure the mark as the board house prints it
@@ -123,7 +124,7 @@ the evidence and how to check it.
 - A tiny board's silkscreen is planned with the parts
 - No word under a shield's rim, and no via under a coin-cell holder's contact on the other side
 
-**[Back side as a manual](silkscreen.md#back-side-as-a-manual)** (10 rules, newest 2026-12-30)
+**[Back side as a manual](silkscreen.md#back-side-as-a-manual)** (11 rules, newest 2026-12-30)
 
 - The user's instructions go on the back
 - The back silkscreen is the students' manual
@@ -131,6 +132,7 @@ the evidence and how to check it.
 - The back of a board of building blocks is its manual
 - The warnings that prevent damage go on the front as well
 - Mirrored text: let KiCad measure it
+- Look at a board in the attitude in which it will hang, not as it was drawn
 - Budget a line's length by the free space, not by the tile
 - Place a panel in reading order and prefer compact to clear
 - A plot on the back runs mirrored

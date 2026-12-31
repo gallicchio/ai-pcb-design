@@ -22,6 +22,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   Counters that begin again look like old messages to a receiver that drops repetitions by number: after a restart from 0, 83 % of a radio's messages
   were dropped. Begin at a stored place, and let a number count as known only for as long as a repetition can still come. (a private radio project,
   2026-12-30; simulated)
+  **Whatever shares a nonce or a counter must also share the rule that keeps it from repeating.** A slot number was safe after a power cut because the
+  radio stored how far it had come whenever it sent. A second transmitter used the same numbers and did not move that mark: after a restart the same
+  number could have come twice under one key. (a private radio project, 2026-12-31; found in review of the code)
 - **Ask what a device forgets without power before you load anything into it.** A table that was loaded at set-up was gone after the first power cut.
   Write down for each thing that is loaded whether the device keeps it, and who loads it again if not. (a private radio project, 2026-12-30; read in
   the other program's source)
@@ -96,13 +99,31 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   channels and took a third of the supply power of full output; a page had called it weak. (a private radio project, 2026-12-30; computed)
 - **A rate limiter whose bucket is smaller than one packet lets nothing through, for ever.** Test it at its smallest setting. (a private radio
   project, 2026-12-30; found by a test)
+- **Limit an average by a small purse that fills all the time, not by a sum over a window.** "At most 28 % of any second" let a transmitter send for a
+  part of each second and then rest: pauses of up to 58 slots of 5 ms, and an amplifier's pad 2 to 3 K hotter than with the same share spread evenly.
+  A purse that holds 40 ms and pays for each slot gave the same share with pauses of 3 slots. The purse must still hold the largest single packet (the
+  rule above). (a private radio project, 2026-12-31; simulated)
 - **Know which side of an error is the dangerous one, and send every unknown to the other.** A correction that is taken off a thermometer's reading makes
   the plate look cooler than it is. So its author publishes the least value, a rule for a whole band is not taken from its hottest channel, and power
   that nobody counted counts as none and is never guessed. (a private radio project, 2026-12-30; computed)
 - **"Not measured" needs a value of its own, and the reader must keep it.** A correction that was missing was read as 0 dB, and a board measured in part
   passed for a measured one. (a private radio project, 2026-12-30; found while writing a test)
+  **A register that has not been written yet holds a number that looks like a measurement.** A thermometer chip reads exactly 0 °C until its first
+  conversion. Taken as a reading it means "cold, everything is allowed": a planted fault of this kind brought a simulated amplifier's pad to 97 °C.
+  Refuse exactly that value, and allow nothing before the first real one. (a private radio project, 2026-12-31; simulated)
 - **Test a limit with a load that would exceed it, and show in the same test that without the limit it does.** The first load in one test made a unit send
   for 28 ms of a second, and a limit of 100 ms looked kept. (a private radio project, 2026-12-30; simulated)
+- **A device whose sending you cannot measure is limited by the line that lets it send, not by a count kept afterwards.** Two radios shared an
+  amplifier that may be on for only part of each second. Adding the other radio's time to the sum when it is over protects nothing. Count each slot in
+  full before it begins, and withhold the enable line when the sum is reached: at most 192 ms in any second under a limit of 200. (a private radio
+  project, 2026-12-31; simulated)
+- **A part's alarm as delivered protects nothing that you did not check.** A thermometer beside a power amplifier came with an alarm at 80 °C. On a
+  simulated board at 25 °C it stood at 75 °C for good while the amplifier's pad was at 94, 9 K above its limit. Write the limits at every start and
+  read them back, and look once a second whether they are still there: a dip of the supply brings the delivered ones back. (a private radio project,
+  2026-12-31; simulated)
+- **Find a frozen sensor by asking whether it moves when it must, not whether it has been quiet.** "The same reading for a minute" also describes a
+  good thermometer on a big piece of metal. "Not one bit of change for 8 s although the load has changed by 15 %" does not. Try how long you may wait,
+  too: 20 s looked careful and let the hot pad pass its limit by 5 K. (a private radio project, 2026-12-31; simulated)
 - **A rule that lets go "after a while without an error" counts the uses in that while, not the time.** A radio lowered its power on frequencies where
   its antenna sent too much back, and raised it again after a minute without a trip. One that sends twice in 5 s comes to each of its 83 frequency
   pieces every 3.5 minutes: nothing had tripped for a minute because nothing had been sent, every level was up again before its next use, and 67 % of
@@ -117,6 +138,8 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
 - **Two thresholds, on and off, differ by what the switch itself changes, and by the noise.** An amplifier was bypassed above a level, and the bypass
   lowered that level by 17 to 22 dB, depending on frequency. With one number for all frequencies it switched every 7 s. With the right number for each
   it still did at one distance, because the level varies by 2 dB; 3 dB more, and it was quiet. (a private radio project, 2026-12-30; simulated)
+  One figure for four bands is right in one of them: the step of a receive amplifier differed by 5 dB between the bands, and a limit computed from one
+  band let it switch to and fro in the others. (a private radio project, 2026-12-30; computed)
 - **Give each choice that takes turns a counter of its own, and pass the turn on when it was used, not when it was offered.** Two choices were made
   from one count, "every fourth" and "13 of 16, then 3", and one of the three always fell on the poor setting; one printed line for each step showed
   it. And one bit that changed with every packet chose between two additions: every second packet had no room for the first, always the same second

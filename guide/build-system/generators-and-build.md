@@ -12,6 +12,8 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
 - **One command makes everything:** schematic, PCB, checks, manufacturing files,
   renders, documents and cost estimate. `--clean` removes exactly what it generates, so
   it is obvious what lives in git (Lorenz P1, P2).
+  **Run that command from the beginning once before handing over.** Single steps, each run when its input had changed, hid that one part's 3D body had
+  never been written: the step that writes bodies had last run before the part was added. (a private radio project, 2026-12-31; a build of 35 steps)
 - **Reproducible from a fresh clone** on another machine (Lorenz P2, P7):
   - Vendor every symbol, footprint and 3D model the board uses into the project's own library. A fresh KiCad AppImage has an empty
     `~/.local/share/kicad/10.0/symbols`. A folder with only the footprints in use also loads ten times faster than the whole library (a private radio
@@ -90,6 +92,10 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
   Compare every file of the rebuilt folder, the ones that nobody looks at too. A hand-back built again in a clean copy gave the same board, outline
   and parts list, and a schematic with one sentence more: the folder's had been drawn before a result file existed, and the new sentence quoted 31 dB
   where the published figure was 27. (a private radio project, 2026-12-30)
+  **A drawing that prints results needs a check that it was drawn after them.** All checks of a plot against the geometry were clean, because the
+  copper was right; only the printed text was old. Draw the sheet again into a temporary folder and compare the bytes, and print the schematic's hash
+  beside the board's in the report. Copy the project file along: `kicad-cli sch upgrade` writes the project's name into the sheet, taken from the
+  `.kicad_pro` beside it, so a sheet converted in an empty folder differs by one line. (KiCad 10.0.7; a private radio project, 2026-12-30)
 - **Moving a jack moves what was behind it.**  The back's QR code, the board's long back wires (the Pmod lines), the
   gutter labels of the tiles above and below, and a neighbour's ground symbol all met the moved jacks.  Each was
   caught by a check (the QR-over-hole check, DRC's silk rules), so run the full build after every tile, not at the
@@ -321,6 +327,7 @@ The board's own account is its `docs/METHOD.md`. (CostasLink-FMC, 2026-11-25)
   `mfg/make_release.py`); then an unchanged board makes the same bytes.
   KiCad 10.0.7 writes the time of the export into each GLB as well: to ask whether a model has changed, compare its binary part, not the file. (a
   private radio project, 2026-12-30)
+  Do it straight after plotting and not only for the zip: then `git status` answers "did the board change?". (a private radio project, 2026-12-30)
 - **Hash every UUID the generator writes.**  The schematic's rectangles wrote their key
   ("box/fuse") as the UUID; `kicad-cli sch upgrade` replaced the invalid strings with random
   ones, so the sheet changed on every build.  `uid(key)` (uuid5) everywhere. (PID motor board)

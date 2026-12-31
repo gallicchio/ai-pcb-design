@@ -31,8 +31,25 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   grade outward from there (the end launch went from 18 M cells to 5 M). (CostasLink-FMC, 2026-11-26)
 - **An energy that stalls (−32 dB for an hour) is a resonance that is not draining**; the step limit ends the run.
   Say so beside the result. (CostasLink-FMC, 2026-11-26)
+- **End a solve by the length of its record, not by the energy left in the box, when you want the coupling between two ports or the match of an
+  antenna that rings.** The energy in the box is the sender's. What the receiver gets is thousands of times less and comes later. (openEMS 0.37; a
+  private radio project, 2026-12-30)
+  - Between two log-periodic arrays the signal of 300 MHz arrives after 33 ns, when the box holds -28 dB of its peak. A record cut there gave a
+    coupling of -45 dB instead of about -27. The test: compute the result again without the last tenth of the record; it must not move.
+  - For a log-periodic antenna the last echo comes after about 1/(f |ln tau|) at its lowest frequency: 33 ns at 300 MHz for tau 0.903. Make the record
+    two to three times that long.
+  - **Compare two solves only over records of the same length.** Two runs of one antenna, ended at 32 and 46 ns, differed by 0.19 in reflection at 310
+    MHz (VSWR 1.41 against 1.92); cut to one length they agreed to 0.004. The difference would have been put down to the neighbouring board.
+  - **Print the trend over the record's length, not its last value.** A worst ripple went 1.87, 2.12, 2.04, 1.98, 1.93 for 38 to 61 ns; any one of
+    them alone would have looked settled.
 - **Test a suspected cause with a coarse A/B pair before redesigning**: the geometry as drawn and the same with the
   cause removed (the pin's stub: −4.2 against −11.2 dB). It turns an explanation into a measurement. (CostasLink-FMC, 2026-11-26)
+- **Before blaming the mesh, make everything else equal.** Two solves of one antenna 2.4 dB apart differed in mesh, record length and loss setting.
+  The mesh, the first suspect, was the only one of the three that did nothing: 1.5 dB were echoes missing from the shorter record and 0.9 dB the loss
+  setting. The test is one cheap run, the coarser mesh with the other run's record and loss (16 minutes), not only the dear one. (a private radio
+  project, 2026-12-31; openEMS 0.37)
+  - **A result that is much better than the estimate is a reason to look for the fault first.** A solve that looked 13 dB better than a wire model had
+    been cut off before the signal arrived. (a private radio project, 2026-12-30)
 - **When an array matches worse than its element, solve apart the three things that can do it:** the mesh (one element on the array's own), the neighbours (all elements driven, no feed), and the feed
   alone, from its jack and then from its ends. Joined as a two-port they gave the solved whole back within 2 dB, and a trim then costs a second of arithmetic where a solve costs twenty minutes. A circuit of
   ideal lines had the same feed 10 dB wrong at the band's edge and sent the first trim the wrong way. (DroneSAR, `antenna/sim/join.py`, 2026-12-25; solved)
@@ -51,10 +68,15 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   file first, name the copy in the run (`EM_BOARD=`), and compute the window from the net's own via. (BenchRF, 2026-12-23)
   **Before a result is quoted, compare the copy with the board to be ordered.** One copy was from before the last routing pass: its radio lines were the finished ones, the ground beside them was not.
   Solved again on the finished copper, one matching capacitor of a power stage changed (0.5 to 0.6 pF). Keep the board file's hash with each result. (a private radar receiver board, 2026-12-25)
+  **While solves are queued, change the geometry in a staging copy.** A queued solver reads the geometry file when it starts, hours after it was
+  queued. One real folder for what changes and links for the rest took a minute to make; run from both places, the solver must print the same cell
+  count. (a private radio project, 2026-12-30)
 - **A window's edge must not cut a part, a pad or a side arm.** An edge through an edge connector's ground leg made 1.3 dB of loss that is not there; the window drawn wider then cut a splitter's
   second arm and lost 2.5 dB. Whole, the piece loses 0.02 dB. Let a window have corners cut out of it, and list what crosses its edge before the solve: planes, and lines that end in a port. (a private radar receiver board, 2026-12-25)
 - **Give a result its model's fingerprint, never only a name.** A script kept "result.npz if it is there" and showed the fields of the antenna before last. Hash the geometry, the mesh and the ports into the
   file's name or a key beside it. (a private antenna project, 2026-12-25)
+  Not its date either: "skip if the result is newer than the source file" throws good results away whenever the file changes and the sizes do not.
+  Store the sizes in each result and compare those. (a private radio project, 2026-12-30)
 - **A shape's drawing function must give the mesh both its ends.** One for polygons passed on the near end only, so an enclosure's far edge lay between mesh lines and was not there: the gain was off by up to
   0.8 dB in a model that looked right. What found it: the mirrored case, which must give the mirrored answer. Solve one such pair in every antenna model. (a private antenna project, 2026-12-25)
 - **On a shared computer, solve small windows of the board side by side, one or two threads each.** The whole 53 x 11 mm board on ten threads crawled beside other
@@ -74,6 +96,9 @@ The tools are `CostasLink-FMC/sim/launch` (openEMS: `launch_fmc.py`, `endlaunch.
   solving. The coarse mesh, once checked against the middle one, was enough to show what the move does. (a private radio project, 2026-12-30)
 - **Read a worst case from the whole solved curve, not from the round frequencies.** At whole hundreds of MHz the worst VSWR read 2.44; the curve had 2.63
   at 375 MHz. (a private radio project, 2026-12-30; simulated)
+  **Compare gains, too, at steps finer than the narrowest dip.** At 50 MHz steps two meshes agreed within 0.2 dB up to 1200 MHz; at 5 MHz steps they
+  were 0.8 dB apart at 1130 MHz. openEMS 0.37 fixes the far field's frequencies when a run starts, so choose them before a long run. (a private radio
+  project, 2026-12-31)
 
 ## A stable FDTD recipe
 
@@ -112,6 +137,8 @@ what else a long weekend of solves taught. (DroneChirp, 2026-11-26)
   (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25; DroneChirp, 2026-11-26)
 - **openEMS takes every core unless told.** `FDTD.Run(..., numThreads=N)` defaults to all of them. On a
   shared machine always pass it, and nice the job. (meteor-passive-radar, 2026-12-15)
+  **The far-field step after the run takes no number of threads and uses every core;** `numThreads` does not reach it. It does obey the CPU affinity
+  and the control group: `systemd-run --user --scope -p CPUQuota=600%` holds it. (openEMS 0.37; a private radio project, 2026-12-31)
 - **A file named `ABORT` in the run's folder ends an openEMS solve cleanly, results and all.** (DroneSAR, openEMS 0.37, 2026-12-25)
 - **Two mesh lines a millimetre apart cost a factor of 3-16 in run time.** The time step follows the smallest
   cell. Lines from neighbouring features (a tube edge 2 mm from a sheet edge) must be merged: keep the feature

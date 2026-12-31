@@ -17,16 +17,18 @@ Rules a reader of this topic needs that are filed under another one.
 - Check the heatsink on the board as built, in the build: [power/power.md](../power/power.md#linear-drivers-loops-and-heaters)
 - Model the cover's heat transfer per case, not as one number: [power/power.md](../power/power.md#heated-zones-and-board-temperature)
 - Keep one scenario that must fail for each thing the scenarios are to catch, and end a run later than the longest delay in it: [firmware/host-tests.md](../firmware/host-tests.md#host-tests-of-firmware-and-gateware)
+- Simulate a supply that arrives in a microsecond from a charged capacitor, not only a current-limited one: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
+- End a search with the question "is this the best that this structure can do?": [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#lumped-filter-design-and-layout)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [cascades-and-part-files.md](cascades-and-part-files.md) | S-parameter cascades, part files and extraction | 20 | 11 KB (~3k tokens) | 2026-12-30 |
+| [cascades-and-part-files.md](cascades-and-part-files.md) | S-parameter cascades, part files and extraction | 21 | 12 KB (~3k tokens) | 2026-12-31 |
 | [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 43 KB (~11k tokens) | 2026-12-30 |
-| [field-solves.md](field-solves.md) | 3D field solves | 65 | 39 KB (~10k tokens) | 2026-12-30 |
-| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 14 | 9 KB (~2k tokens) | 2026-12-30 |
+| [field-solves.md](field-solves.md) | 3D field solves | 67 | 42 KB (~10k tokens) | 2026-12-31 |
+| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 16 | 11 KB (~3k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -35,13 +37,14 @@ the evidence and how to check it.
 
 ### [S-parameter cascades, part files and extraction](cascades-and-part-files.md)
 
-**[Whole-chain S-parameter cascade](cascades-and-part-files.md#whole-chain-s-parameter-cascade)** (13 rules, newest 2026-12-29)
+**[Whole-chain S-parameter cascade](cascades-and-part-files.md#whole-chain-s-parameter-cascade)** (14 rules, newest 2026-12-31)
 
 - A cascade of windows knows only what one window holds: solve two neighbouring jacks in one window before you quote isolation
 - Find a leak's way with barriers in the model before you name its cure
 - A solved transition goes into the circuit as an S-parameter block, and its S22 is not its S11
 - Clip the solved region out of the extraction
 - Join a solved block where the solve's port was, and prove it with the block's delay
+- Let every circuit solution say where its watts go, element by element, and ask whether each share can be true
 - De-embed a vendor amplifier file's test-board shunts when the board has its own
 - Gate a whole chain on absolute gain, not on a difference of ripples
 - An eye from solved copper is only as good as the pins at its ends: look up each part's capacitance
@@ -182,14 +185,16 @@ the evidence and how to check it.
 
 ### [3D field solves](field-solves.md)
 
-**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (18 rules, newest 2026-12-30)
+**[Running a believable 3D solve](field-solves.md#running-a-believable-3d-solve)** (20 rules, newest 2026-12-31)
 
 - Check in the first minutes that the port is driven
 - Trace every "Unused primitive" warning to its primitive
 - A solve's result goes into the simulation record the day it lands
 - The smallest cell sets the time step for the whole solve
 - An energy that stalls (−32 dB for an hour) is a resonance that is not draining
+- End a solve by the length of its record, not by the energy left in the box, when you want the coupling between two ports or the match of an antenna that rings
 - Test a suspected cause with a coarse A/B pair before redesigning
+- Before blaming the mesh, make everything else equal
 - When an array matches worse than its element, solve apart the three things that can do it
 - When EM and circuit disagree, first change the circuit, then the EM
 - Each solved element becomes a library entry
@@ -203,7 +208,7 @@ the evidence and how to check it.
 - Fix the place of the jack, or whatever else the solve hangs on, before the long solves, or ask for it
 - Read a worst case from the whole solved curve, not from the round frequencies
 
-**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (9 rules, newest 2026-12-30)
+**[A stable FDTD recipe](field-solves.md#a-stable-fdtd-recipe)** (9 rules, newest 2026-12-31)
 
 - The recipe that decayed monotonically to -90 dB
 - openEMS late-time growth, the usual causes
@@ -268,7 +273,7 @@ the evidence and how to check it.
 - Judge current density over the length in which copper spreads its heat, not at one point
 - In a grid solver, join a via to all squares under its wall
 
-**[Thermal models](power-and-thermal-models.md#thermal-models)** (10 rules, newest 2026-12-30)
+**[Thermal models](power-and-thermal-models.md#thermal-models)** (12 rules, newest 2026-12-31)
 
 - Take a thermal model's copper from the routed board, not from fixed tables
 - Take every part that crosses a thermal model's insulated boundary from the placement, not from memory
@@ -276,6 +281,8 @@ the evidence and how to check it.
 - Hold a thermal model to the maker's figure for the maker's own board before believing it for yours
 - Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies
 - A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip
+- To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, not its height above the air
+- If a thermal model gives only the settled state, give its cells a heat capacity and compute the time as well; then test the control with times ten times off
 - One heat solution with the source at the thermometer answers for every hot part
 - Solve a box's wall as a sheet, not the box as one lump
 - Compute a sun shade; "without sun" is not "with a shade"

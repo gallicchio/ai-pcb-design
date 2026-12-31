@@ -11,7 +11,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 - [Above about 3 GHz, an RF jack at the board's edge is an end launch, not a through-hole SMA](launches-and-taps.md#rf-connector-launches)
 - [A part in a matching network sits on the pin's own pad, or on the line at the pin, never on a branch](lines-launches-and-layout.md#laying-out-the-rf-chain)
 - [A 6 mm stitching grid lets plane pairs ring at 11 GHz](lines-launches-and-layout.md#ground-supplies-and-isolation)
-- [Never leave an RF filter's shunt arms to the autorouter](parts-filters-and-links.md#lumped-filter-design-and-layout)
+- [Never leave an RF filter's shunt arms to the autorouter](amplifiers-and-filters.md#lumped-filter-design-and-layout)
 
 ## Rules filed elsewhere
 
@@ -42,26 +42,68 @@ Rules a reader of this topic needs that are filed under another one.
 - Hopping inside a packet makes long packets weaker, and the other rules for protocols of hopping radios: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#protocols-for-hopping-radios)
 - Compare the drawn circuit with the circuit that was simulated: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
 - A trip level on reflected power has to part a poor antenna from an open jack, by the detector's whole spread: [power/fuses-and-limits.md](../power/fuses-and-limits.md#limits-beside-limits)
+- Let every circuit solution say where its watts go, element by element: [simulation/cascades-and-part-files.md](../simulation/cascades-and-part-files.md#whole-chain-s-parameter-cascade)
+- Ask how the maker defines his efficiency, and where he measured it: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 31 | 23 KB (~6k tokens) | 2026-12-30 |
+| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 31 | 19 KB (~5k tokens) | 2026-12-31 |
+| [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 32 | 23 KB (~6k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
 | [launches-and-taps.md](launches-and-taps.md) | RF connector launches, and pads and taps on a line | 26 | 19 KB (~5k tokens) | 2026-12-30 |
 | [lines-launches-and-layout.md](lines-launches-and-layout.md) | RF lines, ground and layout | 49 | 32 KB (~8k tokens) | 2026-12-30 |
-| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 77 | 43 KB (~11k tokens) | 2026-12-30 |
+| [parts-filters-and-links.md](parts-filters-and-links.md) | RF parts, filters and synthesizers | 50 | 28 KB (~7k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
 
+### [Power amplifiers and lumped filters](amplifiers-and-filters.md)
+
+**[Amplifiers: output match, stability and heat](amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)** (9 rules, newest 2026-12-31)
+
+- Design the output match and the filters behind it together, for the least heat at the power that is used,
+- The choke that feeds a drain is a part of the match: put its value into the search
+- A maker's load-pull figures may be simulated: compare them with its measured boards, and derate
+- Bound an optimiser to the load contours that were measured, and count the points outside
+- Judge stability at the transistor, with its networks attached, and from 10 MHz
+- A zener diode that guards a gate goes behind the RF resistor, not at the gate
+- Compute the heat path under a power transistor before choosing the stack-up
+- A chip load's 20 W is a promise about its lower face, not about the board
+- Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says
+
+**[Lumped filter design and layout](amplifiers-and-filters.md#lumped-filter-design-and-layout)** (22 rules, newest 2026-12-31)
+
+- A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz
+- Make a multi-throw switch pair's geometry do the decoding
+- A filter switched between bands has to be refitted with the switch in it
+- A narrow stop band inside a wide pass band needs a tapped resonator
+- Real coils and capacitors stop filtering above their resonance: look at the fifth harmonic, not only the second
+- Parts within +-5 % act like a band shifted by +-5 %: leave that much at both edges
+- Choose coils that two makers build to one outline, and use two side by side where the network needs a value that only one makes
+- A ladder of resonators hanging off a row needs its sides tracked
+- Never leave an RF filter's shunt arms to the autorouter
+- Extract the layout and refit before ordering
+- When a search ends at the coarse steps of the parts list, lengthen the list before changing the board
+- End a search with the question "is this the best that this structure can do?"
+- Put every use of a shared filter into its goal
+- Before believing a filter bank, leave all its parts out and solve what still gets across
+- A row's arms set the rows' spacing
+- An RF switch's control pins can face into its own bank
+- A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
+- Every throw of a switch that follows a power amplifier ends in a part that can take the amplifier's power, or the logic refuses that state
+- Above 2 GHz a resistor to ground is not a load: build a dummy load as a ladder of small ones, and solve it on its own copper
+- A filter's data sheet holds on the maker's test board: give its lands the same capacitance to ground, not more and not the least
+- A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and maximum before a limit is a number in the firmware
+- A 6.35 mm ceramic notch in a filter row needs the arms on one side
+
 ### [Antennas, harmonics and regulation](antennas-and-regulation.md)
 
-**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (31 rules, newest 2026-12-30)
+**[Antennas, harmonics and regulation](antennas-and-regulation.md#antennas-harmonics-and-regulation)** (32 rules, newest 2026-12-30)
 
 - Antennas: A chip or PCB antenna sits at a board edge or corner, with every layer cleared to the vendor's keep-out, and the ground plane size
 - A GNSS receiver on the same aircraft or in the same box: hold every clock's multiples against L1 (1575.42 MHz, GLONASS 1598 to 1606) before choosing it
@@ -78,6 +120,7 @@ the evidence and how to check it.
 - RF over a twisted pair
 - Two slots that feed one patch in two polarizations do not fit under it side by side: check that before solving
 - Two dual-polarized panels that must not hear each other go corner to corner, or side by side with a metal sheet between; never back to back
+- Put flat dipole arrays that must not hear each other end to end along their dipoles, not side by side
 - Make a patch antenna's air gap out of a short spacer and shims
 - Give a patch antenna's feed a path to ground at DC, and print on the board that it is there
 - Choose an array's size from the feed as well as from the beam
@@ -262,39 +305,6 @@ the evidence and how to check it.
 - One pair of Schottky diodes to ground is not a clamp for 0 dBm
 - Where one set of band lines sets two filter banks with different edges, check every channel against both banks, in both directions
 - Say what a level is measured against
-
-**[Amplifiers: output match, stability and heat](parts-filters-and-links.md#amplifiers-output-match-stability-and-heat)** (8 rules, newest 2026-12-30)
-
-- Design the output match and the filters behind it together, for the least heat at the power that is used,
-- A maker's load-pull figures may be simulated: compare them with its measured boards, and derate
-- Bound an optimiser to the load contours that were measured, and count the points outside
-- Judge stability at the transistor, with its networks attached, and from 10 MHz
-- A zener diode that guards a gate goes behind the RF resistor, not at the gate
-- Compute the heat path under a power transistor before choosing the stack-up
-- A chip load's 20 W is a promise about its lower face, not about the board
-- Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says
-
-**[Lumped filter design and layout](parts-filters-and-links.md#lumped-filter-design-and-layout)** (19 rules, newest 2026-12-30)
-
-- A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz
-- Make a multi-throw switch pair's geometry do the decoding
-- A filter switched between bands has to be refitted with the switch in it
-- A narrow stop band inside a wide pass band needs a tapped resonator
-- Real coils and capacitors stop filtering above their resonance: look at the fifth harmonic, not only the second
-- Parts within +-5 % act like a band shifted by +-5 %: leave that much at both edges
-- Choose coils that two makers build to one outline, and use two side by side where the network needs a value that only one makes
-- A ladder of resonators hanging off a row needs its sides tracked
-- Never leave an RF filter's shunt arms to the autorouter
-- Extract the layout and refit before ordering
-- Before believing a filter bank, leave all its parts out and solve what still gets across
-- A row's arms set the rows' spacing
-- An RF switch's control pins can face into its own bank
-- A standard on a switch throw is seen only from that switch's common pin: draw which way each calibration standard faces
-- Every throw of a switch that follows a power amplifier ends in a part that can take the amplifier's power, or the logic refuses that state
-- Above 2 GHz a resistor to ground is not a load: build a dummy load as a ladder of small ones, and solve it on its own copper
-- A filter's data sheet holds on the maker's test board: give its lands the same capacitance to ground, not more and not the least
-- A power written as an attenuator setting is one typical board's: sum the chain at each stage's minimum and maximum before a limit is a number in the firmware
-- A 6.35 mm ceramic notch in a filter row needs the arms on one side
 
 **[Synthesizers and LO outputs](parts-filters-and-links.md#synthesizers-and-lo-outputs)** (17 rules, newest 2026-12-26)
 
