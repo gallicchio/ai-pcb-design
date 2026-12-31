@@ -30,6 +30,9 @@ Quirks of tools that are neither KiCad nor a simulator: fetching from the web, P
 - **Inkscape 1.x** hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus. Run it with
   those unset and `DBUS_SESSION_BUS_ADDRESS=/dev/null`.
 - **Ghostscript's PDFs differ every run** (a document ID, dates, an XMP packet). Pass `-dOmitID -dOmitInfoDate -dOmitXMP` (Ghostscript 9.55 and later), or `fit_pdf.py`'s output churns in git. motor-pid's copy of it does. (motor-pid rev A, 2026-10-29)
+- **On Ubuntu, Ghostscript may write its temporary files only in `/tmp`, `/var/tmp` and `~/tmp`.** Its AppArmor profile says so
+  (`/etc/apparmor.d/abstractions/user-tmp`). With `TMPDIR` in the project's `build/`, as a full `/tmp` had made necessary, every PDF step
+  failed. Give that one step a private folder in `/var/tmp` and remove it afterwards. (Ghostscript 10.06, Ubuntu 26.04; AMOD-and-RFMOD, 2026-12-30)
 - **A PNG palette of 256 colours counts by area, so thin coloured lines turn grey.** Red and purple cables became grey and brown, and copper vanished.
   Full colour with each channel rounded to steps of 3 to 6 (of 255) gives the same file size and keeps them. Switch Blender's dither off first
   (`render.dither_intensity = 0`). (Pillow, Blender 5.0.1; a private radio project, 2026-12-30)

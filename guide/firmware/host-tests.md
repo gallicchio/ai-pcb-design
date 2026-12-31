@@ -328,6 +328,11 @@
   read it back. A model with the logic's rules refused the second set-up at once: a core that runs with a wrong clock takes a new configuration for "too
   late", for ever. Halt a unit before you set it up again. (Verilator; a private radio project, 2026-12-30; found by a test)
 
+- **Before running a simulation's tests side by side, find the file they all write.** Each test process compiled the same design into one
+  `build/tb_cosim.vvp`. With four at a time one test hung until its 160 s limit; alone it took 2 s. Compile to a name with the process number and
+  `os.replace` it into place. Eight boards' co-simulations then ran together. The likely cause was a half-written file, judged from the cure: the hang was
+  not taken apart. (iverilog, pytest; AMOD-and-RFMOD, 2026-12-30)
+
 ## Proofs and exact comparisons for gateware
 
 - **Do not exempt reset from a safety property.** An assertion with "unless reset" hid that the reset itself moved the antenna switch in the same

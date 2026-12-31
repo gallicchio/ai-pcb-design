@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [at-the-bench.md](at-the-bench.md) | At the bench | 45 | 24 KB (~6k tokens) | 2026-12-30 |
+| [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 25 KB (~6k tokens) | 2026-12-30 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 45 | 41 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -60,7 +60,7 @@ the evidence and how to check it.
 - A rule that ends a probe walk early must not fire on the first odd reading
 - A photo cannot show whether a header has a shunt on it
 
-**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (24 rules, newest 2026-12-30)
+**[Instruments and measurement technique](at-the-bench.md#instruments-and-measurement-technique)** (25 rules, newest 2026-12-30)
 
 - A motor's ohmmeter reading is high
 - Before calling a dip the chain's response, check that it follows a knob in the path
@@ -79,6 +79,7 @@ the evidence and how to check it.
 - A bring-up tool touches only the instruments it was given
 - Loads and source resistances a program can switch, with nobody there
 - A bench supply's current readback is not a measurement at 4 mA until it is zeroed
+- The bring-up tool reads the geometry of the revision on the bench, not of the newest design
 - A shared bench needs a record of who holds what
 - A board with switching regulators draws less current as its input rises
 - The first USB plug-in tells a silent device from a broken one

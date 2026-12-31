@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [interface-standards.md](interface-standards.md) | Interface standards and mezzanines | 18 | 8 KB (~2k tokens) | 2026-12-22 |
+| [interface-standards.md](interface-standards.md) | Interface standards and mezzanines | 18 | 9 KB (~2k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -36,9 +36,9 @@ the evidence and how to check it.
 
 ### [Interface standards and mezzanines](interface-standards.md)
 
-**[Pmod](interface-standards.md#pmod)** (2 rules, newest 2026-11-16)
+**[Pmod](interface-standards.md#pmod)** (2 rules, newest 2026-12-30)
 
-- "Pmod pin k is pad 2k-1" is true of KiCad's numbering only
+- Take a Pmod connector's pins from where the pads are, in the frame of the specification's figure, never from pad numbers
 - A passive board can take a little power from the Pmod
 
 **[SYZYGY](interface-standards.md#syzygy)** (1 rule, newest 2026-11-22)

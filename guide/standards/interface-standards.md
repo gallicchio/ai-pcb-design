@@ -2,18 +2,24 @@
 
 ## Pmod
 
-- **"Pmod pin k is pad 2k-1" is true of KiCad's numbering only.**  KiCad's horizontal 2 x 6 header and socket put pad 1
-  on the row FAR from the body; JLCPCB's drawings of the same parts (PZ254R-12-12P C492434, HC-PM254 C22373932) put pad 1
-  at the other end of the row NEAR the body, so their pad p is KiCad's pad 13 - p.  AMOD-A and RF-MOD were laid with the
-  KiCad rule on the JLCPCB footprint: every plug pin k met the host's pin 13 - k, IO lines on the host's ground and 3.3 V.
-  Caught before the order by mating the two footprints on paper; fixed by moving the plug two columns and renaming the
-  nets, and a fab check (`check_pmod`) now maps every plug pad to its standard pin.  For any keyed two-row connector,
-  derive the pin from the pad's POSITION relative to the body, never from its number, and check both mating halves. (AMOD-P and AMOD-A, 2026-10-25)
-  - **Correction, 2026-11-16: "both mating halves" was not enough.** The "standard pin" `check_pmod` maps to was the
-    pin of ECP5-2ADC-2DAC rev A's socket, and that socket is mirrored end to end against the Pmod specification (the
-    first block's check 3). So the AMOD and RF-MOD rev A plugs mate with that host and with nothing standard; Jason has
-    them marked as non-standard, and rev B follows the specification. Check a connector against the standard's own
-    figure first, and against our other board second: two of our boards agreeing proves only that they agree.
+- **Take a Pmod connector's pins from where the pads are, in the frame of the specification's figure, never from pad numbers.**
+  In the specification 1.3.1, figure 2 is a module's plug seen from the component side with its pins pointing left: pin 1 is at the
+  top, 1-6 run down the row farther from the board's edge, 7-12 down the row at the edge. Figure 5 is a host's socket on a right-hand edge, pin 1
+  also at the top. For three right-angle 2 x 6 parts this gives:
+
+  | part and footprint | pin k (1-6) | pin k+6 |
+  |---|---|---|
+  | plug PZ254R-12-12P (C492434), JLCPCB's numbering | pad 2k | pad 2k-1 |
+  | host socket, KiCad's `PinSocket_2x06_P2.54mm_Horizontal` | pad 13-2k | pad 14-2k |
+
+  - **What it cost:** AMOD-A, RF-MOD and six more rev A boards were laid to mate with ECP5-2ADC-2DAC rev A's socket, which is itself mirrored
+    end to end. The two fit each other and nothing else: in a standard host 3.3 V and ground meet I/O lines. Two of our boards agreeing
+    proves only that they agree. (Found 2026-11-16, corrected in rev B, 2026-12-30)
+  - **Two checks that cannot share a mistake:** `check_pmod.py` compares the placed pads with figure 2 and knows nothing of any host;
+    `check_mating.py` lays every plug against every host's socket from both board files and knows nothing of the specification. The first
+    catches six planted faults and all eight rev A boards; the second finds rev B fitting each standard host and rev A fitting none of them. (AMOD-and-RFMOD, 2026-12-30)
+  - **Side by side:** ports are 22.86 mm apart, so a module wider than its port must have its plug within 12.7 mm of the corner on pin 1's
+    side, or it blocks the next port on both sides.
 - **A passive board can take a little power from the Pmod.**  A step attenuator (150 uA) and an oscillator (2 mA) run on
   the host's 3.3 V through the board's own plug, with no USB tile (Jason: "If something can run on 3.3V, it could still
   be plugged into the PMOD port").  Pour the 3.3 V on an inner layer and give it a PWR_FLAG in the schematic: no

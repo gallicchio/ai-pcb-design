@@ -35,9 +35,9 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 23 | 13 KB (~3k tokens) | 2026-12-30 |
+| [footprints-and-3d-models.md](footprints-and-3d-models.md) | KiCad's footprints and 3D models, and pictures made with Blender | 23 | 14 KB (~4k tokens) | 2026-12-30 |
 | [kicad.md](kicad.md) | KiCad 10 | 71 | 41 KB (~10k tokens) | 2026-12-30 |
-| [other-software.md](other-software.md) | Other software | 10 | 5 KB (~1k tokens) | 2026-12-30 |
+| [other-software.md](other-software.md) | Other software | 11 | 5 KB (~1k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -177,11 +177,12 @@ the evidence and how to check it.
 - Test a changed User-Agent against every host the tool talks to, before release day
 - TDK's site refuses scripted downloads
 
-**[PDF and image tools](other-software.md#pdf-and-image-tools)** (4 rules, newest 2026-12-30)
+**[PDF and image tools](other-software.md#pdf-and-image-tools)** (5 rules, newest 2026-12-30)
 
 - Read a chart's curves from the PDF's vector paths
 - Inkscape 1.x hangs with `DISPLAY`/`WAYLAND_DISPLAY` and a session bus
 - Ghostscript's PDFs differ every run
+- On Ubuntu, Ghostscript may write its temporary files only in `/tmp`, `/var/tmp` and `~/tmp`
 - A PNG palette of 256 colours counts by area, so thin coloured lines turn grey
 
 **[FreeCAD](other-software.md#freecad)** (2 rules, newest 2026-12-29)

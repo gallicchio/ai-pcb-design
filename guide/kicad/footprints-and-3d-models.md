@@ -45,6 +45,12 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   - Look at the picture as a check of the board too: it showed lettering 0.1 mm apart that no rule had named.
   - **Where no model exists, build the connector from its data sheet's drawing** in FreeCAD (`freecadcmd`, one STL a material): an XT60, a terminal, a barrel jack and nine chips took 170 lines and one second, and
     are ours to publish. A hollow cone of solder under each pin makes the back look assembled. (BenchPower, 2026-12-24; its `tools/render_3d.py` and `render3d/`)
+  - **Or draw the bodies in Blender itself, one Python function a kind** (SMA, slide switch, USB-C, barrel jack, coil, transformer, fuse), and print the name of
+    every part that fell back to a plain box, so that a new part cannot pass unseen. (AMOD-and-RFMOD, 2026-12-30; its `scripts/render_bodies.py`)
+  - **A connector's total length is not its height above the board.** An SMA jack described as "13.5 mm tall" stands 9.5 mm above the board; the other 4 mm are its legs. The wrong figure
+    was in the parts table, the footprint and the 3D model, and came to light only when the body was drawn for a picture. (AMOD-and-RFMOD, 2026-12-30)
+  - **To know whether a picture is out of date, hash the board file without its uuids and its zone fills.** KiCad 10.0.7 filled the same unchanged board
+    with different points from one build to the next (211 lines of difference), so a hash of the whole file always says "changed". (AMOD-and-RFMOD, 2026-12-30)
   - The straight view, with its scale known, carries other figures: connectors named at the board's edge, a simulation's temperatures laid over the parts (`tools/readme_figures.py` there).
 - **easyeda2kicad footprints** are in the old format (run `kicad-cli fp upgrade`), and
   their courtyards exclude the pads.

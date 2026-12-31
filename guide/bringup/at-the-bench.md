@@ -176,6 +176,10 @@
   0.15 % + 5 mA (10 mA on output 2). Take the reading at 0 V with the output on and subtract it. Then the supply
   current is a signature: of the board (the ramp stops at 1 V when the leads are on something else), of a switch
   setting, of a load. (op-amp board bring-up plan, 2026-11-15)
+- **The bring-up tool reads the geometry of the revision on the bench, not of the newest design.** The tool that says which jack to use took each tile's
+  places from the build's output folder. Starting rev B rewrote that folder, so eight of nine boards would have been described by a layout that nobody had built yet.
+  Archive the tool's inputs (places, nets, labels) with the ordered files, read them from there, and compare them once with the archived board file.
+  (AMOD-and-RFMOD, 2026-12-30: found while starting rev B, before a visit used it)
 - **A shared bench needs a record of who holds what.** lab-instrument-control has `bench_claims.py` since this
   bring-up: a project claims an instrument channel when the person has said it is cabled to its board (with what it
   goes to and the most that will be put on it), and calls `require()` before any command that switches an output on.

@@ -33,7 +33,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 29 | 15 KB (~4k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 47 | 32 KB (~8k tokens) | 2026-12-30 |
-| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 70 | 43 KB (~11k tokens) | 2026-12-30 |
+| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 71 | 43 KB (~11k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 23 | 14 KB (~4k tokens) | 2026-12-30 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 22 | 10 KB (~3k tokens) | 2026-12-30 |
@@ -142,7 +142,7 @@ the evidence and how to check it.
 
 ### [Testing firmware and gateware on a PC](host-tests.md)
 
-**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (67 rules, newest 2026-12-30)
+**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (68 rules, newest 2026-12-30)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Start a block at every phase of every counter that runs on between its runs
@@ -211,6 +211,7 @@ the evidence and how to check it.
 - Test the participant that does nothing
 - Test a reader with its author's own writer, not with bytes made by yourself
 - A model of a register bank that accepts everything tests nothing: give it the logic's own rules
+- Before running a simulation's tests side by side, find the file they all write
 
 **[Proofs and exact comparisons for gateware](host-tests.md#proofs-and-exact-comparisons-for-gateware)** (3 rules, newest 2026-12-30)
 
