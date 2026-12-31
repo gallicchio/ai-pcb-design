@@ -7,7 +7,8 @@
   speed grade and transceiver that the free edition takes: it proves the wizard's settings, the size and the timing. Never work round the tie. (Vivado 2024.1; RabbitEars, 2026-12-24)
 - **A 7-series GTP that samples something other than ordinary data needs `RXLPMOSINTNTRLEN` high.** The wizard ties it low and UG482 v1.9 does not explain it.
   Low, the receiver's threshold stays wherever its last reset left it, up to 200 mV off: a one-bit receiver on the clock-recovery hold was deaf at 253 to 377 mV after most resets.
-  High, 96 of 96 looks read 50.0 % ones, and links ran down to 126 mV. When a receiver is moody, count the ones of a ten-and-ten pattern at small swing, then bring out the inputs that the
+  High, 96 of 96 looks read 50.0 % ones, and links ran down to 126 mV. Ordinary 8b/10b words at 1.25 Gb/s and full swing did not care: 11 of 11 starts and 200 of 200 receiver restarts
+  either way (ECP5-white-rabbit, 2026-12-30; small swing not tried). When a receiver is moody, count the ones of a ten-and-ten pattern at small swing, then bring out the inputs that the
   wizard ties off, one register bit each: all eleven took one build of ten minutes and a run of two (RabbitEars on two Brain-1s, 2026-12-30).
 - **Read the gateware with every tool that will build it, each time it changes.** Verilator, Icarus and Yosys all took `wire a, b = x;`; Vivado refuses it, and for a night two of three hosts could not have been
   built. `xvlog` alone reads the whole core in a second (RabbitEars, 2026-12-30).

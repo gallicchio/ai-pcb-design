@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 78 | 47 KB (~12k tokens) | 2026-12-30 |
-| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 45 | 31 KB (~8k tokens) | 2026-12-30 |
+| [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 45 | 32 KB (~8k tokens) | 2026-12-30 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 21 | 11 KB (~3k tokens) | 2026-12-30 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 19 | 9 KB (~2k tokens) | 2026-12-30 |
