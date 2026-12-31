@@ -36,6 +36,8 @@ Three ways to use it:
 | Any simulation | [simulation](guide/simulation/README.md) |
 | Before calling anything done | [verification](guide/verification/README.md), then [reviews](guide/reviews/README.md) |
 | The fab package and the order | [manufacturing](guide/manufacturing/README.md), and [parts](guide/parts/README.md) again for stock |
+| Figures, the README, a board's pages | [working/figures-and-documents.md](guide/working/figures-and-documents.md) |
+| The bring-up plan, before the order | [bringup/bring-up-plans.md](guide/bringup/bring-up-plans.md) |
 | Boards on the bench | [bringup/at-the-bench.md](guide/bringup/at-the-bench.md) |
 
 Read these with the schematic and the layout when the board has them:

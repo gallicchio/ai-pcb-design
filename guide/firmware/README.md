@@ -39,9 +39,9 @@ Rules a reader of this topic needs that are filed under another one.
 | [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 53 | 37 KB (~9k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 34 | 22 KB (~6k tokens) | 2026-12-31 |
-| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 28 | 15 KB (~4k tokens) | 2026-12-31 |
+| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 29 | 15 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 58 | 38 KB (~9k tokens) | 2026-12-31 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 59 | 38 KB (~10k tokens) | 2026-12-31 |
 | [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 17 KB (~4k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -282,7 +282,7 @@ the evidence and how to check it.
 
 ### [Radio chips and radio protocols](radio-chips-and-protocols.md)
 
-**[Reading a radio chip's data sheet](radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)** (10 rules, newest 2026-12-30)
+**[Reading a radio chip's data sheet](radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)** (11 rules, newest 2026-12-31)
 
 - Look up every command code in all the places where the data sheet prints it, and let the maker's published driver settle a difference
 - Check each free choice of the chip against its page before the protocol counts on it
@@ -294,6 +294,7 @@ the evidence and how to check it.
 - Load the maker's patch after every reset, not once
 - Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet
 - A radio chip's own noise figure may stand in no data sheet: work out its range, and carry the range
+- When an option's whole gain rests on one assumed figure, print the assumption beside every result, and sweep it
 
 **[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (18 rules, newest 2026-12-31)
 
@@ -378,9 +379,10 @@ the evidence and how to check it.
 - A button that erases needs a time, and the time needs a test with a line that rises late
 - What must not wait stands first in the function, before every early return
 
-**[One program that runs several units](stored-state-and-limits.md#one-program-that-runs-several-units)** (9 rules, newest 2026-12-31)
+**[One program that runs several units](stored-state-and-limits.md#one-program-that-runs-several-units)** (10 rules, newest 2026-12-31)
 
 - Take all decisions about a group before you change its first member
+- A rule that gives away what is spare must be able to take it back without being asked twice
 - One bad entry in a list must not stop the loading of the others
 - A list and the event that needs it may come in either order
 - A start that fails must give back what it took

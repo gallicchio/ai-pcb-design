@@ -24,7 +24,7 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
     from a second export of a copy without vias (3 s). More samples had changed nothing; the plotted silkscreen was whole;
   - turned parts look faceted or streaked: delete the export's own normals, merge the vertices, smooth by angle;
   - the back came out dark though it was lit: metal shows what it reflects, so turn the sky over as well as the lamps.
-  For a scene that shows the board at work, and Blender without a denoiser, see [README as a showcase](../working/with-the-owner.md#readme-as-a-showcase).
+  For a scene that shows the board at work, and Blender without a denoiser, see [README as a showcase](../working/figures-and-documents.md#readme-as-a-showcase).
 - **For several boards in one picture, save each once as a `.blend` and append it** (DroneSAR, 2026-12-24; its `tools/render_stack.py`, `tools/stack_scene.py`). The import of one KiCad GLB took a minute
   and was done again for each picture; five rough pictures of three boards and a hundred bolts went from 6 minutes to 36 s. Read STLs with numpy: the import operator looks at the whole scene again for
   each, 1:45 for ninety. Copy the scene's folder first if another job may write it meanwhile.
@@ -159,6 +159,8 @@ KiCad 10.0.x and Blender 5.0 unless a rule says otherwise.
   **Names written again on an old render are held against the old list of hidden targets.** A name that was added since stands on no such list, so
   nothing asks whether its target can be seen. Let the script stop at a name that the render did not know. (a private radio project, 2026-12-31; read
   in the script)
+  And one that was hidden and has been moved clear is still reported. After any change of a name's place render that scene in full once. (a private
+  radio project, 2026-12-31)
 - **Make the solder mask half transparent for a view from a distance.** KiCad exports one that hides the copper. An alpha of about 0.6 and a darker
   laminate show traces and printed antennas. (a private radio project, 2026-12-30; seen in the pictures)
   Polished copper on a board that stands upright mirrors the horizon and turns as dark as the mask over it. More light makes it worse, because the

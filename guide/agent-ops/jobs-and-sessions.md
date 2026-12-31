@@ -115,6 +115,15 @@ Rules for several agents that share a computer, a tree or a design are in [`seve
   (RabbitEars, 2026-12-24.)
   After starting long jobs, look whether they are alive, not only whether results exist: two had been dead for 40 minutes. Write down their process
   numbers and ask for them at every look. (a private radio project, 2026-12-30)
+- **A check that is stopped for taking too long takes its children with it, and says so.** A tool gave each check a time limit through its library's
+  own timeout. That stopped the shell and not the test driver which the shell had started, and the driver went on for half an hour with nobody to read
+  it. The tool then failed over the stopped check's output, which comes back as bytes where text was asked for (Python's `subprocess`), and ended with
+  a trace instead of "stopped after 1800 s". The command ended with a search of the log, so its exit code was 0. Now the tool lists the check's
+  descendants before it stops anything, adds every process that works in the run's own folder, since an orphan has no parent to be found by, stops
+  these by their numbers and says how many. An orphan made on purpose is gone in two seconds. (a private radio project, 2026-12-31)
+- **Measure a time limit with the machine shared, not alone.** A check took 1,623 s when its author ran it alone, and its limit was 1,800. Beside a
+  second run with four board builds it did not finish. A limit is there to catch a check that hangs, so it can be twice the longest honest run: that
+  costs nothing when the check passes. (a private radio project, 2026-12-31)
 - **To keep a queue from starting more, leave it a file to look for; do not freeze or stop its shell.** `kill -STOP` on a queue script, meant to spare
   the three solves under it, made the agent harness report the background task as failed (exit code 147) and end all three, 6 minutes of work each. A
   queue that looks for a "hold" file before each start has no such side effect. (Claude Code's Bash tool; a private radio project, 2026-12-30)

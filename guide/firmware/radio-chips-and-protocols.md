@@ -48,6 +48,11 @@ that runs the firmware's own source once for every radio.
   An inferred figure stays marked as inferred, with both ends, wherever it is used. One stood in a script as "4.5 dB" beside figures from data sheets, and
   three pages then said that the front end "buys 1 to 2 dB". With both ends (1.5 to 4 dB) carried through, the gain was nothing within 1.8 dB either way.
   (a private radio project, 2026-12-30; computed)
+- **When an option's whole gain rests on one assumed figure, print the assumption beside every result, and sweep it.** A narrower mode was to raise
+  the share of packets that arrive from 51 to 78 %. That holds if the receiver keeps the next channel out by 30 dB; with 10 dB the option gains
+  nothing, with 20 dB a third of it. The chip's data sheet gives the figure for other modulations only (LR2021, Rev. 2.2, pages 49 and 50). So the
+  page says "assumed: 30 dB" and gives the results for 10, 20 and 40, and calls this the first thing to measure before anybody relies on the option.
+  (a private radio project, 2026-12-31; simulated)
 
 ## Protocols for hopping radios
 

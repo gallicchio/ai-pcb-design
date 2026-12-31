@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Give a sensitive receive input a keep-out that the router obeys: [routing/planned-copper.md](../routing/planned-copper.md#keep-apart-halos-for-sensitive-nets)
 - An end-launch connector clamps the board's edge, so its slot is a board-thickness requirement: [mechanical/mechanical.md](../mechanical/mechanical.md#connector-drawings-and-footprints)
 - Measure the mask dam between an RF pad and a ground land on the plotted gerbers: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#jlcpcb-capabilities-and-limits)
-- A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#bring-up-plans-and-documents)
+- A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk: [bringup/bring-up-plans.md](../bringup/bring-up-plans.md#bring-up-plans-and-documents)
 - Every RF path simulated as laid out: [verification/gates.md](../verification/gates.md#the-numbered-gates-1-to-33)
 - A comparator has a floor; put it in the budget: [analog/accurate-analog.md](../analog/accurate-analog.md#comparators-level-shifting-and-dividers)
 - A no-fill rule area empties every zone under it, the protected net's own included: [kicad/kicad.md](../kicad/kicad.md#zone-fills-and-rule-areas)
@@ -54,7 +54,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 34 | 21 KB (~5k tokens) | 2026-12-31 |
+| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 35 | 22 KB (~5k tokens) | 2026-12-31 |
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 32 | 23 KB (~6k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
 | [launches-and-taps.md](launches-and-taps.md) | RF connector launches, and pads and taps on a line | 26 | 19 KB (~5k tokens) | 2026-12-30 |
@@ -68,7 +68,7 @@ the evidence and how to check it.
 
 ### [Power amplifiers and lumped filters](amplifiers-and-filters.md)
 
-**[Amplifiers: output match, stability and heat](amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)** (11 rules, newest 2026-12-31)
+**[Amplifiers: output match, stability and heat](amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)** (12 rules, newest 2026-12-31)
 
 - Design the output match and the filters behind it together, for the least heat at the power that is used,
 - The choke that feeds a drain is a part of the match: put its value into the search
@@ -77,6 +77,7 @@ the evidence and how to check it.
 - Judge stability at the transistor, with its networks attached, and from 10 MHz
 - A zener diode that guards a gate goes behind the RF resistor, not at the gate
 - Compute the heat path under a power transistor before choosing the stack-up
+- Without a signal an amplifier can get hotter than with one
 - A chip load's 20 W is a promise about its lower face, not about the board
 - Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says
 - An output that levels off does not mean that the stress does: plot both against the drive

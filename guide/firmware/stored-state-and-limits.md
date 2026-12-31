@@ -138,6 +138,10 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
 
 - **Take all decisions about a group before you change its first member.** Setting up one of three units updated the note by which the other two were
   judged, and they kept their old settings. (a private radio project, 2026-12-30; found by a test)
+- **A rule that gives away what is spare must be able to take it back without being asked twice.** Spare time slots went out as second copies for
+  units that had one already. A newcomer had to ask again after one had been freed; its second request was lost, and the slot was given away once
+  more. One unit of five got 1 to 39 % of its messages through. A queue of promises cured it, 42 % and more, all that the simulated link allowed. (a
+  private radio project, 2026-12-31; simulated)
 - **One bad entry in a list must not stop the loading of the others.** A single key that the radio refused kept a whole network from starting. Plant a
   bad entry in the middle of the list. (a private radio project, 2026-12-30; found by a test)
   The same for a number that a newer program may send: a client looked up a 4-bit stream number in a list of six names, and one packet with a seventh
@@ -292,6 +296,8 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
 - **Let a probe that fails make the next one rarer.** To notice that a fault has gone one must try, and each try costs something; at a fixed interval
   the cost never ends. Doubling the interval after each failed try, up to a limit, took it from 1.1 to 0.06 % of the packets, and a change is still
   noticed within minutes at first and 16 minutes at the latest. (a private radio project, 2026-12-30; simulated)
+  **What is taken out of use because it failed gives no more evidence, so nothing ever brings it back.** Rest such a decision on a reading that goes
+  on while the thing is not used, and it opens again by itself. (a private radio project, 2026-12-31; simulated)
 - **When one setting serves several uses at once, take the safest of them, and test it with a table that is not flat.** A packet that changes
   frequency while it is sent has one power for all of it. The program took the level of its first frequency, and every test had used a table with the
   same value everywhere. (a private radio project, 2026-12-30; simulated)

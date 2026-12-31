@@ -260,6 +260,11 @@ numbers: they follow under "Gates added on DroneChirp".
   - **While an order waits for payment, work in a clone** and copy back only the sheets, generators and documents. Check the uploaded files' and the boards' sha256 before and after.
   - Two revisions that share a generator: compare the old revision's sheets **as the generator writes them**, from a checkout of the last commit and from the tree. The committed files
     went through `kicad-cli sch upgrade` and differ in their first line.
+- **With a new option switched off every earlier result is the same, byte for byte: run them all and compare.** A radio's program got three options,
+  delivered off. The result files of all 91 earlier scenarios and of 2,153 runs of the sweeps were the same bytes afterwards, which says more than
+  "all tests pass". Fix the order inside each file first. One repeated sweep had another digest with every number the same, because the program wrote
+  its groups in the order of a Python set of words, which changes from one start to the next ([the same trap in a
+  generator](../build-system/generators-and-build.md#determinism)). (a private radio project, 2026-12-31; simulated; Python 3.14)
 
 ## Gates added on DroneChirp
 

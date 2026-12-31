@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A placer's model of the back must be KiCad's: [placement/placement.md](../placement/placement.md#reversed-parts-on-the-back)
 - An island with a pad and no via passes the net check and fails DRC as zone against zone: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#tidy-passes-after-routing)
 - Strips of solder mask over the holes of a heat pad: a footprint of your own instead of a stock `_ThermalVias` one: [manufacturing/order-form-and-release.md](../manufacturing/order-form-and-release.md#order-form-options)
-- Design a picture for the width at which it is shown, and label its parts in words: [working/with-the-owner.md](../working/with-the-owner.md#figures-that-outlive-the-conversation)
+- Design a picture for the width at which it is shown, and label its parts in words: [working/figures-and-documents.md](../working/figures-and-documents.md#figures-that-outlive-the-conversation)
 - An exception in a distance rule needs a layer: [manufacturing/fab-package-and-order.md](../manufacturing/fab-package-and-order.md#through-hole-and-hand-soldered-parts)
 
 <!-- index:begin -->

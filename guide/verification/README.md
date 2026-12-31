@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A router can leave two vias of one net with their holes overlapping: [routing/cleanup-and-checks.md](../routing/cleanup-and-checks.md#tidy-passes-after-routing)
 - Check the RF launches in the plotted gerbers, not in the board's settings: [rf/launches-and-taps.md](../rf/launches-and-taps.md#rf-connector-launches)
 - Trace every path by hand before an order: [reviews/design-reviews.md](../reviews/design-reviews.md#authors-own-review)
-- Working each block's expected numbers out of its netlist is a design review; do it before the order: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#the-table-of-tests)
+- Working each block's expected numbers out of its netlist is a design review; do it before the order: [bringup/bring-up-plans.md](../bringup/bring-up-plans.md#the-table-of-tests)
 - A pad and a via of the same net are invisible to DRC, and solder still drains into the via: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#fine-pitch-fan-out)
 - Check the checker's text geometry: [schematic/drawing-and-netlist.md](../schematic/drawing-and-netlist.md#notes-labels-and-text-overlap)
 - Measure how far every passive stands from the pin it serves, on every build, and gate on it: [placement/placement.md](../placement/placement.md#passives-at-their-pins)
@@ -43,7 +43,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
+| [gates.md](gates.md) | The gates every build runs | 60 | 30 KB (~7k tokens) | 2026-12-31 |
 | [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
 | [planted-faults.md](planted-faults.md) | Planted faults | 15 | 15 KB (~4k tokens) | 2026-12-31 |
 | [writing-checks.md](writing-checks.md) | Writing checks that can fail | 59 | 43 KB (~11k tokens) | 2026-12-31 |
@@ -105,9 +105,10 @@ the evidence and how to check it.
 - Open every copper neck under 0.1 mm and join the nets again
 - Every pad on an RF net as a capacitor
 
-**[After a change that should change nothing](gates.md#after-a-change-that-should-change-nothing)** (1 rule, newest 2026-12-29)
+**[After a change that should change nothing](gates.md#after-a-change-that-should-change-nothing)** (2 rules, newest 2026-12-31)
 
 - Prove that a redrawn schematic is the same circuit, and that the fab files draw the same board
+- With a new option switched off every earlier result is the same, byte for byte: run them all and compare
 
 **[Gates added on DroneChirp](gates.md#gates-added-on-dronechirp)** (8 rules, newest 2026-12-30)
 

@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns, scratch trees and shell traps | 32 | 25 KB (~6k tokens) | 2026-12-31 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns, scratch trees and shell traps | 34 | 26 KB (~6k tokens) | 2026-12-31 |
 | [several-agents.md](several-agents.md) | Several agents at once | 34 | 28 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -37,7 +37,7 @@ the evidence and how to check it.
 
 ### [Background jobs, long campaigns, scratch trees and shell traps](jobs-and-sessions.md)
 
-**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (8 rules, newest 2026-12-30)
+**[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (10 rules, newest 2026-12-31)
 
 - Never stop a process by a name or a pattern: no `pkill`, no `killall`, no `kill $(pgrep ...)`, no `pgrep ... | xargs kill`. Stop only what you started, by the handle y...
 - Your own background processes: never find them by a pattern your command contains
@@ -45,6 +45,8 @@ the evidence and how to check it.
 - Stop the long jobs that a floorplan change makes stale
 - `cd dir && cmd & echo $! > pid` backgrounds the whole list
 - A watcher that waits for a job to end must say how it ended
+- A check that is stopped for taking too long takes its children with it, and says so
+- Measure a time limit with the machine shared, not alone
 - To keep a queue from starting more, leave it a file to look for; do not freeze or stop its shell
 - A sub-agent's turn can end while its own long run is still going, and then nothing wakes it
 

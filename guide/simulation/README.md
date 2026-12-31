@@ -21,6 +21,7 @@ Rules a reader of this topic needs that are filed under another one.
 - End a search with the question "is this the best that this structure can do?": [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#lumped-filter-design-and-layout)
 - A few random runs show the middle and not the tail: [firmware/time-load-and-chance.md](../firmware/time-load-and-chance.md#tests-in-simulated-time)
 - A simulator must not be kinder than the board: [firmware/host-tests.md](../firmware/host-tests.md#host-tests-of-firmware-and-gateware)
+- When an option's whole gain rests on one assumed figure, print the assumption beside every result, and sweep it: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)
 
 <!-- index:begin -->
 ## Files in this topic

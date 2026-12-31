@@ -136,6 +136,8 @@ The output match, stability and heat of amplifiers, and lumped filter design and
 The rules for several agents at once moved on 2026-12-31 from `guide/agent-ops/jobs-and-sessions.md` to `guide/agent-ops/several-agents.md`, for the same reason.
 Rule-based placement and the placer's keep-outs moved on 2026-12-31 from `guide/placement/placement.md` to `guide/placement/placers-and-keep-outs.md`, for the same reason.
 Twenty rules on simulated time, a loaded computer and random numbers moved on 2026-12-31 from `guide/firmware/host-tests.md` ("Host tests of firmware and gateware") to `guide/firmware/time-load-and-chance.md`, for the same reason.
+Bring-up plans and documents, and the table of tests, moved on 2026-12-31 from `guide/bringup/design-for-bringup.md` to `guide/bringup/bring-up-plans.md`, for the same reason.
+Figures that outlive the conversation, the README as a showcase, and documents for a student and an assistant moved on 2026-12-31 from `guide/working/with-the-owner.md` to `guide/working/figures-and-documents.md`, for the same reason.
 
 - Power integrity after layout (DroneChirp, 2026-11-26) → `guide/power/power.md` (12), `guide/placement/placement.md` (1), `guide/simulation/circuit-and-system.md` (1)
 

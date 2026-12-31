@@ -236,6 +236,10 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
     limit for each of 125 frequencies, and the typed figure stayed: 2 dB too strong at the very frequency at which all ranges are computed. No check
     could see it, because the script agreed with itself. A test now holds every step against the owner's table, and the typed figure is one of its
     planted faults. (a private radio project, 2026-12-31; computed)
+  - **A rule that a program must follow stands in a file for programs, and the page's sentence is written from the same constants.** A control program
+    took two numbers out of a page with a search pattern, so any better wording would have stopped it. Now the board's pin file has the rule, with
+    worked examples, and one script writes both and reads both back. The page keeps its old words until the reader has moved over. (a private radio
+    project, 2026-12-31)
 - **A table's key is a name and not the value it stands for: a field of its own says what each entry gives.** A table of drive levels had entries
   named "30" to "42". For months the entry "42" gave 42 dBm, and four functions of one program used its name as a number. Then a cure lowered the top
   level at 39 of 125 frequencies and put the values of a lower step under the old name, which now gives 40.2 to 41.9 there. The program's own tests

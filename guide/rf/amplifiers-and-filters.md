@@ -30,6 +30,9 @@ The output match of an amplifier, its stability and its heat, and filters made o
   (a private radio project, 2026-12-30; conduction solves, not built)
   Heat flows badly sideways in 35 um of copper. Twelve more holes in a second row just outside an amplifier's land brought 0.4 K, and two more inside
   the land brought the same. (a private radio project, 2026-12-31; computed)
+- **Without a signal an amplifier can get hotter than with one.** 4.0 W stay in one while it is on and idle, and 2.9 W while it sends 0.5 W: what
+  leaves as a signal does not heat. A bare board in still air of 25 °C uses up its pad's margin in 4 s. A bench command that switches such an
+  amplifier on takes its time limit from the thermometer and not from a fixed number. (a private radio project, 2026-12-31; simulated)
 - **A chip load's 20 W is a promise about its lower face, not about the board.** The data sheet's 20 W hold up to 100 C at the mounting face. On 18 vias
   through 1.6 mm that face passes the limit at a few watts; on a copper slug it holds 16 W. Solve the heat path before believing the number in the part's
   name. (a private radio project, 2026-12-30; conduction solve)

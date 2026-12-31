@@ -17,12 +17,12 @@ The rules of this topic that have cost a board, an order or a week when missed.
 
 Rules a reader of this topic needs that are filed under another one.
 
-- A picture beside every place a bring-up step names: [bringup/design-for-bringup.md](../bringup/design-for-bringup.md#bring-up-plans-and-documents)
+- A picture beside every place a bring-up step names: [bringup/bring-up-plans.md](../bringup/bring-up-plans.md#bring-up-plans-and-documents)
 - Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - pcbnew from a script: [kicad/kicad.md](../kicad/kicad.md#pcbnew-from-a-script)
 - Run every electrical rule on every pin in every power state, and name the states: [verification/pin-audit-and-circuit-rules.md](../verification/pin-audit-and-circuit-rules.md#electrical-rules-on-a-circuit-model)
-- A repository is written for two readers, a student and an AI assistant: [working/with-the-owner.md](../working/with-the-owner.md#documents-for-a-student-and-an-assistant)
-- Give each piece of work one file of numbers, and let one tool write the page of numbers from all of them: [working/with-the-owner.md](../working/with-the-owner.md#documents-for-a-student-and-an-assistant)
+- A repository is written for two readers, a student and an AI assistant: [working/figures-and-documents.md](../working/figures-and-documents.md#documents-for-a-student-and-an-assistant)
+- Give each piece of work one file of numbers, and let one tool write the page of numbers from all of them: [working/figures-and-documents.md](../working/figures-and-documents.md#documents-for-a-student-and-an-assistant)
 - A page generated in a working tree that several authors share is written from what git holds, not from what lies there: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
 - A tool that writes into a shared working tree names the files that it may write; it never infers them: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
 - A safety figure that was derived is computed again when its inputs are solved: [planning/before-the-schematic.md](../planning/before-the-schematic.md#budgets-estimates-and-prices)

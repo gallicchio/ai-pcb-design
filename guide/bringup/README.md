@@ -1,6 +1,6 @@
 # Bring-up
 
-Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered.
+Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `bring-up-plans.md` when you write the plan and its table of tests, before the order; read `at-the-bench.md` before the board is powered.
 
 ## Start with these
 
@@ -10,7 +10,7 @@ The rules of this topic that have cost a board, an order or a week when missed.
 - [Every test point is an MMCX jack; U.FL only where there really is no room for MMCX](design-for-bringup.md#test-points-and-monitor-taps)
 - [Bring the board up on a PC before it has power](design-for-bringup.md#the-simulated-bench)
 - [Say first, and plainly, when an output is about to come back on](at-the-bench.md#bring-up-in-visits)
-- [Working each block's expected numbers out of its netlist is a design review; do it before the order](design-for-bringup.md#the-table-of-tests)
+- [Working each block's expected numbers out of its netlist is a design review; do it before the order](bring-up-plans.md#the-table-of-tests)
 - [Write rework as "remove the whole part, wire to ONE named pad", never "lift one end"](at-the-bench.md#hand-assembly-and-rework)
 
 ## Rules filed elsewhere
@@ -26,6 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A slow-start capacitor between a high-side switch's output and its gate turns the switch on when a live plug goes in: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - After a stop, ask what still flows, and measure it: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - Check that the console's text comes out where the plug is: [firmware/links-and-running-boards.md](../firmware/links-and-running-boards.md#links-clocks-and-boards-that-run)
+- Without a signal an amplifier can get hotter than with one: [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -33,7 +34,8 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 26 KB (~6k tokens) | 2026-12-31 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 51 | 47 KB (~12k tokens) | 2026-12-31 |
+| [bring-up-plans.md](bring-up-plans.md) | Bring-up plans and the table of tests | 27 | 23 KB (~6k tokens) | 2026-12-31 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 25 | 26 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -100,6 +102,41 @@ the evidence and how to check it.
 - Check what an assembly order traps before saying a jig is optional, or required
 - Write rework as "remove the whole part, wire to ONE named pad", never "lift one end"
 
+### [Bring-up plans and the table of tests](bring-up-plans.md)
+
+**[Bring-up plans and documents](bring-up-plans.md#bring-up-plans-and-documents)** (19 rules, newest 2026-12-31)
+
+- Before the step that joins two boards of one kind, ask what must differ between them
+- A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one
+- A picture beside every place a bring-up step names
+- Read the DNP flag before saying what is fitted
+- Bring-up order in a `HANDBOOK.md`: current-limited bench supply first, then each rail, then the programmer, then the first firmware, then the int
+- Every step gives the supply's current limit, one with which a good board starts, and says when it changes
+- Calibrate a protection before the first step that relies on it
+- A test of a protection must fail when the protection is missing: ask what else would light the same lamp
+- Say exactly what to buy and what plugs where
+- A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk
+- List what a power cycle takes away, and give the software one command that puts it back with the cables in
+- Two boards that both stamp and send can measure each other: cross two equal cables and take half the difference
+- A test between two boards must first prove that the cables cross
+- Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist
+- A path that is too fast for the bench can time itself
+- Merge the test lists of a system's boards into one plan while the boards are being drawn
+- Every "expect" has a number, or the words "no figure, write it down"
+- A step's limit is for the quantity that the instrument or the command prints
+- A safety rule stands in the step and not only on the front page
+
+**[The table of tests](bring-up-plans.md#the-table-of-tests)** (8 rules, newest 2026-12-29)
+
+- One table of tests, read by everything
+- Give every jack its limits as data, beside the table of tests
+- Working each block's expected numbers out of its netlist is a design review; do it before the order
+- Before ordering, record silence on a board that already has the chip you doubt
+- Put the bench's own test signal through the filters on paper first
+- Every connector gets a test before the order, not a line saying "later gateware"
+- A test runs where its part is in specification, and the plan names the supply it runs from
+- Step one channel at a time, with the other at rest, as well as both together
+
 ### [Designing a board to be brought up](design-for-bringup.md)
 
 **[Design for test and remote control](design-for-bringup.md#design-for-test-and-remote-control)** (11 rules, newest 2026-12-30)
@@ -124,39 +161,7 @@ the evidence and how to check it.
 - Tap the node nothing else reaches
 - A power limit that belongs to one board is a register with a key, and safe after every reset
 
-**[Bring-up plans and documents](design-for-bringup.md#bring-up-plans-and-documents)** (18 rules, newest 2026-12-31)
-
-- Before the step that joins two boards of one kind, ask what must differ between them
-- A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one
-- A picture beside every place a bring-up step names
-- Read the DNP flag before saying what is fitted
-- Bring-up order in a `HANDBOOK.md`: current-limited bench supply first, then each rail, then the programmer, then the first firmware, then the int
-- Every step gives the supply's current limit, one with which a good board starts, and says when it changes
-- Calibrate a protection before the first step that relies on it
-- A test of a protection must fail when the protection is missing: ask what else would light the same lamp
-- Say exactly what to buy and what plugs where
-- A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk
-- List what a power cycle takes away, and give the software one command that puts it back with the cables in
-- Two boards that both stamp and send can measure each other: cross two equal cables and take half the difference
-- A test between two boards must first prove that the cables cross
-- Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist
-- A path that is too fast for the bench can time itself
-- Merge the test lists of a system's boards into one plan while the boards are being drawn
-- Every "expect" has a number, or the words "no figure, write it down"
-- A safety rule stands in the step and not only on the front page
-
-**[The table of tests](design-for-bringup.md#the-table-of-tests)** (8 rules, newest 2026-12-29)
-
-- One table of tests, read by everything
-- Give every jack its limits as data, beside the table of tests
-- Working each block's expected numbers out of its netlist is a design review; do it before the order
-- Before ordering, record silence on a board that already has the chip you doubt
-- Put the bench's own test signal through the filters on paper first
-- Every connector gets a test before the order, not a line saying "later gateware"
-- A test runs where its part is in specification, and the plan names the supply it runs from
-- Step one channel at a time, with the other at rest, as well as both together
-
-**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (9 rules, newest 2026-12-30)
+**[The simulated bench](design-for-bringup.md#the-simulated-bench)** (9 rules, newest 2026-12-31)
 
 - Bring the board up on a PC before it has power
 - The first bugs a board finds are in the code no simulator runs
