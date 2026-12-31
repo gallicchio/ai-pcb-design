@@ -29,7 +29,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 45 | 24 KB (~6k tokens) | 2026-12-30 |
-| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 44 | 40 KB (~10k tokens) | 2026-12-29 |
+| [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 45 | 41 KB (~10k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -97,7 +97,7 @@ the evidence and how to check it.
 
 ### [Designing a board to be brought up](design-for-bringup.md)
 
-**[Design for test and remote control](design-for-bringup.md#design-for-test-and-remote-control)** (10 rules, newest 2026-12-22)
+**[Design for test and remote control](design-for-bringup.md#design-for-test-and-remote-control)** (11 rules, newest 2026-12-30)
 
 - Remote first: anything a jumper, a DNP option or a re-cabling would set, set it from software instead
 - Rails at a glance
@@ -107,6 +107,7 @@ the evidence and how to check it.
 - Count the visits at design time, and design them away
 - A board with converters should test itself through a few cables, and in the next revision through none
 - A board that its USB cable also powers cannot be power-cycled from the PC
+- Test the power-up with real power-ups, by the dozen, and with a memory pattern that changes from one to the next
 - For the meter, give a series resistor whose drop is a lesson a loop at each end
 - A board can measure its own analog chain, and found the slewing stage that way
 

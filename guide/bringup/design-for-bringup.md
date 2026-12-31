@@ -93,6 +93,13 @@
   - **Design:** a load switch after the two inputs join, on a spare pin of the USB bridge, held on by a pull-up.
   - **Until then:** with USB out the supply's current is the witness: a board that configured itself from its flash
     draws more than a blank one.
+  - **On the bench:** the powered USB hub on an outlet of a networked mains strip. The hub goes, and the board with it: 137 cold
+    starts in one day, 35 s each, with nobody in the room. Look for other users of the hub before every one. (2026-12-30)
+- **Test the power-up with real power-ups, by the dozen, and with a memory pattern that changes from one to the next.** An SDRAM lost the first
+  write after a power-up in 2 of 37 cold starts; 126 reloads of the FPGA and hours of soak had shown nothing, because with the power on
+  every row is closed already. DRAM also keeps its words through 15 s without power, so the same pattern twice running hides a lost write. The
+  gateware had initialised the chip at a clock phase known to be marginal and set the right one later; with the right phase from the first edge,
+  0 of 100. So give an SDRAM its final clock before PRECHARGE ALL, or initialise it again after a phase scan. (ECP5-2ADC-2DAC, 2026-12-30)
 - **For the meter, give a series resistor whose drop is a lesson a loop at each end.** The bias current is 2 mV
   across the 1 k input resistor; rev A has a loop on the base side only, and the other end is a screw head. (op-amp board bring-up plan, 2026-11-15)
 - **A board can measure its own analog chain, and found the slewing stage that way** (2026-11-16 night, the tutorial's
