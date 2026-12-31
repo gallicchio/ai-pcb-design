@@ -20,6 +20,16 @@ What gateware and its programs showed on real boards and in links between two of
 - **"It runs" is no proof that the last command was taken.** A tool loaded a new date into a running code generator, read the status bit "running", and said
   done; the bit was the old load's. Ask for the state that only success gives (running and nothing waiting), and let "off" clear the state. The test's stand-in had
   ignored the earlier load, so it could not show it. (ECP5-white-rabbit `wrfull.py irig out`, 2026-12-24)
+- **"Ask for a restart" is not "restart": a watchdog restart is a countdown, and whoever asks again or goes on feeding begins it anew.** A program was
+  to restart ten seconds after its computer had gone. The Pico SDK's `watchdog_reboot(0, 0, 10)` loads 10 ms and lets them run out, but the loop came
+  by every millisecond and asked again, and the other core's feeding loaded the same 10 ms. The maker's own `watchdog.c`, run on a PC with a played
+  counter, showed no restart in 50 s. Ask once, set a flag, and let nobody feed after that: 11 ms in the same model. (a private radio project,
+  2026-12-31; shown in an independent review)
+- **A watchdog that one core feeds says nothing about the other: feed it only while every part that matters has given a sign of life.** On a chip with
+  two cores the one that ran the radio fed the watchdog. The other stored counters, looked at the erase button and read the thermometer beside an
+  amplifier. If that one stopped, the first would have gone on sending by its last figure, for ever. Now each core counts its turns, and the watchdog
+  is fed only when both counts have moved. Test that it does not bite a core that is only slow, too. (a private radio project, 2026-12-31; found by
+  reading, cured and simulated)
 - **"Nothing there" needs the counter that would have moved.** A decoder that never locked was reported as "no pulses at all" with a 1 pps on the jack. Read the input's own
   edge count before and after, and say the number and what it looks like. (the same)
 - **Silence is not a sign of health: show when each unit was last heard, beside the list of those that complained.** The radio with the worst fault,
@@ -58,6 +68,15 @@ What gateware and its programs showed on real boards and in links between two of
 - **Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs.** A tool looked at an I2C expander to see whether a board was
   "just switched on"; after a new bitstream through JTAG the expander was still set, so the delay lines stayed at zero with nothing said. Leave a mark in a register that a
   loaded bitstream clears (LiteX has `ctrl_scratch`), and look at both. (the same, 2026-12-24)
+- **A chip on the board can lose its settings while the processor lives: count its failures in a row, take the lines to safe, and start it again from
+  its reset pin.** A dip of the supply is enough. A radio chip that reset itself, or hung with its busy line high, was never started again in five
+  simulated runs of five, and the radio was deaf until somebody switched it off. The amplifier's line stood on without a signal for up to 22 ms, where
+  every planned scenario had shown less than 1. The jobs without an answer had been counted all the time; **a counter that nobody reads is no error
+  handling.** (a private radio project, 2026-12-31; shown in an independent review)
+- **A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row.** The flag "erase button
+  pressed" was set and never cleared. After an erase every new key was erased again in the next turn, together with the reply, until the power had
+  been off; the erase by command had no such fault, and it was the one that was tested. (a private radio project, 2026-12-31; shown in an independent
+  review)
 - **A new watch over a running system can be the fault: give its sensor time for a first whole reading.** Firmware that switched a radio off when its receive clock read wrong looked at a counter with a
   reading every 84 ms, so for up to 126 ms after the start it judged a partial count. It also kept a bad reading from before the radio was last switched off. Wait longer than the sensor's worst first
   reading, clear the count of bad readings whenever the thing watched is off, and run every start, stop and restart again after adding the watch: one scenario of twenty showed it, the last to finish.

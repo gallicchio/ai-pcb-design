@@ -209,6 +209,11 @@
   reflected-power trip in step 10. Until then the trip could stand anywhere within ±10 dB, on some boards above anything the amplifier can send, where
   a loose connector never trips it. Calibrate at low power, into a load and then into an open jack, and send full power after that. For each step ask
   which protection it counts on, and which earlier step has seen that one trip. (a private radio project, 2026-12-31; found in review)
+- **A test of a protection must fail when the protection is missing: ask what else would light the same lamp.** A step was to show that a diode takes
+  an alarm to an amplifier's enable. With the diode's joint open, the alarm still stops the converter, the voltage sags, and a second monitor lights
+  the same lamp 10 ms later. The eye cannot tell; an oscilloscope on both lines can. The same step could also fail on a good board, because it crossed
+  the thermostat's two limits ([their order](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)). (a private radio project,
+  2026-12-31; found by a second reader)
 - **Say exactly what to buy and what plugs where** (GPiBridge `BRINGUP.md`). Name the
   probe and its cables, give each stage's connections and what the agent does then, and
   start with a partner both ends of which are scriptable: a Prologix in device mode for a

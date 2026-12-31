@@ -133,6 +133,9 @@ Trials, reworks and diagnosis moved on 2026-12-30 from `guide/routing/router-and
 The rules on planted faults moved on 2026-12-30 from `guide/verification/writing-checks.md` ("Checks that can fail") to `guide/verification/planted-faults.md`, for the same reason.
 Input protection and mains moved on 2026-12-31 from `guide/power/power.md` to `guide/power/inputs-and-mains.md`, for the same reason.
 The output match, stability and heat of amplifiers, and lumped filter design and layout, moved on 2026-12-31 from `guide/rf/parts-filters-and-links.md` to `guide/rf/amplifiers-and-filters.md`, for the same reason.
+The rules for several agents at once moved on 2026-12-31 from `guide/agent-ops/jobs-and-sessions.md` to `guide/agent-ops/several-agents.md`, for the same reason.
+Rule-based placement and the placer's keep-outs moved on 2026-12-31 from `guide/placement/placement.md` to `guide/placement/placers-and-keep-outs.md`, for the same reason.
+Twenty rules on simulated time, a loaded computer and random numbers moved on 2026-12-31 from `guide/firmware/host-tests.md` ("Host tests of firmware and gateware") to `guide/firmware/time-load-and-chance.md`, for the same reason.
 
 - Power integrity after layout (DroneChirp, 2026-11-26) → `guide/power/power.md` (12), `guide/placement/placement.md` (1), `guide/simulation/circuit-and-system.md` (1)
 

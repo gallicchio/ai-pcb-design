@@ -36,8 +36,8 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 26 | 38 KB (~9k tokens) | 2026-12-29 |
-| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 29 | 26 KB (~7k tokens) | 2026-12-30 |
-| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 16 | 24 KB (~6k tokens) | 2026-12-31 |
+| [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 30 | 27 KB (~7k tokens) | 2026-12-31 |
+| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 16 | 25 KB (~6k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -90,13 +90,14 @@ the evidence and how to check it.
 - A hole under another part's body: tent its ring on that side
 - JLCPCB's slot rules: no unplated slot under 1.0 mm wide, and a plated slot should be at least twice as long as it is wide
 
-**[Paste layer](fab-package-and-order.md#paste-layer)** (6 rules, newest 2026-12-28)
+**[Paste layer](fab-package-and-order.md#paste-layer)** (7 rules, newest 2026-12-31)
 
 - Paste: check the paste layer
 - A library footprint can be right in copper and wrong in paste
 - A part marked do-not-fit still has paste in KiCad 10's gerbers
 - No paste on the lands of a part that goes on by hand after the oven
 - Where paste is printed onto holes in a pad, the order's remark names those holes by diameter and count
+- Weigh the solder under a heat pad against the stencil drawing in the part's own data sheet
 - Make the hand-solder list from the circuit, not from the position file
 
 **[Panels and two-sided assembly](fab-package-and-order.md#panels-and-two-sided-assembly)** (6 rules, newest 2026-12-27)

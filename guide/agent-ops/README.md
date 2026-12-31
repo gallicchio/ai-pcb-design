@@ -7,7 +7,7 @@ Read before starting any job that runs longer than a minute, before running seve
 The rules of this topic that have cost other sessions their work, or a day, when missed.
 
 - [Never stop a process by a name or a pattern](jobs-and-sessions.md#background-jobs-and-pids)
-- [Never move, rename or hide another author's file to try something: try it in a copy](jobs-and-sessions.md#several-agents-at-once)
+- [Never move, rename or hide another author's file to try something: try it in a copy](several-agents.md#several-agents-at-once)
 
 ## Rules filed elsewhere
 
@@ -20,20 +20,22 @@ Rules a reader of this topic needs that are filed under another one.
 - A shared bench needs a record of who holds what: [bringup/at-the-bench.md](../bringup/at-the-bench.md#instruments-and-measurement-technique)
 - Reading agents: give them the schema, a checker and one worked example, and nothing to decide: [build-system/generators-and-build.md](../build-system/generators-and-build.md#part-definitions-from-data-sheets)
 - openEMS takes every core unless told: [simulation/field-solves.md](../simulation/field-solves.md#a-stable-fdtd-recipe)
+- A cure is a change made late, fast and by the author alone: what its brief asks for, and who reads it: [reviews/design-reviews.md](../reviews/design-reviews.md#acting-on-review-findings)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns and several agents | 60 | 45 KB (~11k tokens) | 2026-12-31 |
+| [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns, scratch trees and shell traps | 31 | 24 KB (~6k tokens) | 2026-12-31 |
+| [several-agents.md](several-agents.md) | Several agents at once | 30 | 23 KB (~6k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
 Each line is a rule's own opening words. Open the file at the heading for the reason,
 the evidence and how to check it.
 
-### [Background jobs, long campaigns and several agents](jobs-and-sessions.md)
+### [Background jobs, long campaigns, scratch trees and shell traps](jobs-and-sessions.md)
 
 **[Background jobs and PIDs](jobs-and-sessions.md#background-jobs-and-pids)** (8 rules, newest 2026-12-30)
 
@@ -54,7 +56,33 @@ the evidence and how to check it.
 - A stage that never finishes may be looping, not slow
 - Campaign scripts and intermediate inputs drift into build/, which git ignores
 
-**[Several agents at once](jobs-and-sessions.md#several-agents-at-once)** (30 rules, newest 2026-12-31)
+**[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (11 rules, newest 2026-12-31)
+
+- No tool writes over a shared default input
+- A job in the background never writes into the folder you work in
+- A scratch mirror built from symlinks writes into the repo it mirrors
+- The boards' parent directory is a symlink
+- Scratch space: An agent's scratchpad directory can vanish between sessions
+- When a check fails with a write error, look at the disk before the code
+- Check a commit from an export of it, not in the working tree, and do not let git find the repository around the export
+- Absolute paths in every shell command
+- Keep frozen release folders in git, and never let a scratch tree symlink the real build folder
+- Apply a patch to a scratch tree only where the tree is its own git root
+- Before you edit a file in someone's working copy, check whether it already has changes that are not committed
+
+**[Shell traps](jobs-and-sessions.md#shell-traps)** (7 rules, newest 2026-12-30)
+
+- Don't pipe a launcher that starts a background job
+- Never rewrite a shell script in place while a job runs it
+- Log a command's exit status before any other expansion in the same line
+- Never `source` a Python file in bash
+- A script named like a standard-library module replaces that module for every script run from its folder
+- A virtual environment's Python has the same real path as the system's
+- Two scopes that `systemd-run` starts in one moment can get one name, and the second job does not start
+
+### [Several agents at once](several-agents.md)
+
+**[Several agents at once](several-agents.md#several-agents-at-once)** (30 rules, newest 2026-12-31)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them
@@ -86,27 +114,4 @@ the evidence and how to check it.
 - A check whose output passes through a pipe no longer stops the commit behind `&&`
 - KiCad's lock file holds the host's and the user's name
 - Strip a generator that you copy into a private project of its credit lines, and search for names before the first commit
-
-**[Scratch trees and clones](jobs-and-sessions.md#scratch-trees-and-clones)** (10 rules, newest 2026-12-30)
-
-- No tool writes over a shared default input
-- A scratch mirror built from symlinks writes into the repo it mirrors
-- The boards' parent directory is a symlink
-- Scratch space: An agent's scratchpad directory can vanish between sessions
-- When a check fails with a write error, look at the disk before the code
-- Check a commit from an export of it, not in the working tree, and do not let git find the repository around the export
-- Absolute paths in every shell command
-- Keep frozen release folders in git, and never let a scratch tree symlink the real build folder
-- Apply a patch to a scratch tree only where the tree is its own git root
-- Before you edit a file in someone's working copy, check whether it already has changes that are not committed
-
-**[Shell traps](jobs-and-sessions.md#shell-traps)** (7 rules, newest 2026-12-30)
-
-- Don't pipe a launcher that starts a background job
-- Never rewrite a shell script in place while a job runs it
-- Log a command's exit status before any other expansion in the same line
-- Never `source` a Python file in bash
-- A script named like a standard-library module replaces that module for every script run from its folder
-- A virtual environment's Python has the same real path as the system's
-- Two scopes that `systemd-run` starts in one moment can get one name, and the second job does not start
 <!-- index:end -->

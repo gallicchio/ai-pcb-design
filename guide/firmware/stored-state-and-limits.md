@@ -13,6 +13,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   - In the model of the flash, let the bytes be anything between old and new. Two records written in turn are not enough: the reader must also fall
     back when the newer one is broken, and a log must read back what it wrote, because a torn page does not take the next entry.
   - On the PC, kill the program once after each step of every two-step change.
+  - **Cut it right after every event too, not only at random or at quiet moments.** A scenario with a restart had passed for days, and a page said "no
+    number is given out twice"; its cut came long after the last newcomer had joined. (a private radio project, 2026-12-31; shown in an independent
+    review)
   (a private radio project, 2026-12-30; simulated)
 - **List everything that survives a restart and everything that begins again at 0, and look for whatever joins the two.** A radio kept its key over a
   power cut, and its report counter did not: two different reports under one key and one nonce. The simulator remembers and compares every encryption
@@ -25,6 +28,14 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   **Whatever shares a nonce or a counter must also share the rule that keeps it from repeating.** A slot number was safe after a power cut because the
   radio stored how far it had come whenever it sent. A second transmitter used the same numbers and did not move that mark: after a restart the same
   number could have come twice under one key. (a private radio project, 2026-12-31; found in review of the code)
+- **Whatever you hand out is stored before the other side can use it.** Ask of each counter: what if the power fails right after this line? A radio
+  that gave out members' numbers stored the next free one only with its regular write, every 5 s. With its power cut soon after a number was given, it
+  gave the same one to a second radio: in 14 of 48 runs two radios then used one key with the same counter. Stored in the same step, none of 25 runs
+  did. If another core does the writing, the message with the number waits until the entry is there. (a private radio project, 2026-12-31; shown in an
+  independent review)
+  - **Whoever restarts a sender must know which numbers were used up.** A program that starts again within the same tenth of a second may encrypt a
+    second packet for a time slot that the one before it had sealed already. Leave the first slots after a start out. (a private radio project,
+    2026-12-31; found by reading, then planted and seen)
 - **Ask what a device forgets without power before you load anything into it.** A table that was loaded at set-up was gone after the first power cut.
   Write down for each thing that is loaded whether the device keeps it, and who loads it again if not. (a private radio project, 2026-12-30; read in
   the other program's source)
@@ -60,6 +71,17 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
 - **Say in the name or in an assertion of a decryption function whether its length counts the tag; a comment is not enough.** Where the length leaves
   the authentication tag out, the function will be called with the tag included. It happened twice in one program, with a message of 26 bytes and with
   a stored record. (a private radio project, 2026-12-30)
+- **Whoever searches memory for a secret must know every form in which it can lie there.** A test looked for a key's plain bytes in a buffer whose
+  frames are written in COBS, which puts something else in the place of each zero byte. For one random key of 16 bytes in 16 it would have said
+  "nothing left" whatever was left. Let the test first find every secret where the design puts it, exactly as often as it must be there; choose
+  awkward keys, a zero in each; and search round the end of a ring buffer, which cuts one in two. (a private radio project, 2026-12-31; simulated)
+- **`memset` at the end of a function does not clear a key.** The compiler sees that nobody reads the variable again and leaves the call out, as the C
+  standard allows. Of three such lines, for a key, its round keys and a page of memory, one call was left in the machine code (GCC 14.2.1, `-O3`,
+  Cortex-M33). Write through a `volatile` pointer in one function that everybody uses, and look into the built program once. (a private radio project,
+  2026-12-31; seen in the disassembly)
+- **A static buffer inside a function is forgotten by the code that erases and by the test that searches.** Two working buffers of 0.5 kB kept the
+  last message, keys included, after "erase everything". Put all state into structures that both know, and let a script (`nm` on the object files)
+  refuse every other variable. (a private radio project, 2026-12-31; found by a test)
 - **An operation that wears a part must have a price for whoever asks for it.** A radio with a wrong key repeated its request without a pause: 20 in
   85 s, each one a write into a memory good for 400,000. Growing pauses, a memory of what has been answered, and a limit on how much runs at once
   turned the worst case into one line of arithmetic: 1.2 million writes, three in 7.7 s, last 36 days. (a private radio project, 2026-12-30; simulated
@@ -75,6 +97,12 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   judged, and they kept their old settings. (a private radio project, 2026-12-30; found by a test)
 - **One bad entry in a list must not stop the loading of the others.** A single key that the radio refused kept a whole network from starting. Plant a
   bad entry in the middle of the list. (a private radio project, 2026-12-30; found by a test)
+  The same for a number that a newer program may send: a client looked up a 4-bit stream number in a list of six names, and one packet with a seventh
+  would have ended the program. Count what you do not know, drop it or show the bare number, and go on. (a private radio project, 2026-12-31; found by
+  a fuzzer)
+- **A list and the event that needs it may come in either order.** The keys of the next period reached a computer before the list of channels that
+  belongs to them; it set its radio up without the list, and again each time the list came. Wait until just before the event, then use what is there.
+  (a private radio project, 2026-12-31; simulated)
 - **A start that fails must give back what it took.** A refused start kept its lock on the data folder, and the next start was refused for the wrong
   reason. (a private radio project, 2026-12-30; found by a test)
 - **Forget what a unit had counted before you restarted it.** A comparison with the old count called a good start a failure. (a private radio project,
@@ -84,6 +112,10 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   one if it is read too early: when the event is over, read it once more, and until it is quiet, since a port of the TCAL6408 kind
   catches both edges. Write the simulated latch from its data sheet, not from what you expect of
   it; that is how this was found. (a private radio project, 2026-12-30; simulated)
+- **A diagnosis that switches off its own evidence must be kept until the power has been off.** A program stopped a converter because an amplifier
+  drew current while it should be off. With the converter stopped the current fell back below the limit: a program that looked again would have found
+  all in order and switched it on, once a second. Keep the verdict in a place that survives a restart of the program as well; here a thermometer
+  chip's own limit registers hold it. (a private radio project, 2026-12-31; simulated)
 - **Repeat a command that got no answer once, then give up loudly.** With 2 % of all transfers on an I2C bus damaged, 6 of 60 exchanges failed; with
   one repetition none did. (a private radio project, 2026-12-30; simulated)
 - **A number with a special meaning ("0 = everybody") must be out of reach of names and lookups.** A unit that an operator names "all" would have become
@@ -111,8 +143,27 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   **A register that has not been written yet holds a number that looks like a measurement.** A thermometer chip reads exactly 0 °C until its first
   conversion. Taken as a reading it means "cold, everything is allowed": a planted fault of this kind brought a simulated amplifier's pad to 97 °C.
   Refuse exactly that value, and allow nothing before the first real one. (a private radio project, 2026-12-31; simulated)
+- **Do not note "done" before the called function has said that it worked.** A function that returns nothing cannot say so. New keys were noted as
+  stored although the chip that holds their lock had not answered; after a power cut the old ones were there. And a driver noted a new output level
+  although the radio chip had refused the command: it sent stronger than the program believed. (a private radio project, 2026-12-31; shown in an
+  independent review)
+- **Store with a value the time at which it was valid, and say what is used when it is too old.** A date, a level, a temperature, a permission without
+  its time grows wrong in silence. (a private radio project, 2026-12-31)
+  - A radio that had lost its network searched for it on the channels of the day on which it was lost, because the day had been kept as a number and
+    nothing moved it on. After 5.7 days 60 of 60 found it again within a day, after a week 15 of 60. Compute the day from the time where it is used.
+    (shown in an independent review)
+  - A share of sending time that one core computed for the other was a bare number in shared memory. It has its time beside it now, and after 4 s
+    without a new one the careful value counts, for a figure that comes every second. (simulated)
+  - **A count that guards such a copy is raised before the writing and again after it:** odd means "being written". Raised only afterwards, it lets
+    the reader take half of an old and half of a new value and find the count unchanged. (read in the code)
 - **Test a limit with a load that would exceed it, and show in the same test that without the limit it does.** The first load in one test made a unit send
   for 28 ms of a second, and a limit of 100 ms looked kept. (a private radio project, 2026-12-30; simulated)
+  **Work out first whether the limit can be reached at all.** A "hot day" was simulated with a sender on for half of the time; the real program with
+  its real timetable sends a fifth, and the plate stayed cool with the rule or without it. The scenario needed air of 50 °C to show anything, and that
+  is worth saying on the page. (a private radio project, 2026-12-31; simulated)
+- **Judge by the same sample that you counted.** A rule asked "are there 64 good ones?" of one list and took the value from another, which could be
+  empty: the program would have ended with an error when slots were taken and given again within a second. It was found because a planted fault failed
+  with other words than expected. Read those words. (a private radio project, 2026-12-31; simulated)
 - **A device whose sending you cannot measure is limited by the line that lets it send, not by a count kept afterwards.** Two radios shared an
   amplifier that may be on for only part of each second. Adding the other radio's time to the sum when it is over protects nothing. Count each slot in
   full before it begins, and withhold the enable line when the sum is reached: at most 192 ms in any second under a limit of 200. (a private radio
@@ -121,9 +172,18 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   simulated board at 25 °C it stood at 75 °C for good while the amplifier's pad was at 94, 9 K above its limit. Write the limits at every start and
   read them back, and look once a second whether they are still there: a dip of the supply brings the delivered ones back. (a private radio project,
   2026-12-31; simulated)
+  **Write the two limits of a thermostat chip in the order that never crosses them:** the lower one first on the way down, the upper one first on the
+  way up. With the limits crossed the alarm may come and go with every reading; the TMP1075's sheet does not draw that case. (a private radio project,
+  2026-12-31; read)
+- **A protection that waits for a sensor's next regular reading is as slow as that sensor: ask of each link of the chain which clock it waits for.** A
+  stuck supply switch was to be answered by setting a thermometer's alarm limit below room temperature. The part measured every 220 ms, so the supply
+  went off after 0.24 s, and a warm amplifier's pad had gained 12 K by then. Sleep mode and one ordered conversion, 7 ms at most, brought it to 0.03
+  s. (TMP1075; a private radio project, 2026-12-31; simulated)
 - **Find a frozen sensor by asking whether it moves when it must, not whether it has been quiet.** "The same reading for a minute" also describes a
   good thermometer on a big piece of metal. "Not one bit of change for 8 s although the load has changed by 15 %" does not. Try how long you may wait,
   too: 20 s looked careful and let the hot pad pass its limit by 5 K. (a private radio project, 2026-12-31; simulated)
+  The time is worth what its figures are worth. When the pad's distance from the thermometer was computed anew, 31.6 K and not 28.1, the 8 s let it
+  reach 87 °C of 85, and they became 5. (a private radio project, 2026-12-31; simulated)
 - **A rule that lets go "after a while without an error" counts the uses in that while, not the time.** A radio lowered its power on frequencies where
   its antenna sent too much back, and raised it again after a minute without a trip. One that sends twice in 5 s comes to each of its 83 frequency
   pieces every 3.5 minutes: nothing had tripped for a minute because nothing had been sent, every level was up again before its next use, and 67 % of
@@ -140,6 +200,10 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   it still did at one distance, because the level varies by 2 dB; 3 dB more, and it was quiet. (a private radio project, 2026-12-30; simulated)
   One figure for four bands is right in one of them: the step of a receive amplifier differed by 5 dB between the bands, and a limit computed from one
   band let it switch to and fro in the others. (a private radio project, 2026-12-30; computed)
+  **The largest values of two columns are not a pair.** That limit had come from a table with "level with the amplifier on" and "level with it
+  bypassed", each the largest over all bands. Their difference, 16.5 dB, was taken for a step that is 15.7 to 22.0 dB, and the switch went to and fro
+  23 times in 220 s. Give values that belong together in one row, with the frequency at which both hold, and give the difference itself. (a private
+  radio project, 2026-12-31; simulated)
 - **Give each choice that takes turns a counter of its own, and pass the turn on when it was used, not when it was offered.** Two choices were made
   from one count, "every fourth" and "13 of 16, then 3", and one of the three always fell on the poor setting; one printed line for each step showed
   it. And one bit that changed with every packet chose between two additions: every second packet had no room for the first, always the same second

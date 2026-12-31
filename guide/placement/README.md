@@ -22,7 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [placement.md](placement.md) | Placement | 85 | 47 KB (~12k tokens) | 2026-12-30 |
+| [placement.md](placement.md) | Placement | 58 | 31 KB (~8k tokens) | 2026-12-31 |
+| [placers-and-keep-outs.md](placers-and-keep-outs.md) | Placing by rule: anchors, placers and keep-outs | 27 | 17 KB (~4k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
 
@@ -31,7 +32,7 @@ the evidence and how to check it.
 
 ### [Placement](placement.md)
 
-**[Floorplan and orientation](placement.md#floorplan-and-orientation)** (19 rules, newest 2026-12-30)
+**[Floorplan and orientation](placement.md#floorplan-and-orientation)** (19 rules, newest 2026-12-31)
 
 - Floorplan first: Decide where the connectors and blocks go
 - Orientation: Placement follows the schematic: a horizontal series resistor is horizontal on the board, along the trace; a vertical shunt is ver
@@ -53,7 +54,7 @@ the evidence and how to check it.
 - Measure a promised distance, do not only draw it
 - Choose the size of a shield's frame from a packing estimate before placing
 
-**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-30)
+**[Passives at their pins](placement.md#passives-at-their-pins)** (14 rules, newest 2026-12-31)
 
 - Decoupling at the pins: straight to a ground via, on the back if that is closer (ECP5 P9, Icepi P28)
 - Place an amplifier's feedback, gain and shunt resistors at its pins, by hand, and check the pair order first
@@ -107,7 +108,9 @@ the evidence and how to check it.
 - Fiducials: three on the board, at three corners and as far apart as possible, and three more at the corners of a box round each fine-pitch part (Rosenberg)
 - Layer markers: each copper layer's number in copper on that layer, all at one spot, so the fab (and anyone holding the board against a light) can
 
-**[Rule-based placement](placement.md#rule-based-placement)** (16 rules, newest 2026-12-30)
+### [Placing by rule: anchors, placers and keep-outs](placers-and-keep-outs.md)
+
+**[Rule-based placement](placers-and-keep-outs.md#rule-based-placement)** (16 rules, newest 2026-12-30)
 
 - Three hundred passives are placed by rule, not by hand, and the rules are the schematic's own
 - A series part placed at the midpoint of a long line strands it under whatever is there
@@ -126,7 +129,7 @@ the evidence and how to check it.
 - A free patch for a part means free of the copper laid before it too, and a crossing track has no end inside
 - A legalizer's small move can split a chip from its cell
 
-**[Keep-outs in the placer](placement.md#keep-outs-in-the-placer)** (11 rules, newest 2026-12-10)
+**[Keep-outs in the placer](placers-and-keep-outs.md#keep-outs-in-the-placer)** (11 rules, newest 2026-12-10)
 
 - Planned copper taken as the placer's keep-out must not vanish because a part is not placed yet
 - Reserve every labelled connector's name-and-limit strip in the placer, not only the edge rows

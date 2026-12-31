@@ -12,6 +12,9 @@ What stands between a plug and the first rail: fuses, reverse polarity, surges, 
   **An electronic fuse protects only what stands behind it.** On a battery input the surge diode (SMBJ28CA) and a ceramic capacitor stood ahead of the
   eFuse, and both usually fail as a short: the battery then feeds the short through the plug with nothing to stop it. A fuse that melts goes ahead of
   them, on the board or in the lead, and the page and the print beside the plug say so. (a private radio project, 2026-12-31; found in review)
+  Three checks for the fuse that melts: it carries the board's current at no more than 75 % of its rating; it lies above the electronic fuse's limit;
+  and the surge that the diode takes has a small part of its melting energy (0.14 of 1.65 A²s for a 3 A part). (a private radio project, 2026-12-31;
+  from the data sheets)
 - **Two supplies, two blocking elements.** A Schottky on the bench input keeps USB off
   the bench header; it does not keep the bench supply off USB's VBUS, which then
   back-feeds the laptop (ECP5 build 31; CopilotSDK round 2). Block each path: a P-FET
@@ -123,6 +126,9 @@ What stands between a plug and the first rail: fuses, reverse polarity, surges, 
   over in 5 us only while its CP2 pin is above the reference; with CP2 on ground it takes 100 us. The dip is time x current / the capacitance that is
   left at voltage: 100 us x 1.07 A / 42 uF = 2.5 V on a 5 V rail, enough to reset the processor, where the page said "without a dip". At 0.09 A it is
   0.2 V and harmless. (a private radio project, 2026-12-31; computed from the data sheet, in review)
+  With CP2 on a divider at 1.55 V the same board dips by 0.15 V. **The first sum of that cure began at the wrong place:** "the supply leaves at 3.98
+  V" was true ahead of the selector. Behind its 0.1 ohm, at 1.4 A, 0.14 V less were there, and the margin of 0.03 V was gone. Two more capacitors of
+  22 uF gave it back. (a private radio project, 2026-12-31; computed, found by a second reader)
 - **A protective clamp sets the highest input, not just the output.** A switch that clamps at 13.7 V must be fed
   under 13.3 V or it dissipates; if the bus above it may reach 15 V, take the unclamped version. (CostasLink-FMC, 2026-11-25)
 - **Set a current limiter for faults, and measure the current for everything else.** A limit set at the standard's

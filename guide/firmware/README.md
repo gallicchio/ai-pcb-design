@@ -22,11 +22,12 @@ Rules a reader of this topic needs that are filed under another one.
 - Every line that turns power on needs a resistor that holds it off with its driver blank: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - An ADC ID divider referenced to the ADC's own supply is ratiometric: [analog/accurate-analog.md](../analog/accurate-analog.md#comparators-level-shifting-and-dividers)
 - Never route flight-critical wiring through a payload board: [planning/before-the-schematic.md](../planning/before-the-schematic.md#payload-safety-and-radio-silence)
-- For every line between two boards, write what each code means in every state, and check all states: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
+- For every line between two boards, write what each code means in every state, and check all states: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
 - An input without a resistor of its own rests where the processor's reset pull puts it, not where the program's pull-up would: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#resting-levels-of-control-lines)
 - Take each cure out once, and watch its test turn red: [verification/planted-faults.md](../verification/planted-faults.md#faults-planted-on-purpose)
 - Ask of every protection what it reads when its own supply is gone; let the program refuse readings that cannot be: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
+- Compute a protection in the very fault that it is there for, not in normal use: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -35,12 +36,13 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 31 | 16 KB (~4k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
-| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 72 | 46 KB (~12k tokens) | 2026-12-31 |
+| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 52 | 35 KB (~9k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 25 | 16 KB (~4k tokens) | 2026-12-30 |
-| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 25 | 12 KB (~3k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 29 | 19 KB (~5k tokens) | 2026-12-31 |
+| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 28 | 15 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 35 | 17 KB (~4k tokens) | 2026-12-31 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 45 | 24 KB (~6k tokens) | 2026-12-31 |
+| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 22 | 14 KB (~3k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -148,15 +150,11 @@ the evidence and how to check it.
 
 ### [Testing firmware and gateware on a PC](host-tests.md)
 
-**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (69 rules, newest 2026-12-31)
+**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (49 rules, newest 2026-12-31)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
-- Start a block at every phase of every counter that runs on between its runs
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
 - Test a bus slave against a master that keeps the standard to the letter; a home-made master and a home-made slave can be wrong together
-- A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
-- A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
-- Let time pass in the simulator while the PC computes and while a command travels
 - Compare a time measurement with the truth and not only its scatter
 - Test a radio's host with a plain cable first, by a second pattern
 - Run the host's driver against the RTL
@@ -183,10 +181,8 @@ the evidence and how to check it.
 - Write each output once in a round of the main loop
 - Take the emulated board's truth from the copper, the netlist and the data sheets, never from the firmware's headers
 - Do not sample a switched current at a round interval
-- Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on
 - A sensor that measures freely will one day be read while it writes its results
 - Cut every wire of the netlist, one at a time, and ask whether anything notices
-- Try an asynchronous event at many moments, and count how many of them catch a planted fault
 - Give the simulated board every load the real one will meet before trusting a fault detector
 - A simulated plant made of pure sines hides whatever lives in the edges
 - Whatever the firmware learns at start, learn twice and compare
@@ -196,29 +192,15 @@ the evidence and how to check it.
 - A block that keeps something beside the system's time follows the time's number, not a count of its pulses, and stops with a flag when the number jumps
 - Test a LiteX part through a real register bank, by the registers' names, not by writing its signals
 - Generate the design at its real size in the same sitting as the scaled-down test
-- Work out when each counter overflows, make it turn over where everything timed by it comes out even, and start a test just before that moment
 - Compile the host tests with `-fsanitize=address,undefined`
-- Test a scheduler with as many units as it is made for: two hide what ten show
-- Never wait for a time that the clock cannot show
-- Let the simulated hardware be waited for by events, not by polling
-- Keep one scenario that must fail for each thing the scenarios are to catch
 - Draw what the pins do in one real cycle of the simulated board, and look at it
-- End a simulated run later than the longest delay in it
-- Cut an event-driven simulation at every event that can reach the receiver, not only at the receiver's own
 - List the states that the real part can be in, and give its stand-in every one of them
 - Put the real thing in the place of a stand-in before believing the timing
 - Run the files that touch the hardware on the PC as well, with the few SDK functions they use replaced
-- Draw the rare value on purpose
-- When a bench's random numbers change, look at the bench's own limits again
 - A test that reads another author's table asks what is true of any such table, not what stands in this one
-- Count what became of every order, and let the bench add the counts up
-- Cap the log of a bench
 - A part's memory works line by line: test it with the same line twice
-- Test the participant that does nothing
-- Start one test from the state in which a device leaves the factory
 - Test a reader with its author's own writer, not with bytes made by yourself
 - A model of a register bank that accepts everything tests nothing: give it the logic's own rules
-- Before running a simulation's tests side by side, find the file they all write
 
 **[Proofs and exact comparisons for gateware](host-tests.md#proofs-and-exact-comparisons-for-gateware)** (3 rules, newest 2026-12-30)
 
@@ -257,13 +239,15 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (19 rules, newest 2026-12-30)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (23 rules, newest 2026-12-31)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
 - Test a receiver over a cable at the weakest swing that the real source may give, not only at the sender's default
 - A script that claims shared equipment must stop when the claim is refused
 - "It runs" is no proof that the last command was taken
+- "Ask for a restart" is not "restart": a watchdog restart is a countdown, and whoever asks again or goes on feeding begins it anew
+- A watchdog that one core feeds says nothing about the other: feed it only while every part that matters has given a sign of life
 - "Nothing there" needs the counter that would have moved
 - Silence is not a sign of health: show when each unit was last heard, beside the list of those that complained
 - Sweep an asynchronous command over every cycle around the event that it may meet
@@ -274,6 +258,8 @@ the evidence and how to check it.
 - A pin that must go to its safe level needs a way there that uses no clock that can stop
 - A server that commands a transmitter needs a dead man's rule, at the module and not at the controller
 - Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
+- A chip on the board can lose its settings while the processor lives: count its failures in a row, take the lines to safe, and start it again from its reset pin
+- A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row
 - A new watch over a running system can be the fault: give its sensor time for a first whole reading
 - Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time
 - Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
@@ -303,7 +289,7 @@ the evidence and how to check it.
 - Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet
 - A radio chip's own noise figure may stand in no data sheet: work out its range, and carry the range
 
-**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (15 rules, newest 2026-12-31)
+**[Protocols for hopping radios](radio-chips-and-protocols.md#protocols-for-hopping-radios)** (18 rules, newest 2026-12-31)
 
 - What a lost radio needs to follow a packet must not depend on what only that packet can tell it
 - A search weighs what it could have heard, not that it has listened, and begins at the likeliest place
@@ -317,8 +303,11 @@ the evidence and how to check it.
 - Count propagation in the time budget
 - A rejection figure is for one strong signal: add up all of them
 - A limit on sending must first count what the network cannot do without
+- A rule that measures what it changes argues with itself: subtract your own change before you compare
 - A message that must arrive once, over a way that confirms nothing, is sent several times under one number
 - When the end of something is repeated for safety, stop repeating it as soon as the same thing is given again
+- Position = part number x part size is right only while the size stays
+- Planning the next step must not take away what the present one still needs
 - Give the pins that select a hop profile a Gray code
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
@@ -354,36 +343,42 @@ the evidence and how to check it.
 
 ### [Stored state, power cuts, locks and limits in a program](stored-state-and-limits.md)
 
-**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (8 rules, newest 2026-12-31)
+**[Power cuts and stored state](stored-state-and-limits.md#power-cuts-and-stored-state)** (9 rules, newest 2026-12-31)
 
 - Test a power cut by cutting the power, not by stopping the program
 - Cut the power inside every write, and between the two halves of every change that takes two steps
 - List everything that survives a restart and everything that begins again at 0, and look for whatever joins the two
+- Whatever you hand out is stored before the other side can use it
 - Ask what a device forgets without power before you load anything into it
 - A setting written to a chip's working registers and not to its stored configuration is gone at the chip's next reload: look up when that is
 - "Not there" can mean "not yet"
 - When a device learns to start by itself, look again at every state in which you leave it
 - Do not store what a control loop changes
 
-**[Locks, keys and steps that cannot be undone](stored-state-and-limits.md#locks-keys-and-steps-that-cannot-be-undone)** (5 rules, newest 2026-12-30)
+**[Locks, keys and steps that cannot be undone](stored-state-and-limits.md#locks-keys-and-steps-that-cannot-be-undone)** (8 rules, newest 2026-12-31)
 
 - Before locking anything for ever, read it back and compare; after it, try it
 - Two chips that share a secret also share a bus, and somebody can hold a probe to it: ask of each result whether it passes in clear
 - Say in the name or in an assertion of a decryption function whether its length counts the tag; a comment is not enough
+- Whoever searches memory for a secret must know every form in which it can lie there
+- `memset` at the end of a function does not clear a key
+- A static buffer inside a function is forgotten by the code that erases and by the test that searches
 - An operation that wears a part must have a price for whoever asks for it
 - A button that erases needs a time, and the time needs a test with a line that rises late
 
-**[One program that runs several units](stored-state-and-limits.md#one-program-that-runs-several-units)** (7 rules, newest 2026-12-30)
+**[One program that runs several units](stored-state-and-limits.md#one-program-that-runs-several-units)** (9 rules, newest 2026-12-31)
 
 - Take all decisions about a group before you change its first member
 - One bad entry in a list must not stop the loading of the others
+- A list and the event that needs it may come in either order
 - A start that fails must give back what it took
 - Forget what a unit had counted before you restarted it
 - A cause that clears itself needs a latch of its own, and the latch is armed only after the event is over
+- A diagnosis that switches off its own evidence must be kept until the power has been off
 - Repeat a command that got no answer once, then give up loudly
 - A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (15 rules, newest 2026-12-31)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (19 rules, newest 2026-12-31)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
@@ -391,13 +386,44 @@ the evidence and how to check it.
 - Limit an average by a small purse that fills all the time, not by a sum over a window
 - Know which side of an error is the dangerous one, and send every unknown to the other
 - "Not measured" needs a value of its own, and the reader must keep it
+- Do not note "done" before the called function has said that it worked
+- Store with a value the time at which it was valid, and say what is used when it is too old
 - Test a limit with a load that would exceed it, and show in the same test that without the limit it does
+- Judge by the same sample that you counted
 - A device whose sending you cannot measure is limited by the line that lets it send, not by a count kept afterwards
 - A part's alarm as delivered protects nothing that you did not check
+- A protection that waits for a sensor's next regular reading is as slow as that sensor: ask of each link of the chain which clock it waits for
 - Find a frozen sensor by asking whether it moves when it must, not whether it has been quiet
 - A rule that lets go "after a while without an error" counts the uses in that while, not the time
 - Let a probe that fails make the next one rarer
 - When one setting serves several uses at once, take the safest of them, and test it with a table that is not flat
 - Two thresholds, on and off, differ by what the switch itself changes, and by the noise
 - Give each choice that takes turns a counter of its own, and pass the turn on when it was used, not when it was offered
+
+### [Time, load and chance in tests](time-load-and-chance.md)
+
+**[Tests in simulated time](time-load-and-chance.md#tests-in-simulated-time)** (22 rules, newest 2026-12-31)
+
+- Start a block at every phase of every counter that runs on between its runs
+- A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it
+- A simulated board whose time is the PC's fails tests of a moment on a busy PC: let a test put its fault at the moment a command arrives
+- Let time pass in the simulator while the PC computes and while a command travels
+- Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on
+- A test draws its random numbers from one seed, prints it, and can be given one
+- When a check fails now and then, work out how often before you blame the load
+- Try an asynchronous event at many moments, and count how many of them catch a planted fault
+- Work out when each counter overflows, make it turn over where everything timed by it comes out even, and start a test just before that moment
+- Test a scheduler with as many units as it is made for: two hide what ten show
+- Never wait for a time that the clock cannot show
+- Let the simulated hardware be waited for by events, not by polling
+- Keep one scenario that must fail for each thing the scenarios are to catch
+- End a simulated run later than the longest delay in it
+- Cut an event-driven simulation at every event that can reach the receiver, not only at the receiver's own
+- Draw the rare value on purpose
+- When a bench's random numbers change, look at the bench's own limits again
+- Count what became of every order, and let the bench add the counts up
+- Cap the log of a bench
+- Test the participant that does nothing
+- Start one test from the state in which a device leaves the factory
+- Before running a simulation's tests side by side, find the file they all write
 <!-- index:end -->

@@ -46,6 +46,9 @@
   and 0 of 12 recordings decoded. Install every tool a check wants on the bench PC before bench
   day, make "skipped" a loud line in the build's summary, and write files that do not depend on
   one version's naming (no `$scope` in a VCD meant for sigrok).
+  **What a check needs from outside the repository it takes from a named environment variable, says in one line what that is, and ends as "NOT RUN"
+  when it is not there.** The build may still pass; the gate lists every "NOT RUN", and everything that it lent to its export. (a private radio
+  project, 2026-12-31)
 - **Where an input has two states, run both before the second one arrives.** A tool drew one board's parts itself while that board had no 3D model,
   and left them to the model otherwise; names elsewhere in the pictures asked for those parts. Every run had been without a model. On the day that one
   came the tool stopped with `StopIteration` and named nothing. Now a part that a name or a check asks for exists in both states, drawn or not; a
@@ -88,6 +91,9 @@
   with no chip pin found a loop filter's capacitor 7 mm from its resistor; I set its limit at 8 mm with a reason, and
   an hour later that capacitor's node was the one net no rip-up could join. When a new check's first finding is
   inconvenient, fix the finding. (CostasLink-FMC, 2026-11-27)
+- **When a check is loosened for one kind of object, loosen it for that kind only.** A limit on how much of a pad must be open in the mask went from
+  50 to 40 % for all 1,250 pads, because 13 heat lands needed it. Split, the limit for the others could go up to 90 %. (a private radio project,
+  2026-12-31; found by a second reader)
 - **A release script that prints each gate's last lines hides every line before them.** The rail-resistance tool
   printed "UNREACHED" for 27 supply pins, four whole rails among them, and only the last rail's line fell in the
   eight lines the release run showed. A gate reports its own verdict on its last line and exits non-zero; the

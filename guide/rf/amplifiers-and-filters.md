@@ -28,6 +28,8 @@ The output match of an amplifier, its stability and its heat, and filters made o
   - A copper slug in a plated slot: 0.94. The slot has round ends and must be longer than the hot pad: 1.4 to 1.8 C/W became 0.92. Cut the slug's stem
     to the measured thickness of the boards that arrive, and ask the fab about plating a slot of that size (3.8 x 5.6 mm) first.
   (a private radio project, 2026-12-30; conduction solves, not built)
+  Heat flows badly sideways in 35 um of copper. Twelve more holes in a second row just outside an amplifier's land brought 0.4 K, and two more inside
+  the land brought the same. (a private radio project, 2026-12-31; computed)
 - **A chip load's 20 W is a promise about its lower face, not about the board.** The data sheet's 20 W hold up to 100 C at the mounting face. On 18 vias
   through 1.6 mm that face passes the limit at a few watts; on a copper slug it holds 16 W. Solve the heat path before believing the number in the part's
   name. (a private radio project, 2026-12-30; conduction solve)
@@ -44,6 +46,11 @@ The output match of an amplifier, its stability and its heat, and filters made o
 
 - **A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz.** An ADRF5019 stands 35, 27 and 23 dBm; at 9.4 GHz its curve takes 3 dB off, so keeping
   only +3.3 V alive in standby bought 1 dB, and an always-on -2.5 V from a charge pump 9. Ask what shines on the antenna while the radio sleeps. (a private radar receiver board, 2026-12-29)
+- **A switch that must have no direct voltage on its contacts needs a coil to ground, not a resistor, when a supply step can come through the coupling
+  capacitor.** When an amplifier's 11.3 V is switched on, 10 nF and 10 k hold 11 V on the switch for 0.1 ms; 330 nH let it fall to 2.6 V within part
+  of a microsecond. The coil costs 0.02 to 0.06 dB from 300 to 1300 MHz, its land and branch counted. Look for every line that lies between a
+  capacitor on a supply above the switch's own and a filter whose sheet promises no direct path. (PE42421; a private radio project, 2026-12-31;
+  computed)
 - **Make a multi-throw switch pair's geometry do the decoding.** (DroneChirp-TXR, 2026-11-22)
   - Two SP4Ts face each other across a filter bank, one turned 180 degrees from the other. Each row then meets the
     second switch on the throw whose code is the bitwise inverse of the first's (ADRF5040: RF1<->RF4, RF2<->RF3).

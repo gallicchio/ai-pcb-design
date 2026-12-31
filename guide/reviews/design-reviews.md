@@ -79,6 +79,15 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   rotation and called the finding done; the web was under JLCPCB's limit, and stood for two more days in files ready to order. Give every "also" a row of its own. (BenchPower, 2026-12-26)
   - **Read the reviewer's tables and dimension lists too, not only its numbered findings.** RabbitEars' table of answers had a row for each of 52 numbered findings. Two more faults, ground copper in front of the gold contacts
     and two parts in the mouth of the host's connector, stood as single sentences in a layout census and a dimension ledger, and were found again by the author after the order. (RabbitEars, 2026-12-26)
+- **A cure is a change made late, fast and by the author alone: compare the whole board with the one before it, and have the changes read by somebody
+  who made none of them.** Twelve cures of one review had moved eleven old parts and changed the tracks of 82 of 277 nets, because a router ran again.
+  All twelve were sound. Beside them the second reader found a converter that had lost the direct way to its input capacitor, a new fuse too near to a
+  screw, too little solder under two chips whose holes had been masked, and a worst-case sum that left out a term. None of it was in the list of
+  cures. (a private radio project, 2026-12-31; found by a second reader)
+  - A script of 40 lines lists what differs, part by part and net by net: places, turns, nets, tracks, vias, lands.
+  - **The brief for a cure asks for three things:** a table of the findings with what became of each, every value that moved in a file which another
+    program reads, old and new, and the order of commits that follows. One moved value, an amplifier's pad 31.6 K above its thermometer and no longer
+    28.1, was compiled into a program's heat limit. (a private radio project, 2026-12-31)
 - **After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote of the ratings.** Ask of each whether the board does it, with the pin's net and
   the part's value in hand. The blocks had been drawn from the same sheets and reviewed three times; this pass still found a converter whose coil gave less ripple than its control needs, a supply that rose in 46 ms where the chip behind it allows 20, 100 nF
   where 1 uF is "required", a negative rail that nothing held at ground at switch-off, and a power switch whose sheet asks for a diode wherever its output sees a coil. (CostasLink-FMC, 2026-12-29)

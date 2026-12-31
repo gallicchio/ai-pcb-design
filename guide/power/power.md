@@ -189,6 +189,8 @@ standards and app notes, with the arithmetic checked.
   - **Compute the direct voltage at every supply pin through all series parts, resistors and beads included, at the part's largest current.** A rail's
     name says nothing about what arrives: behind a net called "5 V" stood 51 ohm and then an amplifier that takes 97 mA and asks for 4.8 V. (a private
     radio project, 2026-12-31; found in review)
+  - **A worst-case sum starts at the load's own pin, and a margin that is smaller than any one term of its sum is not a margin.** Look for the term
+    that nobody wrote down: a selector chip's 0.1 ohm took 0.14 V where 0.03 V were to spare. (a private radio project, 2026-12-31; computed)
 - **Late power fixes must not disturb other nets' copper.** On the pod, planned power trunks and new decap sites added
   after routing walled in 10 nets the board had joined, a heater link among them. The causes: a site finder that
   treated non-GND signal and heater tracks as soft, and wide trunks laid through slow-net corridors. Add capacity

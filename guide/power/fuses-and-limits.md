@@ -105,6 +105,9 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   - **Cures, best first:** let "good" be the state that needs a working chip to pull up; bring the detector's supply into the permit; let the program
     refuse readings that cannot be (no forward power while sending, a thermistor at the end of its scale); and trip every threshold once on every
     board before it is trusted.
+  - The cure of the first case cost no part: the pull-up of the permit now hangs on the detectors' own supply. With that supply gone, the enable went
+    from 1 to 0 in the 10 of 1024 states in which it had been wrong. A supply that only sags is not caught by it; for that the program looks whether
+    the detector moves when power is sent. (a private radio project, 2026-12-31; truth table from both netlists)
 - **List what a heater's over-temperature cut-off actually stops, failure by failure.** It acts through the zone's
   sensors and the heaters' gates, so it can miss the failures that matter (DroneChirp, 2026-12-01; plate model):
   - **A pass device stuck at half supply:** the zone's sensors never reached the trip level for two of four groups on
@@ -116,11 +119,26 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   - **Count that switch's on-resistance in the low-corner heater budget:** on the pod each 25 mohm cost about 0.4 C
     of the set point's cold-end window.
 - **Count the switches between a fault and the harm: many sensors that act through one transistor are one protection when that transistor shorts.** An
-  amplifier board had sensors for heat, reflected power and supplies, all acting through one supply switch, while the converter behind it could not be
-  switched off. With that switch shorted the amplifier idles at 4 W, some 150 K above the air, and the thermometer sees it and can do nothing. The
-  cure is a second barrier: the same permit also holds the converter's enable. **To find such lines, build the truth table from the netlist and play
-  every state with each line held at 0 and at 1** (256 states on one board, 2048 on another), and list which protections each stuck line defeats. Test
-  the worst of them at bring-up. (a private radio project, 2026-12-31; computed, in review)
+  amplifier board had sensors for heat, reflected power and supplies, all acting through one supply switch, while the converter that feeds it could
+  not be switched off. With that switch shorted the amplifier idles at 4 W, some 150 K above the air, and the thermometer sees it and can do nothing.
+  The cure is a second barrier, and one that is already there costs least: the enable pin of that converter. **To find such lines, build the truth
+  table from the netlist and play every state with each line held at 0 and at 1** (256 states on one board, 2048 on another), and list which
+  protections each stuck line defeats. Test the worst of them at bring-up. (a private radio project, 2026-12-31; computed, in review)
+  - **Do not hang the converter's enable on the whole permit when a monitor of that converter's own output is part of the permit:** the board would
+    hold itself off for ever, since the output never rises to be found good. This rule said "the same permit" until the cure was drawn. Take the one
+    alarm the second barrier is for; here it was heat, on a line of its own. (a private radio project, 2026-12-31; found while the cure was drawn)
+- **Compute a protection in the very fault that it is there for, not in normal use.** A thermometer's alarm was given a second way to stop an
+  amplifier whose supply switch had shorted. In normal use the amplifier's pad stands 32 K above the thermometer. In that fault more heat flows and it
+  is 44 K, so at the alarm's 80 °C the pad has 124 °C and the transistor's junction 187, 8 K over its limit: the alarm prevents a fire and does not
+  save the part. A reading of the amplifier's current while it should be off sees the fault at once. (a private radio project, 2026-12-31; computed,
+  found by a second reader)
+- **After a stop, ask what still flows.** A step-up converter without a disconnect passes its input to its output when it is switched off: "off" was
+  4.6 V at an 11 V amplifier, and up to 1.9 W, 58 K above still air at an assumed 1.6 W. No data sheet gives such an amplifier's current at
+  4.6 V. Write bounds, put the measurement into the bring-up, and say in the instructions for the user that the supply has to be taken away.
+  (TPS61175; a private radio project, 2026-12-31; computed)
+- **A protection may switch off more than what it protects from: ask of each of its steps what else ends with it.** When a plate got too warm, a
+  program switched a module off to save heat. With the module went every other radio's permission to send to it, though receiving warms nothing. (a
+  private radio project, 2026-12-31; simulated)
 - **Trace every path from a switched rail back to its own enable.** An interlock's diode and 10k from the switched 3.3 V rail
   to the enable line made 1.5 V against the line's 10k pull-down, and the regulators need under 0.4 V to switch off: once
   on, the rail kept itself on when the FPGA let go. Size the pull-down against everything that can pull up (1k here), and

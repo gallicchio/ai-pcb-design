@@ -79,6 +79,8 @@ Models of the supplies' copper and of the heat, and what to hold them against be
   28.5 K in the same three cases, because a few millimetres of copper make it and not the air. A limit built on the distance needs neither the air's
   temperature nor the case. On a metal plate the distance was smaller (19 K), which errs to the safe side. (a private radio project, 2026-12-31;
   computed with four sheets of copper cells)
+  The distance belongs to the copper and the solder under the part: when holes were moved in that land it became 31.6 K. Compute it again after every
+  change there, and tell the program that uses it. (a private radio project, 2026-12-31; computed)
 - **If a thermal model gives only the settled state, give its cells a heat capacity and compute the time as well; then test the control with times ten
   times off.** The same copper cells with 3.45 J/(cm³ K) for copper and 2.0 for laminate said that a board needs two minutes and a spot on it half a
   second. The control that keeps the spot cool passed from 2.5 times faster to 3 times slower. That range, and not the computed value, is what the

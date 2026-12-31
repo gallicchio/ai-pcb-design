@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 - Check the heatsink on the board as built, in the build: [power/power.md](../power/power.md#linear-drivers-loops-and-heaters)
 - Model the cover's heat transfer per case, not as one number: [power/power.md](../power/power.md#heated-zones-and-board-temperature)
-- Keep one scenario that must fail for each thing the scenarios are to catch, and end a run later than the longest delay in it: [firmware/host-tests.md](../firmware/host-tests.md#host-tests-of-firmware-and-gateware)
+- Keep one scenario that must fail for each thing the scenarios are to catch, and end a run later than the longest delay in it: [firmware/time-load-and-chance.md](../firmware/time-load-and-chance.md#tests-in-simulated-time)
 - Simulate a supply that arrives in a microsecond from a charged capacitor, not only a current-limited one: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - End a search with the question "is this the best that this structure can do?": [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#lumped-filter-design-and-layout)
 

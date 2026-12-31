@@ -98,6 +98,13 @@ What the fab can make, paste, panels, hand-soldered parts, the BOM and its cost.
   paste. The remark now says "every plated hole of 0.20 and 0.25 mm, 3,483", and the order's notes say to look for the centre pads'
   holes among the filled ones in the production file. By eye: lay the paste layer on the drill file. Found in the same review.
   (BenchRF, 2026-12-24)
+- **Weigh the solder under a heat pad against the stencil drawing in the part's own data sheet.** Windows cut to keep clear of holes had left 26 % and
+  67 % of what the makers draw, and no check asked. For a flat case half of the land may do. A case on bent leads holds its pad 0.05 to 0.15 mm above
+  the board, and the solder has to bridge that: it needs the whole amount. (a private radio project, 2026-12-31; computed from the paste file, found
+  by a second reader)
+  - **Two ways out:** windows round the holes with ribs of 0.20 mm for the stencil (96 % reached), or no holes in the land where the part has little
+    heat to lose (0.05 W: one window, 88 %).
+  - **Put every part with a hidden joint on the X-ray list,** not only the hottest one. A chip whose middle pad is its only ground comes first.
 - **Make the hand-solder list from the circuit, not from the position file.** KiCad leaves a footprint marked "exclude from position
   files" out of its export, so a list filtered from that export held the header and not the three shield frames, which were then in no
   list of the release. Both reviewers of the order's files missed them there. (DroneSAR-C, 2026-12-24)

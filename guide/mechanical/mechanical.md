@@ -319,6 +319,10 @@
   3.12 mm from the centre that way. (CostasLink-FMC rev B, 2026-12-09) The next board broke this rule although it stood
   here: a 480 Mbit/s pair ran 1.8 mm from the centre screw's hole. A rule that only a reader applies is not applied:
   put the keep-out into the router's input and the check into the build when the holes are placed. (BenchPower, 2026-12-23)
+  **Ask it of every hole and of every part, in the build.** A review found a spacer over a coin cell's land; the cure of another finding then set a
+  fuse, on the battery's plus, 3.36 mm from the middle of another screw hole. The check that followed looked at all six holes, and found three tracks
+  under a washer's edge that nobody had named. The reach of M2.5: 3.3 mm from the middle (washer 6.0 mm, hexagon 5.5 mm across the flats, play), and
+  0.5 mm more to a bare land. (a private radio project, 2026-12-31; computed)
 - **Between two edge jacks that face each other, leave twice the jack's reach, twice the plug's length and twice the cable's bend: about 60 mm between
   the boards' edges for straight SMA plugs.** It looks generous and is not: 38.6 mm from mouth to mouth left 18.6 mm after two plugs of 10 mm
   (assumed), a bend of 9.3 mm where the cable asks for 8. A jack that points at a wall with a jack in it needs as much: 33.1 mm to the wall left 3.1

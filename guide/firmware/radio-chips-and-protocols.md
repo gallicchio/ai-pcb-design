@@ -105,6 +105,17 @@ that runs the firmware's own source once for every radio.
   When two kinds of traffic share a channel, find out whether both fit before arguing about their order. A cleverer order only moved the loss from the
   one to the other: the first alone filled 98 % of the packets. One number, the share of the packets that the first load needs, says so before any
   simulation. (a private radio project, 2026-12-30; simulated)
+  **Before one user gets all of a resource, ask what else he used it for.** With all six slots of a cycle given to a radio for its largest traffic,
+  its own short messages had none, and "I am too warm" was among them. (a private radio project, 2026-12-31; simulated)
+- **A rule that measures what it changes argues with itself: subtract your own change before you compare.** A program chose a link's speed by the
+  measured signal-to-noise ratio. A faster mode is sent with less power, so after each step up the ratio fell and asked for a step down. (a private
+  radio project, 2026-12-31; simulated) Three more ways in which such a rule fooled itself:
+  - **Losses in heaps are not losses by chance.** A sender that saves up sending time spends it early in each cycle, so all its silent slots lie
+    together. A correction that spread them evenly still took the link for a bad one.
+  - **What the sender threw away and what was lost on the way are two counters.** Give a packet its number when it leaves, not when it is taken in, or
+    each one that is dropped for its age looks like a loss by radio.
+  - **A curve of averages does not say which one was lost.** Loss against the mean ratio is not enough for a rule that looks at the weak tail; it
+    needs the pairs. Simulate both extremes, and show that the answer does not depend on it, or say how much.
 - **A message that must arrive once, over a way that confirms nothing, is sent several times under one number.** "Send it once" and "it must arrive"
   contradict each other there. Three copies with the same count satisfy both, because the receiver shows one. (a private radio project, 2026-12-30;
   simulated)
@@ -112,5 +123,13 @@ that runs the firmware's own source once for every radio.
   the word was sent several times because some may be lost. Meanwhile the slot was given anew, and the next repeat of the old word ended the new one.
   A unit test against an independent list of the slots' owners found it, in one of 40 random runs of 388 steps each. (a private radio project,
   2026-12-31; found by a test)
+- **Position = part number x part size is right only while the size stays.** A message in two parts was cut by the room in a packet, and the room
+  changed with the radio's speed in between. The second part's place then lay behind the message's end, `length - at` wrapped round because both are
+  unsigned, and a full part was sent from the memory behind it: 62 bytes from behind a message of 37. Store the position in bytes, begin again when
+  the size changes, and compare before you subtract. (a private radio project, 2026-12-31; shown in an independent review)
+- **Planning the next step must not take away what the present one still needs.** A radio planned its next time slot before it had judged the packet
+  that was coming in. Planning the first slot of a new key period changed the keys, and the last packet of the old one was opened with the new key and
+  thrown away as a forgery. Keep the old key until the last packet of its time has been judged. (a private radio project, 2026-12-31; shown in an
+  independent review)
 - **Give the pins that select a hop profile a Gray code.** Three pins that change together pass through wrong profiles for some nanoseconds; in a Gray
   order only one pin moves. (a private radio project, 2026-12-30)

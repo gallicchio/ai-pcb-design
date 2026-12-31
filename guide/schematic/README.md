@@ -22,8 +22,8 @@ Rules a reader of this topic needs that are filed under another one.
 - Let the board choose the swappable pins: river routing with late assignment: [routing/stackup-pours-and-fanout.md](../routing/stackup-pours-and-fanout.md#pin-order-swaps-and-crossings)
 - Every footprint against the part that will stand on it, and none passed over: [verification/gates.md](../verification/gates.md#checks-no-board-ships-without)
 - A generated symbol can be incomplete, and every existing check passes: [verification/writing-checks.md](../verification/writing-checks.md#gate-inputs-and-frames)
-- For every line between two boards, write what each code means in every state, and check all states: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
-- A signal between two boards is written as connector and pin, on each board's own page: [agent-ops/jobs-and-sessions.md](../agent-ops/jobs-and-sessions.md#several-agents-at-once)
+- For every line between two boards, write what each code means in every state, and check all states: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
+- A signal between two boards is written as connector and pin, on each board's own page: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
 
 <!-- index:begin -->
 ## Files in this topic

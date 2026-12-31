@@ -148,8 +148,13 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
   - So a board drawn for JLC04161H-7628 needs no choice there. Jason could not pick one on the RF-MOD quote.
   - Set "Min via hole size" to the board's smallest via (0.25 mm holes: 0.25mm/(0.35/0.4mm)).
   - "Via covering" now offers Plugged by default, and Tented is greyed out. Plugged suits a design drawn for tented
-    vias that has no via hole in a pad; one that has is ordered as in
+    vias only if no via stands nearer than 0.35 mm to an opening of the solder mask; one with a via hole in a pad is ordered as in
     "A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged".
+  - **So "the standard process, nothing to order" has to be on the maker's form of today.** A board's notes asked for tented vias and forbade plugged
+    ones; 789 of its 1,571 vias stand nearer than 0.35 mm to an opening of the mask, the nearest at 0.08. Such an order is questioned, or changed
+    without a word. Count the vias that break the rule, write what is needed and why ("every via stays covered as drawn; if you can only plug, tell us
+    first"), add a picture, and ask before the order. (a private radio project, 2026-12-31; counted in the plotted files; the form as this guide
+    recorded it, not looked up again)
 - **A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged** (DroneChirp-TXR RC2.1, 2026-12-01: 12 via
   holes cut ordinary pads and 146 sat in exposed pads; the release first said Plugged).
   - JLCPCB's Plugged is solder mask in the hole, and its own rule keeps a plugged via 0.35 mm from any mask opening, so
@@ -173,6 +178,11 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
   - **Then ask at every hole in a pad what the mask file does, and whether the notes say the same.** One board's notes said "open on layer 4 or
     filled"; its lower mask had no opening there. That keeps the solder in, but a hole closed at one end traps gas and flux. (a private radio project,
     2026-12-31; found in review)
+  - **Another way on four layers: strips of solder mask over the holes, and solder in the windows between.** Mask 0.10 mm past each hole's wall, no
+    paste within 0.12 mm of it. Under a 2.9 W amplifier nine windows left 54 % of the land for solder and 16 holes in it: 114 K above the air at the
+    pad, instead of 110 with 36 open holes. Two conditions: the maker must tent these vias (a plugged one is too near to the open copper), and the
+    solder that is left must be enough ([weigh it](fab-package-and-order.md#paste-layer)). KiCad's stock footprints named `_ThermalVias` have open
+    holes; make your own. (a private radio project, 2026-12-31; computed on the board's own copper)
 - **A part that overhangs the outline needs a panel request in the order** (DroneChirp-TXR RC2.1: six SMAs 4.6-6.2 mm
   past three edges of a T; "Edge Rails: Added by JLCPCB" alone would have let a rail or a tab land on a jack). (DroneChirp-TXR RC2.1, 2026-12-01)
   - Put the rails on the pair of opposite edges that needs the smaller routed gap. The gap is the overhang plus 1 mm

@@ -36,6 +36,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Compare the drawn circuit with the circuit that was simulated: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#pin-checks-and-netlist-walks)
 - Do not exempt reset from a safety property: [firmware/host-tests.md](../firmware/host-tests.md#proofs-and-exact-comparisons-for-gateware)
 - A design-rule check cannot see an open port: [kicad/kicad.md](../kicad/kicad.md#drc-connectivity-and-net-classes)
+- A test draws its random numbers from one seed; when a check fails now and then, work out how often before you blame the load: [firmware/time-load-and-chance.md](../firmware/time-load-and-chance.md#tests-in-simulated-time)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -44,8 +45,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [gates.md](gates.md) | The gates every build runs | 59 | 29 KB (~7k tokens) | 2026-12-30 |
 | [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
-| [planted-faults.md](planted-faults.md) | Planted faults | 13 | 11 KB (~3k tokens) | 2026-12-30 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 57 | 38 KB (~10k tokens) | 2026-12-31 |
+| [planted-faults.md](planted-faults.md) | Planted faults | 13 | 12 KB (~3k tokens) | 2026-12-31 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 58 | 39 KB (~10k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -164,7 +165,7 @@ the evidence and how to check it.
 
 ### [Planted faults](planted-faults.md)
 
-**[Faults planted on purpose](planted-faults.md#faults-planted-on-purpose)** (13 rules, newest 2026-12-30)
+**[Faults planted on purpose](planted-faults.md#faults-planted-on-purpose)** (13 rules, newest 2026-12-31)
 
 - A planted fault counts as found only if the unplanted run is clean
 - Let a planted fault name every check that may rightly see it, and say why in a comment
@@ -182,7 +183,7 @@ the evidence and how to check it.
 
 ### [Writing checks that can fail](writing-checks.md)
 
-**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (52 rules, newest 2026-12-31)
+**[Checks that can fail](writing-checks.md#checks-that-can-fail)** (53 rules, newest 2026-12-31)
 
 - When a check leaves out "the part's own nets", ask those separately
 - Exempt by size or by role, never by reference letter
@@ -200,6 +201,7 @@ the evidence and how to check it.
 - Every check rev A had asked whether things were connected and correctly sized; none asked what they did together
 - A tool that walks copper takes its layers from the stack's own file, and a net it cannot walk is an error
 - A new gate's limit set so that today's board passes is a gate that has measured nothing
+- When a check is loosened for one kind of object, loosen it for that kind only
 - A release script that prints each gate's last lines hides every line before them
 - A tool that walks copper needs every way two things can be joined, and a count of what it could not reach
 - When a tool fails to reach something DRC says is joined, make it say where the island ends

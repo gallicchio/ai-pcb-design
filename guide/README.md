@@ -7,27 +7,27 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 <!-- index:begin -->
 | topic | read it when | files | rules | size | newest lesson |
 |---|---|---|---|---|---|
-| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 1 | 60 | 45 KB | 2026-12-31 |
+| [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 2 | 61 | 47 KB | 2026-12-31 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 28 | 15 KB | 2026-12-30 |
-| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 92 | 68 KB | 2026-12-31 |
+| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `at-the-bench.md` before the board is powered. | 2 | 93 | 68 KB | 2026-12-31 |
 | [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 2 | 84 | 55 KB | 2026-12-31 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 59 | 30 KB | 2026-12-31 |
-| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 8 | 287 | 166 KB | 2026-12-31 |
+| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 9 | 306 | 182 KB | 2026-12-31 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `footprints-and-3d-models.md` is for footprints, 3D models and pictures made with Blender; `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 3 | 112 | 66 KB | 2026-12-31 |
-| [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 3 | 71 | 87 KB | 2026-12-31 |
-| [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 2 | 62 | 51 KB | 2026-12-31 |
+| [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 3 | 72 | 90 KB | 2026-12-31 |
+| [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 2 | 62 | 52 KB | 2026-12-31 |
 | [parts](parts/README.md) | Read when choosing any part or checking stock, and again on the day of the order. | 2 | 82 | 56 KB | 2026-12-30 |
-| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 1 | 85 | 47 KB | 2026-12-30 |
+| [placement](placement/README.md) | Read before the floorplan, and whenever a part moves. | 2 | 85 | 48 KB | 2026-12-31 |
 | [planning](planning/README.md) | Read before the schematic: when writing the plan, choosing the architecture, or about to commit to a part. | 1 | 54 | 34 KB | 2026-12-30 |
-| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 5 | 147 | 96 KB | 2026-12-31 |
-| [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 2 | 28 | 49 KB | 2026-12-31 |
-| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 6 | 216 | 135 KB | 2026-12-31 |
+| [power](power/README.md) | Read on every board, since every board has rails; closely when it carries amperes, heat, a battery, a heater or coils. | 5 | 150 | 100 KB | 2026-12-31 |
+| [reviews](reviews/README.md) | Read before calling a design finished, and before setting up a round of reviews by other models. | 2 | 29 | 50 KB | 2026-12-31 |
+| [rf](rf/README.md) | Read when any signal on the board is above about 100 MHz, or a millimetre of copper matters. | 6 | 217 | 136 KB | 2026-12-31 |
 | [routing](routing/README.md) | Read before any copper is laid. The files follow the order of the work: stack-up, pours and fan-out; planned copper; the router and closure, with trials and diagnosis for a board that does not close; then tidy passes and checks. | 5 | 240 | 155 KB | 2026-12-30 |
 | [schematic](schematic/README.md) | Read before drawing or generating a schematic, and before calling one done. | 2 | 79 | 61 KB | 2026-12-31 |
 | [silkscreen](silkscreen/README.md) | Read before placing any text on the board, and again before release. | 1 | 70 | 39 KB | 2026-12-31 |
-| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 4 | 206 | 107 KB | 2026-12-31 |
+| [simulation](simulation/README.md) | Read before simulating anything, and before believing a simulation. | 4 | 206 | 108 KB | 2026-12-31 |
 | [standards](standards/README.md) | Read when the board plugs into something a standard defines: FMC, SYZYGY, Pmod, a flight controller's GPS port. | 1 | 18 | 9 KB | 2026-12-30 |
 | [teaching](teaching/README.md) | Read when the board is for students or for children. | 1 | 43 | 25 KB | 2026-12-29 |
-| [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail; `planted-faults.md` is how to show that it does; `pin-audit-and-circuit-rules.md` holds pin audits, the rules on a circuit model and the rail resistance tool. | 4 | 152 | 90 KB | 2026-12-31 |
+| [verification](verification/README.md) | Read on every board. `gates.md` is the list every build runs, opening with the checks no board ships without; `writing-checks.md` is how to write a check that can fail; `planted-faults.md` is how to show that it does; `pin-audit-and-circuit-rules.md` holds pin audits, the rules on a circuit model and the rail resistance tool. | 4 | 153 | 92 KB | 2026-12-31 |
 | [working](working/README.md) | Read at the start of any board for Jason Gallicchio: what he expects in the log, the questions file, commits, the README and the hand-offs. An agent working for someone else can skim it as one owner's standing requests. | 1 | 50 | 34 KB | 2026-12-30 |
 <!-- index:end -->

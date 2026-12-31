@@ -31,6 +31,7 @@ Rules a reader of this topic needs that are filed under another one.
 - Compute the heat path under a power transistor before choosing the stack-up: [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)
 - A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 - A device whose sending you cannot measure is limited by its enable line, and a part's alarm as delivered protects nothing: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
+- A protection that waits for a sensor's next regular reading is as slow as that sensor: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -39,8 +40,8 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 25 | 19 KB (~5k tokens) | 2026-12-31 |
-| [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 30 | 21 KB (~5k tokens) | 2026-12-31 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 28 | 21 KB (~5k tokens) | 2026-12-31 |
+| [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 30 | 22 KB (~6k tokens) | 2026-12-31 |
 | [power.md](power.md) | Power, current and heat | 46 | 28 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -135,12 +136,15 @@ the evidence and how to check it.
 - A monitor's full scale must lie beyond the limit that it watches
 - Of several thermometers near a plate, none of them on it, the coolest is the closest upper bound,
 
-**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (11 rules, newest 2026-12-31)
+**[Fail-safe enables and cut-offs](fuses-and-limits.md#fail-safe-enables-and-cut-offs)** (14 rules, newest 2026-12-31)
 
 - Every line that turns power on needs a resistor that holds it off with its driver blank
 - Ask of every protection what it reads when its own supply is gone: a dead one often says "all is well"
 - List what a heater's over-temperature cut-off actually stops, failure by failure
 - Count the switches between a fault and the harm: many sensors that act through one transistor are one protection when that transistor shorts
+- Compute a protection in the very fault that it is there for, not in normal use
+- After a stop, ask what still flows
+- A protection may switch off more than what it protects from: ask of each of its steps what else ends with it
 - Trace every path from a switched rail back to its own enable
 - Pull-ups that hang on a power-good load it: work out its level with every branch pulled low
 - A TVS diode's stand-off voltage is not what it lets through

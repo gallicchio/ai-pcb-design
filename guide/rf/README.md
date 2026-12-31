@@ -50,7 +50,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 31 | 19 KB (~5k tokens) | 2026-12-31 |
+| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 32 | 19 KB (~5k tokens) | 2026-12-31 |
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 32 | 23 KB (~6k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
 | [launches-and-taps.md](launches-and-taps.md) | RF connector launches, and pads and taps on a line | 26 | 19 KB (~5k tokens) | 2026-12-30 |
@@ -76,9 +76,10 @@ the evidence and how to check it.
 - A chip load's 20 W is a promise about its lower face, not about the board
 - Ask of every amplifier what it does into the antenna's worst mismatch at any phase, and whether its sheet says
 
-**[Lumped filter design and layout](amplifiers-and-filters.md#lumped-filter-design-and-layout)** (22 rules, newest 2026-12-31)
+**[Lumped filter design and layout](amplifiers-and-filters.md#lumped-filter-design-and-layout)** (23 rules, newest 2026-12-31)
 
 - A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz
+- A switch that must have no direct voltage on its contacts needs a coil to ground, not a resistor, when a supply step can come through the coupling capacitor
 - Make a multi-throw switch pair's geometry do the decoding
 - A filter switched between bands has to be refitted with the switch in it
 - A narrow stop band inside a wide pass band needs a tapped resonator

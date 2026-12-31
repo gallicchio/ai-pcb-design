@@ -13,6 +13,9 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   and a bench whose folder had not been copied "noticed" everything. A typing mistake in the test's own file ends the program with an error as well.
   So a fault counts only when at least one criterion fails with a new message that has the expected words. Planted in a copy of the input held in
   memory, 23 faults took two seconds and no file had to be put back. (a private radio project, 2026-12-30; simulated; Verilator 5.053)
+  A second check of the same project still took any failed criterion for proof. A reviewer had to run all its 17 planted scenarios without their fault
+  to show that each is found for its own reason. Write the expected criterion into the scenario. (a private radio project, 2026-12-31; shown in an
+  independent review)
 - **Let a planted fault name every check that may rightly see it, and say why in a comment.** One was seen by "frames reach their unit" until another
   author's unfinished work changed what address 0 means; then "the other unit gets none of them" saw it, and the runner reported the fault as not seen.
   (a private radio project, 2026-12-30)
@@ -81,6 +84,9 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
     showed it.
   - **No input may be able to show it.** The term "at least one symbol" was already contained in "the packet fits". It was taken out.
   - **Two guards for one rule hide each other.** Taking either out changed nothing, so neither was tested. Keep the one that asks the part itself.
+  - **It may look harmless, and point at a real fault.** Leaving out a step for two listening receivers changed nothing in any test. Asking why led to
+    a test that switches such a receiver off at that moment, and it came back with the old secret and stayed deaf: a fault that had been there since
+    the first version. (a private radio project, 2026-12-31; simulated)
   (a private radio project, 2026-12-30) Do not plant another fault until the first is understood.
 - **Give the test of a rule a way to break the rule.** A limit on transmit time, 500 ms in any second, was never reached by normal traffic (47 % of
   it), so its test would have passed without the rule. It got a second user. With the rule taken out it now fails at 684 ms. (a private radio project,
