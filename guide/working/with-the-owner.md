@@ -122,6 +122,10 @@ How Jason Gallicchio wants an agent to work with him: the log, questions, revisi
   are public, so a push publishes: check for private paths and names first. In a repository
   shared with other projects (OpticsPCBs), do not commit or push unless he asks, and never
   commit another project's files.
+- **Ask which boards were really made before writing anything that protects the old revision.** "The nine boards were ordered" stood in a project's documents,
+  so a rev B grew an archive, driver profiles and warnings for nine rev A boards; two had been made, and only one of those had been tested. Ask it with the
+  first question of a new revision: which boards exist, how many, which are tested. (Jason, 2026-12-30: "Only AMOD-A and AMOD-P were manufactured."
+  "All of the others don't need any older version supported.")
 - **Work goes into `main`; do not park it on a side branch to wait for an answer.** (Jason, 2026-12-26:
   "Any other branch will almost certainly go unnoticed and ignored and will diverge from main, which is
   the only branch I look at.") Two sessions had each put a proved correction of a solder-mask fault on a

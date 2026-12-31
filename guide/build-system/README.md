@@ -32,7 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 49 | 30 KB (~8k tokens) | 2026-12-30 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 50 | 31 KB (~8k tokens) | 2026-12-30 |
 | [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 33 | 19 KB (~5k tokens) | 2026-12-30 |
 
 ## Every rule, by file and heading
@@ -42,7 +42,7 @@ the evidence and how to check it.
 
 ### [Generators, sources of truth and the build](generators-and-build.md)
 
-**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (14 rules, newest 2026-12-29)
+**[Reproducible one-command build](generators-and-build.md#reproducible-one-command-build)** (15 rules, newest 2026-12-30)
 
 - Every generator is a step of the one build command: `grep` the build script for each script in `gen/`
 - One command makes everything
@@ -52,6 +52,7 @@ the evidence and how to check it.
 - A stage that reads another stage's output must make it if it is missing
 - "Laid by the same generator code" does not mean "the same copper" as a board that went through reworks
 - With git worktrees, what git ignores goes stale in the main checkout
+- After merging parallel branches, look for table entries defined twice, and rebuild
 - When agents build from their own copies of the generator, rebuild the release board from the repo itself before calling it reproducible
 - Moving a jack moves what was behind it
 - The pcb stage reads the tiles' JSON written by the sch stage

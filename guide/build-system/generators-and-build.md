@@ -71,6 +71,11 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
 - **With git worktrees, what git ignores goes stale in the main checkout.** The builds ran in a second worktree and only the commits were merged, so the main checkout kept a draft order a day old, from before
   two switches were added, with the right file names, in the folder that the shared parts list points at. Nothing reports it: `git status` is clean in both. Let the release copy its package to the one place the
   documents name, or write the commit into the package and have the reader compare it. (a private radar receiver board, 2026-12-26)
+- **After merging parallel branches, look for table entries defined twice, and rebuild.** Two agents, each in its own work tree, needed the same new chip and
+  each added it to the part table under its own symbol. Git merged both without a conflict, because the lines were apart; Python keeps the last of two equal
+  keys without a word, so one board was drawn with the other's symbol and four parts overlapped on its sheet. Each branch's own build had passed. A short script
+  that walks the syntax tree and fails on a repeated dict key or function name now runs first in the build, and every board that uses a shared table is built
+  again after the merge. (AMOD-and-RFMOD, 2026-12-30: `scripts/check_tables.py`, an LM74700 in `parts.py`)
 - **When agents build from their own copies of the generator, rebuild the release board from the repo itself before
   calling it reproducible.** On DroneChirp RC3 the release board came from an agent's gen copy. The repo's gen/
   lacked that board's plan data and three hunks that had been ruled but never installed; only a test build from
