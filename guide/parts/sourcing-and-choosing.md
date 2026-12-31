@@ -278,6 +278,8 @@
     2.7 V beside a supply of up to 4.8. Every line from 3.3 V logic then needs a divider. (a private radio project, 2026-12-30)
   - **A "pin-compatible" second source can have the opposite control sense.** The PE42421 replaces the PE4259 pad for pad, and with CTRL high
     it joins RFC to RF2 where the PE4259 joins RF1. Compare the truth tables, not the pin tables. (the same project; both sheets, table 5)
+  - **A larger chip of the family is a BOM change only if it is made in your package.** Read the package table, then compare the pinout tables by
+    script. The ECP5 45F has all 256 balls of the 25F; the 85F has no 256-ball package. (ECP5-2ADC-2DAC rev B, 2026-12-31)
 - **A current figure times the supply can already be the absolute maximum.** 175 mA at 8 V is 1.4 W, which was that
   amplifier's absolute-maximum dissipation. Multiply before the layout: such a part needs copper, vias and a
   temperature sensor planned around it. (CostasLink-FMC, 2026-11-25)
