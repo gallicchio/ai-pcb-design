@@ -269,6 +269,10 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
 - **A `try: ... except Exception` does not catch SystemExit.** placement.py's guarded `from parts import PARTS` killed
   the board build in KiCad's Python, because parts.py raises SystemExit when it can't import numpy. The fix is the
   one DroneChirp-TXR's design gave (2026-11-22; `guide/build-system/`, "One source of truth per fact"): put the table the board needs in a module with no imports (gen/bank.py INLINE_PARTS). (DroneChirp-TXR rev B, 2026-11-23)
+- **A committed copy of another committed file gets corrected, and the next build puts the error back: let the step that writes the copy stop when somebody edited it.** Part definitions lay twice in a
+  repository, as transcribed and as promoted for the model. Two supply currents were corrected in the promoted copies. The model, run alone, showed the new sum. Every run of the release gates wrote the old files anew in its own
+  trial folder, and passed the board with 1299 mA in place of 1313; 57 checks said nothing. It was seen on a picture of the schematic, which read 1.30 A where the text beside it read 1.31. The step now compares first, and refuses a
+  copy that is newer than its original and differs. After a trial in a copy of the project, also compare what the trial generated with what stands in the project. (CostasLink-FMC rev C, 2026-12-31)
 
 ## The circuit as a model, the schematic as a view
 

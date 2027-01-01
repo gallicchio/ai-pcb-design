@@ -141,6 +141,12 @@ What gateware and its programs showed on real boards and in links between two of
   boundary, whatever the delay; the search for the best delay looked at the rising edge only. 24 and 26 ticks cure it, for a second harmonic of -39 dBc. (the same, 2026-12-31, found in review; computed)
 - **Test a block as it is joined to the others, not alone.** A block made two short pulses that wake a clock buffer, and its test passed. In the design they were ORed with a pulse that is high for the first 10 ms, so neither edge
   reached the pin. (the same, 2026-12-31, found in review)
+- **An MMCM or PLL whose input clock comes through a cable needs a reset after every outage, from logic on a clock that never stops.** AMD's sheet asks for it: after LOCKED has fallen, the MMCM must be reset (UG974,
+  MMCME4_BASE). RST was tied low in a design whose reference comes in at a jack. No simulation said so, because there the clock simply came back. Ten lines do it: while there is no lock, a short reset every 1.3 ms, longer than
+  the 0.1 ms that a lock may take. Its bench has an MMCM that stays dead without the reset. (CostasLink-FMC rev C, 2026-12-31; simulated, and built with its timing met)
+- **A helper program that holds a board's outputs on needs five things: an end that switches off on every path, a lock against a second copy, signals that interrupt a read, answers that cannot block for ever, and no
+  Ctrl-C of its own when its parent handles that.** A fresh reader found the last four missing in a helper that had the first. With its reader stopped and the output pipe full, it never looked at its silence timer again, and the
+  amplifier stayed on. Run the real `main()` in a test, with files in place of the board's memory and bus; the simulator had only its commands compiled in. (CostasLink-FMC rev C, 2026-12-31; 12 tests in 3 s)
 
 ## Lines that two boards or two programs share
 

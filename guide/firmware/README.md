@@ -39,7 +39,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
 | [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 55 | 39 KB (~10k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 26 | 11 KB (~3k tokens) | 2026-12-31 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 41 | 26 KB (~6k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 43 | 27 KB (~7k tokens) | 2026-12-31 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 30 | 16 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 27 | 15 KB (~4k tokens) | 2026-12-31 |
 | [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 62 | 45 KB (~11k tokens) | 2026-12-31 |
@@ -245,7 +245,7 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (34 rules, newest 2026-12-31)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (36 rules, newest 2026-12-31)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
@@ -281,6 +281,8 @@ the evidence and how to check it.
 - End a pulse by its own length, not by the clock's reading
 - A flip-flop that samples every other tick must find both edges of a waveform on the same kind of tick
 - Test a block as it is joined to the others, not alone
+- An MMCM or PLL whose input clock comes through a cable needs a reset after every outage, from logic on a clock that never stops
+- A helper program that holds a board's outputs on needs five things: an end that switches off on every path, a lock against a second copy, signals that interrupt a read...
 
 **[Lines that two boards or two programs share](links-and-running-boards.md#lines-that-two-boards-or-two-programs-share)** (7 rules, newest 2026-12-31)
 

@@ -9,10 +9,10 @@ full. [AGENTS.md](../AGENTS.md) says which topics to read at each stage of a boa
 |---|---|---|---|---|---|
 | [agent-ops](agent-ops/README.md) | Read before starting any job that runs longer than a minute, before running several agents at once, and whenever a shell command surprises you. | 2 | 69 | 56 KB | 2026-12-31 |
 | [analog](analog/README.md) | Read when the board measures or produces an accurate voltage or current. | 1 | 28 | 15 KB | 2026-12-30 |
-| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `bring-up-plans.md` when you write the plan and its table of tests, before the order; read `at-the-bench.md` before the board is powered. | 3 | 102 | 86 KB | 2026-12-31 |
-| [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 2 | 87 | 63 KB | 2026-12-31 |
+| [bringup](bringup/README.md) | Read `design-for-bringup.md` while the schematic is still open, because it changes what goes on the board; read `bring-up-plans.md` when you write the plan and its table of tests, before the order; read `at-the-bench.md` before the board is powered. | 3 | 103 | 86 KB | 2026-12-31 |
+| [build-system](build-system/README.md) | Read when setting up a board's repository and generators, and whenever a number or a file is about to exist in two places. | 2 | 88 | 64 KB | 2026-12-31 |
 | [fast-digital](fast-digital/README.md) | Read when the board has edges faster than about a nanosecond, differential pairs, memories or an FPGA. | 1 | 60 | 31 KB | 2026-12-31 |
-| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 9 | 347 | 222 KB | 2026-12-31 |
+| [firmware](firmware/README.md) | Read when the board carries a microcontroller or an FPGA: before the pin map is fixed, and before the order. | 9 | 349 | 223 KB | 2026-12-31 |
 | [kicad](kicad/README.md) | Read before scripting KiCad or trusting what its DRC, ERC or zone fill reports. The facts here are bound to a version (KiCad 10.0.x unless a rule says otherwise). `footprints-and-3d-models.md` is for footprints, 3D models and pictures made with Blender; `other-software.md` holds the quirks of tools that are neither KiCad nor a simulator. | 3 | 117 | 70 KB | 2026-12-31 |
 | [manufacturing](manufacturing/README.md) | Read before making the JLCPCB package, and again before the order is placed. | 3 | 75 | 94 KB | 2026-12-31 |
 | [mechanical](mechanical/README.md) | Read as soon as the board has a connector, a header, a cable, a mounting hole or a housing: at placement at the latest. | 2 | 64 | 56 KB | 2026-12-31 |

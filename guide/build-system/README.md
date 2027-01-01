@@ -32,7 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 53 | 42 KB (~10k tokens) | 2026-12-31 |
+| [generators-and-build.md](generators-and-build.md) | Generators, sources of truth and the build | 54 | 43 KB (~11k tokens) | 2026-12-31 |
 | [siblings-and-documents.md](siblings-and-documents.md) | Sibling boards, scripted edits and generated documents | 34 | 21 KB (~5k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -62,7 +62,7 @@ the evidence and how to check it.
 - After a change in a generator, compare the output with the last commit, form by form, without the identities
 - A file the generators read is made by the build, not by a tool somebody ran once
 
-**[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (11 rules, newest 2026-12-31)
+**[One source of truth per fact](generators-and-build.md#one-source-of-truth-per-fact)** (12 rules, newest 2026-12-31)
 
 - One source of truth per fact
 - One place for every parameter and every computed passive
@@ -75,6 +75,7 @@ the evidence and how to check it.
 - A simulation run "just to check" can overwrite the output the documents cite
 - A table the board's Python and the schematic's Python share must import nothing
 - A `try: ... except Exception` does not catch SystemExit
+- A committed copy of another committed file gets corrected, and the next build puts the error back: let the step that writes the copy stop when somebody edited it
 
 **[The circuit as a model, the schematic as a view](generators-and-build.md#the-circuit-as-a-model-the-schematic-as-a-view)** (2 rules, newest 2026-12-30)
 

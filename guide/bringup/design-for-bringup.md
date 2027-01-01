@@ -108,6 +108,9 @@
   channels at once (0.02 ns apart), with no scope.  The same night a lock box through the cable measured the loop's
   delay (14.2 samples) from its oscillation and matched 1/|1+L| within 0.1 dB.  Keep sample clocks on FPGA outputs
   that a PLL can drive, and plan bring-up tests that use the board on itself before the bench instruments. (ECP5-2ADC-2DAC board A)
+- **Prove the pad in the cable before you take a termination off.** An input without its 50 ohm sees twice the voltage, so the test procedure asked for 20 dB in the cable first, and believed the answer. With the pad forgotten, 5 V
+  would have met a comparator on 2.5 V. Now the program looks through the cable with the termination still on, compares the level with and without the pad's loss, and stops with the pad's name. An Enter typed
+  ahead, or a closed keyboard, no longer counts as an answer either. (CostasLink-FMC rev C, 2026-12-31; simulated)
 
 ## Test points and monitor taps
 
