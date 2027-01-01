@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 31 | 32 KB (~8k tokens) | 2026-12-31 |
 | [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 25 KB (~6k tokens) | 2026-12-31 |
-| [power.md](power.md) | Power, current and heat | 47 | 30 KB (~7k tokens) | 2026-12-31 |
+| [power.md](power.md) | Power, current and heat | 48 | 31 KB (~8k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -198,9 +198,10 @@ the evidence and how to check it.
 
 ### [Power, current and heat](power.md)
 
-**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (13 rules, newest 2026-12-30)
+**[Current in copper, vias and connectors](power.md#current-in-copper-vias-and-connectors)** (14 rules, newest 2026-12-31)
 
 - Power: Distribute it in pours or wide traces
+- A chip that makes its own core supply has a switching converter inside: lay it out by the chip's data sheet, and check it with a script
 - Hold every net of the width table against the finished board, switch nodes and eFuse inputs too
 - DC resistance of high-current paths
 - Width for current (IPC-2221): I = k · ΔT^0.44 · A^0.725, with A in mil², ΔT in °C, k = 0.048 for outer layers and 0.024 for inner
