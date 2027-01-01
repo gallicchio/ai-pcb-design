@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns, scratch trees and shell traps | 35 | 26 KB (~7k tokens) | 2026-12-31 |
-| [several-agents.md](several-agents.md) | Several agents at once | 34 | 29 KB (~7k tokens) | 2026-12-31 |
+| [several-agents.md](several-agents.md) | Several agents at once | 34 | 30 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 

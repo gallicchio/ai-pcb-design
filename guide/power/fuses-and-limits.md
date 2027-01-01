@@ -205,6 +205,10 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
 - **A protection may switch off more than what it protects from: ask of each of its steps what else ends with it.** When a plate got too warm, a
   program switched a module off to save heat. With the module went every other radio's permission to send to it, though receiving warms nothing. (a
   private radio project, 2026-12-31; simulated)
+  **Before such a step is added, work out the sum with the shares that really occur together.** The same module was to go off at 56 °C, because a full
+  timetable and the module together passed the limit. With the module on, the timetable is never full: 12 % of the time and not 19.8. Both together
+  bring the plate to 56.6 °C, and there the limit still has room for them. One run with the real firmware in the loop showed it. (a private radio
+  project, 2026-12-31; simulated)
 - **Trace every path from a switched rail back to its own enable.** An interlock's diode and 10k from the switched 3.3 V rail
   to the enable line made 1.5 V against the line's 10k pull-down, and the regulators need under 0.4 V to switch off: once
   on, the rail kept itself on when the FPGA let go. Size the pull-down against everything that can pull up (1k here), and

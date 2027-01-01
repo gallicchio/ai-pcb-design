@@ -94,6 +94,9 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
 - **A planted fault that survives is a finding: learn why before you change the fault or the check.**
   - **The check may be blind.** A line left out of a stamped block was not reported. Planted on another net the test passed, and that hid that 46 of
     the block's 56 connection points were checked by nothing. A reviewer found it by reading the result file against the script's date.
+  - **The check may accept nearly anything.** One line with "and" and "or" asked a log for a message with a 30 in it, or for one with a 2 among its
+    first letters, and "21 messages" has that. Ask for the whole message. The strict check then showed that the message itself made no sense: "21
+    messages a second, and there is room for 21". (a private radio project, 2026-12-31; simulated)
   - **The fault may sit where it does nothing.** A changed default of a parameter had no effect, because the parent overrides it. (Verilator 5.053)
   - **The change may break no rule.** A guard counter one clock shorter passed its proof, because the design waits one clock more than the rule asks;
     two clocks shorter was noticed. (SBY 0.70)
@@ -124,5 +127,8 @@ How to show that a check or a test can fail: a fault is put in on purpose, and t
   wrong checksum. (a private radio project, 2026-12-30; simulated)
 - **A sweep that never fails shows nothing: go on until it breaks.** A radio's reach was swept to 50 km and everything arrived; the limit showed only
   at 67.5 km. (a private radio project, 2026-12-30; simulated)
+  **Sweep what the author held fixed, too.** A rule that takes bad things out of use worked in all of its author's scenarios, and in each of them the
+  fault had the same strength. With 10 dB more the rule took out good ones. The author of the program at the other end found it, who had not written
+  the rule. (a private radio project, 2026-12-31; simulated)
 - **A new test's first differences are usually the test's own.** Of the first 13 errors that one reported, all 13 were wrong offsets and wrong expectations
   in the test. Look there first, and do not touch the program under test until the cause has a name. (a private radio project, 2026-12-30)

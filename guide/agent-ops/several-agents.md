@@ -58,6 +58,10 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   **Two figures for one thing are worth a question, even when both are harmless.** Two pages gave different figures for one heat test. Asking why
   showed that [a limit protected typical parts only](../power/fuses-and-limits.md#limits-beside-limits), on two boards. (a private radio project,
   2026-12-31; computed)
+  **Where two models of one case remain, one gives the figure and the other only the difference, and the page says which to go by.** Two programs gave
+  40.8 and 40.9 °C for one box, because a grid of 10 mm cuts 5 mm off a wall of 445. The gains of a study are good to a tenth of a degree; its
+  starting point belongs to the program whose figure is published. In another place 80 and 81 °C were both right, and a reader had to take one for a
+  mistake. (a private radio project, 2026-12-31; computed)
 - **A rule that rests on another piece's number is shown to that number's owner before anybody builds on it: "is this the most you ever do?"** A
   board's author cured a heat finding with "no burst longer than the longest packet, 267 ms", read from a row of the shared table. That row held the
   usual packet; the same cell named the longest, which [lasts 308 ms](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program). Only
@@ -68,8 +72,8 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   plate is above 60 °C. The program that reads the plate lowers its sending by steps up to 68 °C, chosen from that board's earlier figures. Neither
   author had the other's rule before them. Name the files, and ask for a table under which the other piece's steps must lie, so that a check can
   compare the two. (a private radio project, 2026-12-31)
-  Cured: that program reads the other's table, and [the stricter of the two rules
-  counts](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program). (a private radio project, 2026-12-31; simulated)
+  Cured: that program reads the other's table. At first the stricter of the two rules counted, and since a new table [the table
+  alone](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program). (a private radio project, 2026-12-31; simulated)
 - **A brief for a figure names the interpreter that the build draws with.** One agent drew with the system's plotting library, where a heading fitted.
   The board's build draws with a newer one, whose letters are a little wider, and stopped with "text leaves the figure". The check was right: the
   picture in the repository would have been one that the build cannot make. Leave a few per cent of room in every line of text as well. (a private
@@ -108,6 +112,10 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   **A number that a bench step stores protects nothing until a program reads it.** A step wrote into each board's memory how much its transistor
   takes, and no program read it yet. Name, beside the step that writes a number, what first relies on it. And let a page that states a rule say
   whether a program keeps it already, or a reader takes the rule for a protection that exists. (a private radio project, 2026-12-31; read)
+  **"Stored" needs a program that stores.** Five steps of a plan wrote numbers into a memory, and a sixth relied on them, before anybody asked which
+  program writes them. (a private radio project, 2026-12-31; read)
+  **Ask of an option, too, whether anybody can use it.** Two options of one program act on time slots that a unit has asked for, and no tool had ever
+  let a unit ask for one. Switched on, they would have done nothing, without a word. (a private radio project, 2026-12-31; found by reading)
 - **A signal between two boards is written as connector and pin, on each board's own page; never as a sentence that says where it "comes from".** Two pages
   each believed that the other provided a frame clock. The board had it on another connector than the module's plug, and nobody had drawn the cable. Listing
   the module's eight lines against the plug's pins showed it. (a private radio project, 2026-12-30)

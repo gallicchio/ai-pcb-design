@@ -42,7 +42,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 31 | 31 KB (~8k tokens) | 2026-12-31 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 31 | 32 KB (~8k tokens) | 2026-12-31 |
 | [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 25 KB (~6k tokens) | 2026-12-31 |
 | [power.md](power.md) | Power, current and heat | 47 | 30 KB (~7k tokens) | 2026-12-31 |
 

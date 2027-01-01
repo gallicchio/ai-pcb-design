@@ -38,6 +38,9 @@ The output match of an amplifier, its stability and its heat, and filters made o
   **Power that leaves does not heat, but only if it leaves.** A packet at full output carries 1.1 W away from the part. Bursts of a signal with high
   peaks carry 0.4 W on average, so 3.6 W stay and not 2.9: a quarter more heat than had been reckoned. (a private radio project, 2026-12-31;
   simulated)
+  **So a permitted share of the time belongs to one strength of signal: name it in the row.** A table said which share a pad bears "while sending" and
+  meant full power. By that table three slots warmed the pad to 60 °C; the simulated program, with its weaker bursts, came to 70. (a private radio
+  project, 2026-12-31; computed and simulated)
 - **A chip load's 20 W is a promise about its lower face, not about the board.** The data sheet's 20 W hold up to 100 C at the mounting face. On 18 vias
   through 1.6 mm that face passes the limit at a few watts; on a copper slug it holds 16 W. Solve the heat path before believing the number in the part's
   name. (a private radio project, 2026-12-30; conduction solve)

@@ -94,6 +94,12 @@ What gateware and its programs showed on real boards and in links between two of
   sheet)
 - **Count what a program drops by its kind.** "Not carried: 312" added up two kinds of message, and tells nobody that every one of the more important
   kind is missing. (a private radio project, 2026-12-31; found while writing the page)
+- **Before a program obeys a report, it compares the report with what it can count itself.** Units reported which of many like things were bad, by one
+  measurement, and a program took those out of use. Beside a very bad one the measurement is poor at its good neighbours too, so the reports named
+  them. The program's own counts had told all along which ones worked. In the hardest case that was tried, obeying every report left 8 % of the
+  messages, and obeying none left 50. A dozen lines now compare each report with the counts of the last two minutes, and one that they speak against
+  is not followed. Ask for a minimum of evidence first (there, ten cases and two standard deviations). (a private radio project, 2026-12-31;
+  simulated)
 - **A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row.** The flag "erase button
   pressed" was set and never cleared. After an erase every new key was erased again in the next turn, together with the reply, until the power had
   been off; the erase by command had no such fault, and it was the one that was tested. (a private radio project, 2026-12-31; shown in an independent

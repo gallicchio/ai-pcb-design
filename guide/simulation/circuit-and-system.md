@@ -255,6 +255,11 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   and 85 are allowed; with all three, and the thermometer 1 K low, it came to 92. Run the corner, and keep the limits in the script that runs it. They
   are 5 s, 100 s and 11.5 K/W now, and the pad stays at 84.7 °C. Say up to which surroundings that holds: still air of 25 to 50 °C, and not of 60. (a
   private radio project, 2026-12-31; simulated)
+  **So a list of "passes" from a study that changes one thing at a time is no list of limits.** Give the bench the one set that was simulated with all
+  of them at their edge, and say so beside the single results. (a private radio project, 2026-12-31; simulated)
+  **Where a limit ends, the result file and the page say so, also if nobody asked for that corner.** In air of 60 °C these three limits bring the pad
+  to 85.7 °C. That stood on one page, not on the board's own, and in no file. The script runs that corner as well now, and writes it down apart from
+  the pass. (a private radio project, 2026-12-31; computed)
 - **A sliding filter invents data beyond the end of its array.** scipy's `minimum_filter1d` mirrors the first samples unless told otherwise, so "the level that lasts 1 ns" was found over 0.5 ns at the start of every
   record, and what an echo leaves behind came out up to twice too large. Pass `mode="constant"`, and draw the waveform beside the number: the picture for a talk showed that the number could not be right.
   (CostasLink-FMC, `sim/concept/over_the_air.py`, 2026-12-29)

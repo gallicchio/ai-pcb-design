@@ -41,6 +41,10 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   meanwhile, the answer was right for a moment that had gone. For a test that only looks, let the simulation run while a question waits for its answer
   and stand still otherwise; the time that the real system would lose still has to count. (a private radio project, 2026-12-31; 24 copies on one core,
   none failed)
+  **The part that plays a user must not stop the program while it waits.** One waited for its answer inside the simulation, and the program under test
+  stood still meanwhile: 5 s of losses that no real user would have caused. But a busy computer can stall in the same way, so the stall became a test
+  of its own and a rule in the program. Follow an effect of the bench to its cause before you call it one. (a private radio project, 2026-12-31;
+  simulated)
 - **Choose constants on a hundred random starts or more, and test the winner on starts it was not chosen on.** With 27 trials a change from 95 to 98 % cannot be seen, and
   the best of twelve variants is partly luck. Two of twelve held up on 480 fresh starts. (EGGdy Currents, 2026-12-24)
   Judge a change of a protocol in the same way: one seed gave 0.82 or 1.0 for the same setting, and 30 seeds showed what the change did. (a private radio project,
@@ -53,6 +57,8 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   40 runs, became 17.5 s and 244 s with 200, so forty had not even shown the middle. The test's own time limit came from the same five runs, and it
   failed in 6 of 100. When a random test fails after a change, run the old and the new program with 100 seeds each before you touch the program or the
   limit. (a private radio project, 2026-12-31; simulated)
+  "Within a second" on another page came from a single run, and twelve gave 0.4 to 1.2 s. Write beside each such figure from how many runs it is. (a
+  private radio project, 2026-12-31; simulated)
 - **Equal quantiles are a finding, not a result: something in the test is not random.** "Half by 3.5 s, 95 % by 3.5 s, the slowest 3.5 s" was a
   radio's time to join its network, in 200 runs. All 200 had been switched on at the same moment of a beat of 1.28 s, and at the most favourable one.
   Over 32 moments of that beat it took 3.5 to 4.7 s, and 4.1 in the mean. Draw the start at random too, or say on which moment a figure rests. (a
@@ -101,6 +107,9 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   a synthesizer that is too slow (1 ms to lock). The check runs both and stops if one of them passes. (a private radio project, 2026-12-30)
 - **End a simulated run later than the longest delay in it.** A run that stopped 20 s after the last message counted messages as lost that were still being
   repeated, up to 50 s later. It looked like a fault of the protocol. (a private radio project, 2026-12-30)
+  **And run the load that a user has, until it has settled.** A warm unit kept two time slots in every run of ten minutes, which sent one kind of
+  traffic and nothing else. With a few messages of its own beside it the second slot went after 11 to 36 minutes. (a private radio project,
+  2026-12-31; simulated)
 - **Cut an event-driven simulation at every event that can reach the receiver, not only at the receiver's own.** A model cut each packet into
   stretches at its own unit's switch and looked at the middle of each. A neighbour's switch closed the receiver 322 us before the slot's end, and the
   model saw nothing; a reviewer had traced the edge by hand. Cut at every such event, the old timing gave 1072 complaints in one scenario. (a private
@@ -142,3 +151,6 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   **Run the whole check once in a folder where nothing was built before.** Two tests that build the same simulated core, begun at the same moment in a
   fresh export, spoiled each other's files; in a used folder it never showed. One lock: the first builds, the second waits. (a private radio project,
   2026-12-31; found on a fresh export)
+  **Write all input files first, then start the runs, then count the results.** A loop wrote a scenario's file anew before each start, while earlier
+  runs were still reading it: 7 of 20 left no result, and whoever averages what is there does not notice. Compare the seed in each result with the one
+  that was asked for. (a private radio project, 2026-12-31; found while counting)

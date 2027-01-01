@@ -39,11 +39,11 @@ Rules a reader of this topic needs that are filed under another one.
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
 | [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 53 | 38 KB (~9k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 26 | 11 KB (~3k tokens) | 2026-12-31 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 38 | 24 KB (~6k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 39 | 25 KB (~6k tokens) | 2026-12-31 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 30 | 16 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 27 | 15 KB (~4k tokens) | 2026-12-31 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 61 | 41 KB (~10k tokens) | 2026-12-31 |
-| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 18 KB (~4k tokens) | 2026-12-31 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 62 | 45 KB (~11k tokens) | 2026-12-31 |
+| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 19 KB (~5k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -243,7 +243,7 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (31 rules, newest 2026-12-31)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (32 rules, newest 2026-12-31)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
@@ -266,6 +266,7 @@ the evidence and how to check it.
 - A chip on the board can lose its settings while the processor lives: count its failures in a row, take the lines to safe, and start it again from its reset pin
 - Ask a chip for its state before the command that changes it, and run a new watch against healthy chips
 - Count what a program drops by its kind
+- Before a program obeys a report, it compares the report with what it can count itself
 - A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row
 - Check that the console's text comes out where the plug is
 - A new watch over a running system can be the fault: give its sensor time for a first whole reading
@@ -401,7 +402,7 @@ the evidence and how to check it.
 - Repeat a command that got no answer once, then give up loudly
 - A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (28 rules, newest 2026-12-31)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (29 rules, newest 2026-12-31)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
@@ -412,6 +413,7 @@ the evidence and how to check it.
 - Beside a limit, say what it limits and what enforces it: a part, a program, or nobody
 - What a part may do and what it gets are two numbers: publish the second
 - When two rules guard one thing, say what each of them protects, and let the stricter one count
+- Tie a rule to what causes the danger, not to a setting that usually goes with it
 - Judge a reading by the range that its author calls healthy, not by the limit at which the protection acts
 - Know which side of an error is the dangerous one, and send every unknown to the other
 - "Not measured" needs a value of its own, and the reader must keep it

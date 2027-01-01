@@ -30,7 +30,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cascades-and-part-files.md](cascades-and-part-files.md) | S-parameter cascades, part files and extraction | 21 | 12 KB (~3k tokens) | 2026-12-31 |
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 43 KB (~11k tokens) | 2026-12-31 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 44 KB (~11k tokens) | 2026-12-31 |
 | [field-solves.md](field-solves.md) | 3D field solves | 67 | 42 KB (~10k tokens) | 2026-12-31 |
 | [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 20 | 16 KB (~4k tokens) | 2026-12-31 |
 

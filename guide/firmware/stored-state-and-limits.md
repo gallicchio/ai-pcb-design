@@ -142,6 +142,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   units that had one already. A newcomer had to ask again after one had been freed; its second request was lost, and the slot was given away once
   more. One unit of five got 1 to 39 % of its messages through. A queue of promises cured it, 42 % and more, all that the simulated link allowed. (a
   private radio project, 2026-12-31; simulated)
+  **A place that is being cleared is not free yet, and it is not missing either.** A rule that looked for room counted such places as none and threw
+  somebody out. Counted as room, they made it believe that nobody wanted them. Give them a state of their own. (a private radio project, 2026-12-31;
+  simulated)
 - **One bad entry in a list must not stop the loading of the others.** A single key that the radio refused kept a whole network from starting. Plant a
   bad entry in the middle of the list. (a private radio project, 2026-12-30; found by a test)
   The same for a number that a newer program may send: a client looked up a 4-bit stream number in a list of six names, and one packet with a seventh
@@ -168,6 +171,10 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   drew current while it should be off. With the converter stopped the current fell back below the limit: a program that looked again would have found
   all in order and switched it on, once a second. Keep the verdict in a place that survives a restart of the program as well; here a thermometer
   chip's own limit registers hold it. (a private radio project, 2026-12-31; simulated)
+  **When a guard acts on what it watches, look in the circuit for what lets the watched line go.** A program takes a permission away because a "busy"
+  line stays low too long, and gives it back after a second of quiet. Were that line made behind the permission, it would rise at once, and a unit
+  that hangs would soon send again. Here it is made ahead of it. The program's simulation had assumed so, and only the netlist could say that it is
+  true. (a private radio project, 2026-12-31; read in the netlist)
 - **Repeat a command that got no answer once, then give up loudly.** With 2 % of all transfers on an I2C bus damaged, 6 of 60 exchanges failed; with
   one repetition none did. (a private radio project, 2026-12-30; simulated)
 - **A number with a special meaning ("0 = everybody") must be out of reach of names and lookups.** A unit that an operator names "all" would have become
@@ -225,10 +232,25 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   radio project, 2026-12-31; computed)
   **A cap on a level is worth as much as the knowledge of the gain.** A program sets its level by the drive. With the gain unknown by 5 dB, a cap of
   39 dBm can come out at 44. A board whose gains nobody has measured gets 5 dB less drive now. (a private radio project, 2026-12-31; computed)
+  **In a table they are two rows, and not one with a condition.** As one figure with an "if" it had to be explained on seven pages. (a private radio
+  project, 2026-12-31; read)
 - **When two rules guard one thing, say what each of them protects, and let the stricter one count.** An amplifier's own table limits the time of
   sending by the plate's temperature and protects the transistor, within seconds. The control program's steps bring the plate back to 60 °C, within
-  minutes. With the steps alone a plate that warmed fast could send for 250 ms of a second where the table allows 150 or 100. The program reads the
-  table from the amplifier's file now, and the stricter holds. (a private radio project, 2026-12-31; simulated)
+  minutes. With the steps alone a plate that warmed fast could send for 250 ms of a second where the table allows 150 or 100. The program then read the
+  table from the amplifier's file, and the stricter held. (a private radio project, 2026-12-31; simulated)
+  **When the other rule's limit moves, ask whether your own can still reach its aim.** The steps wanted the plate back at the table's first row. A new
+  table began at 52 °C, and in full sun the plate is at 53 °C with nothing sent. The steps would have gone down to the last one on every sunny day and
+  stayed there, with every number read correctly from the file. They are gone, and the table alone holds now. (a private radio project, 2026-12-31;
+  simulated)
+  **Try the two together, with everything that spends from the limit.** One rule cut a radio's sending time by its heat, and another program's rule
+  chose how many time slots fit into that. Each was right in its own test. But the second one's test sent the largest kind of traffic alone. With ten
+  short messages a second beside it the sum passed the limit by a few tenths of a point, and the two rules together would have taken half of the slots
+  away. Run one rule's answer through the other's simulator. (a private radio project, 2026-12-31; simulated)
+- **Tie a rule to what causes the danger, not to a setting that usually goes with it.** One long packet, 267 ms, does not obey a lowered limit on
+  sending time: under limits of 100 and 150 ms in any second 235 were counted. A warm unit that sends it has to stop earlier than others. The rule for
+  that asked whether the range was set to its widest, but the packet belongs to two of the three timetables, whatever the range. So units without it
+  stopped for nothing, and units with it went on. It was found when the author of another page asked whether every packet is counted. (a private radio
+  project, 2026-12-31; simulated)
 - **Judge a reading by the range that its author calls healthy, not by the limit at which the protection acts.** Between the two lies the broken board
   that still works. Ask as well what one moment can show. A program that does not know when the radio sends sees idle current and full current in
   turn: the least of twenty looks at uneven moments is the idle one, and a detector counts only while the current shows a burst. (a private radio
@@ -245,14 +267,22 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   when the chip's status read 0. The program took both for "go on". With a simulated chip that has lost its supply and answers zeros, the amplifier
   stayed on without a signal for 33 ms, and for 206 in the slowest mode, where the limit is 1. With a value of its own for "could not ask" it was 0.5
   ms. (a private radio project, 2026-12-31; simulated by a third reader; that a real dead chip reads 0 is an assumption)
+  **Nor may one field mean two things in two messages.** A short message, "cool again", carried no share of time, and the reader took it for 100 %.
+  The full report beside it said 45, and the reader believed whoever spoke last: a time slot came back every five minutes and was refused again. A
+  trace over twenty minutes showed it; the scenario had always stopped after seven. (a private radio project, 2026-12-31; simulated)
   **Refuse the word of all zeros and the word of all ones before you look at a field.** With zeros refused that amplifier's time without a signal is
   0.54 ms, in the slowest mode too. How the real chip reads without supply is a measurement for the bench. (a private radio project, 2026-12-31;
   simulated)
   **And that value counts as the worst good part, not as the usual one.** A transistor's maker names no largest current, so each board's is measured
   and kept in its memory. A byte that was never written reads as 108 % of the table's current, the most that a good board may take. The other way
   round the board that nobody has measured is the dangerous one, and nobody notices. (a private radio project, 2026-12-31; computed)
+  The program that reads this memory had taken an empty one for "no correction", that is, for a board as good as computed. (a private radio project,
+  2026-12-31; computed)
   **Believe a reading only between the least and the most that a good part can give; outside of that the worst counts.** A current meter that is stuck
   at zero says "no heat", and would have switched a heat rule off. (a private radio project, 2026-12-31; simulated)
+  **Ask of every stored number what happens while no program can store it.** "Never measured counts as the worst good part" is safe for an unknown
+  board, and not for one that was measured and found worse than that: the bench knows it, and the program that reads the memory does not. (a private
+  radio project, 2026-12-31; read)
 - **Do not note "done" before the called function has said that it worked.** A function that returns nothing cannot say so. New keys were noted as
   stored although the chip that holds their lock had not answered; after a power cut the old ones were there. And a driver noted a new output level
   although the radio chip had refused the command: it sent stronger than the program believed. (a private radio project, 2026-12-31; shown in an
@@ -282,6 +312,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   **Work out first whether the limit can be reached at all.** A "hot day" was simulated with a sender on for half of the time; the real program with
   its real timetable sends a fifth, and the plate stayed cool with the rule or without it. The scenario needed air of 50 °C to show anything, and that
   is worth saying on the page. (a private radio project, 2026-12-31; simulated)
+  **Count what arrives of such a load, kind by kind.** A flood of messages of 90 bytes was to show that a limit is kept, and not one was ever sent:
+  the unit refuses more than 61 bytes, with the words "queue full". An older test had believed those words. (a private radio project, 2026-12-31;
+  simulated)
 - **Judge by the same sample that you counted.** A rule asked "are there 64 good ones?" of one list and took the value from another, which could be
   empty: the program would have ended with an error when slots were taken and given again within a second. It was found because a planted fault failed
   with other words than expected. Read those words. (a private radio project, 2026-12-31; simulated)

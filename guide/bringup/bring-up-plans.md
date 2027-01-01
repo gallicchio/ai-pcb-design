@@ -72,6 +72,9 @@
     detector, comparator, latch and switch. A voltmeter reads the threshold itself. (a private radio project, 2026-12-31; computed)
   - **Give the person a way to pull a fault line by hand, through 100 ohm.** When the sensor's own test fails, it tells the sensor from what hangs
     behind it. On the wrong pad it draws 33 mA from 3.3 V and shorts nothing. (a private radio project, 2026-12-31; computed)
+  - **When a program begins to keep a rule, add the step that tries it.** "The program does it now" is a reason for one more test and not for one
+    less. A wrong number in a board's memory and a warm plate show within an hour whether two rules on heat hold. (a private radio project,
+    2026-12-31; not tried on a board)
 - **A test of a protection must fail when the protection is missing: ask what else would light the same lamp.** A step was to show that a diode takes
   an alarm to an amplifier's enable. With the diode's joint open, the alarm still stops the converter, the voltage sags, and a second monitor lights
   the same lamp 10 ms later. The eye cannot tell; an oscilloscope on both lines can. The same step could also fail on a good board, because it crossed
@@ -84,6 +87,8 @@
   **And ask for how long the eye has its sign.** Hardware lit a red lamp. The program saw the fault within 2 ms and switched the amplifier's enable
   off, and that cleared the latch and the lamp: nobody would have seen it. The bench command stops the signal now and leaves the enable up for 10 s or
   until a key. Where no such cure exists the step names the program's words, or a pin. (a private radio project, 2026-12-31; simulated)
+  **Try each of two guards alone.** While the faster one runs, the watchdog behind it can be dead and the lines still fall in time. The step says
+  which of them has to be off. (a private radio project, 2026-12-31; read)
 - **Say exactly what to buy and what plugs where** (GPiBridge `BRINGUP.md`). Name the
   probe and its cables, give each stage's connections and what the agent does then, and
   start with a partner both ends of which are scriptable: a Prologix in device mode for a
@@ -153,6 +158,8 @@
     with an amplifier.
   - **When a step bridges a protection, write the order in which it is undone, and why.** An ammeter across an open supply switch comes off before the
     fault that keeps the supply low is taken away. The other way round the full 11.3 V go through the meter, past the switch.
+  - **A program that ends with "everything is off" also undoes what hands have set.** The next step then begins in another state than the list says.
+    Write down what has to be set again. (a private radio project, 2026-12-31; read)
 - **For each thing that a step reads, write what must be true before it can be read.** A 50 V plug stands behind two enables, a fault line is low
   while nothing is plugged in, a bank of filters rests shut: on each of them a good board fails the test. A table "reading, and what it needs" finds
   them all. (a private radio project, 2026-12-31; read in the netlist)
@@ -160,6 +167,10 @@
     and 1.5 ms have passed. To a plain scan a good board looks as if the chip were missing. (a private radio project, 2026-12-31; from the data sheet)
   - **A plug without a load keeps its voltage.** 2.2 uF and a meter of 1 Mohm hold 50 V for seconds. A test of a switch-off needs a load, and the time
     belongs in the pass figure. (a private radio project, 2026-12-31; computed)
+  - **A radio that hops is on a given channel only now and then.** "Power on three channels of each band" sounds complete until somebody asks which
+    instrument tells one channel from the next. A power meter shows a mean over all of them. An analyser that stands on one frequency sees the radio
+    come by: every ten seconds under full load, every few minutes when it is idle. Write the instrument and the waiting time into the step, and look
+    whether the radio can reach the channel at all: two of twelve it could not. (a private radio project, 2026-12-31; computed)
 
 - **A path that is too fast for the bench can time itself.** Lead its output back to its input, invert once on the way, and count: half the period is once round. Leave out one
   part at a time (one comparator, one output pair) and the late one shows. Put the counter and the inverting table into the first bitstream; it costs a cable. A threshold off the middle moves the two
@@ -207,6 +218,10 @@
   **Say as well what the program does between the typed word and the thing to be measured.** One that looks for a cooling plate before each command
   switches the amplifier on and off a thousand times in 20 s. A voltmeter and an oscilloscope showed that first, and a good board looked as if its
   interlock had failed. Each step has a sentence on it now, and a script asks for it. (a private radio project, 2026-12-31; read beside the program)
+- **A heat test names what makes the heat, and its limit is for the load that is really there.** Two hours in a closed box were judged by figures for
+  an amplifier that sends half of every second. The program that runs in that step sends 19.8 % of the time at most, and 2.9 % while nobody is there
+  to answer it: a box nearly three times as bad as computed would have passed. Try the step's load in the simulator, let the step read the share that
+  was really sent, and give the limit for that share. (a private radio project, 2026-12-31; simulated, found by the author of a test plan)
 - **A safety rule stands in the step and not only on the front page.** "In cables or in a shielded chamber" was a project's rule, and single steps on
   three pages said "toward open space", "or on a frequency you may use", or nothing. A step is read alone, by somebody with a cable in the hand. (a
   private radio project, 2026-12-31; read)

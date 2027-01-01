@@ -119,6 +119,10 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   had seen it. Give such a number one home, and let the others read it. (a private radio project, 2026-12-31; computed)
   **An old figure hides in words, too.** "A third of the time" and "it is being cured" do not turn up in a search for numbers. Search for the words
   around the figure as well. (a private radio project, 2026-12-31; thirteen pages gone through)
+  **Keep a list of the places that say "not yet" from the day on which they are written.** When a program catches up, every such sentence is wrong at
+  once, and none of them has a number to search for. A test plan had a stopgap in several places, and it went quickly because its author had named
+  them all on the first day. Without a list, search for "not built", "is to" and "does not yet", and search the scripts as well as the pages: one such
+  sentence stood in a generated list, and a cure on the page alone would have lived until the next build. (a private radio project, 2026-12-31; read)
 - **After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote of the ratings.** Ask of each whether the board does it, with the pin's net and
   the part's value in hand. The blocks had been drawn from the same sheets and reviewed three times; this pass still found a converter whose coil gave less ripple than its control needs, a supply that rose in 46 ms where the chip behind it allows 20, 100 nF
   where 1 uF is "required", a negative rail that nothing held at ground at switch-off, and a power switch whose sheet asks for a diode wherever its output sees a coil. (CostasLink-FMC, 2026-12-29)

@@ -23,6 +23,9 @@ Rules on simulated time, a busy computer, random numbers and what a scenario mus
   - Arming had to change its order: the first moment with the output stage turned off and the attenuator at its end, then read back the interlock, then the rest.
   - The sweep also lists what **no program can see** (there, the receiver's switch line). Those lines go into the bench page as "two probes, once per board", and into the next revision as a pin read back.
   - Take the model's parts and values from the netlist file, not by hand, so that the sweep follows the board. Run "no fault" as the control: it must raise no alarm.
+  **Take each part off the bus by itself as well.** A page said what a program does when a plate's thermometer is silent, and nobody had ever taken
+  away only that one. It ended the whole round of readings, and ten seconds later the program stopped everything and blamed another board. (a private
+  radio project, 2026-12-31; simulated)
 - **Test a bus slave against a master that keeps the standard to the letter; a home-made master and a home-made slave can be wrong together.** An AXI4-Lite slave gave its write
   response in the same cycle as the data handshake, and the simulator's master dropped its request one cycle early, so 11 system tests passed. A strict master that is always ready for the response
   hung at the first write: 400 of 800 writes were answered too early. The slave had worked on a real Zynq-7000, whose interconnect forgave it. Try three kinds of master: ready always, ready late, ready at random
