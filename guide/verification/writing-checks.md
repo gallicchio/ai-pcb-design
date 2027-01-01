@@ -13,6 +13,7 @@
 - **A check that picks its objects by a size prints how many it took: the ones that matter may lie just outside.** A tenting check took "plated holes under
   0.32 mm" for vias; the 36 heat holes under an amplifier are 0.33 mm. It then said that the maker's notes named a part "without open holes", and the wrong
   cure was to delete the name from the notes. When a check and a statement disagree, count the objects before you change either. (a private radio project, 2026-12-30)
+  The same for a table that a script reads: one row of an impedance table, written over two lines, was no row to its checker, which then said "ok" of the other three. Compare how many it read with how many there are. (ECP5-white-rabbit, 2026-12-31)
 
 - **Read the list of exceptions as a list of suspects, and fail on an entry that nothing needs.** Three faults of one board stood in a check's exemptions, each with a reason that had once been true: thermistors "at
   the power amplifier" that stood at the converter 40 mm away, a pull-up on the wrong supply, arrays drawn as single parts. And 9 of 27 entries of its distance check excused nothing; one of those numbers had since gone

@@ -121,6 +121,14 @@ What gateware and its programs showed on real boards and in links between two of
   clock runs, and is tested with the power cut right after its last word. (a private radio project, 2026-12-30; read in the source, then simulated)
   **"Holds a value" and "holds the value just given" are two questions.** A clock chip that had kept an old time answered the first with yes. Read
   back and compare with what was written. (a private radio project, 2026-12-30; a planted fault that no test had noticed)
+- **A time stamp keeps its last value for ever: count its edges before you believe it.** A dead monitor passed a whole bring-up, because a stamp that never changes looks like an output that never moves, and its "calibration" was kept. Ask whether
+  the count has grown since the last look. If the count, the second and the tick are separate registers, read the count before and after, or two edges make one time that never was. (ECP5-white-rabbit `software/wrnode.py`, 2026-12-31, found in review; simulated)
+- **End a pulse by its own length, not by the clock's reading.** "Fall when the second's count is N" leaves the output high for a whole second more, whenever a correction makes that one second a step short and N is skipped. Count from
+  the rise. The test plants a short second and measures the width, not only the error counter. (the same, `gateware/g5/test_parts.py`, 2026-12-31)
+- **A flip-flop that samples every other tick must find both edges of a waveform on the same kind of tick.** 10 MHz made of 25 and 25 ticks of 2 ns, retimed outside at 250 MHz, has one edge in the middle of the data and one on its
+  boundary, whatever the delay; the search for the best delay looked at the rising edge only. 24 and 26 ticks cure it, for a second harmonic of -39 dBc. (the same, 2026-12-31, found in review; computed)
+- **Test a block as it is joined to the others, not alone.** A block made two short pulses that wake a clock buffer, and its test passed. In the design they were ORed with a pulse that is high for the first 10 ms, so neither edge
+  reached the pin. (the same, 2026-12-31, found in review)
 
 ## Lines that two boards or two programs share
 

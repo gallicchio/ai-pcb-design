@@ -38,8 +38,8 @@ Rules a reader of this topic needs that are filed under another one.
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 31 | 16 KB (~4k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
 | [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 53 | 38 KB (~9k tokens) | 2026-12-31 |
-| [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 34 | 22 KB (~6k tokens) | 2026-12-31 |
+| [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 26 | 11 KB (~3k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 38 | 24 KB (~6k tokens) | 2026-12-31 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 30 | 16 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 27 | 15 KB (~4k tokens) | 2026-12-31 |
 | [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 61 | 41 KB (~10k tokens) | 2026-12-31 |
@@ -212,7 +212,7 @@ the evidence and how to check it.
 
 ### [Latched parts behind I2C expanders](latched-parts.md)
 
-**[Latched parts behind I2C expanders](latched-parts.md#latched-parts-behind-i2c-expanders)** (24 rules, newest 2026-12-29)
+**[Latched parts behind I2C expanders](latched-parts.md#latched-parts-behind-i2c-expanders)** (26 rules, newest 2026-12-31)
 
 - An expander can't update a 10-bit word in one write,
 - Leave the expander's pins as inputs at power-up (0xFF),
@@ -225,6 +225,8 @@ the evidence and how to check it.
 - A command that waits has to ask, before it switches on, whether everything was stopped meanwhile
 - A power budget counts the higher of where a supply is and where it is told to go
 - A sensor that is broken counts as over its limit
+- A guard that looks for "nothing there" must first see its sensor move
+- No answer from a chip is "not known", never "no fault" and never "off"
 - A touch pad that never rises is shorted, not touched
 - A timed output ends by the clock of the core that makes it
 - A sensor can answer and have stopped measuring
@@ -241,7 +243,7 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (27 rules, newest 2026-12-31)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (31 rules, newest 2026-12-31)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
@@ -270,6 +272,10 @@ the evidence and how to check it.
 - Take a time-out on a hard block from the bench or the data sheet, never from its simulation model, and give the block's stand-in the real time
 - Before you widen what an actuator can do, find every gain in front of it, and simulate the start from both ends of its range
 - A setting that the shell confirms is not in use until its effect is seen
+- A time stamp keeps its last value for ever: count its edges before you believe it
+- End a pulse by its own length, not by the clock's reading
+- A flip-flop that samples every other tick must find both edges of a waveform on the same kind of tick
+- Test a block as it is joined to the others, not alone
 
 **[Lines that two boards or two programs share](links-and-running-boards.md#lines-that-two-boards-or-two-programs-share)** (7 rules, newest 2026-12-31)
 

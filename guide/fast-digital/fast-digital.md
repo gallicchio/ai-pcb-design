@@ -203,6 +203,8 @@ Compact models (series L, then shunt C on the far side):
   via's 0.88 mm stub down to B, 0.2 mm from the In3 plane, made the transition -17.5 dB at 5 GHz. Keep the fastest
   clocks on one outer layer with no layer change, or give the stub large antipads on the planes it passes, or drop
   its end pad. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
+- **Put the resistor of an option at the chip that drives it.** Two more outputs of a clock buffer could be joined to a jack by 0 ohm resistors beside the jack. Left unfitted, they ended 47 and 41 mm of track that the chip still
+  drove at 10 MHz. At the source, an unfitted option leaves a few millimetres. (ECP5-white-rabbit, 2026-12-31, found in review)
 - **Every fast signal via needs a ground via within about 1 mm,** and the inner ground fills need stitching at 3 mm
   or less where fast vias cross. Without them, ten cavity modes within 5 % of the clock's harmonics were driven hard. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 

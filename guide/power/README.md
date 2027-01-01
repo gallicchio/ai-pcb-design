@@ -44,7 +44,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 31 | 31 KB (~8k tokens) | 2026-12-31 |
 | [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 25 KB (~6k tokens) | 2026-12-31 |
-| [power.md](power.md) | Power, current and heat | 46 | 29 KB (~7k tokens) | 2026-12-31 |
+| [power.md](power.md) | Power, current and heat | 47 | 30 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -228,7 +228,7 @@ the evidence and how to check it.
 - A rail with a window at a connector is set above its nominal, and the step is simulated before the inductor is chosen
 - An output that is fed through a coil is a supply pin: check its voltage at the pin
 
-**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (9 rules, newest 2026-12-31)
+**[Decoupling and rail impedance](power.md#decoupling-and-rail-impedance)** (10 rules, newest 2026-12-31)
 
 - Power integrity: keep the supply's impedance below Z_target = ΔV allowed / ΔI step from DC up to the edge rate: the regulator at low frequency, bul
 - Set a fault-case limit for current-limited paths: at most a 40 C rise at the limiter's maximum current,
@@ -239,6 +239,7 @@ the evidence and how to check it.
 - Put at least two vias at every layer change on a trunk
 - Check each rail's continuity on the planned board
 - Solve every copper path on two grids, the finer at most 0.7 of the smallest gap on the board, and fail when they disagree
+- A copper solver needs to be told which pins take the current
 
 **[Linear drivers, loops and heaters](power.md#linear-drivers-loops-and-heaters)** (5 rules, newest 2026-11-26)
 

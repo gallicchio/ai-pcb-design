@@ -224,6 +224,8 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
 - **Rehearse the release while the board is still being routed.** Give the release script a switch that takes the unrouted board, skips the rule check and writes to a
   scratch folder. Codes, stock, footprints, rotations, notes and cost need no tracks. The rehearsal found two crashes in the script and two parts with no
   rotation, hours before they could have held up the order. (ECP5-white-rabbit, 2026-12-24)
+- **The day-of-order stock check must know what has been bought ahead.** Six scarce parts had been paid for and lay in the account, and the release script would still have asked the public shelf for them and failed: 4 of one were
+  left there a day later, where the order takes 6. The script holds a list of code and quantity, counts those as in hand and leaves them out of the cost. (ECP5-white-rabbit `mfg/make_release.py`, `AHEAD`, 2026-12-31, found in review)
 
 ## Fab review
 

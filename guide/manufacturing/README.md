@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 26 | 38 KB (~9k tokens) | 2026-12-29 |
 | [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 31 | 30 KB (~8k tokens) | 2026-12-31 |
-| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 17 | 26 KB (~6k tokens) | 2026-12-31 |
+| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 18 | 26 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -144,12 +144,13 @@ the evidence and how to check it.
 - A via hole in a pad is ordered Epoxy Filled & Capped, never Plugged
 - A part that overhangs the outline needs a panel request in the order
 
-**[Release folder and upload files](order-form-and-release.md#release-folder-and-upload-files)** (4 rules, newest 2026-12-24)
+**[Release folder and upload files](order-form-and-release.md#release-folder-and-upload-files)** (5 rules, newest 2026-12-31)
 
 - Fill zones in the file you ship
 - The gerber job file states a stack-up and a finish, and a generated board states KiCad's defaults
 - Upload files: gerbers zip, BOM (one line per LCSC code), CPL (KiCad native), CPL JLC-corrected, assembly notes to paste, and a cost estimate
 - Rehearse the release while the board is still being routed
+- The day-of-order stock check must know what has been bought ahead
 
 **[Fab review](order-form-and-release.md#fab-review)** (3 rules, newest 2026-11-26)
 

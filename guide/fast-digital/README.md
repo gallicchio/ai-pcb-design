@@ -27,7 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [fast-digital.md](fast-digital.md) | Fast digital | 59 | 30 KB (~8k tokens) | 2026-12-31 |
+| [fast-digital.md](fast-digital.md) | Fast digital | 60 | 31 KB (~8k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -64,7 +64,7 @@ the evidence and how to check it.
 - A push-pull output cannot share a bus
 - Before parts share a serial bus, find out how each one latches
 
-**[Fast vias, stubs and branches](fast-digital.md#fast-vias-stubs-and-branches)** (13 rules, newest 2026-11-26)
+**[Fast vias, stubs and branches](fast-digital.md#fast-vias-stubs-and-branches)** (14 rules, newest 2026-12-31)
 
 - Vias at multi-Gb/s: an unused via stub is a quarter-wave resonator at c / (4·L·√εr): about 26 GHz for a 1.4 mm stub in FR4, harmless below 10 Gb/s on
 - as built: 0.26 nH / 0.29 pF
@@ -78,6 +78,7 @@ the evidence and how to check it.
 - Two specs: at most -20 dB to 6 GHz, and -15 dB to 12 GHz
 - Every pad hung off a fast line forms a branch, so model the branch tree at the line rate
 - A through via that leaves on an inner layer leaves a stub below it
+- Put the resistor of an option at the chip that drives it
 - Every fast signal via needs a ground via within about 1 mm,
 
 **[Differential pair skew and twist](fast-digital.md#differential-pair-skew-and-twist)** (4 rules, newest 2026-12-30)

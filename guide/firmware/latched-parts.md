@@ -49,6 +49,10 @@
   sensor broken off and shorted. (BenchPower, the same review, 2026-12-23) Test it **while hot** as well: a fallback of "no thermometer: half current"
   gave half the current back to a board that had just shut down for heat. Keep the last limit until a cool reading, and believe the first
   reading after a restart whole, not through a filter that begins at 25 C. (EGGdy Currents, outside review, 2026-12-24)
+- **A guard that looks for "nothing there" must first see its sensor move.** Before an output was switched to its strong drive, the program measured the jack with its own drive low: near 0 V meant that nobody else drives it. A monitor
+  that is dead reads 0 V too, with a 5 V source on the jack. It now wants to see its own weak pulse come and go at that monitor first. (ECP5-white-rabbit, 2026-12-31, found by an outside review of a guard that an earlier review had asked for; simulated)
+- **No answer from a chip is "not known", never "no fault" and never "off".** One missed acknowledge from a port expander was read as zero, and zero meant that no supply switch reports too much current; the line that switches the
+  drive off was not heard either, and the program went on. Try three times, read back what was written, and then stop with what the user should do. (the same, 2026-12-31; simulated)
 - **A touch pad that never rises is shorted, not touched.** The timeout of the timing loop went on as a very long time, so a pad bridged to ground
   started a motor. Drop readings at the timeout. (EGGdy Currents, outside review, 2026-12-24)
 - **A timed output ends by the clock of the core that makes it.** "On for 1 s" was counted in frames of the other core, which a blocking

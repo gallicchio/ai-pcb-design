@@ -78,6 +78,9 @@
     go through the board, so where the back is free the line can leave there and come up by a via beside the block: 19 vias, no part moved (ECP5-white-rabbit, 2026-12-26).
   - **An SFP cage's side walls and rear corners too.** TE's drawing of the cage (C-2007198, sheet 3) hatches the strips where only the chassis's ground may be. The connector's supplies crossed them on the front
     of two cages, 3.3 V under the wall of a grounded box; a check of the cage's mouth alone passed. Ground pour on the strips, the supplies below on an inner layer. (ECP5-white-rabbit, 2026-12-26, found in review)
+    **Go round all four sides, and through the connector's drawing as well.** The same cage has a tab in the middle of its rear end, which stood over the module's 3.3 V on both cages, and the 20-pin connector's
+    drawing (TE C-1888247, sheet 3) hatches strips round its two posts, where nine nets ran. Four reviews had passed both. `tools/check_board.py` (`tabs`, `posts`) asks each
+    hatched area of the filled copper and fails the older board. (ECP5-white-rabbit, 2026-12-31, found by an outside review)
   - **"Not on the ground net" is not "not touching ground".** A network jack's shield had been taken off the ground net, to keep two earths apart. Its
     flat rear tabs still lay over 1.6 mm² of ground copper with only lacquer between, and over the edges of four pins' lands, which have none. Lay the
     areas that the maker's drawing keeps clear over the finished copper and measure what is left, lands included. (a private radio project,

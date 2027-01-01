@@ -144,6 +144,8 @@ standards and app notes, with the arithmetic checked.
   current's 1 %, the trip can sit above the output, and the five PGs together gated the SPI translator: one low
   and the card cannot be programmed. Put the worst-case trip below the worst-case output with room for ripple
   (about 90 %), and do not let one regulator's PG hold the whole control bus. (CostasLink-FMC design review round 1, 2026-12-16)
+  **Not far below it either, where the same pin ends the fast charge of the noise filter.** In a TPS7A94 the power-good comparator also stops the fast charging of the NR capacitor (its figure 8-13). At 84 % the rest came up
+  with R times C, 79 ms: some 60 ms more until an FPGA's 2.5 V was in range, and a clock buffer's limit of 20 ms for its rise was passed. 90 to 95 % with every tolerance in, and still under the output's lowest. (ECP5-white-rabbit, 2026-12-31, found in review; computed)
 - **A rail with a window at a connector is set above its nominal, and the step is simulated before the inductor is chosen.** An SFP radio
   module wants 3.20 to 3.45 V at its contacts through 600 mA steps. Set to exactly 3.30 V, every filter tried fell below the window: 1.75 % of
   tolerance, the inductor's resistance and the contacts use up the 100 mV. At 3.33 V with 1 uH of 30 mohm and 200 uF it fits; 4.7 uH rings out
@@ -226,6 +228,9 @@ standards and app notes, with the arithmetic checked.
   - Copies of this program in other boards need this before their tables are believed.
   - **Ask the balance of every solve:** the source's current equals the loads'. Above 300,000 cells the copy with `pyamg` returned unconverged, with 0.66 A in a
     ferrite and 0.41 A in the shunt in series with it, and no word of it. (DroneChirp-TXR, 2026-12-24)
+- **A copper solver needs to be told which pins take the current.** Ours shared each rail's load over every pin on the net, enable and sense pins among them, and took those as ways in, too. With these named and left out
+  (`tools/pins.py`), one input turned out to pass 1.75 A through 0.2 mm, which two vias of a neighbouring net had left of a pour. List them by pin name (EN, MODE, SNS, BIAS, DIR, ...), put each load at its far end, and
+  plant such a neck. (ECP5-white-rabbit, 2026-12-31, found in review)
 
 ## Linear drivers, loops and heaters
 
