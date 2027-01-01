@@ -37,9 +37,9 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 31 | 16 KB (~4k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
-| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 53 | 38 KB (~9k tokens) | 2026-12-31 |
+| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 55 | 39 KB (~10k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 26 | 11 KB (~3k tokens) | 2026-12-31 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 39 | 25 KB (~6k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 41 | 26 KB (~6k tokens) | 2026-12-31 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 30 | 16 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 27 | 15 KB (~4k tokens) | 2026-12-31 |
 | [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 62 | 45 KB (~11k tokens) | 2026-12-31 |
@@ -151,7 +151,7 @@ the evidence and how to check it.
 
 ### [Testing firmware and gateware on a PC](host-tests.md)
 
-**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (50 rules, newest 2026-12-31)
+**[Host tests of firmware and gateware](host-tests.md#host-tests-of-firmware-and-gateware)** (52 rules, newest 2026-12-31)
 
 - Before the board exists, run the Verilog that the bitstream is made from, all of it, with the PC's real program at its serial pins
 - Break every joint and hold every line of the board's own netlist, one at a time, in the simulator that the bring-up program runs against
@@ -198,6 +198,8 @@ the evidence and how to check it.
 - List the states that the real part can be in, and give its stand-in every one of them
 - Put the real thing in the place of a stand-in before believing the timing
 - A simulator must not be kinder than the board: look for everything that it gives away for nothing
+- A calibration that passes on one simulated board has been tried on one board: run it on dozens, each with its own offsets and noise
+- Build the simulator again before its tests count
 - Run the files that touch the hardware on the PC as well, with the few SDK functions they use replaced
 - A test that reads another author's table asks what is true of any such table, not what stands in this one
 - A part's memory works line by line: test it with the same line twice
@@ -243,7 +245,7 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (32 rules, newest 2026-12-31)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (34 rules, newest 2026-12-31)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
@@ -261,6 +263,8 @@ the evidence and how to check it.
 - "Valid" is no proof that the pulse comes: count the pulses, and compare nothing while the count stands still
 - A protection that forbids a service to change something may forbid it to ask, too
 - A pin that must go to its safe level needs a way there that uses no clock that can stop
+- A watchdog in the FPGA reaches only the FPGA's own pins: list what hangs behind a serial expander, and who switches that off
+- An expander's output registers wake as ones: write them, read them back, and only then make the pins outputs
 - A server that commands a transmitter needs a dead man's rule, at the module and not at the controller
 - Loading the FPGA is not a power cycle: its registers go back and the chips around it keep theirs
 - A chip on the board can lose its settings while the processor lives: count its failures in a row, take the lines to safe, and start it again from its reset pin

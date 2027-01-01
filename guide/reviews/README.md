@@ -26,7 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [design-reviews.md](design-reviews.md) | Design reviews | 26 | 21 KB (~5k tokens) | 2026-12-31 |
-| [outside-review-rounds.md](outside-review-rounds.md) | Outside review rounds | 6 | 34 KB (~8k tokens) | 2026-12-28 |
+| [outside-review-rounds.md](outside-review-rounds.md) | Outside review rounds | 6 | 34 KB (~9k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -72,7 +72,7 @@ the evidence and how to check it.
 
 ### [Outside review rounds](outside-review-rounds.md)
 
-**[Outside review rounds](outside-review-rounds.md#outside-review-rounds)** (6 rules, newest 2026-12-28)
+**[Outside review rounds](outside-review-rounds.md#outside-review-rounds)** (6 rules, newest 2026-12-31)
 
 - Before the order, give one fresh reader the questions above the board: is this the right architecture, will it work with what it must join, could it pass its standard,...
 - An audit by fresh agents, one topic each, told to trust no number and to rederive it from the data sheets and the copper with their own scripts, finds what the builder...

@@ -44,6 +44,11 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   cut that could fall to 5.42 V on a USB rail that may be 5.5 V. (a private radio project, 2026-12-30; computed)
   Take the other board's tolerance into the same sum: an over-voltage trip at 53.75 V nominal, "7.5 % above 50", could act at 52.5 V with 1 %
   resistors, inside a supply of +-6 %. (a private radio project, 2026-12-30; computed)
+- **Two supplies that hand over by an "I am good" signal: compute that signal at the lowest voltage at which its supply is on, with the receiving pin's leakage.** A divider told one
+  electronic fuse (TPS25947x, AUXOFF) that the other supply had taken over. At the other's lowest turn-on voltage it gave 1.12 V where 1.223 are wanted, so both would have fed the board.
+  The first cure, 100 k over 14.7 k, failed as well, at 1.205 V: the pin may leak 3 uA, not the 1 first assumed. 51 k over 10 k gives 1.53. The gate written for the cure refused the cure's
+  first version. Test it on the bench with the preferred supply set LOWER than the other; a higher one wins by itself and hides a missing resistor.
+  (CostasLink-FMC rev C, GPT-6.3 Astra's review, 2026-12-31; computed)
 - **A limit that protects a part is computed for the worst part that is still good, at the highest supply and warm, and the figure says which part it
   is for.** On two boards of one project the right limit had been compared with the heat of a typical part. Every script passed, planted faults and
   all, because each held a correct limit against the wrong current. Two documents and eleven simulated scenarios agreed, because all used the same

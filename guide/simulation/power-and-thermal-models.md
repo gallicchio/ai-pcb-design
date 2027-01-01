@@ -44,6 +44,10 @@ Models of the supplies' copper and of the heat, and what to hold them against be
     if the model has no loss for one.
   - The same audit found that the cover's side walls and the sun on a dark roof were in no case of the model. Write the list of what the model
     leaves out where its results are quoted.
+- **Hold the watts that a thermal model places against the watts that the supply budget takes in, and stop when they differ.** Of 15.9 W drawn, 0.9 had no place on the plate: loads
+  that the current budget knew as "pending" and the heat table did not, and the losses of the second supply's path. The gate passed a direction of the fan (along the card, 3 m/s)
+  that puts an amplifier's lead at 86 to 91 C of 85. `sim/thermal.py` checks the balance now, and the gate runs once for each supply that can feed the board.
+  (CostasLink-FMC rev C, GPT-6.3 Astra's review, 2026-12-31; simulated)
 - **Compute a heat plate at its drawn shape before a design leans on it.** A plate against a radar head's bare back, guessed at 0.30 W/K, gave its amplifier 128 C. Drawn (2 mm aluminium, a 1 mm pad, what the
   connector and the jacks leave free, one wing in the air) it is 0.13 W/K and 148 C, against a limit of 170, and a part at the top of its data sheet's current passes the limit again. Solve plate, pad and board as sheets on
   one grid (2 s). It also said what helps: air through the gap 10 degrees, fins 8, a bigger wing 1 or 2. (DroneSAR, 2026-12-24, `sim/plate.py`; computed, not measured)

@@ -272,6 +272,14 @@ Rules on simulated time, a busy computer, random numbers and what a scenario mus
     after 4 s at 76 °C was really one after 7 s at 82. The test compares its own lag with the part's file now and refuses to run with another, and a
     planted wrong lag must be refused.
   (a private radio project, 2026-12-31; simulated, the second found by a third reader)
+  - A wait in the simulated carrier fed the watchdog by the way. The real program did not feed it, and a wait of 600 ms outlasted its 500: the transmitter would have been off at each
+    measurement of the first evening. The same simulator took a comparator's threshold as it was asked for, without the 5.7 % that the comparator's own feedback adds, and knew no pause
+    of a person at a cable. Ten of a review's twelve major findings were of this kind, in a program that had passed 51 tests. **Cure the simulator first, see the old program fail on it,
+    and only then change the program.** (CostasLink-FMC rev C, GPT-6.3 Astra's review, 2026-12-31)
+- **A calibration that passes on one simulated board has been tried on one board: run it on dozens, each with its own offsets and noise.** A faster search for a comparator's turning
+  point passed on the usual simulated card and failed on the next, because a held loop's phase moved the turn by 8 codes between looks. It has been run on 64 since.
+  (CostasLink-FMC rev C, 2026-12-31; simulated)
+- **Build the simulator again before its tests count.** A suite passed on a simulator older than the source it was to test, which proves nothing. (CostasLink-FMC, 2026-12-31)
 - **Run the files that touch the hardware on the PC as well, with the few SDK functions they use replaced.** A file of 190 lines that keeps settings
   in flash had been "compiled only" for a whole phase. Six empty headers and forty lines of modelled flash showed in the first second that nothing it
   stored could ever be read back; it held three faults. (a private radio project, 2026-12-30; Pico SDK 2.1.1)

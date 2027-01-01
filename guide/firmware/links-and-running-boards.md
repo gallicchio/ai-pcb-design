@@ -70,6 +70,12 @@ What gateware and its programs showed on real boards and in links between two of
   without the guard it never fell. A permission from another board gates the output pins directly for the same reason, and the sequencer hears of it
   afterwards through its synchronizer, which keeps the order when the permission comes back. (SBY 0.70, a gate planted behind the synchronizer was
   noticed; a private radio project, 2026-12-30; proved and simulated)
+- **A watchdog in the FPGA reaches only the FPGA's own pins: list what hangs behind a serial expander, and who switches that off.** An amplifier's supply and 12 V on two antenna jacks sat on
+  I2C expanders. With the PC's program dead, the modulator went off in 500 ms and those stayed on for ever. Now the program beside the board switches them off when its input ends, at a
+  signal, or after 15 s of silence, a parent process does it if that program is killed, and both read the pins back. What is still not covered, a carrier that stands still, is written in
+  the guide for the bench. (CostasLink-FMC rev C, GPT-6.3 Astra's review, 2026-12-31; simulated)
+- **An expander's output registers wake as ones: write them, read them back, and only then make the pins outputs.** With the first write lost on the bus and the second taken, a whole
+  bank of loads would have switched on. (TCA6408A, TCA9555; the same review)
 - **A server that commands a transmitter needs a dead man's rule, at the module and not at the controller:** if the one who asked is silent for 2 s,
   sending stops. (a private radio project, 2026-12-30)
   When the link is gone, ask what the other end does now, not what it was told last: it goes on for as long as its own watch allows, and until then nobody

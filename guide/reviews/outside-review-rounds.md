@@ -271,6 +271,8 @@ Rounds of review by other LLMs and tools: how to brief them, what they find, wha
       - **An empty account cuts a run off without a word in its report** (RabbitEars, 135 parts, 2026-12-24): Kimi's stopped with HTTP 402, three sections still "in progress".
         Resumed once with the order only to write up what it had, it finished for a twelfth of the first run's cost. Read the balance before starting, not only the cap. Astra took 64
         minutes and 2,730 credits for 52 findings, nearly all true; Kimi's 11 held one that was wrong and none that mattered and that Astra had missed.
+        On CostasLink-FMC rev C (1097 parts with gateware and a test program, 2026-12-31) Astra at its highest effort took 72 minutes and 6,073 credits: 110 findings, 12 major, none of
+        those wrong. Ten of the 12 were in the program that is to test the board, so give the reviewer that program and its simulator, not only the board.
       - **Have the corrections read too, by a fresh reader who is not told what you believe.** On that board the first review's fix had not been
         enough, and the sweep rewritten after the second had five faults, though its author's tests all passed.
         On RabbitEars the same day a fresh subagent took 11 minutes to find three faults in the reworked shell and a coil check that could not fail; every check of the author's had said ok.
