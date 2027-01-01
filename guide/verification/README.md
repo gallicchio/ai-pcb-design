@@ -43,10 +43,10 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [gates.md](gates.md) | The gates every build runs | 60 | 30 KB (~7k tokens) | 2026-12-31 |
+| [gates.md](gates.md) | The gates every build runs | 60 | 30 KB (~8k tokens) | 2026-12-31 |
 | [pin-audit-and-circuit-rules.md](pin-audit-and-circuit-rules.md) | Pin audits, electrical rules and the rail resistance tool | 23 | 12 KB (~3k tokens) | 2026-12-30 |
 | [planted-faults.md](planted-faults.md) | Planted faults | 15 | 15 KB (~4k tokens) | 2026-12-31 |
-| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 59 | 43 KB (~11k tokens) | 2026-12-31 |
+| [writing-checks.md](writing-checks.md) | Writing checks that can fail | 59 | 44 KB (~11k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 

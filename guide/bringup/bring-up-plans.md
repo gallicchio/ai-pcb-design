@@ -16,6 +16,11 @@
   Ask of every jack a step touches: can DC come out of it now, in every state?
   Ask the same of every light: the HEAT light had moved from a firmware pin to the heaters' arm line, so it is lit with the heaters
   off, and the plan still read it as "heating". And of every current limit: one heater had moved to the other supply, where no step looked.
+  **Let a script hold the plan to the netlist, like a drawing.** The script that wrote one plan's new steps named two pull-ups of other lines in its
+  first version. Each part that a step names stands in a list now, with the line that is meant, and the list is compared with the netlist. (a private
+  radio project, 2026-12-31; computed)
+  **When a figure changes, its pass limits in the plan change too.** A heat rule had been computed with a typical part, and so had two limits of a
+  bench measurement that stood in the plan. (a private radio project, 2026-12-31; computed)
 
 - **A picture beside every place a bring-up step names** (Jason, 2026-10-10: "include a
   thumbnail around the 3D render so that I can easily find the reference on a crowded
@@ -46,7 +51,9 @@
   uF to 50 V in 30 ms: a good board would have pulsed, or looked dead. A later step asked for 1.5 A at 50 V, some 1.7 A at 48 V, while the supply
   still stood at the 0.6 A of two steps before. Work out the most that each step takes, its start included, from the data sheets. (a private radio
   project, 2026-12-31; from data sheets and sums, the board's behaviour inferred; found in review)
-  The step now says 0.8 A, and a second reader's sums agree. (a private radio project, 2026-12-31; computed)
+  **It is a figure with two sides:** above the most that a good board takes, and below what the protection behind it bears. The step then said 0.8 A,
+  and a second reader's sums agreed. Both had left out the computer module, which may start at the same moment: 0.91 A. It says 1.2 A now. (a private
+  radio project, 2026-12-31; computed)
 - **Calibrate a protection before the first step that relies on it.** A bring-up plan sent an amplifier's first 16 W in step 9 and calibrated the
   reflected-power trip in step 10. Until then the trip could stand anywhere within ±10 dB, on some boards above anything the amplifier can send, where
   a loose connector never trips it. Calibrate at low power, into a load and then into an open jack, and send full power after that. For each step ask
@@ -59,6 +66,12 @@
     2026-12-31; inferred, with an assumed reflection at the amplifier's output; found by a third reader)
   - **Say it at the head of the list: the power goes only as far as the protection already seen to act.** Then nobody swaps two steps to save time. (a
     private radio project, 2026-12-31)
+  - **Prove a trip by moving its threshold, not by more power.** The spread of detector and coupler puts one board's trip on reflected power anywhere
+    within 9 dB, from the earliest to the latest good board. Any one level is too low for some boards and needlessly hard on others. A resistor across
+    the lower half of the reference divider brings the trip 11 dB down. Now every good board must trip at a harmless level, which proves coupler,
+    detector, comparator, latch and switch. A voltmeter reads the threshold itself. (a private radio project, 2026-12-31; computed)
+  - **Give the person a way to pull a fault line by hand, through 100 ohm.** When the sensor's own test fails, it tells the sensor from what hangs
+    behind it. On the wrong pad it draws 33 mA from 3.3 V and shorts nothing. (a private radio project, 2026-12-31; computed)
 - **A test of a protection must fail when the protection is missing: ask what else would light the same lamp.** A step was to show that a diode takes
   an alarm to an amplifier's enable. With the diode's joint open, the alarm still stops the converter, the voltage sags, and a second monitor lights
   the same lamp 10 ms later. The eye cannot tell; an oscilloscope on both lines can. The same step could also fail on a good board, because it crossed
@@ -68,11 +81,16 @@
   that reach under that shield go to ground only through a capacitor, so a touch there reads "open" as well. Name the pins to measure against, one by
   one. (a private radio project, 2026-12-31; found by a second reader)
   The step names those pins now. (a private radio project, 2026-12-31; read)
+  **And ask for how long the eye has its sign.** Hardware lit a red lamp. The program saw the fault within 2 ms and switched the amplifier's enable
+  off, and that cleared the latch and the lamp: nobody would have seen it. The bench command stops the signal now and leaves the enable up for 10 s or
+  until a key. Where no such cure exists the step names the program's words, or a pin. (a private radio project, 2026-12-31; simulated)
 - **Say exactly what to buy and what plugs where** (GPiBridge `BRINGUP.md`). Name the
   probe and its cables, give each stage's connections and what the agent does then, and
   start with a partner both ends of which are scriptable: a Prologix in device mode for a
   GPIB board. Jason asked "what do I buy, and how do I connect it" before anything was
   built.
+  **Look up the thing that a step borrows.** A step compared a board's receiver at 905 MHz with a bought evaluation kit, and the kit on the order list
+  is made for 490. It would have blamed the board or the kit for a mismatch made on the bench. (a private radio project, 2026-12-31; read)
 - **A bring-up plan is a table from the dead-on-arrival list to the stage that retires each risk**
   (CostasLink `BRINGUP.md`, 2026-10-09): stages in order, each with its connections, measurement,
   pass condition and what to do if it fails, and a last table that says which stage answers which DOA
@@ -114,6 +132,34 @@
   and their pull-ups are the host's; a probe was sent to a coil of another stage. (RabbitEars, 2026-12-26)
   **Read the source of a bench command before a step names it.** The order of two lines in it, amplifier on and then signal, decides whether a
   settling time can be seen at all. (a private radio project, 2026-12-31; read)
+  - To see how fast an amplifier settles the signal stands first and the enable comes after it, the other way round than at work. Let the edge repeat,
+    1 ms in every 20, so that an oscilloscope can average.
+  - A test of the first moments after a change must be as quick as the device at work, or it proves nothing about them. The first version of one
+    waited 900 us where the radio has some 540.
+  - Read how the program starts, too. Two steps needed one that ends at once on the bench supply, and a third needed a rule that the page described
+    and nobody had written.
+  - Let a script hold the steps to the source: the commands, the values that they accept, the words that they print. One step waited for a sentence
+    that the program puts together from three pieces.
+  (a private radio project, 2026-12-31; read and simulated)
+- **Write a bring-up plan as data, with what each step puts on the bench, takes off and reads, and let a script walk it.** No drawing shows what
+  stands on the bench from one step to the next. 15 of the 21 steps of one plan, which reviewers had read twice, were wrong in some way: a reading
+  that could not be there yet, a stand-in that nobody took off, a program that does not start without a later part. Six steps that are good side by
+  side can still hide a resistor that was never moved back. The walk takes some 60 lines of Python, and both authors who wrote one found such faults
+  only then. (a private radio project, 2026-12-31; computed, nothing built)
+  - **Name a stand-in for everything that is not there yet, and say what it stands for.** A wire with 1 kohm asks to send, 10 kohm say "ready". So an
+    interlock is tested before there is a program or an amplifier, and the list of stand-ins is also the list of what must be off the board before the
+    first amplifier goes on.
+  - **Draw the bench from the same data,** a row for each thing and a column for each step. It shows at a glance that no stand-in reaches the steps
+    with an amplifier.
+  - **When a step bridges a protection, write the order in which it is undone, and why.** An ammeter across an open supply switch comes off before the
+    fault that keeps the supply low is taken away. The other way round the full 11.3 V go through the meter, past the switch.
+- **For each thing that a step reads, write what must be true before it can be read.** A 50 V plug stands behind two enables, a fault line is low
+  while nothing is plugged in, a bank of filters rests shut: on each of them a good board fails the test. A table "reading, and what it needs" finds
+  them all. (a private radio project, 2026-12-31; read in the netlist)
+  - **A scan of an I2C bus does not see a chip that sleeps.** A secure element such as the ATECC608 answers only after its data line was low for 60 us
+    and 1.5 ms have passed. To a plain scan a good board looks as if the chip were missing. (a private radio project, 2026-12-31; from the data sheet)
+  - **A plug without a load keeps its voltage.** 2.2 uF and a meter of 1 Mohm hold 50 V for seconds. A test of a switch-off needs a load, and the time
+    belongs in the pass figure. (a private radio project, 2026-12-31; computed)
 
 - **A path that is too fast for the bench can time itself.** Lead its output back to its input, invert once on the way, and count: half the period is once round. Leave out one
   part at a time (one comparator, one output pair) and the late one shows. Put the counter and the inverting table into the first bitstream; it costs a cable. A threshold off the middle moves the two
@@ -130,20 +176,37 @@
   of instrument too: one list asked a plain network analyser for a noise figure. (a private radio project, 2026-12-31; read)
   **Writing the tolerances down finds the wrong steps.** On one board's own list of 18 steps 6 could not have been judged by a stranger ("no short"),
   and three more were wrong. An ohmmeter test failed every good board, because a depletion-mode transistor conducts while its gate has no voltage. A
-  bias step left out the second enable line. And a detector of reflected power was to be calibrated into a good load, from which nothing comes back.
-  (a private radio project, 2026-12-31; found by the board's author, nothing built)
+  bias step left out the second enable line. And a detector of reflected power was to be calibrated into a good load, from which nothing comes back;
+  a second board's list had the same step. Use the open jack, below the earliest trip. (a private radio project, 2026-12-31; found by the boards'
+  authors, nothing built)
   **A tolerance is a claim about good boards: take it from the data sheets of the parts in the way.** "Within 1 dB" for a receive gain sounded careful
   and would have failed good boards, for one amplifier alone may lie 1.5 dB below its typical gain or 1.8 above. (a private radio project, 2026-12-31;
   read)
+  **Write the range that a good board may show, with every part at the edge of its sheet, and the expected value beside it.** "Less than 40 mA" stood
+  where the parts' limits add up to 49, "5.5 W" where they give 7.9, and "about 27 dBm" where a good board gives 22 to 30. By the old words a good
+  board would have been sent to repair. Compute both ends from the design's own model. The price is that a board at the very edge passes. (a private
+  radio project, 2026-12-31; computed)
+  **That range must fit under every limit that protects the board; where it does not, the design is wrong and not the board.** As long as a step said
+  "about 0.4 A", nobody saw that a heat rule had been computed with a typical current ([the worst part that is still
+  good](../power/fuses-and-limits.md#limits-beside-limits)). (a private radio project, 2026-12-31; computed)
   **Let a script write the table of steps from the result files, and refuse what must not be missing:** a step with neither a figure nor those words;
   a figure in amperes at or above the supply's limit that then holds; a limit without the most that a good board takes; a step that moves a part and
   does not say that it goes back. The faulty old step is its planted fault. Both bounds of a tolerance come from one function, which the pages and the
   pin file read as well: two other places still said "within a third" after the step had changed. (a private radio project, 2026-12-31; Python 3)
+  **Say of each figure in that script whether it is computed, decided or read, and refuse typed digits in the column of pass figures.** The refusal
+  found an old "0.2 V" that was true for another state of the board. And quote a published figure as it is published, with the margin beside it: 41.43
+  dBm, rounded outwards, was "41.5" in a step and 41.4 in the table of numbers, and a reader took the two for different results. (a private radio
+  project, 2026-12-31; Python 3)
 - **A step's limit is for the quantity that the instrument or the command prints.** One page gave 350 us for a radio chip's change of frequency, a
   parameter of the simulation that comes on top of the data sheet's own times. The bench command printed 68 us, another stretch of the same change,
   and a third page compared the 350 with a computed 117. All three were right, and nobody could have passed or failed a board. Say beside every time
   from which event to which it runs. The command prints the whole change now, a test runs the same function in the simulator at the limit, and that
   sum, 613 us, is what the step compares with. (a private radio project, 2026-12-31; simulated, found by the author of a test plan)
+  A time without its starting moment cannot be tested at all. "No loss after 300 us" stood in a table of requirements, and nobody had written after
+  what. (a private radio project, 2026-12-31; read)
+  **Say as well what the program does between the typed word and the thing to be measured.** One that looks for a cooling plate before each command
+  switches the amplifier on and off a thousand times in 20 s. A voltmeter and an oscilloscope showed that first, and a good board looked as if its
+  interlock had failed. Each step has a sentence on it now, and a script asks for it. (a private radio project, 2026-12-31; read beside the program)
 - **A safety rule stands in the step and not only on the front page.** "In cables or in a shielded chamber" was a project's rule, and single steps on
   three pages said "toward open space", "or on a frequency you may use", or nothing. A step is read alone, by somebody with a cable in the hand. (a
   private radio project, 2026-12-31; read)
@@ -185,6 +248,9 @@
 - **Put the bench's own test signal through the filters on paper first.** An FMCW radar's first test is a cable as its target. Its receivers have a high-pass filter at 90 kHz to silence near
   things, and 20 m of coax beat at 21 kHz: 26 dB down, which looks like a dead receiver. The plan now sweeps five times faster for that test, and a simulation of the synthesizer's loop
   shows that it can. In the same way a 50 ohm analyzer on a jack made for a high impedance reads 6.6 dB low; write the expected reading, not the expected level. (DroneSAR-C, `docs/BRINGUP.md`, 2026-12-24)
+  **Add up what arrives: source, amplifier or not, attenuators.** One step put -48 dBm on a detector that shows nothing below -20. A program's printed
+  example sent -9.5 dBm through 120 dB, and the packet needs -107. A reader who added up the attenuators of the order list saw it. Every example
+  stands beside a table "weakest signal, attenuation, level to set" now. (a private radio project, 2026-12-31; computed)
 - **Every connector gets a test before the order, not a line saying "later gateware".** This board's first plan left
   HDMI, the second USB port, the microSD socket and the Ethernet data lines untested. Writing those tests took an
   evening and found two things the order could have used: the generated constraints pull the USB lines up inside the FPGA,
@@ -199,6 +265,12 @@
   tests of those tiles had been written for USB alone too, so a pass or a fail would have said nothing. Write each
   test's supply into the test (here a second supply output on the barrel jack, set by the tool only for that test and
   returned to 0 V), and read the rails again with every tile on, where a shared inverter is loaded hardest. (2026-11-16)
+  **A test of one supply needs the other one out.** "The same from USB" with the battery still in runs from the battery, and shows nothing about USB.
+  With USB in as well a tripped bench supply goes unnoticed, for the board falls back to USB. Let the board say which one feeds it. (a private radio
+  project, 2026-12-31; read in the circuit)
+- **A receiver cannot count what it never heard: in a test of losses the listener starts first, and the sender's count decides.** The listener knows
+  only of the gaps between the packets that it heard. At the edge of its sensitivity the losses at both ends stay unseen. Let each packet carry its
+  number and how many there will be, and print what is missing before the first and behind the last. (a private radio project, 2026-12-31; simulated)
 - **Step one channel at a time, with the other at rest, as well as both together.** A two-channel converter whose references pulled on each other passed its line test at 1.7 codes, because the
   test stepped both channels at once; with one at rest it bent by 13 to 14 codes. For five weeks the bent readings passed for damage from a slip at the bench, since only
   they had the second channel idle. (ECP5-2ADC-2DAC board A, `bench.py`'s `dc_transfer`, corrected 2026-12-25)

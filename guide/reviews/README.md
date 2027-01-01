@@ -18,13 +18,14 @@ Rules a reader of this topic needs that are filed under another one.
 - Ask of every protection what it reads when its own supply is gone, and count the switches between a fault and the harm: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - Run a new check on the old board first: it must find the known fault with the known number: [verification/planted-faults.md](../verification/planted-faults.md#faults-planted-on-purpose)
 - After a small change let the router keep every line that is still allowed, and lift only what the change touches: [routing/router-and-closure.md](../routing/router-and-closure.md#maze-router-and-rip-up)
+- A limit that protects a part is computed for the worst part that is still good, and the figure says which part it is for: [power/fuses-and-limits.md](../power/fuses-and-limits.md#limits-beside-limits)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 26 | 19 KB (~5k tokens) | 2026-12-31 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 26 | 20 KB (~5k tokens) | 2026-12-31 |
 | [outside-review-rounds.md](outside-review-rounds.md) | Outside review rounds | 6 | 34 KB (~8k tokens) | 2026-12-28 |
 
 ## Every rule, by file and heading

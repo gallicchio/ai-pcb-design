@@ -107,6 +107,9 @@ standards and app notes, with the arithmetic checked.
     at threshold. Only PARK does. Writing the bring-up step by step, with the expected
     reading at each, is what caught it (2026-10-10, order day): "0.25-0.35 A with every
     channel parked" cannot be written for a board with eleven 50R shunts and no sources.
+  **With switching converters behind it the lowest supply belongs to the worst state.** They take the same watts from fewer volts: 1.59 A at 4.6 V
+  became 1.90 A at 3.75 V while the source changed over. A sum with a constant current is not the worst case. (a private radio project, 2026-12-31;
+  computed)
 - **A part's maximum supply against the rail's tolerance, not its nominal.** (DroneChirp-TXR, 2026-11-22)
   - The PE4259's VDD is 1.8-3.3 V. A 3.30 V LDO at +-1 % is 3.33 V, outside it, and the pin audit would have failed it.
   - The fix was to run it from the 2.5 V rail. Its control input then may not exceed VDD + 0.3 V, so a 74LVC on the

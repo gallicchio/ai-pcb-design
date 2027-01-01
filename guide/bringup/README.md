@@ -27,6 +27,7 @@ Rules a reader of this topic needs that are filed under another one.
 - After a stop, ask what still flows, and measure it: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
 - Check that the console's text comes out where the plug is: [firmware/links-and-running-boards.md](../firmware/links-and-running-boards.md#links-clocks-and-boards-that-run)
 - Without a signal an amplifier can get hotter than with one: [rf/amplifiers-and-filters.md](../rf/amplifiers-and-filters.md#amplifiers-output-match-stability-and-heat)
+- A limit that protects a part is computed for the worst part that is still good, and the figure says which part it is for: [power/fuses-and-limits.md](../power/fuses-and-limits.md#limits-beside-limits)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -34,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 26 KB (~6k tokens) | 2026-12-31 |
-| [bring-up-plans.md](bring-up-plans.md) | Bring-up plans and the table of tests | 27 | 23 KB (~6k tokens) | 2026-12-31 |
+| [bring-up-plans.md](bring-up-plans.md) | Bring-up plans and the table of tests | 30 | 32 KB (~8k tokens) | 2026-12-31 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 25 | 26 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -104,7 +105,7 @@ the evidence and how to check it.
 
 ### [Bring-up plans and the table of tests](bring-up-plans.md)
 
-**[Bring-up plans and documents](bring-up-plans.md#bring-up-plans-and-documents)** (19 rules, newest 2026-12-31)
+**[Bring-up plans and documents](bring-up-plans.md#bring-up-plans-and-documents)** (21 rules, newest 2026-12-31)
 
 - Before the step that joins two boards of one kind, ask what must differ between them
 - A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one
@@ -120,13 +121,15 @@ the evidence and how to check it.
 - Two boards that both stamp and send can measure each other: cross two equal cables and take half the difference
 - A test between two boards must first prove that the cables cross
 - Let a fresh reader walk the bring-up plan with a perfect board in mind, reading what each program really does, before the boards exist
+- Write a bring-up plan as data, with what each step puts on the bench, takes off and reads, and let a script walk it
+- For each thing that a step reads, write what must be true before it can be read
 - A path that is too fast for the bench can time itself
 - Merge the test lists of a system's boards into one plan while the boards are being drawn
 - Every "expect" has a number, or the words "no figure, write it down"
 - A step's limit is for the quantity that the instrument or the command prints
 - A safety rule stands in the step and not only on the front page
 
-**[The table of tests](bring-up-plans.md#the-table-of-tests)** (8 rules, newest 2026-12-29)
+**[The table of tests](bring-up-plans.md#the-table-of-tests)** (9 rules, newest 2026-12-31)
 
 - One table of tests, read by everything
 - Give every jack its limits as data, beside the table of tests
@@ -135,6 +138,7 @@ the evidence and how to check it.
 - Put the bench's own test signal through the filters on paper first
 - Every connector gets a test before the order, not a line saying "later gateware"
 - A test runs where its part is in specification, and the plan names the supply it runs from
+- A receiver cannot count what it never heard: in a test of losses the listener starts first, and the sender's count decides
 - Step one channel at a time, with the other at rest, as well as both together
 
 ### [Designing a board to be brought up](design-for-bringup.md)

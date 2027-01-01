@@ -55,6 +55,9 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   2026-12-30; computed)
   The same for a safe distance: two pages had 2 m and 4 m for one antenna, both "computed", one of them without a reflection from the ground. It is
   written in one place, and every test instruction points there. (a private radio project, 2026-12-30)
+  **Two figures for one thing are worth a question, even when both are harmless.** Two pages gave different figures for one heat test. Asking why
+  showed that [a limit protected typical parts only](../power/fuses-and-limits.md#limits-beside-limits), on two boards. (a private radio project,
+  2026-12-31; computed)
 - **A rule that rests on another piece's number is shown to that number's owner before anybody builds on it: "is this the most you ever do?"** A
   board's author cured a heat finding with "no burst longer than the longest packet, 267 ms", read from a row of the shared table. That row held the
   usual packet; the same cell named the longest, which [lasts 308 ms](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program). Only
@@ -102,6 +105,9 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   is on, and that reads a converter which samples when it is asked. If no hardware holds the reading, such a check belongs to the bench. What a
   program can do by chance: read the supply current before and after the detectors, and count only the sets in which both say "sending". (a private
   radio project, 2026-12-31; from the data sheets)
+  **A number that a bench step stores protects nothing until a program reads it.** A step wrote into each board's memory how much its transistor
+  takes, and no program read it yet. Name, beside the step that writes a number, what first relies on it. And let a page that states a rule say
+  whether a program keeps it already, or a reader takes the rule for a protection that exists. (a private radio project, 2026-12-31; read)
 - **A signal between two boards is written as connector and pin, on each board's own page; never as a sentence that says where it "comes from".** Two pages
   each believed that the other provided a frame clock. The board had it on another connector than the module's plug, and nobody had drawn the cable. Listing
   the module's eight lines against the plug's pins showed it. (a private radio project, 2026-12-30)

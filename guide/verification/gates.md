@@ -265,6 +265,9 @@ numbers: they follow under "Gates added on DroneChirp".
   "all tests pass". Fix the order inside each file first. One repeated sweep had another digest with every number the same, because the program wrote
   its groups in the order of a Python set of words, which changes from one start to the next ([the same trap in a
   generator](../build-system/generators-and-build.md#determinism)). (a private radio project, 2026-12-31; simulated; Python 3.14)
+  **Run the old program twice first.** With the same chance numbers two runs of it gave the same 63,325 bursts, byte for byte. Only then did "no
+  difference" to the new one mean something. A digest of everything that is handed to the radio costs ten lines. (a private radio project, 2026-12-31;
+  simulated)
 
 ## Gates added on DroneChirp
 

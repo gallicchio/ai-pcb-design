@@ -44,6 +44,34 @@ Electronic fuses, converters' own current limits and the monitors beside them: w
   cut that could fall to 5.42 V on a USB rail that may be 5.5 V. (a private radio project, 2026-12-30; computed)
   Take the other board's tolerance into the same sum: an over-voltage trip at 53.75 V nominal, "7.5 % above 50", could act at 52.5 V with 1 %
   resistors, inside a supply of +-6 %. (a private radio project, 2026-12-30; computed)
+- **A limit that protects a part is computed for the worst part that is still good, at the highest supply and warm, and the figure says which part it
+  is for.** On two boards of one project the right limit had been compared with the heat of a typical part. Every script passed, planted faults and
+  all, because each held a correct limit against the wrong current. Two documents and eleven simulated scenarios agreed, because all used the same
+  typical figure. Three readings of the files found nothing, because no page said "typical". How it had been missed:
+  - **The current.** The sheet of the amplifier that both boards use (PHA-202+) gives 350 mA as typical and lets 416 pass. On one board a program kept
+    its pad below 85 °C by a fixed 31.6 K between pad and thermometer. For the worst good part it is 55.4 K, and the pad came to 93 to 96 °C. On the
+    other board the same part's ground lead came to 88 to 93 °C, where its maker allows 85.
+  - **The supply, and the conditions behind "most".** 416 mA hold at 11 V and 25 °C. At the highest 11.74 V of that board, and warm, they are 463, so
+    a budget with the sheet's bare figure had called itself the worst case and was not. On the other board the heat of the large transistor was
+    computed at the nominal 50.0 V of a rail that may stand at 52: 2 W more.
+  - **The test.** In a unit test the thermometer [had no lag](../firmware/host-tests.md#host-tests-of-firmware-and-gateware), and the rule looked
+    quick enough.
+  - **The limits one by one.** Three pass limits of one measurement held singly [and not
+    together](../simulation/circuit-and-system.md#model-the-bench-and-every-setting).
+  - **A number without a reader.** A bench step stored how much a board's transistor takes, and [no program read
+    it](../agent-ops/several-agents.md#several-agents-at-once).
+  (a private radio project, 2026-12-31; computed and simulated, nothing built)
+  **What found it was no script.** The author of a test plan asked why two pages had different figures for one heat test. A plan for the first
+  power-up had to say [which range a good board may show](../bringup/bring-up-plans.md#bring-up-plans-and-documents), and such a range must fit under
+  every limit. And the same question went to every other board on the same day; that gave the second one. (a private radio project, 2026-12-31; read)
+  **Give each limit one of three bases, and let the build refuse a fourth.** *Most*: the largest current of the data sheet, carried to the board's own
+  highest supply and temperature. *Measured*: the maker names no largest figure, so each board's own is read on the bench and its level follows; a
+  board that nobody has measured counts as the worst good one. *Factor*: no largest loss is known, and the limit has to hold with twice the computed
+  heat. One build step stops at the word "typical" beside a limit that protects, and at a part with a limit that is missing from the list. Tables show
+  typical and worst good side by side. (a private radio project, 2026-12-31; computed)
+  **Let the board measure which part it has: that gives back most of what the worst case costs.** One of the two reads its amplifier's volts and
+  amperes anyway. With 11.1 K for each watt in place of the fixed 31.6 K the pad stays at 80 to 83 °C with either part, and the typical part loses a
+  tenth of its sending time. (a private radio project, 2026-12-31; simulated)
 - **Write a threshold's error budget as a list: every term, its largest value, its page.** With "reference 1 %, shunt 1 %" a power limit seemed
   good to 1.5 %. Written out it had eleven terms (offsets and drift among them) and was 2.1 % as the root of the squares, and its upper end lay
   above what the cable may carry, so the threshold had to go down. (a private radio project, 2026-12-30; computed)

@@ -48,13 +48,14 @@ Rules a reader of this topic needs that are filed under another one.
 - When a figure stands above an absolute maximum, decide: [reviews/design-reviews.md](../reviews/design-reviews.md#acting-on-review-findings)
 - Beside a limit, say what it limits and what enforces it: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 - What a part may do and what it gets are two numbers: publish the second: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
+- A limit that protects a part is computed for the worst part that is still good, and the figure says which part it is for: [power/fuses-and-limits.md](../power/fuses-and-limits.md#limits-beside-limits)
 
 <!-- index:begin -->
 ## Files in this topic
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 35 | 22 KB (~5k tokens) | 2026-12-31 |
+| [amplifiers-and-filters.md](amplifiers-and-filters.md) | Power amplifiers and lumped filters | 36 | 23 KB (~6k tokens) | 2026-12-31 |
 | [antennas-and-regulation.md](antennas-and-regulation.md) | Antennas, harmonics and regulation | 32 | 23 KB (~6k tokens) | 2026-12-30 |
 | [latency-links.md](latency-links.md) | Low-latency links, detectors and time transfer | 28 | 15 KB (~4k tokens) | 2026-12-29 |
 | [launches-and-taps.md](launches-and-taps.md) | RF connector launches, and pads and taps on a line | 26 | 19 KB (~5k tokens) | 2026-12-30 |
@@ -83,10 +84,11 @@ the evidence and how to check it.
 - An output that levels off does not mean that the stress does: plot both against the drive
 - Say of each limit whether it binds the average or the peak
 
-**[Lumped filter design and layout](amplifiers-and-filters.md#lumped-filter-design-and-layout)** (23 rules, newest 2026-12-31)
+**[Lumped filter design and layout](amplifiers-and-filters.md#lumped-filter-design-and-layout)** (24 rules, newest 2026-12-31)
 
 - A switch behind an antenna has three power limits: with both supplies, with one, with none; and the sheet gives them at 2 GHz
 - A switch that must have no direct voltage on its contacts needs a coil to ground, not a resistor, when a supply step can come through the coupling capacitor
+- Ask what a switch bears while it turns: its sheet may give a figure only for standing still
 - Make a multi-throw switch pair's geometry do the decoding
 - A filter switched between bands has to be refitted with the switch in it
 - A narrow stop band inside a wide pass band needs a tapped resonator

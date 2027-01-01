@@ -19,6 +19,9 @@ that runs the firmware's own source once for every radio.
   p. 213 counts it uncoded). That is 5 to 6 bits, or 8 us in every time stamp taken at the packet's end. It showed when
   two independent programs for the air time were compared. The maker's driver counts the header as coded; only a
   measurement settles it. (a private radio project, 2026-12-30)
+  **Work out the smallest packet before you fix the order of repair code and encryption.** The textbook order, a code over encrypted packets, lets
+  each rebuilt packet be checked by its own tag. In the slowest mode of one link it would have left 295 bytes, where the usual datagram needs 308. (a
+  private radio project, 2026-12-31; computed)
 - **Before choosing how far a radio hops, ask how many calibrations the chip stores and when it may calibrate.** The
   LR2021 stores three front-end calibrations, calls a new image calibration necessary after a change of more than 10 MHz,
   and cannot calibrate while it receives or transmits (p. 113 to 115). A radio that hops over hundreds of MHz runs
@@ -34,6 +37,9 @@ that runs the firmware's own source once for every radio.
   triggers the change (p. 84), so "from the trigger until BUSY falls" measures nothing. Send a status command right after
   the trigger: BUSY then falls when the change of mode is over. Compare that once with the radio signal itself on an
   analyzer. (a private radio project, 2026-12-30; found with a model of the chip)
+- **A chip's "sent" comes later than the last bit.** The LR2021 raises TxDone when it has reached the state behind the packet, some 80 us later by its
+  data sheet's times. A program that measures the gap between two of its own packets from that moment printed 657 us where 748 were on the air. A
+  detector at the antenna jack is the judge. (a private radio project, 2026-12-31; simulated)
 - **Load the maker's patch after every reset, not once.** The LR2021's patch sits in RAM and is lost at a reset or a cold
   start (p. 233). Make it part of the one function that resets the chip. (a private radio project, 2026-12-30; read)
 - **Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet.** The LR2021's list of hop
@@ -121,6 +127,9 @@ that runs the firmware's own source once for every radio.
     each one that is dropped for its age looks like a loss by radio.
   - **A curve of averages does not say which one was lost.** Loss against the mean ratio is not enough for a rule that looks at the weak tail; it
     needs the pairs. Simulate both extremes, and show that the answer does not depend on it, or say how much.
+  - **A cure can be eaten by the rule beside it.** A repair code gave back nearly all lost packets. The rule that chooses the speed still counted them
+    as lost, and slowed the link down until the stream no longer fitted. Ask what each neighbouring rule makes of your cure. (a private radio project,
+    2026-12-31; simulated)
 - **A message that must arrive once, over a way that confirms nothing, is sent several times under one number.** "Send it once" and "it must arrive"
   contradict each other there. Three copies with the same count satisfy both, because the receiver shows one. (a private radio project, 2026-12-30;
   simulated)

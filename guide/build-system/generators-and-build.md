@@ -240,6 +240,11 @@ and generated documents are in [siblings-and-documents.md](siblings-and-document
     took two numbers out of a page with a search pattern, so any better wording would have stopped it. Now the board's pin file has the rule, with
     worked examples, and one script writes both and reads both back. The page keeps its old words until the reader has moved over. (a private radio
     project, 2026-12-31)
+  - **Take a digest of the neighbour's table, not of the neighbour's whole file.** A copied "60 °C" stood in three scripts and eight sentences of one
+    board when its neighbour lowered that limit. The build reads the table from the neighbour's file now. It asks for a new run when the table
+    changes, and not when another line of that file does. (a private radio project, 2026-12-31)
+  - **One copy of a limit is for machines, and a program refuses to start if the page differs from it.** One pattern in one program did that for one
+    limit. Every other place of the old figure had to be found by search, in thirteen pages. (a private radio project, 2026-12-31)
 - **A table's key is a name and not the value it stands for: a field of its own says what each entry gives.** A table of drive levels had entries
   named "30" to "42". For months the entry "42" gave 42 dBm, and four functions of one program used its name as a number. Then a cure lowered the top
   level at 39 of 125 frequencies and put the values of a lower step under the old name, which now gives 40.2 to 41.9 there. The program's own tests

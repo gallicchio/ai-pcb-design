@@ -33,6 +33,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A device whose sending you cannot measure is limited by its enable line, and a part's alarm as delivered protects nothing: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 - A protection that waits for a sensor's next regular reading is as slow as that sensor: [firmware/stored-state-and-limits.md](../firmware/stored-state-and-limits.md#limits-and-budgets-in-a-program)
 - A soft heat pad is a spring: work out its force, and give the board a rest under the part: [mechanical/housings-and-printed-parts.md](../mechanical/housings-and-printed-parts.md#housings-and-collision-checks)
+- Look at every part on the heat path, not only the hottest, and publish the point where a limit and the warming meet: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -41,7 +42,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
-| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 30 | 28 KB (~7k tokens) | 2026-12-31 |
+| [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 31 | 31 KB (~8k tokens) | 2026-12-31 |
 | [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 25 KB (~6k tokens) | 2026-12-31 |
 | [power.md](power.md) | Power, current and heat | 46 | 29 KB (~7k tokens) | 2026-12-31 |
 
@@ -120,7 +121,7 @@ the evidence and how to check it.
 
 ### [Fuses, limits and what acts first](fuses-and-limits.md)
 
-**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (15 rules, newest 2026-12-31)
+**[Limits beside limits](fuses-and-limits.md#limits-beside-limits)** (16 rules, newest 2026-12-31)
 
 - An electronic fuse with a slow start is a linear regulator while it starts: check switch-on into the heaviest resistive load against its plot of time to thermal shutdown
 - A current monitor that switches an outlet off must read for longer than a board's start lasts
@@ -129,6 +130,7 @@ the evidence and how to check it.
 - A series resistor "that burns instead of the track" is a heater: work out its watts at the full supply
 - An over-voltage comparator lets go lower than it trips: hold the release against the highest NORMAL voltage, also after a trip while the switch was off
 - Compute every threshold at the worst case of chip and resistors, at both of its ends, in one script
+- A limit that protects a part is computed for the worst part that is still good, at the highest supply and warm, and the figure says which part it is for
 - Write a threshold's error budget as a list: every term, its largest value, its page
 - An electronic fuse's power limit is too coarse to guard a cable's budget
 - A trip level has to part two cases: hold it against both, by the detector's whole spread

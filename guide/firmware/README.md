@@ -26,8 +26,9 @@ Rules a reader of this topic needs that are filed under another one.
 - An input without a resistor of its own rests where the processor's reset pull puts it, not where the program's pull-up would: [schematic/checks-and-resting-levels.md](../schematic/checks-and-resting-levels.md#resting-levels-of-control-lines)
 - Take each cure out once, and watch its test turn red: [verification/planted-faults.md](../verification/planted-faults.md#faults-planted-on-purpose)
 - Ask of every protection what it reads when its own supply is gone; let the program refuse readings that cannot be: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
-- To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
+- To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, in kelvin for each watt: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 - Compute a protection in the very fault that it is there for, not in normal use: [power/fuses-and-limits.md](../power/fuses-and-limits.md#fail-safe-enables-and-cut-offs)
+- A limit that protects a part is computed for the worst part that is still good, and the figure says which part it is for: [power/fuses-and-limits.md](../power/fuses-and-limits.md#limits-beside-limits)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -36,13 +37,13 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [firmware-and-gateware.md](firmware-and-gateware.md) | Firmware and gateware | 31 | 16 KB (~4k tokens) | 2026-12-30 |
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
-| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 53 | 37 KB (~9k tokens) | 2026-12-31 |
+| [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 53 | 38 KB (~9k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 24 | 11 KB (~3k tokens) | 2026-12-29 |
 | [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 34 | 22 KB (~6k tokens) | 2026-12-31 |
-| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 29 | 15 KB (~4k tokens) | 2026-12-31 |
-| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 26 | 15 KB (~4k tokens) | 2026-12-30 |
-| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 59 | 38 KB (~10k tokens) | 2026-12-31 |
-| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 17 KB (~4k tokens) | 2026-12-31 |
+| [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 30 | 16 KB (~4k tokens) | 2026-12-31 |
+| [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 27 | 15 KB (~4k tokens) | 2026-12-31 |
+| [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 61 | 41 KB (~10k tokens) | 2026-12-31 |
+| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 18 KB (~4k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -282,7 +283,7 @@ the evidence and how to check it.
 
 ### [Radio chips and radio protocols](radio-chips-and-protocols.md)
 
-**[Reading a radio chip's data sheet](radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)** (11 rules, newest 2026-12-31)
+**[Reading a radio chip's data sheet](radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)** (12 rules, newest 2026-12-31)
 
 - Look up every command code in all the places where the data sheet prints it, and let the maker's published driver settle a difference
 - Check each free choice of the chip against its page before the protocol counts on it
@@ -291,6 +292,7 @@ the evidence and how to check it.
 - Calibrate before loading a packet
 - Look up the reset state of every pin that can start something
 - Find out what BUSY means for each way of starting
+- A chip's "sent" comes later than the last bit
 - Load the maker's patch after every reset, not once
 - Set every setting of a mode again after each change of mode: what the chip keeps through it is not in the data sheet
 - A radio chip's own noise figure may stand in no data sheet: work out its range, and carry the range
@@ -319,7 +321,7 @@ the evidence and how to check it.
 
 ### [The RP2350 and the Pico SDK](rp2350.md)
 
-**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (26 rules, newest 2026-12-30)
+**[RP2350 and Pico SDK](rp2350.md#rp2350-and-pico-sdk)** (27 rules, newest 2026-12-31)
 
 - An RP2350's pads have their inputs off after a reset; an RP2040's have them on. A program written for the RP2040 reads 0 at every pin it never set up
 - RP2350 and the Pico SDK (2.1.1), two traps found on the bench
@@ -347,6 +349,7 @@ the evidence and how to check it.
 - An RP2350's pin comes out of reset with its pull-down on: switch it off in the program wherever a resistor on the board is to hold the line high
 - Keep interrupts on while flash is written, with the whole program in RAM
 - Compute the stack of every core from the finished build; the default is small
+- Look at what one library call brings along
 
 ### [Stored state, power cuts, locks and limits in a program](stored-state-and-limits.md)
 
@@ -392,7 +395,7 @@ the evidence and how to check it.
 - Repeat a command that got no answer once, then give up loudly
 - A number with a special meaning ("0 = everybody") must be out of reach of names and lookups
 
-**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (26 rules, newest 2026-12-31)
+**[Limits and budgets in a program](stored-state-and-limits.md#limits-and-budgets-in-a-program)** (28 rules, newest 2026-12-31)
 
 - Round down where a budget binds, and check by turning the rounded value back into the budgeted quantity
 - "Lowest" is not "harmless": work out what the lowest setting still gives and takes
@@ -408,6 +411,8 @@ the evidence and how to check it.
 - "Not measured" needs a value of its own, and the reader must keep it
 - Do not note "done" before the called function has said that it worked
 - Store with a value the time at which it was valid, and say what is used when it is too old
+- Store what was measured, not what was concluded from it
+- A permission that rests on how a thing stands on the bench is proved each time it is used, not once
 - Test a limit with a load that would exceed it, and show in the same test that without the limit it does
 - Judge by the same sample that you counted
 - A device whose sending you cannot measure is limited by the line that lets it send, not by a count kept afterwards

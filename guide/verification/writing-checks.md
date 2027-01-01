@@ -113,6 +113,9 @@
   wall, and at least 40 % of the land open. It also called a jack's two shield tabs an open net. The jack's metal case joins them, so that net is
   named in the check and in the maker's notes, or the bare board fails its electrical test. (a private radio project, 2026-12-31; checked on the
   plotted files)
+  **When a check fails after an honest correction, separate the wish from the need.** With the largest current put in, "in regulation throughout"
+  failed by 0.16 V, and "every part gets what its sheet asks" still held. Keep both in the result, and say which one is missed and by how much. An
+  exception belongs to a named place, never to the general limit. (a private radio project, 2026-12-31; computed)
 - **A release script that prints each gate's last lines hides every line before them.** The rail-resistance tool
   printed "UNREACHED" for 27 supply pins, four whole rails among them, and only the last rail's line fell in the
   eight lines the release run showed. A gate reports its own verdict on its last line and exits non-zero; the
@@ -312,10 +315,16 @@
   2026-12-30)
   "The least value found" must be a value that was found. A search that looked no farther than its limit printed its starting value, 9.000 mm, as the
   least gap. Search a little beyond the limit, and look at the number, not only at the "ok". (a private radio project, 2026-12-30)
+  **A minimum that is taken after a correction shows the correction, not the reserve.** In a sweep of a radio chip's delay a counter "least time left"
+  read 15 us in every run from 350 us on, also where messages were lost: late receivers were given a new start 15 us ahead, and the counter looked at
+  that. A second reader saw one figure in three rows and asked. Take the figure before anything reacts to it, and let it become negative. (a private
+  radio project, 2026-12-31; simulated)
 - **A check that looks for a sentence falls silent when the sentence is rewritten.** As soon as the numbers exist (there, the places of a connector's
   pins), check the numbers, and let the check say "so it is" when it finds them right. (a private radio project, 2026-12-30)
   Look for what survives rewriting: an order list and a design file that both hold a cable's length are compared by its part number. (a private radio
   project, 2026-12-30)
+  **It can also stop a build because another author's page got better.** Two findings of one check were none. Compare the figure beside its word, and
+  leave the sentence to its author. (a private radio project, 2026-12-31)
 ## Gate inputs and frames
 
 - **Pad checks.** Check pad positions against KiCad's own pcbnew

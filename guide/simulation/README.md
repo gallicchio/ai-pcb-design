@@ -22,6 +22,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A few random runs show the middle and not the tail: [firmware/time-load-and-chance.md](../firmware/time-load-and-chance.md#tests-in-simulated-time)
 - A simulator must not be kinder than the board: [firmware/host-tests.md](../firmware/host-tests.md#host-tests-of-firmware-and-gateware)
 - When an option's whole gain rests on one assumed figure, print the assumption beside every result, and sweep it: [firmware/radio-chips-and-protocols.md](../firmware/radio-chips-and-protocols.md#reading-a-radio-chips-data-sheet)
+- A limit that protects a part is computed for the worst part that is still good, and the figure says which part it is for: [power/fuses-and-limits.md](../power/fuses-and-limits.md#limits-beside-limits)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -29,9 +30,9 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [cascades-and-part-files.md](cascades-and-part-files.md) | S-parameter cascades, part files and extraction | 21 | 12 KB (~3k tokens) | 2026-12-31 |
-| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 43 KB (~11k tokens) | 2026-12-30 |
+| [circuit-and-system.md](circuit-and-system.md) | Circuit and system simulation | 102 | 43 KB (~11k tokens) | 2026-12-31 |
 | [field-solves.md](field-solves.md) | 3D field solves | 67 | 42 KB (~10k tokens) | 2026-12-31 |
-| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 17 | 13 KB (~3k tokens) | 2026-12-31 |
+| [power-and-thermal-models.md](power-and-thermal-models.md) | Power integrity, DC drop and thermal models | 20 | 16 KB (~4k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
 
@@ -119,7 +120,7 @@ the evidence and how to check it.
 - Score a refit on the worst Monte Carlo board, not the mean
 - Re-derive pad parasitics from EM
 
-**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (27 rules, newest 2026-12-30)
+**[Model the bench and every setting](circuit-and-system.md#model-the-bench-and-every-setting)** (27 rules, newest 2026-12-31)
 
 - Put the bench in the setting the firmware uses, and tune no constant on another
 - A bench that reads a clocked model at the very clock edge races it
@@ -276,7 +277,7 @@ the evidence and how to check it.
 - Judge current density over the length in which copper spreads its heat, not at one point
 - In a grid solver, join a via to all squares under its wall
 
-**[Thermal models](power-and-thermal-models.md#thermal-models)** (13 rules, newest 2026-12-31)
+**[Thermal models](power-and-thermal-models.md#thermal-models)** (16 rules, newest 2026-12-31)
 
 - Take a thermal model's copper from the routed board, not from fixed tables
 - Take every part that crosses a thermal model's insulated boundary from the placement, not from memory
@@ -284,11 +285,14 @@ the evidence and how to check it.
 - Hold a thermal model to the maker's figure for the maker's own board before believing it for yours
 - Take an amplifier's heat from its efficiency curve at the power it will send, and run the model for the stack as it flies
 - A temperature sensor beside a hot part does not have its temperature: solve the heat of the laid-out board before fixing a trip
-- To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, not its height above the air
+- To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, in kelvin for each watt, not its height above the air
 - If a thermal model gives only the settled state, give its cells a heat capacity and compute the time as well; then test the control with times ten times off
 - A margin smaller than the error of the computation is no margin: put the sensitivities beside it, and buy margin where one unit buys most
+- Look at every part on the heat path, not only the hottest: two on one plate can need opposite rules
+- When a limit falls with temperature and the temperature rises with use, publish the point where the two meet, not a limit
 - One heat solution with the source at the thermometer answers for every hot part
 - Solve a box's wall as a sheet, not the box as one lump
 - Compute a sun shade; "without sun" is not "with a shade"
 - Fins need the gap that their height asks for
+- Before choosing a cure for heat, ask at which step the degrees are lost
 <!-- index:end -->

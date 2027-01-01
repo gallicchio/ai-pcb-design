@@ -250,6 +250,11 @@ A rough simulation of the as-laid circuit shows both faults in an afternoon. Jas
   measurement made for another purpose is often enough. (CostasLink-FMC, `sim/concept/measured_air.py`, 2026-12-29; antennas measured, messages simulated)
 - **Limits that were found one at a time may all spend the same reserve: run every known fault together once.** Echo, noise, own transmitter, drift and bent grid had each been judged alone, against the same half step. Together
   the coarse grid still made no error in 43 200 messages, and the fine one some, which moved its settling time from 1.2 to 1.65 ns. (CostasLink-FMC, `sim/concept/everything.py`, 2026-12-29; simulated)
+  **The same for pass limits on the bench.** Three limits of one heat measurement, for a thermometer's lag, a board's time to warm and the kelvin for
+  each watt, had each been computed with the two others as expected, and each passed. With two of them at their edge an amplifier's pad came to 88 °C,
+  and 85 are allowed; with all three, and the thermometer 1 K low, it came to 92. Run the corner, and keep the limits in the script that runs it. They
+  are 5 s, 100 s and 11.5 K/W now, and the pad stays at 84.7 °C. Say up to which surroundings that holds: still air of 25 to 50 °C, and not of 60. (a
+  private radio project, 2026-12-31; simulated)
 - **A sliding filter invents data beyond the end of its array.** scipy's `minimum_filter1d` mirrors the first samples unless told otherwise, so "the level that lasts 1 ns" was found over 0.5 ns at the start of every
   record, and what an echo leaves behind came out up to twice too large. Pass `mode="constant"`, and draw the waveform beside the number: the picture for a talk showed that the number could not be right.
   (CostasLink-FMC, `sim/concept/over_the_air.py`, 2026-12-29)

@@ -26,6 +26,7 @@ Rules a reader of this topic needs that are filed under another one.
 - When a carrier leaves room, the pod's shape is a design variable: [standards/interface-standards.md](../standards/interface-standards.md#syzygy)
 - The carrier's real mechanics, measured: [standards/interface-standards.md](../standards/interface-standards.md#fmc-modules-and-their-carriers)
 - An isolation gap is measured in the finished box, not on the bare board: [power/inputs-and-mains.md](../power/inputs-and-mains.md#input-protection-and-mains)
+- Before choosing a cure for heat (fan, fins, straps), ask at which step the degrees are lost: [simulation/power-and-thermal-models.md](../simulation/power-and-thermal-models.md#thermal-models)
 
 <!-- index:begin -->
 ## Files in this topic

@@ -74,13 +74,17 @@ Models of the supplies' copper and of the heat, and what to hold them against be
   beside a 25 W transistor read 12 to 15 K less than the part's pad and 139 K less than its channel: a trip at 95 C would have let the channel reach 236 C
   of 225. On another board the sensor warmed by three quarters of what the amplifier's pad does. Make the check from the trip's upper tolerance and that
   solution, and plant the old resistor in it. (a private radio project, 2026-12-30; conduction solve, 0.5 mm cells)
-- **To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, not its height above the air.** An amplifier's
-  pad stood 94 to 132 K above still air, depending on how much heat the air was assumed to take. Its distance from a thermometer 7 mm away was 27.7 to
-  28.5 K in the same three cases, because a few millimetres of copper make it and not the air. A limit built on the distance needs neither the air's
-  temperature nor the case. On a metal plate the distance was smaller (19 K), which errs to the safe side. (a private radio project, 2026-12-31;
-  computed with four sheets of copper cells)
-  The distance belongs to the copper and the solder under the part: when holes were moved in that land it became 31.6 K. Compute it again after every
-  change there, and tell the program that uses it. (a private radio project, 2026-12-31; computed)
+- **To keep a spot that no sensor touches below its limit, use its difference from the nearest sensor, in kelvin for each watt, not its height above
+  the air.** An amplifier's pad stood 94 to 132 K above still air, depending on how much heat the air was assumed to take. Its distance from a
+  thermometer 7 mm away was 27.7 to 28.5 K in the same three cases, because a few millimetres of copper make it and not the air. A limit built on the
+  distance needs neither the air's temperature nor the case. On a metal plate the distance was smaller (19 K), which errs to the safe side. (a private
+  radio project, 2026-12-31; computed with four sheets of copper cells)
+  The kelvin for each watt belong to the copper and the solder under the part: when holes were moved in that land, 28.1 K became 31.6 with the same
+  heat. Compute it again after every change there, and tell the program that uses it. (a private radio project, 2026-12-31; computed)
+  **The watts belong to the part that is soldered in.** Until the last day of 2026 this rule gave the distance in kelvin alone, and a program kept
+  31.6 K as a constant. That is right for a typical amplifier, and for [the worst good one](../power/fuses-and-limits.md#limits-beside-limits) it is
+  55.4 K. Publish 11.1 K/W (10.9 to 11.2 as the air changes), and let the program multiply it by the volts and amperes that the board measures. (a
+  private radio project, 2026-12-31; computed)
 - **If a thermal model gives only the settled state, give its cells a heat capacity and compute the time as well; then test the control with times ten
   times off.** The same copper cells with 3.45 J/(cm³ K) for copper and 2.0 for laminate said that a board needs two minutes and a spot on it half a
   second. The control that keeps the spot cool passed from 2.5 times faster to 3 times slower. That range, and not the computed value, is what the
@@ -99,11 +103,30 @@ Models of the supplies' copper and of the heat, and what to hold them against be
     of levels by channel makes such a cure possible.
   Ask the reviewer of a thin margin for these sensitivities, and choose after they are there. A coordinating session had recommended the plate's limit
   before. (a private radio project, 2026-12-31)
+  **The same for an assumed figure: put its weight beside the result.** A box was to bear its planned share of sending in air of up to 40 °C, and "up
+  to 40 °C" came out. With one watt per m² and degree less in the assumed heat transfer it is 38. So the answer is "just, and not proven". (a private
+  radio project, 2026-12-31; computed)
+- **Look at every part on the heat path, not only the hottest: two on one plate can need opposite rules.** A rule on sending time was made for a 16 W
+  transistor. The small amplifier ahead of it, whose limit stood in no table, came to its own, lower limit first. Of the transistor's rise 130 of 156
+  K arise inside the chip within a moment, so only less power helps it. The small one works in class A, takes the same current at any level and has a
+  long way to the plate, so only less time or a cooler plate helps. Compute each row of such a rule for both. (a private radio project, 2026-12-31;
+  computed over time)
+  **Put the thermometer's error inside that table, not into a margin.** Its 2 K had been counted as a cost to the margin. The transistor had one to
+  pay with, 11 K, and the small amplifier has 0.2. (a private radio project, 2026-12-31; computed, the error from the data sheet)
+- **When a limit falls with temperature and the temperature rises with use, publish the point where the two meet, not a limit.** A table allows less
+  sending time the warmer a plate is, and sending warms the plate. "31 % at 60 °C" looked like one number and hid that somebody had picked a row. The
+  share is where the table's staircase crosses the box's own line, temperature against time, and there is one for each temperature of the air. (a
+  private radio project, 2026-12-31; computed)
+  **That share is a mean, and only a program that goes to and fro between the two neighbouring rows gets it.** One that stays in the lower row sends
+  15 % of the time where the mean says 23. Give both figures. (a private radio project, 2026-12-31; computed)
 - **One heat solution with the source at the thermometer answers for every hot part.** The rise at a thermometer from watts at a place equals the rise at
   that place from the same watts at the thermometer. (a private radio project, 2026-12-30; computed)
 - **Solve a box's wall as a sheet, not the box as one lump.** As a lump one box stood at 60 C; the skin on a grid gave 65 to 70 C behind the
   amplifier. Nor does the sun add to one wall what it adds to the mean, for it shines on the lid: in the shade the mean fell by 9 C and the wall
   behind the amplifiers by 7, and the first number had been given to others as the second. (a private radio project, 2026-12-30; computed)
+  **Interpolate every cell and then take the hottest, not the other way round.** The hottest spot wanders over the wall with the load. A straight line
+  between the hottest values of "nothing sent" and "half of the time" made the plate up to 0.5 °C too warm, 22 % of sending and not 23. It showed
+  because two programs compute the same case and a check compares them. (a private radio project, 2026-12-31; computed)
 - **Compute a sun shade; "without sun" is not "with a shade".** A box of 5 W per degree held its wall at 60 C with 33 % sending in the sun and 62 %
   without sun, and a page promised the second for a shade. Computed as a sheet, warm in the sun, with air rising behind it, the shade also takes away
   a quarter of what the wall gives off: 50 %. The gap matters up to 15 mm and not beyond, and a bare inner face helps the sunny wall and hurts the
@@ -111,3 +134,5 @@ Models of the supplies' copper and of the heat, and what to hold them against be
   and not 33. (a private radio project, 2026-12-30; computed)
 - **Fins need the gap that their height asks for.** At 445 mm tall and 20 C warmer than the air the best gap is about 12 mm; with 8 mm the finned wall
   came out worse than the plain sheet. (Bar-Cohen and Rohsenow's equation, radiation left out; a private radio project, 2026-12-30; computed)
+- **Before choosing a cure for heat, ask at which step the degrees are lost.** A fan inside a box and straps to its other walls gain 0.2 °C, because
+  the loss lies between the wall and the air outside. Fins there gain 4.7. (a private radio project, 2026-12-31; computed)

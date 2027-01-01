@@ -258,6 +258,8 @@ What Jason Gallicchio expects of every picture, front page and document that a b
   radio project, 2026-12-31)
   **A page that others cite by key shows the key.** Pages sent their reader to a row by its key, and the page of rows did not print the keys, which
   stood only in the file behind it. One more column cured it. (a private radio project, 2026-12-31)
+  **A figure that is handed on in a message needs a file as its home.** One set of results existed only in a scratch folder that had been deleted. It
+  took six runs to have a source for it again. (a private radio project, 2026-12-31; simulated)
 - **A page of reasons says more than its sources on the first draft: give every row the place where it is shown, and open that place for every row
   before the commit.** A page on why each choice was made had a dozen statements or more corrected in this way. One compared the design with two chips
   whose data sheets nobody had read. One explained a board's size by a guess, when the documented reason was the largest board that makers offer. One
@@ -267,6 +269,8 @@ What Jason Gallicchio expects of every picture, front page and document that a b
   A changed input tests a reason for nothing. A level was explained by "22 dB between the antennas"; the isolation became 27 dB, and the level did not
   move by 0.1 dB, because the amplifier in between is at its limit in both cases. The sentence had been wrong all along. (a private radio project,
   2026-12-30; computed)
+  **Count over all cases before you say what a rival cannot do.** A draft said that parity by rows and columns misses some pairs of losses. It mends
+  every pair and misses some threes; thirty lines that try all cases showed it. (a private radio project, 2026-12-31; computed)
 - **In a page on use, mark every step designed, simulated or not built, and look each claim up again before the
   commit.** Seven claims of about 40 in a first draft did not match the boards' pages: where a key is stored, a fuse's
   cut-off, the power classes, two row numbers, a section number, a boot note. (a private radio project, 2026-12-30)

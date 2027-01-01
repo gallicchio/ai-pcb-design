@@ -33,6 +33,11 @@ The output match of an amplifier, its stability and its heat, and filters made o
 - **Without a signal an amplifier can get hotter than with one.** 4.0 W stay in one while it is on and idle, and 2.9 W while it sends 0.5 W: what
   leaves as a signal does not heat. A bare board in still air of 25 °C uses up its pad's margin in 4 s. A bench command that switches such an
   amplifier on takes its time limit from the thermometer and not from a fixed number. (a private radio project, 2026-12-31; simulated)
+  With the worst good part of that type it is 5.44 W idle and 5.05 while it sends. A plan for the first power-up had begun by feeding it without a
+  signal on a bare board, as the harmless start. It is fed on a cool metal plate only, now. (a private radio project, 2026-12-31; computed)
+  **Power that leaves does not heat, but only if it leaves.** A packet at full output carries 1.1 W away from the part. Bursts of a signal with high
+  peaks carry 0.4 W on average, so 3.6 W stay and not 2.9: a quarter more heat than had been reckoned. (a private radio project, 2026-12-31;
+  simulated)
 - **A chip load's 20 W is a promise about its lower face, not about the board.** The data sheet's 20 W hold up to 100 C at the mounting face. On 18 vias
   through 1.6 mm that face passes the limit at a few watts; on a copper slug it holds 16 W. Solve the heat path before believing the number in the part's
   name. (a private radio project, 2026-12-30; conduction solve)
@@ -69,6 +74,11 @@ The output match of an amplifier, its stability and its heat, and filters made o
   of a microsecond. The coil costs 0.02 to 0.06 dB from 300 to 1300 MHz, its land and branch counted. Look for every line that lies between a
   capacitor on a supply above the switch's own and a filter whose sheet promises no direct path. (PE42421; a private radio project, 2026-12-31;
   computed)
+- **Ask what a switch bears while it turns: its sheet may give a figure only for standing still.** A bench test was to show how fast an amplifier
+  settles, with the signal standing at full level and the amplifier's supply pulsed. The switch behind the amplifier turns with that supply, so it
+  would have turned under power. Its sheet says 34.5 dBm at any time and nothing about turning (PE42421). Count the voltage of a wholly reflected
+  wave, twice the forward one. With 10 dBm from the source the switch sees at most 27 dBm and the voltage of 33; with 18 dBm it would have been 37. (a
+  private radio project, 2026-12-31; computed from the sheets' limits)
 - **Make a multi-throw switch pair's geometry do the decoding.** (DroneChirp-TXR, 2026-11-22)
   - Two SP4Ts face each other across a filter bank, one turned 180 degrees from the other. Each row then meets the
     second switch on the throw whose code is the bitwise inverse of the first's (ADRF5040: RF1<->RF4, RF2<->RF3).

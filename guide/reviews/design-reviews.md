@@ -80,6 +80,8 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
 - **A threshold row is checked at its worst corner, not at its typical value.** A converter's enable divider started it at 5.94 V typical for a 6 V input; with
   the threshold's own tolerance (5 % in the table, 8 % in the text of the same data sheet) the start moved to 6.3 or 6.5 V. The row had passed because it was
   written with the typical figure. Each row for a threshold now has three numbers: typical, latest, and the input it must start from. (ECP5-white-rabbit, 2026-12-24)
+  The part that the threshold protects has a worst corner as well: [the worst one that is still
+  good](../power/fuses-and-limits.md#limits-beside-limits). (a private radio project, 2026-12-31; computed)
 - **A finding may hold two faults: answer each sentence.** A review's finding on eight chips' rotation ended "Also: the solder-mask web between the balls is 0.09 mm". The table of answers dealt with the
   rotation and called the finding done; the web was under JLCPCB's limit, and stood for two more days in files ready to order. Give every "also" a row of its own. (BenchPower, 2026-12-26)
   - **Read the reviewer's tables and dimension lists too, not only its numbered findings.** RabbitEars' table of answers had a row for each of 52 numbered findings. Two more faults, ground copper in front of the gold contacts
@@ -112,6 +114,11 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   **Then search every page for the words that say that the cure has not come yet.** A board's cures were staged with its own page, the front page and
   the index, and two sentences on another page still said "in work". No check can know. Search for "in work", "not yet in" and "is curing" beside the
   piece's name before the gate starts, as you search for its old figures. (a private radio project, 2026-12-31)
+  **When one wrong assumption is found, ask the same day who else made it.** A typical current in the place of the largest was found in one board's
+  heat. It stood in that board's fuse, its copper's currents and its change of supply as well, and in the heat rule of a second board, where no test
+  had seen it. Give such a number one home, and let the others read it. (a private radio project, 2026-12-31; computed)
+  **An old figure hides in words, too.** "A third of the time" and "it is being cured" do not turn up in a search for numbers. Search for the words
+  around the figure as well. (a private radio project, 2026-12-31; thirteen pages gone through)
 - **After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote of the ratings.** Ask of each whether the board does it, with the pin's net and
   the part's value in hand. The blocks had been drawn from the same sheets and reviewed three times; this pass still found a converter whose coil gave less ripple than its control needs, a supply that rose in 46 ms where the chip behind it allows 20, 100 nF
   where 1 uF is "required", a negative rail that nothing held at ground at switch-off, and a power switch whose sheet asks for a diode wherever its output sees a coil. (CostasLink-FMC, 2026-12-29)

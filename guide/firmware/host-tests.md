@@ -108,6 +108,8 @@ Rules on simulated time, a busy computer, random numbers and what a scenario mus
   six contexts took seconds. (a private radio project, 2026-12-30)
   - **When the two differ, compute the value a third time from the standard's text before you say who is right.** Ten lines of Python settled it, and
     trying "what if the first byte were missing" gave the other program's value exactly, which named the cause without reading its source.
+  - **Test with parts of equal and of different length.** An author believed that a wrongly computed repair packet always shows. With packets of equal
+    length it does not, and the test that was to confirm the belief refuted it. (a private radio project, 2026-12-31; found by a test)
 - **Give a library each of your own messages with every single bit wrong once, before you build on it.** One described as formally verified refused all that
   it should, but in about 280 of 1,888 cases by a panic, which ends the program, where an error was due. On a processor without an operating system that
   is a restart. (a private radio project, 2026-12-30)
@@ -257,12 +259,15 @@ Rules on simulated time, a busy computer, random numbers and what a scenario mus
   the real one a frame was full to 38.5 of its 40 ms, the next one was planned too late, and a radio behind a relay joined its network after 17 to 23
   s, not after 9. The first run showed it. (a private radio project, 2026-12-30; simulated)
 - **A simulator must not be kinder than the board: look for everything that it gives away for nothing.** A memory that [stores in no
-  time](stored-state-and-limits.md#power-cuts-and-stored-state) is one such gift. Two more from one project:
+  time](stored-state-and-limits.md#power-cuts-and-stored-state) is one such gift. Three more from one project:
   - The simulated radio chip was reset in the middle of a packet, and the packet was booked as whole. The amplifier's time without a signal, counted
     from the planned end, read 1.0 ms, and the truth was 33.
   - An interrupt that looks at the chip every half millisecond woke the main program in the simulator and not on the board, so every time measured
     there was too good. With that taken away the transmit path stayed up without a signal for 33.4 ms in 10 of 10 runs, where the limit is 1. Hold the
     simulator's list of what wakes the program against the board's own interrupt code.
+  - A thermometer in a unit test lagged by 0.01 s, with the remark that the real 2.1 s were "in the model of the board". They were not, and a stop
+    after 4 s at 76 °C was really one after 7 s at 82. The test compares its own lag with the part's file now and refuses to run with another, and a
+    planted wrong lag must be refused.
   (a private radio project, 2026-12-31; simulated, the second found by a third reader)
 - **Run the files that touch the hardware on the PC as well, with the few SDK functions they use replaced.** A file of 190 lines that keeps settings
   in flash had been "compiled only" for a whole phase. Six empty headers and forty lines of modelled flash showed in the first second that nothing it

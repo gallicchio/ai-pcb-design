@@ -124,6 +124,8 @@ Rules for several agents that share a computer, a tree or a design are in [`seve
 - **Measure a time limit with the machine shared, not alone.** A check took 1,623 s when its author ran it alone, and its limit was 1,800. Beside a
   second run with four board builds it did not finish. A limit is there to catch a check that hangs, so it can be twice the longest honest run: that
   costs nothing when the check passes. (a private radio project, 2026-12-31)
+- **Before a run of half an hour, run the half minute that belongs to your last edit.** One sentence went onto a page after the last quick check. A
+  test of the page refused it, and the whole check, 493 planted faults and all, had to run again for one word. (a private radio project, 2026-12-31)
 - **To keep a queue from starting more, leave it a file to look for; do not freeze or stop its shell.** `kill -STOP` on a queue script, meant to spare
   the three solves under it, made the agent harness report the background task as failed (exit code 147) and end all three, 6 minutes of work each. A
   queue that looks for a "hold" file before each start has no such side effect. (Claude Code's Bash tool; a private radio project, 2026-12-30)

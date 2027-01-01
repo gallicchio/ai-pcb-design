@@ -202,6 +202,8 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   a private radio project, 2026-12-31; computed)
   Let the test that sees all the traffic print the longest packet that occurred, and compare it with the limit. (a private radio project, 2026-12-31;
   simulated)
+  The same for the part that a limit protects: [the worst one that is still good](../power/fuses-and-limits.md#limits-beside-limits), not the typical
+  one. (a private radio project, 2026-12-31; computed)
 - **Beside a limit, say what it limits and what enforces it: a part, a program, or nobody.** A table gave a limit for a signal's peaks at each
   frequency. Two programs kept the mean 4 dB below it, a figure found for an amplifier that flattens the peaks just there. On nine entries the limit
   is lower for another reason, the voltage at a switch, and lies 0.5 to 2.6 dB below the point where the amplifier flattens. Nothing holds the peaks
@@ -214,10 +216,15 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   (8.4 dB above its mean). A program with another back-off finds no value and stops. A step of the table's build makes the real signal with the other
   team's transmitter model and compares, so a change over there stops this build. Write "steady carrier" or "mean of a signal with peaks" into the
   row, the field's name and the bar's label. (a private radio project, 2026-12-31; computed)
+  **Ask of each tolerance which limit it came from: a limit of one part says nothing about another.** "A good board may take up to 7 % more" had come
+  from the electronic fuse of the board that feeds it. For the transistor behind that fuse 8 % more current at the same output are 4 W more heat, or
+  24 K, and its channel was over its limit. (a private radio project, 2026-12-31; computed)
 - **What a part may do and what it gets are two numbers: publish the second.** An amplifier's table allowed one mode 32.0 dBm at 600 MHz. The program
   sends 28.4 there, because it has one back-off for a whole burst and not one for each channel. A range computed from the allowed level would have
   come out half as long again as the true one. Follow a level through every program down to the register before it goes into a link budget. (a private
   radio project, 2026-12-31; computed)
+  **A cap on a level is worth as much as the knowledge of the gain.** A program sets its level by the drive. With the gain unknown by 5 dB, a cap of
+  39 dBm can come out at 44. A board whose gains nobody has measured gets 5 dB less drive now. (a private radio project, 2026-12-31; computed)
 - **When two rules guard one thing, say what each of them protects, and let the stricter one count.** An amplifier's own table limits the time of
   sending by the plate's temperature and protects the transistor, within seconds. The control program's steps bring the plate back to 60 °C, within
   minutes. With the steps alone a plate that warmed fast could send for 250 ms of a second where the table allows 150 or 100. The program reads the
@@ -241,6 +248,11 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   **Refuse the word of all zeros and the word of all ones before you look at a field.** With zeros refused that amplifier's time without a signal is
   0.54 ms, in the slowest mode too. How the real chip reads without supply is a measurement for the bench. (a private radio project, 2026-12-31;
   simulated)
+  **And that value counts as the worst good part, not as the usual one.** A transistor's maker names no largest current, so each board's is measured
+  and kept in its memory. A byte that was never written reads as 108 % of the table's current, the most that a good board may take. The other way
+  round the board that nobody has measured is the dangerous one, and nobody notices. (a private radio project, 2026-12-31; computed)
+  **Believe a reading only between the least and the most that a good part can give; outside of that the worst counts.** A current meter that is stuck
+  at zero says "no heat", and would have switched a heat rule off. (a private radio project, 2026-12-31; simulated)
 - **Do not note "done" before the called function has said that it worked.** A function that returns nothing cannot say so. New keys were noted as
   stored although the chip that holds their lock had not answered; after a power cut the old ones were there. And a driver noted a new output level
   although the radio chip had refused the command: it sent stronger than the program believed. (a private radio project, 2026-12-31; shown in an
@@ -256,6 +268,15 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
     without a new one the careful value counts, for a figure that comes every second. (simulated)
   - **A count that guards such a copy is raised before the writing and again after it:** odd means "being written". Raised only afterwards, it lets
     the reader take half of an old and half of a new value and find the count unchanged. (read in the code)
+- **Store what was measured, not what was concluded from it.** A board's memory keeps its transistor's current in percent of the table's, as the bench
+  reads it, and not the decibels by which its level has to go down. The decibels differ from channel to channel and change with every new table. The
+  percentage stays true. (a private radio project, 2026-12-31; computed)
+- **A permission that rests on how a thing stands on the bench is proved each time it is used, not once.** A bench command found out by itself whether
+  a metal plate cooled an amplifier, and the program counted with the plate until something got too warm. Whoever took the board off had to type the
+  command again. Forgotten, it let the amplifier's pad come to 89 °C, and 85 are allowed. Seeing it while sending is too late: the pad is at its limit
+  after 1.6 s, and a thermometer beside it that lags by 2.1 s has hardly moved. Each command begins with the same trial of 20 s now. Another author
+  found this by reading the page, and no test had. The test takes the board off its plate now, cold and warm. (a private radio project, 2026-12-31;
+  simulated)
 - **Test a limit with a load that would exceed it, and show in the same test that without the limit it does.** The first load in one test made a unit send
   for 28 ms of a second, and a limit of 100 ms looked kept. (a private radio project, 2026-12-30; simulated)
   **Work out first whether the limit can be reached at all.** A "hot day" was simulated with a sender on for half of the time; the real program with
@@ -284,6 +305,9 @@ keeps a limit. Most of it was found by simulated power cuts and planted faults; 
   too: 20 s looked careful and let the hot pad pass its limit by 5 K. (a private radio project, 2026-12-31; simulated)
   The time is worth what its figures are worth. When the pad's distance from the thermometer was computed anew, 31.6 K and not 28.1, the 8 s let it
   reach 87 °C of 85, and they became 5. (a private radio project, 2026-12-31; simulated)
+  **The larger the change, the shorter the wait.** No fixed time did for both ends: 4 s, needed to see a change of 15 % of the sending time, let the
+  pad reach 85.1 °C in two of five runs with the largest. Share times seconds as one number, 4 s at 15 % and 2 s from 30 % on, gives 83.3 °C, and a
+  good thermometer has moved by some four of its steps by then. (a private radio project, 2026-12-31; simulated)
   **A check "this sensor must read more than nothing" needs the best case of a good unit, not only the worst of a bad one.** A detector for reflected
   power counted as blind if it showed nothing while the amplifier sent. A good antenna sends back so little on some channels that the detector rightly
   shows nothing, and a good unit would have been stopped. Ask for silence on many channels in a row. (a private radio project, 2026-12-31; computed

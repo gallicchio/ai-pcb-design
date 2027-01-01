@@ -72,6 +72,9 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   event that came 0.1 s later. (a private radio project, 2026-12-31; simulated, by a third reader)
   The third place, followed to its end by the program's author, was the test's fault as well. Run a handful of seeds each time, and some dozens on the
   day on which the test is written. (a private radio project, 2026-12-31; simulated)
+  **A scenario's limits hold for every seed, and a run that ends in another state is not a failure.** Three of twelve seeds failed a new one: a limit
+  half a per cent too tight, two radios that had ended in the same mode, a stream that just did not fit. Ask for what you mean, not for what the first
+  run did. (a private radio project, 2026-12-31; simulated)
 - **When a check fails now and then, work out how often before you blame the load.** One failure in some fifteen runs fits a zero in a random key of
   16 bytes: 1 - (255/256)^16 = 6.1 %. With the key chosen to have a zero the test failed 6 times of 6, without one 0 of 6, and twelve copies at once
   on one core changed nothing. Both experiments together took ten minutes; a longer time limit would have cured nothing. (a private radio project,
