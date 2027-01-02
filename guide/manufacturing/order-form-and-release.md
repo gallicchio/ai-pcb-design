@@ -195,7 +195,7 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
   - Tabs (at least 4 mm wide) go only where nothing overhangs within 1 mm, and never on a narrow bridge beside a slot.
   - **Say it in the PCB Remark first:** the order record that comes with the production file held only that one. BenchRF asked for rails on the short edges in the Assembly remark, in a text in the
     zip and in a drawing; JLCPCB's file had V-cut rails on both long edges, through the lands of 22 edge jacks, and the record had the PCB Remark in Chinese and not a
-    word of the Assembly remark. (BenchRF, 2027-01-01, found in the production file)
+    word of the Assembly remark. (BenchRF, 2027-01-01, found in the production file) BenchPower, same batch, the same: rails and V-cuts under an XT60 and eight USB sockets. Its zip had `yg/` in lower case and no `4te.json`.
   - Send the rest too: a paragraph in the Assembly remark, the text in the Gerber zip, and a drawing. Then check the
     production file's panel against the drawing before confirming. DroneChirp's mfg/fab_notes.py panel_plan() computes
     it from the courtyards.
