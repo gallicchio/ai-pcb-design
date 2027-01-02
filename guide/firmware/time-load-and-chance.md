@@ -85,6 +85,10 @@ Tests that run a simulated board or network: whose clock they follow, what a bus
   16 bytes: 1 - (255/256)^16 = 6.1 %. With the key chosen to have a zero the test failed 6 times of 6, without one 0 of 6, and twelve copies at once
   on one core changed nothing. Both experiments together took ten minutes; a longer time limit would have cured nothing. (a private radio project,
   2026-12-31)
+  **One failure on a drawn number is a reason for hundreds of draws, not for a second run.** A scene failed once in the checks before a commit, and
+  the number it had printed repeated the failure. 240 draws then showed that the rule under test, and not the test, was wrong in 21 of them, one in
+  eleven. A second run would most likely have passed, and the fault would have stayed. After the cure the rule was right in all 240 and in 200 new
+  draws. One of the 240 still failed for another reason: the test measured too soon after a pause. (a private radio project, 2027-01-01; simulated)
 - **To show that a call never waits, take its quickest time, not its slowest.** A call that waits does so every time; a busy computer does not get in
   the way every time. (a private radio project, 2026-12-31; from tests on a loaded machine)
 - **Try an asynchronous event at many moments, and count how many of them catch a planted fault.** Forty presses of a stop button, 0.2 ms apart, caught

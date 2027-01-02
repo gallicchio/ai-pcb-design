@@ -123,6 +123,10 @@ routed board against the schematic, net by net. (CostasLink-FMC, 2026-11-26)
   once, and none of them has a number to search for. A test plan had a stopgap in several places, and it went quickly because its author had named
   them all on the first day. Without a list, search for "not built", "is to" and "does not yet", and search the scripts as well as the pages: one such
   sentence stood in a generated list, and a cure on the page alone would have lived until the next build. (a private radio project, 2026-12-31; read)
+  **Search for the old behaviour, too, and not only for the part's name.** Pages said of a unit that it "only listens" in two states: with one switch
+  open, and on a weak supply. By the circuit it is deaf in the first, because the switch takes the supply from the receivers as well, and started on
+  the second its program ends at once. A search for the switch finds the first sentence. A search for "listen" finds both. (a private radio project,
+  2027-01-01; found by a fresh reader, read in the netlist)
 - **After the board is whole, go once through every chip's data sheet for its demands alone: "must", "required", "do not", "no more than", "recommended", and each footnote of the ratings.** Ask of each whether the board does it, with the pin's net and
   the part's value in hand. The blocks had been drawn from the same sheets and reviewed three times; this pass still found a converter whose coil gave less ripple than its control needs, a supply that rose in 46 ms where the chip behind it allows 20, 100 nF
   where 1 uF is "required", a negative rail that nothing held at ground at switch-off, and a power switch whose sheet asks for a diode wherever its output sees a coil. (CostasLink-FMC, 2026-12-29)

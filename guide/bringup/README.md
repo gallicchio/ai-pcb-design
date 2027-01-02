@@ -35,7 +35,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [at-the-bench.md](at-the-bench.md) | At the bench | 46 | 26 KB (~6k tokens) | 2026-12-31 |
-| [bring-up-plans.md](bring-up-plans.md) | Bring-up plans and the table of tests | 31 | 34 KB (~9k tokens) | 2026-12-31 |
+| [bring-up-plans.md](bring-up-plans.md) | Bring-up plans and the table of tests | 31 | 35 KB (~9k tokens) | 2027-01-01 |
 | [design-for-bringup.md](design-for-bringup.md) | Designing a board to be brought up | 26 | 27 KB (~7k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -105,7 +105,7 @@ the evidence and how to check it.
 
 ### [Bring-up plans and the table of tests](bring-up-plans.md)
 
-**[Bring-up plans and documents](bring-up-plans.md#bring-up-plans-and-documents)** (22 rules, newest 2026-12-31)
+**[Bring-up plans and documents](bring-up-plans.md#bring-up-plans-and-documents)** (22 rules, newest 2027-01-01)
 
 - Before the step that joins two boards of one kind, ask what must differ between them
 - A bring-up plan belongs to one netlist: when the netlist changes, walk every step again on the new one

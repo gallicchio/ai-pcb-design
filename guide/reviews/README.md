@@ -25,7 +25,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [design-reviews.md](design-reviews.md) | Design reviews | 26 | 21 KB (~5k tokens) | 2026-12-31 |
+| [design-reviews.md](design-reviews.md) | Design reviews | 26 | 21 KB (~5k tokens) | 2027-01-01 |
 | [outside-review-rounds.md](outside-review-rounds.md) | Outside review rounds | 6 | 34 KB (~9k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -46,7 +46,7 @@ the evidence and how to check it.
 - Have a second agent read the finished netlist against the data sheets before any copper is laid, and give it the sheets and not your conclusions
 - Give a fresh agent the commit, the standard's text and leave to break the code: it finds what the author's tests cannot see
 
-**[Acting on review findings](design-reviews.md#acting-on-review-findings)** (11 rules, newest 2026-12-31)
+**[Acting on review findings](design-reviews.md#acting-on-review-findings)** (11 rules, newest 2027-01-01)
 
 - A review package says what it leaves out
 - A reason why a limit may be passed is itself a sum: do it

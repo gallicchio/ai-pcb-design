@@ -39,11 +39,11 @@ Rules a reader of this topic needs that are filed under another one.
 | [fpga-tools.md](fpga-tools.md) | FPGA tools and bring-up gateware | 49 | 34 KB (~9k tokens) | 2026-12-30 |
 | [host-tests.md](host-tests.md) | Testing firmware and gateware on a PC | 55 | 39 KB (~10k tokens) | 2026-12-31 |
 | [latched-parts.md](latched-parts.md) | Latched parts behind I2C expanders | 26 | 11 KB (~3k tokens) | 2026-12-31 |
-| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 43 | 27 KB (~7k tokens) | 2026-12-31 |
+| [links-and-running-boards.md](links-and-running-boards.md) | Links, clocks and boards that run | 44 | 28 KB (~7k tokens) | 2027-01-01 |
 | [radio-chips-and-protocols.md](radio-chips-and-protocols.md) | Radio chips and radio protocols | 30 | 16 KB (~4k tokens) | 2026-12-31 |
 | [rp2350.md](rp2350.md) | The RP2350 and the Pico SDK | 27 | 15 KB (~4k tokens) | 2026-12-31 |
 | [stored-state-and-limits.md](stored-state-and-limits.md) | Stored state, power cuts, locks and limits in a program | 62 | 45 KB (~11k tokens) | 2026-12-31 |
-| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 19 KB (~5k tokens) | 2026-12-31 |
+| [time-load-and-chance.md](time-load-and-chance.md) | Time, load and chance in tests | 26 | 19 KB (~5k tokens) | 2027-01-01 |
 
 ## Every rule, by file and heading
 
@@ -245,7 +245,7 @@ the evidence and how to check it.
 
 ### [Links, clocks and boards that run](links-and-running-boards.md)
 
-**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (36 rules, newest 2026-12-31)
+**[Links, clocks and boards that run](links-and-running-boards.md#links-clocks-and-boards-that-run)** (36 rules, newest 2027-01-01)
 
 - Close a tracking loop on the board, never over a network
 - A measurement of a transceiver's state can move that state
@@ -284,7 +284,7 @@ the evidence and how to check it.
 - An MMCM or PLL whose input clock comes through a cable needs a reset after every outage, from logic on a clock that never stops
 - A helper program that holds a board's outputs on needs five things: an end that switches off on every path, a lock against a second copy, signals that interrupt a read...
 
-**[Lines that two boards or two programs share](links-and-running-boards.md#lines-that-two-boards-or-two-programs-share)** (7 rules, newest 2026-12-31)
+**[Lines that two boards or two programs share](links-and-running-boards.md#lines-that-two-boards-or-two-programs-share)** (8 rules, newest 2027-01-01)
 
 - Ask of every "done" which wire tells it, and in every simulated run compare what was reported sent with what left the antenna
 - Simulate together all the units that share a line or a time slot: each one alone passes
@@ -293,6 +293,7 @@ the evidence and how to check it.
 - Read a fault line before enabling as well as after: low before means "not ready", low after means "fault", and only the second is counted
 - A start-up time has a least, a usual and a most: whoever waits needs the most, or better the line itself; whoever checks "nothing happens before" needs the least
 - A shared open-drain line cannot be read while you pull it, nor for some microseconds after,
+- For each network port, write which computers can reach it as delivered, and which setting opens it
 
 ### [Radio chips and radio protocols](radio-chips-and-protocols.md)
 
@@ -442,7 +443,7 @@ the evidence and how to check it.
 
 ### [Time, load and chance in tests](time-load-and-chance.md)
 
-**[Tests in simulated time](time-load-and-chance.md#tests-in-simulated-time)** (26 rules, newest 2026-12-31)
+**[Tests in simulated time](time-load-and-chance.md#tests-in-simulated-time)** (26 rules, newest 2027-01-01)
 
 - Start a block at every phase of every counter that runs on between its runs
 - A long check runs on a copy of what it checks that stays as it is, and an error that is not the design's stops it

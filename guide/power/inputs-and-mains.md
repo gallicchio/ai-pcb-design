@@ -184,10 +184,12 @@ What stands between a plug and the first rail: fuses, reverse polarity, surges, 
 - **To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down.**
   The trip acts in a millisecond, the converter's loop in several: set together, a healthy load trips when its limit is
   lowered. A bench table run against the simulated board found it. (BenchPower, 2026-12-23)
-- **On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are.** A debug UART on 28 and 29 through
-  100 ohm gave a cable at 5 V a way into an unpowered board (IOVDD + 0.5 V is their limit, data sheet 14.8.2.1 and 14.9.1).
-  Give sockets the other pins, or put 4.7 k in series. BenchPower's `gen/build_model.py` now knows which pins have a diode.
-  (BenchPower, GPT-6.3 Astra's review, 2026-12-23)
+- **On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are, for 5 V only while the chip has its 3.3 V.** A debug UART
+  on 28 and 29 through 100 ohm gave a cable at 5 V a way into an unpowered board (IOVDD + 0.5 V is their limit, data sheet 14.8.2.1 and 14.9.1). Give
+  sockets the other pins, or put 4.7 k in series. BenchPower's `gen/build_model.py` now knows which pins have a diode. (BenchPower, GPT-6.3 Astra's
+  review, 2026-12-23)
+  Without IOVDD the other pins bear 3.63 V and not 5.5 (table 1680). So moving a socket to them does not by itself cure a cable at 5 V on an unpowered
+  board. (a private radio project, 2027-01-01; read in the data sheet)
 - **Buffer a cable to a separately powered board with a hot-swap I2C buffer** (TCA4307) enabled by the far board's own
   3.3 V. Nothing back-feeds an unpowered device, and a stuck bus recovers. (DroneChirp-TXR and DroneChirp-ECP5, 2026-11-25)
 - **When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while

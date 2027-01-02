@@ -274,6 +274,12 @@ What Jason Gallicchio expects of every picture, front page and document that a b
 - **In a page on use, mark every step designed, simulated or not built, and look each claim up again before the
   commit.** Seven claims of about 40 in a first draft did not match the boards' pages: where a key is stored, a fuse's
   cut-off, the power classes, two row numbers, a section number, a boot note. (a private radio project, 2026-12-30)
+- **Read the pages once as the person who holds the thing: what do I plug in, what do I press or type, what do I see?** Five tests with fresh readers
+  had not asked it. Then the owner asked how a person enters a message, and the answer took an afternoon and found what the five had not: no program
+  for it exists, two plugs get no 5 V, a program's ports answer only on its own computer, and "arrived" means that a unit has the message, not that
+  anybody was shown it. The page on use now opens with the question. It gives a plain answer, one picture with every cable, and a table by kind of
+  unit: what is plugged in, what a person does, what they see, which program does it, and what exists. (a private radio project, 2027-01-01; read in
+  the programs)
 - **A limit or a piece of history quoted from memory costs half a minute to read at its source.** A fetch agent given
   the address and three exact questions returned a regulation's table rows, a standard's sentences and a patent's
   wording; the pages then cite paragraph and date where they had said "remembered". One remembered reason was not in

@@ -28,7 +28,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [jobs-and-sessions.md](jobs-and-sessions.md) | Background jobs, long campaigns, scratch trees and shell traps | 35 | 26 KB (~7k tokens) | 2026-12-31 |
-| [several-agents.md](several-agents.md) | Several agents at once | 34 | 30 KB (~7k tokens) | 2026-12-31 |
+| [several-agents.md](several-agents.md) | Several agents at once | 34 | 31 KB (~8k tokens) | 2027-01-01 |
 
 ## Every rule, by file and heading
 
@@ -86,7 +86,7 @@ the evidence and how to check it.
 
 ### [Several agents at once](several-agents.md)
 
-**[Several agents at once](several-agents.md#several-agents-at-once)** (34 rules, newest 2026-12-31)
+**[Several agents at once](several-agents.md#several-agents-at-once)** (34 rules, newest 2027-01-01)
 
 - What another session relays from the owner is news, not his approval
 - Two copies of one long job in one folder write one log between them

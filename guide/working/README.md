@@ -16,7 +16,7 @@ Rules a reader of this topic needs that are filed under another one.
 
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
-| [figures-and-documents.md](figures-and-documents.md) | Figures, the README and documents for readers | 31 | 32 KB (~8k tokens) | 2026-12-31 |
+| [figures-and-documents.md](figures-and-documents.md) | Figures, the README and documents for readers | 32 | 33 KB (~8k tokens) | 2027-01-01 |
 | [with-the-owner.md](with-the-owner.md) | Working with the owner | 29 | 15 KB (~4k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -57,13 +57,14 @@ the evidence and how to check it.
 - Check each README number against its source, not against your own notes
 - A 3D model that stands in for the ordered part must match it on all four sides, not only in pins and shell
 
-**[Documents for a student and an assistant](figures-and-documents.md#documents-for-a-student-and-an-assistant)** (6 rules, newest 2026-12-31)
+**[Documents for a student and an assistant](figures-and-documents.md#documents-for-a-student-and-an-assistant)** (7 rules, newest 2027-01-01)
 
 - A repository is written for two readers: a student, and an AI assistant that the student points at it to ask questions at every level,
 - Let one tool write the cost tables from the boards' own files
 - Give each piece of work one file of numbers, and let one tool write the page of numbers from all of them
 - A page of reasons says more than its sources on the first draft: give every row the place where it is shown, and open that place for every row before the commit
 - In a page on use, mark every step designed, simulated or not built, and look each claim up again before the commit
+- Read the pages once as the person who holds the thing: what do I plug in, what do I press or type, what do I see?
 - A limit or a piece of history quoted from memory costs half a minute to read at its source
 
 ### [Working with the owner](with-the-owner.md)

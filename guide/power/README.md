@@ -43,7 +43,7 @@ Rules a reader of this topic needs that are filed under another one.
 | [coils-and-magnets.md](coils-and-magnets.md) | PCB coils and magnets | 19 | 13 KB (~3k tokens) | 2026-12-24 |
 | [converters.md](converters.md) | Converters, regulators and current sensing | 27 | 15 KB (~4k tokens) | 2026-12-30 |
 | [fuses-and-limits.md](fuses-and-limits.md) | Fuses, limits and what acts first | 32 | 33 KB (~8k tokens) | 2026-12-31 |
-| [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 25 KB (~6k tokens) | 2026-12-31 |
+| [inputs-and-mains.md](inputs-and-mains.md) | Supply inputs, joined supplies and mains | 33 | 26 KB (~6k tokens) | 2027-01-01 |
 | [power.md](power.md) | Power, current and heat | 48 | 31 KB (~8k tokens) | 2026-12-31 |
 
 ## Every rule, by file and heading
@@ -161,7 +161,7 @@ the evidence and how to check it.
 
 ### [Supply inputs, joined supplies and mains](inputs-and-mains.md)
 
-**[Input protection and mains](inputs-and-mains.md#input-protection-and-mains)** (33 rules, newest 2026-12-31)
+**[Input protection and mains](inputs-and-mains.md#input-protection-and-mains)** (33 rules, newest 2027-01-01)
 
 - A fuse (or PTC, or eFuse) on every input that can deliver more current than the board's copper and connectors survive
 - Two supplies, two blocking elements
@@ -188,7 +188,7 @@ the evidence and how to check it.
 - An interlock on a depletion-mode stage must wait for the gate, not only for the negative rail
 - And at switch-off the gate's supplies must outlive the drain
 - To lower a running supply's limit, tell the converter first and the monitor's trip after the current has come down
-- On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are
+- On an RP2350A the four ADC pins (GPIO26 to 29) are not fault tolerant; the others are, for 5 V only while the chip has its 3.3 V
 - Buffer a cable to a separately powered board with a hot-swap I2C buffer
 - When two supplies are OR'ed and the stronger one can vanish, cap the load at what the weaker one can carry while both are attached
 - Drop a supply for LEDs with a silicon diode, not a Schottky, when the drop is there to protect them

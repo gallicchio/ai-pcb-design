@@ -171,6 +171,10 @@
     instrument tells one channel from the next. A power meter shows a mean over all of them. An analyser that stands on one frequency sees the radio
     come by: every ten seconds under full load, every few minutes when it is idle. Write the instrument and the waiting time into the step, and look
     whether the radio can reach the channel at all: two of twelve it could not. (a private radio project, 2026-12-31; computed)
+  - **Ask the same of each command: what must already be in the board, and which earlier step put it there?** Stored keys, the time, a place in
+    another unit's list. One step erased keys that no step had loaded. Another gave a command that only a registered unit accepts, and no step before
+    it had registered one. Now the one loads made-up keys first, and the other uses a command that needs no registration. (a private radio project,
+    2027-01-01; found by a fresh reader, not tried on a board)
 
 - **A path that is too fast for the bench can time itself.** Lead its output back to its input, invert once on the way, and count: half the period is once round. Leave out one
   part at a time (one comparator, one output pair) and the late one shows. Put the counter and the inverting table into the first bitstream; it costs a cable. A threshold off the middle moves the two
@@ -182,6 +186,10 @@
   **Let somebody do it who wrote none of the lists,** ask for every disagreement with both places and line numbers, and forbid any choice between
   them. In an afternoon that agent found what no review of a single piece had: three steps that let an antenna radiate outside a chamber, against the
   project's first rule, and a pull-up of 4.7 kohm on one page that is 2.2 kohm on the board. (a private radio project, 2026-12-31; read)
+  **Then go through every connector, and every way in and out that a user has, and ask which step touches it.** A merged plan inherits what all its
+  lists left out. The 92 steps tried the boards, the signal and the programs, and stopped where somebody else's cable begins. Three plugs of one
+  board, two ways of a user's data from end to end, and a second computer on the network cable had no step. A table in the plan now names the six,
+  what the steps do try of each, and what a first step would need. (a private radio project, 2027-01-01; read)
 - **Every "expect" has a number, or the words "no figure, write it down".** Of 92 steps about one in five had no limit for a part of what it measures,
   and such a measurement cannot fail. The computed value is no limit either: say how far a good board may be off, tolerances included. Name the kind
   of instrument too: one list asked a plain network analyser for a noise figure. (a private radio project, 2026-12-31; read)

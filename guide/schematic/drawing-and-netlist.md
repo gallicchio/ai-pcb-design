@@ -250,6 +250,11 @@ reader would ask is answered at the place they would ask it (GPSDO P7, ECP5 P1).
   Prove that the redraw changed nothing else: `guide/verification/gates.md`, "Prove that a redrawn schematic".
 - **Limits at every connector:** maximum DC, Vpp before clipping, Vpp before damage,
   and output ranges (Icepi P15, GPSDO P21).
+  **Write down what each line bears while the board is off, too.** "5 V tolerant" often holds only while the chip has its supply. An RP2350's digital
+  pins bear 5.5 V with 3.3 V on IOVDD, and 3.63 V without it (data sheet, table 1680). A partner with 5 V lines on such a plug does no harm while the
+  board is on, and may damage the processor while the board is off and the partner is on. 220 ohm in series are no protection to count on, for the
+  sheet names no current that would be harmless. Use a level shifter, and say so on the plug's page. (a private radio project, 2027-01-01; read in the
+  netlist and the data sheet)
 - **Labels in a row stand alike** (CostasLink Response 15; Jason, of the board's SMAs:
   "their labels should all be in the same relative orientation: for example, all above and
   closest to the thing they refer to or all Southwest and closest to the thing they label.

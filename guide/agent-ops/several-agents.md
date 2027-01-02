@@ -116,6 +116,13 @@ What goes wrong when several sessions or sub-agents share a computer, a working 
   program writes them. (a private radio project, 2026-12-31; read)
   **Ask of an option, too, whether anybody can use it.** Two options of one program act on time slots that a unit has asked for, and no tool had ever
   let a unit ask for one. Switched on, they would have done nothing, without a word. (a private radio project, 2026-12-31; found by reading)
+  **When one switch feeds two plugs, ask of each plug who closes the switch.** One load switch gives 5 V to a plug for accessories and to a plug for a
+  bought receiver, and the pin table named both. The program's author had thought only of the accessories, which do not exist yet, and left the switch
+  open. So the other plug was dead as well, and nobody had decided that. No bench program closed the switch either. (a private radio project,
+  2027-01-01; found by reading the source)
+  **A pin table says what a pin is wired for. Say beside it whether today's program uses it,** or a reader takes the plug for working. That board's
+  page has such a column now. The board's check reports a plug, a button or a lamp that the page does not name, and a program that begins to use a pin
+  which the page calls unused. (a private radio project, 2027-01-01; the check finds all of its 68 planted faults)
 - **A signal between two boards is written as connector and pin, on each board's own page; never as a sentence that says where it "comes from".** Two pages
   each believed that the other provided a frame clock. The board had it on another connector than the module's plug, and nobody had drawn the cable. Listing
   the module's eight lines against the plug's pins showed it. (a private radio project, 2026-12-30)

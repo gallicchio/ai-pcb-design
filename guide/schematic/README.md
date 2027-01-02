@@ -24,6 +24,7 @@ Rules a reader of this topic needs that are filed under another one.
 - A generated symbol can be incomplete, and every existing check passes: [verification/writing-checks.md](../verification/writing-checks.md#gate-inputs-and-frames)
 - For every line between two boards, write what each code means in every state, and check all states: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
 - A signal between two boards is written as connector and pin, on each board's own page: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
+- When one switch feeds two plugs, ask of each who closes it; say beside each pin of a plug whether the program uses it: [agent-ops/several-agents.md](../agent-ops/several-agents.md#several-agents-at-once)
 
 <!-- index:begin -->
 ## Files in this topic
@@ -31,7 +32,7 @@ Rules a reader of this topic needs that are filed under another one.
 | file | covers | rules | size | newest lesson |
 |---|---|---|---|---|
 | [checks-and-resting-levels.md](checks-and-resting-levels.md) | Checks on the schematic: pins, netlist walks, resting levels | 25 | 24 KB (~6k tokens) | 2026-12-31 |
-| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 40 KB (~10k tokens) | 2026-12-31 |
+| [drawing-and-netlist.md](drawing-and-netlist.md) | The schematic as a drawing and as a netlist | 55 | 40 KB (~10k tokens) | 2027-01-01 |
 
 ## Every rule, by file and heading
 
@@ -114,7 +115,7 @@ the evidence and how to check it.
 - A box symbol's corner is where its texts collide
 - A label whose foot stands where two wires cross joins the two nets
 
-**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (23 rules, newest 2026-12-31)
+**[Notes, labels and text overlap](drawing-and-netlist.md#notes-labels-and-text-overlap)** (23 rules, newest 2027-01-01)
 
 - Notes at the node
 - Why boxes: Explain why a part was chosen ("74LVC1GU04: U = unbuffered; LVC = 5.5 V tolerant at 3.3 V"), and when to fit each jumper ("50 Ω: f

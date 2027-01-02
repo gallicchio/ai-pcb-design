@@ -106,6 +106,11 @@ What gateware and its programs showed on real boards and in links between two of
   messages, and obeying none left 50. A dozen lines now compare each report with the counts of the last two minutes, and one that they speak against
   is not followed. Ask for a minimum of evidence first (there, ten cases and two standard deviations). (a private radio project, 2026-12-31;
   simulated)
+  **Compare like with like.** That comparison put all time slots into one heap and set them against the slots that a report left in use. Some slots
+  stood empty, all of them of the wider kind, and a long report takes far more of the wide ones out. So what it left in use looked good, whatever the
+  report said: in 21 of 240 simulated runs a wrong report was followed. Now each kind of packet is compared with its own kind, and each half minute
+  with itself. The wrong report was refused in the same 240 runs and in 200 new ones. A report that makes no clear difference is still followed. (a
+  private radio project, 2027-01-01; simulated)
 - **A flag that an interrupt or another core sets needs a named owner who clears it: try each such event twice in a row.** The flag "erase button
   pressed" was set and never cleared. After an erase every new key was erased again in the next turn, together with the reply, until the power had
   been off; the erase by command had no such fault, and it was the one that was tested. (a private radio project, 2026-12-31; shown in an independent
@@ -196,3 +201,8 @@ What gateware and its programs showed on real boards and in links between two of
   that page beside it. (a private radio project, 2026-12-31)
 - **A shared open-drain line cannot be read while you pull it, nor for some microseconds after,** because it rises through a resistor. Give the reader
   a dead time (4 us there), and the two units a rule for who goes first. (a private radio project, 2026-12-30; simulated)
+- **For each network port, write which computers can reach it as delivered, and which setting opens it.** Pages said what a program's ports carry, and
+  called it "simulated". In every simulation both ends had run on one computer. As delivered the ports answer only there, and for one of them no
+  setting changes that. It came out when the owner asked what a person plugs in. The page has a table now: port, what it carries, who can reach it as
+  delivered, the setting that opens it. A test holds the table against the program's settings. And beside "simulated" stands where the two ends ran.
+  (a private radio project, 2027-01-01; read in the source and tried on one PC, never over a cable)
