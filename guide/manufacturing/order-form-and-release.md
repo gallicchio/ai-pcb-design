@@ -266,5 +266,8 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
     at the edge (0.42 and 0.345). Two comparisons passed over it, because both first rub out differences thinner than some 0.04 to 0.1 mm. Widen your own shape by the usual growth plus 0.005 mm, take it
     from theirs, drop only specks under 0.0002 mm2, and do the same the other way round; then count by part. Usual growth a side in a six-layer file without impedance control: 0.0125 mm outside,
     0.010 inside, 0.013 for the mask. (a private radar receiver board, 2027-01-01, found in the production file)
+  - **A customer panel of mouse bites, 4 layers, came back right:** GPiBridge's `tools/production_file.py` compares one, and plants twelve faults into a copy to show that it would see them. Harmless there:
+    0.65 mm holes in the slots' corners, inside the cut; the mask opened 0.1 mm along every cut and 0.125 mm round unplated holes, over no copper; a masked-over plated hole opened at the hole alone.
+    Which holes are plated stands only in the ODB++ job (`ok/*.tgz`, `steps/edit/layers/drl/tools`), not in `drl`. Their layers may end in clear polarity: a fault planted at the end needs `%LPD*%` first. (GPiBridge, 2027-01-01)
   - **For a board that must last through many changes of temperature, ask beforehand that BGA pads stay as drawn.** A pad free of the mask stands more of them than one under its edge, say the makers of
     FPGAs. For two boards on a bench it does not matter. (the same file; what JLCPCB answers is not known yet)
