@@ -193,7 +193,10 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
   - Put the rails on the pair of opposite edges that needs the smaller routed gap. The gap is the overhang plus 1 mm
     along any edge a part overhangs, and 2 mm elsewhere.
   - Tabs (at least 4 mm wide) go only where nothing overhangs within 1 mm, and never on a narrow bridge beside a slot.
-  - Send it three ways: one paragraph in the Assembly remark, the text in the Gerber zip, and a drawing. Then check the
+  - **Say it in the PCB Remark first:** the order record that comes with the production file held only that one. BenchRF asked for rails on the short edges in the Assembly remark, in a text in the
+    zip and in a drawing; JLCPCB's file had V-cut rails on both long edges, through the lands of 22 edge jacks, and the record had the PCB Remark in Chinese and not a
+    word of the Assembly remark. (BenchRF, 2027-01-01, found in the production file)
+  - Send the rest too: a paragraph in the Assembly remark, the text in the Gerber zip, and a drawing. Then check the
     production file's panel against the drawing before confirming. DroneChirp's mfg/fab_notes.py panel_plan() computes
     it from the courtyards.
   - Measure the overhang from the courtyard as well as F.Fab: an SMA jack's footprint had one dot on F.Fab, so the script that wrote the remark
@@ -253,3 +256,6 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
   mm over finished size, vias unchanged.  Anything else on the board itself is a question for
   them before confirming.  The record carries no stack-up field; that is read off the order
   page.  Do not commit the zip (`*_gerbers_Y*.zip` is ignored); commit the check.
+  - **A script does it in 15 seconds with shapely alone:** BenchRF's `tools/production_file.py` compares layers, holes, filled holes, rails and edge lands, and holds
+    their copper against the circuit. In a six-layer file with impedance control the artwork is *not* the upload: tracks are 0.025 mm wider and the 50 ohm lines 0.038, which we
+    read as the etching allowance, and a V-cut edge has its copper drawn back to 0.40 mm. This record does name the stack-up. (BenchRF, 2027-01-01)

@@ -37,7 +37,7 @@ Rules a reader of this topic needs that are filed under another one.
 |---|---|---|---|---|
 | [cpl-rotations-and-preview.md](cpl-rotations-and-preview.md) | CPL rotations and the placement preview | 26 | 38 KB (~9k tokens) | 2026-12-29 |
 | [fab-package-and-order.md](fab-package-and-order.md) | The JLCPCB package and the order | 31 | 30 KB (~8k tokens) | 2026-12-31 |
-| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 18 | 26 KB (~7k tokens) | 2026-12-31 |
+| [order-form-and-release.md](order-form-and-release.md) | The order form, the release folder and the fab's review | 18 | 27 KB (~7k tokens) | 2027-01-01 |
 
 ## Every rule, by file and heading
 
@@ -131,7 +131,7 @@ the evidence and how to check it.
 
 ### [The order form, the release folder and the fab's review](order-form-and-release.md)
 
-**[Order-form options](order-form-and-release.md#order-form-options)** (10 rules, newest 2026-12-31)
+**[Order-form options](order-form-and-release.md#order-form-options)** (10 rules, newest 2027-01-01)
 
 - A board wanted in February is ordered by mid-January: JLCPCB's Spring Festival break is three weeks of calendar, not four days
 - `FABRICATION_NOTES.txt` follows JLCPCB's order form line by line, and a release that does not is refused
@@ -152,7 +152,7 @@ the evidence and how to check it.
 - Rehearse the release while the board is still being routed
 - The day-of-order stock check must know what has been bought ahead
 
-**[Fab review](order-form-and-release.md#fab-review)** (3 rules, newest 2026-11-26)
+**[Fab review](order-form-and-release.md#fab-review)** (3 rules, newest 2027-01-01)
 
 - Fab review: JLCPCB may return a "gerbers_Y11" set to confirm
 - A pad that runs to the board's edge
