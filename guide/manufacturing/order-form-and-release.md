@@ -256,6 +256,8 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
   mm over finished size, vias unchanged.  Anything else on the board itself is a question for
   them before confirming.  The record carries no stack-up field; that is read off the order
   page.  Do not commit the zip (`*_gerbers_Y*.zip` is ignored); commit the check.
+  - **To refuse the file you have a box of about 500 characters and one zip.** Put every change into the note itself, and into the zip a drawing of wrong and right, a text
+    (English and Chinese) and the uploaded Gerbers unchanged, in case the upload replaces them. (BenchRF, 2027-01-01)
   - **A script does it in 15 seconds with shapely alone:** BenchRF's `tools/production_file.py` compares layers, holes, filled holes, rails and edge lands, and holds
     their copper against the circuit. In a six-layer file with impedance control the artwork is *not* the upload: tracks are 0.025 mm wider and the 50 ohm lines 0.038, which we
     read as the etching allowance, and a V-cut edge has its copper drawn back to 0.40 mm. This record does name the stack-up. (BenchRF, 2027-01-01)
