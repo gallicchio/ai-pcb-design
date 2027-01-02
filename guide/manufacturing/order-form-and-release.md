@@ -260,7 +260,8 @@ JLCPCB's order form option by option, the files that are uploaded, and what the 
     (English and Chinese) and the uploaded Gerbers unchanged, in case the upload replaces them. (BenchRF, 2027-01-01)
   - **A script does it in 15 seconds with shapely alone:** BenchRF's `tools/production_file.py` compares layers, holes, filled holes, rails and edge lands, and holds
     their copper against the circuit. In a six-layer file with impedance control the artwork is *not* the upload: tracks are 0.025 mm wider and the 50 ohm lines 0.038, which we
-    read as the etching allowance, and a V-cut edge has its copper drawn back to 0.40 mm. This record does name the stack-up. (BenchRF, 2027-01-01)
+    read as the etching allowance, and a V-cut edge has its copper drawn back to 0.40 mm. This record does name the stack-up. It compares every pad,
+    ring and mask opening by its own size as well: via rings had grown by 0.05 mm a side inside. (BenchRF, 2027-01-01)
   - **Look for thin rings too: an eroded picture hides them.** JLCPCB had turned all 256 pads of a 0.8 mm BGA from free ones (copper 0.32 mm, mask opening 0.47) into ones that the mask covers
     at the edge (0.42 and 0.345). Two comparisons passed over it, because both first rub out differences thinner than some 0.04 to 0.1 mm. Widen your own shape by the usual growth plus 0.005 mm, take it
     from theirs, drop only specks under 0.0002 mm2, and do the same the other way round; then count by part. Usual growth a side in a six-layer file without impedance control: 0.0125 mm outside,
